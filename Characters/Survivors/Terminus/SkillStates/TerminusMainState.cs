@@ -173,7 +173,14 @@ namespace TerminusSurvivor.SkillStates
             animator.SetFloat("AimWeight", aimWeight);
 
             if (aimLayerIndex >= 0)
-                animator.SetLayerWeight(aimLayerIndex, aimWeight);
+            {
+                // Do not let the aim pose override an axe swing or blast.
+                float layerWeight = aimWeight;
+                int gestureLayer = animator.GetLayerIndex("Gesture, Override");
+                if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
+                    layerWeight = 0f;
+                animator.SetLayerWeight(aimLayerIndex, layerWeight);
+            }
         }
 
         Transform GetFacingTransform()

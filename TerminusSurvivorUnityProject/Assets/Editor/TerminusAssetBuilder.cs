@@ -68,7 +68,7 @@ public static class TerminusAssetBuilder
         importer.bakeAxisConversion = false;
         importer.useFileScale = true;
         importer.globalScale = 1f;
-        SpliceFireClips(importer);
+        ConfigureClips(importer);
         importer.SaveAndReimport();
         AssetDatabase.Refresh();
 
@@ -167,7 +167,8 @@ public static class TerminusAssetBuilder
 
     // fire_01 swings until frame 20, holds until frame 55, then returns to idle.
     // Split it so the hold can loop and the return can play on its own.
-    static void SpliceFireClips(ModelImporter importer)
+    // Loop flags are set on the importer, so they survive reimports.
+    static void ConfigureClips(ModelImporter importer)
     {
         ModelImporterClipAnimation[] defaults = importer.defaultClipAnimations;
         System.Collections.Generic.List<ModelImporterClipAnimation> result =
@@ -177,6 +178,7 @@ public static class TerminusAssetBuilder
         {
             if (!clip.name.EndsWith("fire_01"))
             {
+                clip.loopTime = IsLoopingClip(clip.name);
                 result.Add(clip);
                 continue;
             }
@@ -185,8 +187,7 @@ public static class TerminusAssetBuilder
             result.Add(CreateRange(clip, "fire_01_waitloop", 20, 55, true));
             result.Add(CreateRange(clip, "fire_01_return", 55, 98, false));
         }
-        if (spliced > 0)
-            importer.clipAnimations = result.ToArray();
+        importer.clipAnimations = result.ToArray();
         Debug.Log("TERMINUS_SPLICED " + spliced);
     }
 
