@@ -56,6 +56,7 @@ namespace TerminusSurvivor.Components
                 return;
             // Same level falloff as kills, so late-game hits do not snowball.
             amount /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
+            amount *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + amount);
             TerminusSeethingRage.NotifyHit(body);
             SyncBuff();
@@ -91,6 +92,7 @@ namespace TerminusSurvivor.Components
             float gain = baseGain / (1 + triggersThisStage);
             // Higher levels make the passive harder to obtain.
             gain /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
+            gain *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + gain);
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SyncBuff();

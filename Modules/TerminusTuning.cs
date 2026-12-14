@@ -113,6 +113,8 @@ namespace TerminusSurvivor.Modules
         // Extra self-damage at full overcharge (150%).
         public static float OverchargeSelfDamageExtraFraction = 0.02f;
         public static float ApoptosisLevelGainFalloff = 0.05f;
+        // Global gain scaler. 0.5 makes reaching 100% twice as hard.
+        public static float ApoptosisGainMultiplier = 0.5f;
         public static float DecimationChargeGainMultiplier = 1.5f;
         public static float EruptionOverchargeDamageBonus = 0.5f;
         public static float EruptionOverchargeRadiusBonus = 0.5f;
