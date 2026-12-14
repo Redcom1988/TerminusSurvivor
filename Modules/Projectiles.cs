@@ -65,7 +65,7 @@ namespace TerminusSurvivor.Modules
             if (simple)
             {
                 simple.desiredForwardSpeed = 90f;
-                simple.lifetime = 8f;
+                simple.lifetime = 12f;
                 simple.updateAfterFiring = false;
             }
 
@@ -83,7 +83,7 @@ namespace TerminusSurvivor.Modules
                 explosion.destroyOnEnemy = true;
                 explosion.destroyOnWorld = true;
                 explosion.impactOnWorld = true;
-                explosion.lifetime = 8f;
+                explosion.lifetime = 12f;
                 explosion.lifetimeAfterImpact = 0f;
                 explosion.childrenCount = 0;
                 explosion.fireChildren = false;

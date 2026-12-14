@@ -56,10 +56,7 @@ namespace TerminusSurvivor.Components
         /// <summary>Armor for a charge count, with diminishing returns past the base cap.</summary>
         public float ArmorFor(float charges)
         {
-            bool undying = TerminusTalent.Has(body, TerminusTalent.Talent.Undying) &&
-                body.healthComponent &&
-                body.healthComponent.health <
-                body.healthComponent.fullHealth * TerminusTuning.UndyingHealthThreshold;
+            bool undying = TerminusTalent.Has(body, TerminusTalent.Talent.Undying);
             float perPip = undying
                 ? TerminusTuning.UndyingArmorPerCharge
                 : TerminusTuning.ArmorPerCharge;

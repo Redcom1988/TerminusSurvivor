@@ -58,7 +58,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "His axe clears crowds, his blast handles flyers and distant targets, and " +
                 "<style=cIsUtility>Calamity Charges</style> reward him for mixing the two." +
                 "<style=cSub>\r\n\r\n" +
-                "< ! > Reanimate: an Apoptosis bar fills from kills. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
+                "< ! > Reanimate: kills build up Apoptosis. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
                 "< ! > Massacre Axe swings in a wide arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
                 "< ! > Calamity Blast spends every charge to fire more orbs.\r\n\r\n" +
                 "< ! > Shatterfall leaps toward your aim and slams down, stunning enemies.\r\n\r\n" +
@@ -70,10 +70,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Kills fill the <style=cIsUtility>Apoptosis</style> bar: " +
-                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerNormalKill)}%</style> per normal enemy, " +
-                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerEliteKill)}%</style> per elite, " +
-                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerBossKill)}%</style> per boss. " +
+                $"Kills build up <style=cIsUtility>Apoptosis</style>. With <style=cIsUtility>Seething Rage</style>, hits do too. " +
                 $"When it is full, lethal damage makes you <style=cIsUtility>collapse</style>, erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
@@ -89,10 +86,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
                 $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
                 $"(max {Percent(TerminusTuning.AxeHealPerHit * TerminusTuning.AxeHealHitsPerSwingCap)} per swing). " +
-                $"Each <style=cIsUtility>Calamity Charge</style> grants <style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>, " +
+                $"<style=cIsDamage>Grounding</style>. Builds <style=cIsUtility>Calamity Charges</style>.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
+                $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +
+                $"<style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>, " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>. " +
-                $"<style=cIsDamage>Grounding</style>.");
+                $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>, " +
+                $"with diminishing returns past the charge cap. Spent by Calamity Blast.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
                 "<style=cKeywordName>Grounding</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
                 "Heavy enemies and flying bosses only dip partway.</style>");
@@ -298,6 +298,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             GroundModel(instance, modelBase, skinnedRenderers);
             FitHurtboxToModel(skinnedRenderers);
             DumpModelDebug(instance, modelBase, skinnedRenderers);
+            SetupCamera();
 
             TerminusModelAnimator modelAnimator = bodyPrefab.GetComponent<TerminusModelAnimator>();
             if (!modelAnimator)
@@ -465,6 +466,26 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"mainHurtbox={prefabCharacterBody.mainHurtBox}");
         }
 
+        void SetupCamera()
+        {
+            CameraTargetParams cameraTarget = bodyPrefab.GetComponent<CameraTargetParams>();
+            if (!cameraTarget || !cameraTarget.cameraParams)
+                return;
+
+            // Copy the params so the shared vanilla asset is not modified.
+            CharacterCameraParams parameters = ScriptableObject.CreateInstance<CharacterCameraParams>();
+            CharacterCameraParamsData data = cameraTarget.cameraParams.data;
+            data.idealLocalCameraPos = new Vector3(0f, 0.8f, -13f);
+            data.pivotVerticalOffset = data.pivotVerticalOffset.value + 0.8f;
+            parameters.data = data;
+            cameraTarget.cameraParams = parameters;
+
+            Transform pivot = bodyPrefab.transform.Find("CameraPivot");
+            if (pivot)
+                pivot.localPosition = new Vector3(0f, 1.6f, 0f);
+            Log.Message("Terminus camera raised and pulled back.");
+        }
+
         // Same handling as Drogoz: fit the main hurtbox to the model bounds and
         // make it the body's core transform.
         void FitHurtboxToModel(SkinnedMeshRenderer[] renderers)
@@ -581,13 +602,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_GROUNDING" };
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_CALAMITY" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
             CalamityBlastDef.cancelSprintingOnActivation = true;
-            CalamityBlastDef.keywordTokens = System.Array.Empty<string>();
+            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY" };
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",

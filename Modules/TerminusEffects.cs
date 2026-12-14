@@ -32,6 +32,9 @@ namespace TerminusSurvivor.Modules
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
+            if (CrushSlam)
+                CrushSlam = CreateScaledEffect(CrushSlam, "fxTerminusCrushSlam",
+                    new Vector3(1f, 0.5f, 1f));
             GolemShockwave = Load("RoR2/Base/Golem/ExplosionGolem.prefab");
             if (SiphonRaise)
                 SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",
@@ -79,6 +82,15 @@ namespace TerminusSurvivor.Modules
             ShakeEmitter.CreateSimpleShakeEmitter(position,
                 new Wave { amplitude = amplitude, frequency = 20f, cycleOffset = 0f },
                 duration, radius, true);
+        }
+
+        // Clones a vanilla effect with a non-uniform scale (e.g. flatter slam VFX).
+        static GameObject CreateScaledEffect(GameObject source, string name, Vector3 scale)
+        {
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            clone.transform.localScale = Vector3.Scale(clone.transform.localScale, scale);
+            Content.AddEffectDef(new EffectDef(clone));
+            return clone;
         }
 
         // Clones a vanilla effect, tints it, and registers it as modded content.

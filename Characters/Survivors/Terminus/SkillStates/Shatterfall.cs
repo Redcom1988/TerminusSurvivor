@@ -103,12 +103,12 @@ namespace TerminusSurvivor.SkillStates
             if (!crushSlam || !isAuthority)
                 return;
             float elapsed = recoveryStart - recoveryTimer;
-            if (shockwavesFired == 0 && elapsed >= 0.25f)
+            if (shockwavesFired == 0 && elapsed >= 0.8f)
             {
                 shockwavesFired = 1;
                 FireShockwave(0.8f, 0.5f);
             }
-            else if (shockwavesFired == 1 && elapsed >= 0.55f)
+            else if (shockwavesFired == 1 && elapsed >= 1.6f)
             {
                 shockwavesFired = 2;
                 FireShockwave(0.55f, 0.35f);
@@ -165,7 +165,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
-            recoveryTimer = crush ? 0.8f : TerminusTuning.ShatterfallRecovery;
+            recoveryTimer = crush ? 1.8f : TerminusTuning.ShatterfallRecovery;
             recoveryStart = recoveryTimer;
             crushSlam = crush;
 
