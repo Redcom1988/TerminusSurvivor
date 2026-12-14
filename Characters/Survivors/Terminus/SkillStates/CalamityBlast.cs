@@ -68,39 +68,86 @@ namespace TerminusSurvivor.SkillStates
             // The blast comes out of his left hand.
             Transform leftHand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
-            Quaternion rotation = Util.QuaternionSafeLookRotation(aimRay.direction);
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-            bool abominable = characterBody && characterBody.skinIndex >= 1;
-            GameObject prefab = decimation
-                ? (abominable ? Projectiles.DecimationOrbAbominablePrefab : Projectiles.DecimationOrbPrefab)
-                : (abominable ? Projectiles.BlastOrbAbominablePrefab : Projectiles.BlastOrbPrefab);
-            if (!prefab)
-                prefab = Projectiles.BlastOrbPrefab;
-            if (!prefab)
-                return;
-
             int orbsPerShot = decimation ? TerminusTuning.DecimationOrbsPerShot : 1;
             float coefficient = decimation
                 ? TerminusTuning.DecimationBlastDamageCoefficient
                 : TerminusTuning.BlastDamageCoefficient;
+            float proc = decimation
+                ? TerminusTuning.DecimationOrbProcCoefficient
+                : TerminusTuning.BlastProcCoefficient;
+            float blastRadius = decimation
+                ? TerminusTuning.DecimationBlastRadius
+                : TerminusTuning.BlastRadius;
 
             TerminusSounds.PlayCalamityFire(origin);
+
             for (int i = 0; i < orbsPerShot; i++)
             {
-                ProjectileManager.instance.FireProjectile(
-                    prefab,
-                    origin,
-                    rotation,
-                    gameObject,
-                    damageStat * coefficient,
-                    0f,
-                    RollCrit(),
-                    DamageColorIndex.Default,
-                    null,
-                    -1f,
-                    new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary));
+                FireHitscan(origin, aimRay.direction, coefficient, proc, blastRadius, decimation);
             }
+        }
+
+        // True hitscan: a bullet with a small splash at the hit point.
+        void FireHitscan(Vector3 origin, Vector3 direction, float coefficient, float proc,
+            float blastRadius, bool decimation)
+        {
+            bool crit = RollCrit();
+            BulletAttack bullet = new BulletAttack
+            {
+                owner = gameObject,
+                weapon = gameObject,
+                origin = origin,
+                aimVector = direction,
+                maxDistance = 200f,
+                radius = 0.35f,
+                damage = damageStat * coefficient,
+                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
+                damageColorIndex = DamageColorIndex.Default,
+                procCoefficient = proc,
+                force = 0f,
+                falloffModel = BulletAttack.FalloffModel.None,
+                isCrit = crit,
+                hitMask = LayerIndex.entityPrecise.mask,
+                stopperMask = LayerIndex.world.mask,
+                tracerEffectPrefab = null,
+                hitEffectPrefab = null
+            };
+            bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
+            {
+                Vector3 hitPoint = hitInfo.point;
+                TerminusEffects.Spawn(TerminusEffects.BlastExplosion, hitPoint,
+                    Quaternion.identity, blastRadius * 0.5f);
+                new BlastAttack
+                {
+                    attacker = gameObject,
+                    inflictor = gameObject,
+                    baseDamage = damageStat * coefficient * 0.5f,
+                    baseForce = 0f,
+                    radius = blastRadius,
+                    position = hitPoint,
+                    procCoefficient = proc * 0.5f,
+                    teamIndex = GetTeam(),
+                    falloffModel = BlastAttack.FalloffModel.None,
+                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
+                    crit = crit
+                }.Fire();
+
+                TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain);
+                if (healthComponent && characterBody)
+                {
+                    float heal = decimation
+                        ? TerminusTuning.DecimationBlastHealFraction
+                        : TerminusTuning.BlastHealFraction;
+                    healthComponent.Heal(characterBody.maxHealth * heal, default);
+                }
+                TerminusSiphonMeter siphon = GetComponent<TerminusSiphonMeter>();
+                if (siphon && !siphon.active)
+                    siphon.AddMeter(TerminusTuning.BlastMeterRefund);
+                return true;
+            };
+            bullet.Fire();
         }
 
         public override void OnExit()
