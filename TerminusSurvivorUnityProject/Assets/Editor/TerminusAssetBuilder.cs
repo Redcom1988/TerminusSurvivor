@@ -194,6 +194,16 @@ public static class TerminusAssetBuilder
         AddTransition(fall, land, AnimatorConditionMode.If, 0f, "Grounded");
         AddExitTimeTransition(land, locomotion, 0.9f);
 
+        // Turn in place, like Drogoz: only while standing still and rotating.
+        AddBool(controller, "TurnLeft");
+        AddBool(controller, "TurnRight");
+        AnimatorState turnLeft = AddState(baseMachine, "TurnLeft", FindClip(clips, "turn_com_l90"));
+        AnimatorState turnRight = AddState(baseMachine, "TurnRight", FindClip(clips, "turn_com_r90"));
+        AddTransition(locomotion, turnLeft, AnimatorConditionMode.If, 0f, "TurnLeft");
+        AddTransition(locomotion, turnRight, AnimatorConditionMode.If, 0f, "TurnRight");
+        AddTransition(turnLeft, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnLeft");
+        AddTransition(turnRight, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnRight");
+
         // ---- Gesture layer: axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
         AnimatorState gestureEmpty = AddState(gesture, "Empty");
@@ -216,13 +226,40 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
         AddState(fullBody, "Death", FindClip(clips, "death"));
 
-        // ---- Special layer: Power Siphon ----
+        // ---- Special layer: Power Siphon, with its own run and jump set ----
         AnimatorStateMachine special = AddLayer(controller, "Special", 1f);
+        int specialIndex = controller.layers.Length - 1;
+        AddBool(controller, "Moving");
         AnimatorState specialEmpty = AddState(special, "Empty");
         special.defaultState = specialEmpty;
-        AddState(special, "QIntro", FindClip(clips, "ability_q_intro"));
-        AddState(special, "QIdle", FindClip(clips, "ability_q_idle"));
-        AddState(special, "QOutro", FindClip(clips, "ability_q_outro"));
+        AnimatorState qIntro = AddState(special, "QIntro", FindClip(clips, "ability_q_intro"));
+        AnimatorState qIdle = AddState(special, "QIdle", FindClip(clips, "ability_q_idle"));
+        AnimatorState qOutro = AddState(special, "QOutro", FindClip(clips, "ability_q_outro"));
+        AnimatorState qRun = controller.CreateBlendTreeInController("QRun", out BlendTree qRunTree, specialIndex);
+        qRunTree.blendType = BlendTreeType.FreeformDirectional2D;
+        qRunTree.blendParameter = "MoveX";
+        qRunTree.blendParameterY = "MoveY";
+        qRunTree.useAutomaticThresholds = false;
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_f", 0f, 1f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_b", 0f, -1f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_l", -1f, 0f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_r", 1f, 0f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_fl", -1f, 1f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_fr", 1f, 1f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_bl", -1f, -1f);
+        AddBlendMotion(qRunTree, clips, "ability_q_run_com_br", 1f, -1f);
+        AnimatorState qJump = AddState(special, "QJump", FindClip(clips, "ability_q_jump_upstate"));
+        AnimatorState qFall = AddState(special, "QFall", FindClip(clips, "ability_q_jump_downstate"));
+        AnimatorState qLand = AddState(special, "QLand", FindClip(clips, "ability_q_jump_land"));
+
+        AddTransition(qIdle, qRun, AnimatorConditionMode.If, 0f, "Moving");
+        AddTransition(qRun, qIdle, AnimatorConditionMode.IfNot, 0f, "Moving");
+        AddTransition(qIdle, qJump, AnimatorConditionMode.IfNot, 0f, "Grounded");
+        AddTransition(qRun, qJump, AnimatorConditionMode.IfNot, 0f, "Grounded");
+        AddTransition(qJump, qFall, AnimatorConditionMode.Less, 0f, "VerticalSpeed");
+        AddTransition(qJump, qLand, AnimatorConditionMode.If, 0f, "Grounded");
+        AddTransition(qFall, qLand, AnimatorConditionMode.If, 0f, "Grounded");
+        AddExitTimeTransition(qLand, qIdle, 0.8f);
 
         // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. The runtime
         // TerminusMainState sets the layer weight from AimWeight.
@@ -297,6 +334,25 @@ public static class TerminusAssetBuilder
         AddBlendMotion(tree, clips, "aim_com_ld", -1f, -1f);
         AddBlendMotion(tree, clips, "aim_com_rd", 1f, -1f);
         controller.layers[index].stateMachine.defaultState = state;
+
+        // While Power Siphon is up, the shield-specific aim poses replace the generic ones.
+        AddBool(controller, "Siphoning");
+        AnimatorState siphonAim = controller.CreateBlendTreeInController("SiphonAim", out BlendTree siphonTree, index);
+        siphonTree.blendType = BlendTreeType.FreeformCartesian2D;
+        siphonTree.blendParameter = "AimX";
+        siphonTree.blendParameterY = "AimY";
+        siphonTree.useAutomaticThresholds = false;
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_cc", 0f, 0f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_cu", 0f, 1f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_cd", 0f, -1f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_lc", -1f, 0f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_rc", 1f, 0f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_lu", -1f, 1f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_ru", 1f, 1f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_ld", -1f, -1f);
+        AddBlendMotion(siphonTree, clips, "ability_q_aim_com_rd", 1f, -1f);
+        AddTransition(state, siphonAim, AnimatorConditionMode.If, 0f, "Siphoning");
+        AddTransition(siphonAim, state, AnimatorConditionMode.IfNot, 0f, "Siphoning");
     }
 
     static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName, float x, float y)

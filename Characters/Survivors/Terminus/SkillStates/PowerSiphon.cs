@@ -29,6 +29,7 @@ namespace TerminusSurvivor.SkillStates
             raised = true;
             if (meter)
                 meter.SetActive(true);
+            TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
             TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody);
@@ -63,6 +64,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 if (meter)
                     meter.SetActive(false);
+                TerminusModelAnimator.SetBool(characterBody, "Siphoning", false);
                 TerminusModelAnimator.Play(characterBody, "Special", "QOutro", 0.05f);
                 TerminusSounds.PlaySiphonEnd(characterBody ? characterBody.corePosition : transform.position);
             }

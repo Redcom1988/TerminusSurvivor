@@ -78,8 +78,36 @@ namespace TerminusSurvivor.SkillStates
 
             animator.SetFloat("MoveX", localMove.x * amount);
             animator.SetFloat("MoveY", localMove.z * amount);
+            animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
+            UpdateTurnAnimation(amount);
+        }
+
+        const float TurnSpeedThreshold = 120f;
+        float lastFacingYaw;
+        float smoothedYawSpeed;
+        bool turnYawInitialized;
+
+        void UpdateTurnAnimation(float moveAmount)
+        {
+            float yaw = GetFacingTransform().eulerAngles.y;
+            if (!turnYawInitialized)
+            {
+                lastFacingYaw = yaw;
+                turnYawInitialized = true;
+            }
+
+            float yawStep = Mathf.DeltaAngle(lastFacingYaw, yaw);
+            lastFacingYaw = yaw;
+            float instantYawSpeed = Time.deltaTime > 0.0001f ? yawStep / Time.deltaTime : 0f;
+            float blend = 1f - Mathf.Exp(-Time.deltaTime * 12f);
+            smoothedYawSpeed = Mathf.Lerp(smoothedYawSpeed, instantYawSpeed, blend);
+
+            bool turningStill = characterMotor.isGrounded && moveAmount <= 0.05f &&
+                Mathf.Abs(smoothedYawSpeed) >= TurnSpeedThreshold;
+            animator.SetBool("TurnLeft", turningStill && smoothedYawSpeed < 0f);
+            animator.SetBool("TurnRight", turningStill && smoothedYawSpeed > 0f);
         }
 
         void UpdateDeath()

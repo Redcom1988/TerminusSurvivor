@@ -245,6 +245,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SkinDef skin = ScriptableObject.CreateInstance<SkinDef>();
             skin.name = "TerminusDefault";
             skin.nameToken = TokenPrefix + "SKIN_DEFAULT";
+            skin.skinDefParams = ScriptableObject.CreateInstance<SkinDefParams>();
             skin.skinDefParams.rendererInfos = characterModel.baseRendererInfos;
             SkinDefParams.MeshReplacement[] replacements =
                 new SkinDefParams.MeshReplacement[skinnedRenderers.Length];

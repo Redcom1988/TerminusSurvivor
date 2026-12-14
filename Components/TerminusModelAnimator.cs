@@ -47,5 +47,12 @@ namespace TerminusSurvivor.Components
                 return;
             target.CrossFadeInFixedTime(state, fade, index);
         }
+
+        public static void SetBool(CharacterBody body, string parameter, bool value)
+        {
+            Animator target = Get(body);
+            if (target)
+                target.SetBool(parameter, value);
+        }
     }
 }
