@@ -87,7 +87,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"every {Number(TerminusTuning.AxeDuration)}s. " +
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
                 $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
-                $"and grants <style=cIsHealing>{Percent(TerminusTuning.AxeBarrierFraction)} max health barrier</style>. " +
+                $"and grants <style=cIsHealing>{Percent(TerminusTuning.AxeBarrierFraction)} max health barrier</style>, " +
+                $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
+                $"(max {Percent(TerminusTuning.AxeHealPerHit * TerminusTuning.AxeHealHitsPerSwingCap)} per swing). " +
                 $"<style=cIsDamage>Fleeting</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 "<style=cKeywordName>Fleeting</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +

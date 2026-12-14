@@ -20,18 +20,18 @@ All players in a network session must use the same mod version.
 
 - **Version 0.1.0.**
 - Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
-- **Calamity Charges.** Up to 4 charges (5 with Decimation), +10 armor each. The armor lingers for 4 seconds after the charges are spent.
+- **Calamity Charges.** Up to 4 charges (more with item stock bonuses), 6 armor each (8 with Undying below 50% health), plus 7% move speed and 4% attack speed per charge with diminishing returns past the cap. The armor lingers for 4 seconds after the charges are spent.
 - **Reanimate.** The Apoptosis bar fills from kills: 3% for a normal enemy, 10% for an elite, 35% for a boss. At full, lethal damage makes him collapse for 1.5 seconds, erupt for 1500% damage in 15m, and rise at 50% health with 2 seconds of invulnerability. Once per stage. It triggers before Dio's Best Friend. The bar carries between stages.
 - **Massacre Axe (Primary).** 320% damage in a 180° arc with 8m reach that extends upward. Hits grant 2% max health barrier. He steps into the swing. Each enemy hit fills 20% of a charge, up to 60% per swing.
 - **Fleeting.** Every swing forces flying enemies within 12m toward the ground. The axe keeps a fixed swing time, and attack speed instead adds 66% of its bonus as damage. Method adapted from HIFUComms-EscanorPaladinSkills.
-- **Calamity Blast (Secondary).** Fires 2 orbs of 200% damage each, plus one per stored charge, up to 6. 2.5 second cooldown, 2m splash. Runs on its own state machine, so it never interrupts the axe. Spends all charges.
-- **Shatterfall (Utility).** A fast leap toward the aim point, ending in a 500% slam in a 10m sphere with a 1 second stun. 5 second cooldown, no fall damage. Each enemy hit grants 5% barrier, up to 25%.
-- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles in a 120° frontal cone while he keeps full movement and can attack. The meter holds 100, drains 25 per second, and refills at 10 per second after 1 second. At least 20 is needed to raise it. Absorbed damage builds charges and barrier. Beams, ground hazards, melee, and attacks from behind go through.
-- **Talents.** Undying (below 50% health: +30 armor and axe hits heal), Crush (Shatterfall pulls enemies in, stuns 1.5 seconds, stunned enemies take 25% more damage), Decimation (5 max charges, homing orbs, 4m explosions).
+- **Calamity Blast (Secondary).** Fires one 200% orb, plus one per stored charge, one at a time every 0.15s (attack speed scales the cadence). 2 second cooldown, 2m splash. Charges show as Secondary stacks. Runs on its own state machine. Spends all charges.
+- **Shatterfall (Utility).** A high leap toward the aim point, ending in a slam: a small body AoE plus a forward fault line. Slows enemies, cancels fall damage and knockback, and has a short recovery lock. Damage, AoE and the line scale with vertical momentum. 12 second cooldown. Each enemy hit grants barrier up to 25%.
+- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles in a 120° frontal cone. The meter holds 100, drains 22.5 per second (about 5s), and refills at 6.25 per second after 1 second. At least 20 is needed to raise it, and the funnel is locked in for 0.5s. Absorbed damage builds charges and barrier. Reviving refills it. Beams, ground hazards, melee, and attacks from behind go through.
+- **Talents.** Undying (below 50% health: 8 armor per charge), Crush (Shatterfall becomes one big AoE that pulls enemies in, stuns 1.5 seconds and slows, then fires two Stone Golem shockwaves), Decimation (blast fires 2 weaker homing orbs per shot that explode in 4m and heal on hit, and charge pips fill faster), Seething Rage (grows bulky with Apoptosis: armor and damage up, speed down, overcharge to 150%).
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
 - Skills, movement, and impacts use a Wwise soundbank built from the Paladins banks.
-- The charge count, Siphon meter, and Apoptosis bar are shown as buff icons for now. A custom HUD is still to do.
+- The Siphon meter and Calamity charges have a custom HUD (curved bar with filling pips); `UI -> UseHudElement` switches back to buff icons. Apoptosis is shown as a percentage buff.
 
 ## Controls
 
