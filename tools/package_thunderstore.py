@@ -62,6 +62,8 @@ def build() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--build", action="store_true", help="run dotnet build first")
+    parser.add_argument("--dev", action="store_true",
+                        help="name the zip <Name>-<version>-dev.zip (dev build with debug logging on)")
     args = parser.parse_args()
 
     if args.build:
@@ -89,7 +91,8 @@ def main() -> None:
         raise SystemExit("Missing files (build the DLL, bundle, and bank first): " + ", ".join(missing))
 
     DIST.mkdir(exist_ok=True)
-    output = DIST / f"{name}-{version}.zip"
+    suffix = "-dev" if args.dev else ""
+    output = DIST / f"{name}-{version}{suffix}.zip"
     if output.exists():
         output.unlink()
 

@@ -41,10 +41,14 @@
   </ItemGroup>
 
   <!-- Release builds automatically produce a Thunderstore zip in dist/.
-       Packaging is skipped with a warning when the asset bundle or bank is missing. -->
+       Packaging is skipped with a warning when the asset bundle or bank is missing.
+       -p:Dev=true names the zip <Name>-<version>-dev.zip. -->
   <Target Name="PackageThunderstore" AfterTargets="Build"
           Condition="'$(Configuration)' == 'Release'">
-    <Exec Command="python &quot;$(MSBuildProjectDirectory)/tools/package_thunderstore.py&quot;"
+    <PropertyGroup>
+      <PackageDevArg Condition="'$(Dev)' == 'true'">--dev</PackageDevArg>
+    </PropertyGroup>
+    <Exec Command="python &quot;$(MSBuildProjectDirectory)/tools/package_thunderstore.py&quot; $(PackageDevArg)"
           ContinueOnError="true" />
   </Target>
 
