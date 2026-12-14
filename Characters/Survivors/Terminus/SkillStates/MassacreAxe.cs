@@ -105,13 +105,11 @@ namespace TerminusSurvivor.SkillStates
                 damaged.Add(health);
                 swingHits++;
 
-                // Fleeting: attack speed adds damage at 66% effectiveness.
-                float attackSpeedBonus = Mathf.Max(0f, attackSpeedStat - 1f) * 0.66f;
                 DamageInfo damageInfo = new DamageInfo
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
-                    damage = damageStat * TerminusTuning.AxeDamageCoefficient * (1f + attackSpeedBonus),
+                    damage = damageStat * TerminusTuning.AxeDamageCoefficient,
                     position = health.body.corePosition,
                     force = Vector3.up * 20f,
                     crit = RollCrit(),
@@ -141,8 +139,6 @@ namespace TerminusSurvivor.SkillStates
 
             if (swingHits > 0 && NetworkServer.active && healthComponent && characterBody)
             {
-                healthComponent.AddBarrier(characterBody.maxHealth * TerminusTuning.AxeBarrierFraction);
-
                 // Swing healing is part of the base kit now, hit-capped.
                 int healHits = Mathf.Min(swingHits, TerminusTuning.AxeHealHitsPerSwingCap);
                 healthComponent.Heal(healthComponent.fullHealth *

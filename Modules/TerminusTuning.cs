@@ -33,7 +33,6 @@ namespace TerminusSurvivor.Modules
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 8f;
-        public static float AxeBarrierFraction = 0.02f;
         public static float FleetingRadius = 12f;
 
         // Calamity Blast.

@@ -87,13 +87,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"every {Number(TerminusTuning.AxeDuration)}s. " +
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
                 $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
-                $"and grants <style=cIsHealing>{Percent(TerminusTuning.AxeBarrierFraction)} max health barrier</style>, " +
                 $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
                 $"(max {Percent(TerminusTuning.AxeHealPerHit * TerminusTuning.AxeHealHitsPerSwingCap)} per swing). " +
-                $"<style=cIsDamage>Fleeting</style>.");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
-                "<style=cKeywordName>Fleeting</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
-                "Attack speed adds <style=cIsDamage>66% of its bonus</style> as damage instead of shortening the swing.</style>");
+                $"Each <style=cIsUtility>Calamity Charge</style> grants <style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>. " +
+                $"<style=cIsDamage>Grounding</style>.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
+                "<style=cKeywordName>Grounding</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
+                "Heavy enemies and flying bosses only dip partway.</style>");
 
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
@@ -125,7 +127,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: " +
                 $"each <style=cIsUtility>Calamity Charge</style> grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> " +
-                $"instead of {Number(TerminusTuning.ArmorPerCharge)}.");
+                $"instead of {Number(TerminusTuning.ArmorPerCharge)}, on top of its move speed and attack speed.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall pulls enemies inward and <style=cIsUtility>stuns</style> for " +
@@ -134,7 +136,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} orbs per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each. " +
-                $"Its orbs home slightly and explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style>.");
+                $"Its orbs home slightly, explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style> " +
+                $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
                 $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits charge " +
@@ -578,7 +581,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING" };
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_GROUNDING" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
@@ -590,7 +593,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
             ShatterfallDef.cancelSprintingOnActivation = false;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_FLEETING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_GROUNDING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
