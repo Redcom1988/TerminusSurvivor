@@ -37,7 +37,7 @@ namespace TerminusSurvivor.Modules
         // Calamity Blast.
         public const float BlastDamageCoefficient = 2.0f;
         public const float BlastProcCoefficient = 0.7f;
-        public const float BlastCooldown = 2.5f;
+        public const float BlastCooldown = 2f;
         public const int BlastBaseOrbs = 1;
         public const int BlastMaxOrbs = 6;
         public const float BlastRadius = 2f;
@@ -47,7 +47,7 @@ namespace TerminusSurvivor.Modules
         // Shatterfall.
         public const float ShatterfallDamageCoefficient = 5f;
         public const float ShatterfallRadius = 10f;
-        public const float ShatterfallCooldown = 5f;
+        public const float ShatterfallCooldown = 12f;
         public const float ShatterfallLeapDuration = 0.45f;
         public const float ShatterfallStun = 1f;
         public const float CrushStun = 1.5f;

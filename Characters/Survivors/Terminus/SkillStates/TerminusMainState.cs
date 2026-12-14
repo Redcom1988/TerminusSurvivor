@@ -1,6 +1,7 @@
 using EntityStates;
 using RoR2;
 using TerminusSurvivor.Components;
+using TerminusSurvivor.Modules;
 using UnityEngine;
 
 namespace TerminusSurvivor.SkillStates
@@ -18,6 +19,8 @@ namespace TerminusSurvivor.SkillStates
         Vector2 smoothedAim;
         float aimWeight;
         bool initialized;
+        Vector2 smoothedMove;
+        int lastFootstepStep = -1;
 
         public override void OnEnter()
         {
@@ -78,12 +81,42 @@ namespace TerminusSurvivor.SkillStates
             if (localMove.sqrMagnitude > 0.0001f)
                 localMove.Normalize();
 
-            animator.SetFloat("MoveX", localMove.x * amount);
-            animator.SetFloat("MoveY", localMove.z * amount);
+            // Smooth the blend so idle to walk does not snap.
+            Vector2 target = new Vector2(localMove.x, localMove.z) * amount;
+            smoothedMove = Vector2.MoveTowards(smoothedMove, target, Time.deltaTime * 6f);
+
+            animator.SetFloat("MoveX", smoothedMove.x);
+            animator.SetFloat("MoveY", smoothedMove.y);
             animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
             UpdateTurnAnimation(amount);
+            UpdateFootsteps(amount);
+        }
+
+        void UpdateFootsteps(float moveAmount)
+        {
+            if (!animator || !characterMotor || !characterMotor.isGrounded || moveAmount <= 0.05f)
+            {
+                lastFootstepStep = -1;
+                return;
+            }
+            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
+            if (!info.IsName("Locomotion"))
+                return;
+
+            float normalizedTime = info.normalizedTime;
+            int cycle = Mathf.FloorToInt(normalizedTime);
+            float phase = normalizedTime - cycle;
+            bool firstStep = phase < 0.18f;
+            bool secondStep = phase >= 0.5f && phase < 0.68f;
+            if (!firstStep && !secondStep)
+                return;
+            int step = cycle * 2 + (secondStep ? 1 : 0);
+            if (step == lastFootstepStep)
+                return;
+            lastFootstepStep = step;
+            TerminusSounds.PlayWalk(characterBody ? characterBody.corePosition : transform.position);
         }
 
         const float TurnSpeedThreshold = 120f;

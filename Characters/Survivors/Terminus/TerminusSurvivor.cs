@@ -218,6 +218,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             for (int i = 0; i < renderers.Length; i++)
                 renderers[i].enabled = true;
 
+            // Footsteps are played by TerminusMainState, synced to the run cycle.
+            FootstepHandler commandoFootsteps = commandoModel.GetComponentInChildren<FootstepHandler>(true);
+            if (commandoFootsteps)
+                commandoFootsteps.enabled = false;
+
             // ChildLocator only accepts its own children, so register the
             // Terminus renderers on a locator that lives on the Terminus model.
             ChildLocator locator = instance.GetComponent<ChildLocator>();
@@ -529,27 +534,27 @@ namespace TerminusSurvivor.Survivors.Terminus
             MassacreAxeDef = CreateSkill("TerminusMassacreAxe",
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
-            MassacreAxeDef.cancelSprintingOnActivation = false;
+            MassacreAxeDef.cancelSprintingOnActivation = true;
             MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
-            CalamityBlastDef.cancelSprintingOnActivation = false;
-            CalamityBlastDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+            CalamityBlastDef.cancelSprintingOnActivation = true;
+            CalamityBlastDef.keywordTokens = System.Array.Empty<string>();
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
             ShatterfallDef.cancelSprintingOnActivation = false;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_STUNNING", TokenPrefix + "KEYWORD_FLEETING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_STUNNING", TokenPrefix + "KEYWORD_FLEETING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
-                typeof(PowerSiphon), "Special", 1, 0f, 0, 0, true, specialIcon);
-            PowerSiphonDef.cancelSprintingOnActivation = false;
+                typeof(PowerSiphon), "Special", 1, 1f, 0, 0, true, specialIcon);
+            PowerSiphonDef.cancelSprintingOnActivation = true;
             PowerSiphonDef.dontAllowPastMaxStocks = true;
-            PowerSiphonDef.beginSkillCooldownOnSkillEnd = false;
+            PowerSiphonDef.beginSkillCooldownOnSkillEnd = true;
             // Holding the key must not re-trigger the state (sound and VFX spam).
             PowerSiphonDef.mustKeyPress = true;
 
