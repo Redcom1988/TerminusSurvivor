@@ -201,9 +201,19 @@ namespace TerminusSurvivor.Survivors.Terminus
             }
 
             // Hide the Commando geometry but keep its hurtbox and animator.
+            // Our Terminus renderers are children of the Commando model now,
+            // so they must be excluded from this loop.
+            System.Collections.Generic.HashSet<Renderer> terminusRenderers =
+                new System.Collections.Generic.HashSet<Renderer>(renderers);
             Renderer[] commandoRenderers = commandoModel.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < commandoRenderers.Length; i++)
+            {
+                if (terminusRenderers.Contains(commandoRenderers[i]))
+                    continue;
                 commandoRenderers[i].enabled = false;
+            }
+            for (int i = 0; i < renderers.Length; i++)
+                renderers[i].enabled = true;
 
             // ChildLocator only accepts its own children, so register the
             // Terminus renderers on a locator that lives on the Terminus model.
@@ -410,10 +420,15 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Utility);
             Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Special);
 
-            Sprite primaryIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFirePistol.asset");
-            Sprite secondaryIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFireShotgunBlast.asset");
-            Sprite utilityIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyRoll.asset");
-            Sprite specialIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyBarrage.asset");
+            Sprite primaryIcon = Modules.TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png")
+                ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFirePistol.asset");
+            Sprite secondaryIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Calamity_Blast.png")
+                ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFireShotgunBlast.asset");
+            Sprite utilityIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png")
+                ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyRoll.asset");
+            Sprite specialIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png")
+                ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyBarrage.asset");
+            Sprite passiveIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png") ?? primaryIcon;
 
             MassacreAxeDef = CreateSkill("TerminusMassacreAxe",
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
@@ -456,13 +471,16 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef);
+            UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
+            CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
+            DecimationDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png");
 
             bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
             {
                 enabled = true,
                 skillNameToken = TokenPrefix + "PASSIVE_NAME",
                 skillDescriptionToken = TokenPrefix + "PASSIVE_DESCRIPTION",
-                icon = primaryIcon
+                icon = passiveIcon
             };
         }
 

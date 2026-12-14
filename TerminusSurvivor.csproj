@@ -8,6 +8,14 @@
   <ItemGroup>
     <Compile Remove="TerminusSurvivorUnityProject/**/*.cs" />
     <EmbeddedResource Include="Assets/Icons/Champion_Terminus_Icon_nobg.png" LogicalName="TerminusSurvivor.Champion_Terminus_Icon_nobg.png" />
+    <EmbeddedResource Include="Assets/Icons/Ability_Calamity_Blast.png" LogicalName="TerminusSurvivor.Ability_Calamity_Blast.png" />
+    <EmbeddedResource Include="Assets/Icons/Ability_Power_Siphon.png" LogicalName="TerminusSurvivor.Ability_Power_Siphon.png" />
+    <EmbeddedResource Include="Assets/Icons/Ability_Reanimate.png" LogicalName="TerminusSurvivor.Ability_Reanimate.png" />
+    <EmbeddedResource Include="Assets/Icons/Ability_Shatterfall.png" LogicalName="TerminusSurvivor.Ability_Shatterfall.png" />
+    <EmbeddedResource Include="Assets/Icons/WeaponAttack_Terminus_Icon.png" LogicalName="TerminusSurvivor.WeaponAttack_Terminus_Icon.png" />
+    <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Crush.png" LogicalName="TerminusSurvivor.Talent_Terminus_Crush.png" />
+    <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Decimation.png" LogicalName="TerminusSurvivor.Talent_Terminus_Decimation.png" />
+    <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Undying.png" LogicalName="TerminusSurvivor.Talent_Terminus_Undying.png" />
   </ItemGroup>
 
   <ItemGroup>
