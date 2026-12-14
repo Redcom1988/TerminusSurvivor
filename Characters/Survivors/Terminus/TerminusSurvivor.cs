@@ -329,8 +329,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 skinController = commandoModel.gameObject.AddComponent<ModelSkinController>();
 
             Sprite defaultIcon = Modules.Skins.CreatePaletteIcon(
-                new Color(0.36f, 0.44f, 0.32f), new Color(0.14f, 0.18f, 0.12f),
-                new Color(0.55f, 0.60f, 0.55f), new Color(0.08f, 0.10f, 0.08f));
+                new Color(0.42f, 0.24f, 0.58f), new Color(0.50f, 0.50f, 0.50f),
+                new Color(0.25f, 0.50f, 0.20f), new Color(0.12f, 0.12f, 0.12f));
             SkinDef defaultSkin = Modules.Skins.CreateSkinDef("TerminusDefault", defaultIcon,
                 characterModel.baseRendererInfos, characterModel.gameObject);
             defaultSkin.nameToken = TokenPrefix + "SKIN_DEFAULT";
@@ -378,8 +378,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             }
 
             Sprite icon = Modules.Skins.CreatePaletteIcon(
-                new Color(0.52f, 0.52f, 0.58f), new Color(0.10f, 0.10f, 0.12f),
-                new Color(0.38f, 0.12f, 0.10f), new Color(0.05f, 0.05f, 0.06f));
+                new Color(0.95f, 0.95f, 0.95f), new Color(0.95f, 0.90f, 0.80f),
+                new Color(0.60f, 0.80f, 1f), new Color(0.15f, 0.15f, 0.15f));
             SkinDef skin = Modules.Skins.CreateSkinDef("TerminusAbominable", icon,
                 characterModel.baseRendererInfos, characterModel.gameObject);
             skin.nameToken = TokenPrefix + "SKIN_ABOMINABLE";
@@ -796,8 +796,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!skinController)
                 skinController = model.gameObject.AddComponent<ModelSkinController>();
             Sprite defaultIcon = Modules.Skins.CreatePaletteIcon(
-                new Color(0.36f, 0.44f, 0.32f), new Color(0.14f, 0.18f, 0.12f),
-                new Color(0.55f, 0.60f, 0.55f), new Color(0.08f, 0.10f, 0.08f));
+                new Color(0.42f, 0.24f, 0.58f), new Color(0.50f, 0.50f, 0.50f),
+                new Color(0.25f, 0.50f, 0.20f), new Color(0.12f, 0.12f, 0.12f));
             SkinDef defaultSkin = Modules.Skins.CreateSkinDef("TerminusDisplayDefault", defaultIcon,
                 infos, model.gameObject);
             defaultSkin.nameToken = TokenPrefix + "SKIN_DEFAULT";
