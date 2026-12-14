@@ -20,6 +20,11 @@ namespace TerminusSurvivor.Components
         CapsuleCollider hurtboxCapsule;
         float baseCapsuleHeight;
         float baseCapsuleRadius;
+        CameraTargetParams cameraTarget;
+        Transform cameraPivot;
+        Vector3 basePivotPosition;
+        Vector3 baseCameraPosition;
+        float basePivotOffset;
         bool captured;
 
         void Awake()
@@ -62,6 +67,16 @@ namespace TerminusSurvivor.Components
                     baseCapsuleRadius = hurtboxCapsule.radius;
                 }
             }
+
+            cameraTarget = body ? body.GetComponent<CameraTargetParams>() : null;
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                baseCameraPosition = cameraTarget.cameraParams.data.idealLocalCameraPos.value;
+                basePivotOffset = cameraTarget.cameraParams.data.pivotVerticalOffset.value;
+            }
+            cameraPivot = body ? body.gameObject.transform.Find("CameraPivot") : null;
+            if (cameraPivot)
+                basePivotPosition = cameraPivot.localPosition;
         }
 
         void RestoreBase()
@@ -75,6 +90,13 @@ namespace TerminusSurvivor.Components
             {
                 hurtboxCapsule.height = baseCapsuleHeight;
                 hurtboxCapsule.radius = baseCapsuleRadius;
+            }
+            if (cameraPivot)
+                cameraPivot.localPosition = basePivotPosition;
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                cameraTarget.cameraParams.data.idealLocalCameraPos.value = baseCameraPosition;
+                cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset;
             }
             captured = false;
         }
@@ -106,6 +128,18 @@ namespace TerminusSurvivor.Components
             {
                 hurtboxCapsule.height = baseCapsuleHeight * scale;
                 hurtboxCapsule.radius = baseCapsuleRadius * scale;
+            }
+
+            // Camera follows the growth: higher pivot, further back.
+            float cameraFactor = scale - 1f;
+            if (cameraPivot)
+                cameraPivot.localPosition = basePivotPosition + Vector3.up * (cameraFactor * 2f);
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                cameraTarget.cameraParams.data.idealLocalCameraPos.value =
+                    baseCameraPosition + new Vector3(0f, 0f, -6f) * cameraFactor;
+                cameraTarget.cameraParams.data.pivotVerticalOffset.value =
+                    basePivotOffset + cameraFactor * 2f;
             }
         }
     }

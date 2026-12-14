@@ -89,10 +89,11 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>Grounding</style>. Builds <style=cIsUtility>Calamity Charges</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +
-                $"<style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>, " +
+                $"<style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>. " +
+                $"With <style=cIsUtility>Undying</style>, charges also grant " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>, " +
-                $"with diminishing returns past the charge cap. Spent by Calamity Blast.</style>");
+                $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>. " +
+                $"Diminishing returns past the charge cap. Spent by Calamity Blast.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
                 "<style=cKeywordName>Grounding</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
                 "Heavy enemies and flying bosses only dip partway.</style>");
@@ -109,8 +110,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 $"Leap toward your aim and slam for <style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
-                $"Each enemy hit grants <style=cIsHealing>barrier</style>. " +
-                $"Hits harder and wider the longer you are airborne. " +
+                $"Hits harder and wider the faster you fall. " +
                 $"{Number(TerminusTuning.ShatterfallCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
@@ -472,12 +472,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!cameraTarget || !cameraTarget.cameraParams)
                 return;
 
-            // Copy the params so the shared vanilla asset is not modified.
-            CharacterCameraParams parameters = ScriptableObject.CreateInstance<CharacterCameraParams>();
-            CharacterCameraParamsData data = cameraTarget.cameraParams.data;
-            data.idealLocalCameraPos = new Vector3(0f, 0.8f, -13f);
-            data.pivotVerticalOffset = data.pivotVerticalOffset.value + 0.8f;
-            parameters.data = data;
+            // Copy the params (Turtle-Camera_Orbit_Adjuster does the same) so the
+            // shared vanilla asset is not modified.
+            CharacterCameraParams parameters = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
+            parameters.data.idealLocalCameraPos.value = new Vector3(0f, 0.8f, -13f);
+            parameters.data.pivotVerticalOffset.value += 0.8f;
             cameraTarget.cameraParams = parameters;
 
             Transform pivot = bodyPrefab.transform.Find("CameraPivot");

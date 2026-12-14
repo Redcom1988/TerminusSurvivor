@@ -98,6 +98,17 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
         }
 
+        void ReduceCooldown(int kills)
+        {
+            if (kills <= 0 || !skillLocator || !skillLocator.utility)
+                return;
+            GenericSkill utility = skillLocator.utility;
+            float reduction = TerminusTuning.CrushCooldownPerKill * kills;
+            utility.rechargeStopwatch = Mathf.Min(utility.GetFinalRechargeInterval(),
+                utility.rechargeStopwatch + reduction);
+            Log.Debug("Abilities", $"Crush kills={kills} cooldown reduction={reduction:0.##}");
+        }
+
         void UpdateCrushShockwaves()
         {
             if (!crushSlam || !isAuthority)
@@ -191,6 +202,7 @@ namespace TerminusSurvivor.SkillStates
             System.Collections.Generic.HashSet<HealthComponent> seen =
                 new System.Collections.Generic.HashSet<HealthComponent>();
             int stunned = 0;
+            int crushKills = 0;
             for (int i = 0; i < overlaps.Length; i++)
             {
                 HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
@@ -228,7 +240,13 @@ namespace TerminusSurvivor.SkillStates
                 {
                     health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
                 }
+
+                if (crush && (!health.alive || health.health <= 0f))
+                    crushKills++;
             }
+
+            if (crush)
+                ReduceCooldown(crushKills);
 
             void ApplySlow(Vector3 center, float slowRadius, float slowDuration)
             {
@@ -286,17 +304,6 @@ namespace TerminusSurvivor.SkillStates
 
             TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain * stunned);
 
-            if (NetworkServer.active && healthComponent && characterBody)
-            {
-                int barrierEnemies = Mathf.Max(hitCount, stunned);
-                float barrierFraction = Mathf.Min(
-                    barrierEnemies * TerminusTuning.ShatterfallBarrierPerEnemy,
-                    TerminusTuning.ShatterfallBarrierCap);
-                if (barrierFraction > 0f)
-                    healthComponent.AddBarrier(characterBody.maxHealth * barrierFraction);
-            }
-
-            Log.Debug("Abilities", $"Shatterfall hitCount={hitCount} stunned={stunned} crush={crush}");
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

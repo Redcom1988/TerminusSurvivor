@@ -59,6 +59,7 @@ namespace TerminusSurvivor.Modules
         // Crush slam: one big AoE, no fault line.
         public static float CrushRadius = 14f;
         public static float CrushShockwaveProcCoefficient = 0.7f;
+        public static float CrushCooldownPerKill = 1f;
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;
