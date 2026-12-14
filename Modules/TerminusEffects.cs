@@ -90,6 +90,18 @@ namespace TerminusSurvivor.Modules
             Spawn(prefab, body.corePosition, body.gameObject.transform.rotation, scale);
         }
 
+        internal static GameObject SpawnAttached(GameObject prefab, Transform parent,
+            Vector3 localPosition, Quaternion localRotation, float scale = 1f)
+        {
+            if (!prefab || !parent)
+                return null;
+            GameObject instance = Object.Instantiate(prefab, parent);
+            instance.transform.localPosition = localPosition;
+            instance.transform.localRotation = localRotation;
+            instance.transform.localScale *= scale;
+            return instance;
+        }
+
         internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
         {
             ShakeEmitter.CreateSimpleShakeEmitter(position,

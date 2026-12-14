@@ -103,32 +103,25 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Heavy enemies and flying bosses only dip partway.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                $"<style=cKeywordName>Siphon</style><style=cSub>Holds {Number(TerminusTuning.SiphonMax)} resource. " +
-                $"Power Siphon drains {Number(TerminusTuning.SiphonDrainPerSecond)}/s while up, and it refills " +
-                $"{Number(TerminusTuning.SiphonRefillPerSecond)}/s when down. Needs {Number(TerminusTuning.SiphonMinToRaise)} to raise. " +
-                $"Absorbed damage builds Calamity Charges and barrier. Calamity Blast direct hits restore " +
-                $"{Number(TerminusTuning.BlastMeterRefund)}.</style>");
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
+                "Capacity and recharge increased from sources that increase special stock.</style>");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                $"Fire <style=cIsDamage>{TerminusTuning.BlastBaseOrbs} orb of {Percent(TerminusTuning.BlastDamageCoefficient)} damage</style>, " +
-                $"plus one per <style=cIsUtility>Calamity Charge</style>, every {Number(TerminusTuning.BlastShotInterval)}s. " +
-                $"Charges show as Secondary stacks. " +
-                $"Each direct hit restores <style=cIsUtility>Siphon</style>. " +
-                $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
+                $"Fire a mass of calamity dealing <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> " +
+                $"and an additional one for every stored <style=cIsUtility>Calamity Charge</style>. " +
+                $"Each direct hit restores <style=cIsUtility>Abyssal Energy</style>.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 $"Leap toward your aim and slam for <style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
-                $"Hits harder and wider the faster you fall. " +
-                $"{Number(TerminusTuning.ShatterfallCooldown)}s cooldown.");
+                $"Hits harder and wider the faster you fall.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
-                "Raise a funnel that absorbs enemy projectiles in front of you. " +
-                $"Drains <style=cIsUtility>{Number(TerminusTuning.SiphonDrainPerSecond)}%</style> per second and refills " +
-                $"<style=cIsUtility>{Number(TerminusTuning.SiphonRefillPerSecond)}%</style> per second when dropped. " +
-                $"Needs <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}%</style> to raise. " +
+                "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
+                "draining <style=cIsUtility>Abyssal Energy</style>. " +
+                $"Needs <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}</style> to raise. " +
                 $"Absorbing damage builds charges and <style=cIsHealing>barrier</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");

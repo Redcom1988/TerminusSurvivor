@@ -18,10 +18,12 @@ namespace TerminusSurvivor.SkillStates
 
         void SpawnSiphonVfx(float scale)
         {
-            Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
-            Vector3 position = (characterBody ? characterBody.corePosition : transform.position) + forward * 1.2f;
-            TerminusEffects.Spawn(TerminusEffects.SiphonEffectFor(characterBody), position,
-                Quaternion.LookRotation(forward), scale);
+            if (!characterBody || !characterBody.modelLocator || !characterBody.modelLocator.modelTransform)
+                return;
+            // Attached to the model, so it follows him instead of lagging behind.
+            TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
+                characterBody.modelLocator.modelTransform,
+                new Vector3(0f, 1.4f, 0.9f), Quaternion.identity, scale);
         }
 
         public override void OnEnter()

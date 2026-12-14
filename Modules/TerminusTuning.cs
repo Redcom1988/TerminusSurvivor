@@ -46,7 +46,7 @@ namespace TerminusSurvivor.Modules
         public static float DecimationBlastHealFraction = 0.01f;
         public static float BlastHealFraction = 0.005f;
         public static float BlastCooldown = 2f;
-        public static float BlastSpeed = 180f;
+        public static float BlastSpeed = 400f;
         public static float BlastShotInterval = 0.1f;
         public static int BlastBaseOrbs = 1;
         // Decimation: two orbs per shot, each weaker.
