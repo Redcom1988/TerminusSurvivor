@@ -29,11 +29,11 @@ namespace TerminusSurvivor.Modules
             }
 
             BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null);
-            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, 45f, null);
+            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, null);
             // Abominable skin: white "snowball" orbs.
             Color abominableTint = new Color(0.9f, 0.95f, 1f);
             BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint);
-            DecimationOrbAbominablePrefab = CreateOrb(source, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, 45f, abominableTint);
+            DecimationOrbAbominablePrefab = CreateOrb(source, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, abominableTint);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 

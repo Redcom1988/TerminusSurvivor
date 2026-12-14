@@ -42,17 +42,17 @@ namespace TerminusSurvivor.Modules
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
-        public static float DecimationOrbProcCoefficient = 0.5f;
+        public static float DecimationTracerProcCoefficient = 0.5f;
         public static float DecimationBlastHealFraction = 0.0075f;
         public static float BlastHealFraction = 0.015f;
         public static float BlastCooldown = 2f;
         public static float BlastSpeed = 400f;
         public static float BlastShotInterval = 0.1f;
-        public static int BlastBaseOrbs = 1;
+        public static int BlastBaseTracers = 1;
         // Decimation: two orbs per shot, each weaker.
-        public static int DecimationOrbsPerShot = 2;
+        public static int DecimationTracersPerShot = 2;
         public static float DecimationBlastDamageCoefficient = 1.5f;
-        public static int BlastMaxOrbs = 6;
+        public static int BlastMaxTracers = 6;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
         public static float BlastMeterRefund = 8f;

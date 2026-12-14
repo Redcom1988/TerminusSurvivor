@@ -141,7 +141,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} hits per shot at " +
+                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
                 $"They explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style> " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");

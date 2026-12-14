@@ -46,7 +46,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
                 int spent = charges ? charges.SpendAll() : 0;
                 bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-                shotsRemaining = TerminusTuning.BlastBaseOrbs + spent;
+                shotsRemaining = TerminusTuning.BlastBaseTracers + spent;
                 Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent} decimation={decimation}");
             }
 
@@ -84,7 +84,7 @@ namespace TerminusSurvivor.SkillStates
                 ? TerminusTuning.DecimationBlastDamageCoefficient
                 : TerminusTuning.BlastDamageCoefficient;
             float proc = decimation
-                ? TerminusTuning.DecimationOrbProcCoefficient
+                ? TerminusTuning.DecimationTracerProcCoefficient
                 : TerminusTuning.BlastProcCoefficient;
             float blastRadius = decimation
                 ? TerminusTuning.DecimationBlastRadius
