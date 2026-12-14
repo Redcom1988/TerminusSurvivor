@@ -36,7 +36,7 @@ Rebuild the bundle:
 "C:/Program Files/Unity 2021.3.45f2/Editor/Unity.exe" -batchmode -nographics -quit \
   -projectPath "C:/Personal/projects/TerminusSurvivor/TerminusSurvivorUnityProject" \
   -executeMethod TerminusAssetBuilder.BuildAssetBundle \
-  -logFile "C:/Personal/projects/TerminusSurvivor/tools/unity-build.log"
+  -logFile "tools/unity-build.log"
 ```
 
 Deploy `terminusassetbundle` next to the DLL (or in `AssetBundles/`).

@@ -69,6 +69,7 @@ Paladins and all related game assets belong to Hi-Rez Studios. They are used her
 ## Credits
 
 - Fleeting method adapted from HIFUComms-EscanorPaladinSkills by HIFUComms.
+- Camera adjustment pattern adapted from Camera Orbit Adjuster by Turtle.
 - Terminus and Paladins assets belong to Hi-Rez Studios.
 - Terminus audio was extracted from the Paladins Wwise banks.
 

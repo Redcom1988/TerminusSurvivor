@@ -70,7 +70,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Kills build up <style=cIsUtility>Apoptosis</style>. With <style=cIsUtility>Seething Rage</style>, hits do too. " +
+                $"Kills build up <style=cIsUtility>Apoptosis</style>. " +
                 $"When it is full, lethal damage makes you <style=cIsUtility>collapse</style>, erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
@@ -78,6 +78,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Each revival in a stage makes the next one charge slower. " +
                 $"It triggers before Dio's Best Friend.");
 
+            Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
+                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from kills, and from hits with Seething Rage. " +
+                "At 100% the next lethal damage is consumed: you collapse, erupt, and revive. " +
+                "Each revival in a stage makes the next one charge slower.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
@@ -140,7 +144,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits charge " +
+                $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits also build up " +
                 $"<style=cIsUtility>Apoptosis</style>. The higher it gets, the <style=cIsHealth>larger and bulkier</style> " +
                 $"you become: more <style=cIsHealing>armor</style> and <style=cIsDamage>damage</style>, but slower. " +
                 $"At <style=cIsUtility>100%</style> hits overcharge it up to " +
