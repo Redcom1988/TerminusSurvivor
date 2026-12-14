@@ -88,6 +88,9 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
+            // Decimation fills the Calamity Charge pips faster.
+            if (TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
+                amount *= TerminusTuning.DecimationChargeGainMultiplier;
             progress = Mathf.Min(MaxCharges, progress + amount);
             Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
             if (body)
