@@ -49,9 +49,10 @@ namespace TerminusSurvivor.SkillStates
             if (!characterDirection || !inputBank)
                 return;
 
-            // Face the aim direction at all times, not the movement direction.
+            // Face the aim direction at all times, pitch included, so the axe
+            // swings follow where you look.
+            characterDirection.shouldDirectPitch = true;
             Vector3 modelFacing = inputBank.aimDirection;
-            modelFacing.y = 0f;
             if (modelFacing.sqrMagnitude < 0.0001f)
                 return;
             modelFacing.Normalize();

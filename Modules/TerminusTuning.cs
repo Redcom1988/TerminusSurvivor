@@ -50,6 +50,11 @@ namespace TerminusSurvivor.Modules
         // Shatterfall.
         public static float ShatterfallDamageCoefficient = 5f;
         public static float ShatterfallRadius = 10f;
+        // Default slam: small body AoE plus a forward fault line.
+        public static float ShatterfallImpactRadius = 4f;
+        // Crush slam: one big AoE, no fault line.
+        public static float CrushRadius = 14f;
+        public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;
         public static float ShatterfallStun = 1f;

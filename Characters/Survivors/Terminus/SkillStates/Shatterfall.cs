@@ -45,14 +45,24 @@ namespace TerminusSurvivor.SkillStates
         }
 
         int animPhase;
+        float recoveryTimer;
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
             if (slammed)
             {
-                // Guarantee the state ends even if the slam threw partway.
-                outer.SetNextStateToMain();
+                // Short recovery lock after the slam, then back to main.
+                if (characterMotor)
+                {
+                    Vector3 velocity = characterMotor.velocity;
+                    velocity.x = 0f;
+                    velocity.z = 0f;
+                    characterMotor.velocity = velocity;
+                }
+                recoveryTimer -= Time.fixedDeltaTime;
+                if (recoveryTimer <= 0f)
+                    outer.SetNextStateToMain();
                 return;
             }
             UpdateLeapAnimation();
@@ -92,16 +102,22 @@ namespace TerminusSurvivor.SkillStates
             // Longer airtime means a harder slam.
             float airBonus = Mathf.Clamp01(fixedAge / 1.2f);
             float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient * (1f + airBonus);
-            float radius = TerminusTuning.ShatterfallRadius * (1f + 0.5f * airBonus);
-            Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##}");
+            TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
+            bool crush = talent == TerminusTalent.Talent.Crush;
+            // Default hits a small body AoE and sends a fault line forward.
+            // Crush replaces the line with one big AoE.
+            float radius = crush
+                ? TerminusTuning.CrushRadius
+                : TerminusTuning.ShatterfallImpactRadius;
+            float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
+            Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             TerminusSounds.PlayShatterfallImpact(position);
-            TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
+            TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
+                position, Quaternion.identity);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
-            TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
-            bool crush = talent == TerminusTalent.Talent.Crush;
-            float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
+            recoveryTimer = TerminusTuning.ShatterfallRecovery;
 
             BlastAttack.Result result = new BlastAttack
             {
@@ -162,9 +178,29 @@ namespace TerminusSurvivor.SkillStates
                 }
             }
 
-            if (NetworkServer.active && healthComponent && characterBody)
+            void ApplySlow(Vector3 center, float slowRadius, float slowDuration)
             {
-                // Fault line: the slam's damage extends forward along a crack.
+                Collider[] slowOverlaps = Physics.OverlapSphere(center, slowRadius,
+                    LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+                System.Collections.Generic.HashSet<HealthComponent> hit =
+                    new System.Collections.Generic.HashSet<HealthComponent>();
+                for (int i = 0; i < slowOverlaps.Length; i++)
+                {
+                    HurtBox hurtBox = slowOverlaps[i] ? slowOverlaps[i].GetComponent<HurtBox>() : null;
+                    HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                    if (!health || !health.body || health == healthComponent || hit.Contains(health))
+                        continue;
+                    if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                        continue;
+                    hit.Add(health);
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, slowDuration);
+                }
+            }
+
+            if (!crush && NetworkServer.active)
+            {
+                // Fault line: the slam's damage extends forward along a crack,
+                // also slowing what it hits.
                 Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
                 forward.y = 0f;
                 if (forward.sqrMagnitude < 0.0001f)
@@ -190,6 +226,7 @@ namespace TerminusSurvivor.SkillStates
                         damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
                         crit = RollCrit()
                     }.Fire();
+                    ApplySlow(linePosition, 4f, 2f);
                 }
             }
 
@@ -204,7 +241,6 @@ namespace TerminusSurvivor.SkillStates
             }
 
             Log.Debug("Abilities", $"Shatterfall hitCount={hitCount} stunned={stunned} crush={crush}");
-            outer.SetNextStateToMain();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

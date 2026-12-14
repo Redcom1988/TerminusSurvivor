@@ -17,6 +17,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject BlastExplosion;
         internal static GameObject SiphonRaise;
         internal static GameObject FaultLine;
+        internal static GameObject CrushSlam;
         internal static GameObject ApoptosisEruption;
 
         internal static void Init()
@@ -29,6 +30,7 @@ namespace TerminusSurvivor.Modules
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
+            CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
             if (SiphonRaise)
                 SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",
                     new Color(0.62f, 0.25f, 1f));
