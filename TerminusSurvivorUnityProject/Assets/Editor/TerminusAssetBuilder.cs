@@ -648,7 +648,7 @@ public static class TerminusAssetBuilder
     static GameObject CreateHudPrefab()
     {
         Sprite arc = LoadOrCreateSprite(TextureFolder + "/texSiphonArcV2.png", GenerateArcTexture);
-        Sprite pip = LoadOrCreateSprite(TextureFolder + "/texChargePipSquare.png", GeneratePipTexture);
+        Sprite pip = LoadOrCreateSprite(TextureFolder + "/texChargePipDiamond.png", GeneratePipTexture);
 
         GameObject root = new GameObject("TerminusHud", typeof(RectTransform));
         RectTransform rect = root.GetComponent<RectTransform>();
@@ -670,7 +670,6 @@ public static class TerminusAssetBuilder
         for (int i = 0; i < 16; i++)
         {
             Image blip = CreateImageChild(rect, "Blip" + i, pip, Vector2.zero, new Vector2(20f, 20f));
-            blip.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
             blip.color = new Color(0.10f, 0.10f, 0.12f, 0.85f);
 
             Image fillImage = CreateImageChild(blip.rectTransform, "Fill", pip, Vector2.zero, Vector2.zero);
@@ -773,16 +772,17 @@ public static class TerminusAssetBuilder
         return texture;
     }
 
-    // Paladins-style pip: a square rotated 45 degrees at runtime.
+    // Paladins-style pip: a diamond drawn into the texture, so the vertical
+    // fill runs straight up instead of corner to corner.
     static Texture2D GeneratePipTexture()
     {
         const int size = 64;
         Vector2[] polygon =
         {
-            new Vector2(-0.7f, -0.7f),
-            new Vector2(0.7f, -0.7f),
-            new Vector2(0.7f, 0.7f),
-            new Vector2(-0.7f, 0.7f)
+            new Vector2(0f, 0.85f),
+            new Vector2(0.85f, 0f),
+            new Vector2(0f, -0.85f),
+            new Vector2(-0.85f, 0f)
         };
         const int samples = 3;
         Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);

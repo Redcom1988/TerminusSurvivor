@@ -67,6 +67,25 @@ namespace TerminusSurvivor.Components
             return new Vector2(x / ArcTexWidth - 0.5f, y / ArcTexHeight - 0.5f);
         }
 
+        static float PipOffsetX => TerminusConfig.HudPipOffsetX != null ? TerminusConfig.HudPipOffsetX.Value : 0f;
+        static float PipOffsetY => TerminusConfig.HudPipOffsetY != null ? TerminusConfig.HudPipOffsetY.Value : 0f;
+
+        void ApplyOffsets()
+        {
+            if (barRect)
+            {
+                float x = TerminusConfig.HudOffsetX != null ? TerminusConfig.HudOffsetX.Value : 0f;
+                float y = TerminusConfig.HudOffsetY != null ? TerminusConfig.HudOffsetY.Value : 0f;
+                barRect.anchoredPosition = new Vector2(-220f + x, y);
+            }
+            if (percentText)
+            {
+                float x = TerminusConfig.HudTextOffsetX != null ? TerminusConfig.HudTextOffsetX.Value : 0f;
+                float y = TerminusConfig.HudTextOffsetY != null ? TerminusConfig.HudTextOffsetY.Value : 0f;
+                percentText.rectTransform.anchoredPosition = new Vector2(x, -8f + y);
+            }
+        }
+
         void CopyFont()
         {
             if (fontCopied || !hud)
@@ -85,6 +104,7 @@ namespace TerminusSurvivor.Components
         void Update()
         {
             CopyFont();
+            ApplyOffsets();
 
             LocalUser localUser = LocalUserManager.GetFirstLocalUser();
             CharacterBody body = localUser != null ? localUser.cachedBody : null;
@@ -130,7 +150,8 @@ namespace TerminusSurvivor.Components
                 int indexInColumn = i % perColumn;
                 Vector2 point = ArcPoint((indexInColumn + 1f) / perColumn);
                 blip.rectTransform.anchoredPosition = new Vector2(
-                    point.x * barWidth + column * columnStep, point.y * barHeight);
+                    point.x * barWidth + column * columnStep + PipOffsetX,
+                    point.y * barHeight + PipOffsetY);
                 blip.rectTransform.sizeDelta = new Vector2(20f, 20f) * pipScale;
 
                 // Full pips are fully lit; the next one fills with the partial charge.

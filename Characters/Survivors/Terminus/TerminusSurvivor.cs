@@ -69,49 +69,80 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Unfinished Death");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                "Kills fill the <style=cIsUtility>Necrosis</style> bar. When it is full, lethal damage makes you " +
-                "<style=cIsUtility>collapse</style>, erupt for <style=cIsDamage>1500% damage</style>, and rise at " +
-                "<style=cIsHealing>50% health</style>. It can trigger once per stage, and it triggers before Dio's Best Friend.");
+                $"Kills fill the <style=cIsUtility>Necrosis</style> bar: " +
+                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerNormalKill)}%</style> per normal enemy, " +
+                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerEliteKill)}%</style> per elite, " +
+                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerBossKill)}%</style> per boss. " +
+                $"When it is full, lethal damage makes you <style=cIsUtility>collapse</style>, erupt for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
+                $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
+                $"Each revival in a stage makes the next one charge slower. " +
+                $"It triggers before Dio's Best Friend.");
 
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                "Swing the axe for <style=cIsDamage>320% damage</style> in a wide arc. " +
-                "Each enemy hit builds <style=cIsUtility>Calamity Charges</style> and grants barrier. " +
-                "Forces flying enemies down.");
+                $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
+                $"every {Number(TerminusTuning.AxeDuration)}s. " +
+                $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
+                $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
+                $"and grants <style=cIsHealing>{Percent(TerminusTuning.AxeBarrierFraction)} max health barrier</style>. " +
+                $"<style=cIsDamage>Fleeting</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
-                "<style=cKeywordName>Fleeting</style><style=cSub>Every swing forces flying enemies nearby toward the ground.</style>");
+                "<style=cKeywordName>Fleeting</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
+                "Attack speed adds <style=cIsDamage>66% of its bonus</style> as damage instead of shortening the swing.</style>");
 
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                "Fire <style=cIsDamage>one orb for 200% damage</style>, plus one per " +
-                "<style=cIsUtility>Calamity Charge</style>, one at a time. Charges show as Secondary stacks. " +
-                "Extra stock raises the charge cap. Spends all charges. " +
-                "Can be fired between axe swings.");
+                $"Fire <style=cIsDamage>{TerminusTuning.BlastBaseOrbs} orb of {Percent(TerminusTuning.BlastDamageCoefficient)} damage</style>, " +
+                $"plus one per <style=cIsUtility>Calamity Charge</style>, every {Number(TerminusTuning.BlastShotInterval)}s. " +
+                $"Charges show as Secondary stacks. " +
+                $"Each direct hit restores <style=cIsUtility>{Number(TerminusTuning.BlastMeterRefund)}% Siphon</style> while the funnel is down. " +
+                $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                "Leap toward your aim and slam down for <style=cIsDamage>500% damage</style> in a 10 m sphere, " +
-                "<style=cIsUtility>stunning</style> for 1 second. Each enemy hit grants barrier.");
+                $"Leap toward your aim and slam for <style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
+                $"in {Number(TerminusTuning.ShatterfallRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
+                $"Each enemy hit grants <style=cIsHealing>barrier</style>. " +
+                $"Hits harder and wider the longer you are airborne. " +
+                $"{Number(TerminusTuning.ShatterfallCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
-                "Hold to raise a funnel that absorbs enemy projectiles in front of you, draining the " +
-                "<style=cIsUtility>Siphon meter</style>. Absorbing damage builds charges and barrier. " +
-                "You keep full movement and can attack while it is up.");
+                "Raise a funnel that absorbs enemy projectiles in front of you. " +
+                $"Drains <style=cIsUtility>{Number(TerminusTuning.SiphonDrainPerSecond)}%</style> per second and refills " +
+                $"<style=cIsUtility>{Number(TerminusTuning.SiphonRefillPerSecond)}%</style> per second when dropped. " +
+                $"Needs <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}%</style> to raise. " +
+                $"Absorbing damage builds charges and <style=cIsHealing>barrier</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                "Below <style=cIsHealth>50% health</style>: gain <style=cIsHealing>+30 armor</style>, and " +
-                "each enemy hit by the axe heals <style=cIsHealing>1.5% health</style> (max 4.5% per swing).");
+                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: gain " +
+                $"<style=cIsHealing>+{Number(TerminusTuning.UndyingArmor)} armor</style>, and each enemy hit by the axe heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingHealPerHit)} health</style> " +
+                $"(max {Percent(TerminusTuning.UndyingHealPerHit * TerminusTuning.UndyingHealHitsPerSwingCap)} per swing).");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                "Shatterfall pulls enemies inward and stuns for <style=cIsUtility>1.5 seconds</style>. " +
-                "Stunned enemies take <style=cIsDamage>25% more damage</style> from you.");
+                $"Shatterfall pulls enemies inward and <style=cIsUtility>stuns</style> for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
+                $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                "Blast fires <style=cIsDamage>2 orbs per shot at 150% damage</style> each. " +
-                "Its orbs home slightly and explode in <style=cIsDamage>4 m</style>.");
+                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} orbs per shot at " +
+                $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each. " +
+                $"Its orbs home slightly and explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style>.");
+        }
+
+        static string Percent(float value)
+        {
+            return Number(value * 100f) + "%";
+        }
+
+        static string Number(float value)
+        {
+            return value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         void RegisterStates()
@@ -547,7 +578,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
             ShatterfallDef.cancelSprintingOnActivation = false;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_STUNNING", TokenPrefix + "KEYWORD_FLEETING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_FLEETING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",

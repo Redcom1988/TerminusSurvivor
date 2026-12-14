@@ -13,7 +13,7 @@ namespace TerminusSurvivor.SkillStates
     /// </summary>
     public class CalamityBlast : BaseSkillState
     {
-        const float ShotInterval = 0.15f;
+        float ShotInterval => TerminusTuning.BlastShotInterval;
         const float FirstShotDelay = 0.05f;
         const float RecoverDuration = 0.1f;
 
