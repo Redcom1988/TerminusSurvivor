@@ -9,14 +9,40 @@ public static class TerminusAssetBuilder
 {
     const string AssetsFolder = "Assets/TerminusAssets";
     const string FbxPath = AssetsFolder + "/terminus_unity.fbx";
+    const string AbominableFbxPath = AssetsFolder + "/terminus_abominable.fbx";
     const string TextureFolder = AssetsFolder + "/Textures";
     const string MaterialFolder = AssetsFolder + "/Materials";
     const string PrefabFolder = AssetsFolder + "/Prefabs";
     const string ControllerPath = AssetsFolder + "/animTerminus.controller";
     const string ModelPrefabPath = PrefabFolder + "/mdlTerminus.prefab";
+    const string AbominablePrefabPath = PrefabFolder + "/mdlTerminusAbominable.prefab";
     const string DisplayPrefabPath = PrefabFolder + "/TerminusDisplay.prefab";
     const string BundleName = "terminusassetbundle";
     const string BundleOutput = "AssetBundles";
+
+    [MenuItem("Terminus/Dump Renderers")]
+    public static void DumpRenderers()
+    {
+        Dump(FbxPath);
+        Dump(AbominableFbxPath);
+    }
+
+    static void Dump(string path)
+    {
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (source == null)
+        {
+            Debug.Log("DUMP missing " + path);
+            return;
+        }
+        SkinnedMeshRenderer[] renderers = source.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        Debug.Log("DUMP " + path + " renderers=" + renderers.Length);
+        foreach (SkinnedMeshRenderer renderer in renderers)
+            Debug.Log("DUMP obj=" + renderer.gameObject.name +
+                      " mesh=" + (renderer.sharedMesh ? renderer.sharedMesh.name : "null") +
+                      " mat=" + (renderer.sharedMaterial ? renderer.sharedMaterial.name : "null") +
+                      " bones=" + renderer.bones.Length);
+    }
 
     [MenuItem("Terminus/Build Asset Bundle")]
     public static void BuildAssetBundle()
@@ -64,11 +90,34 @@ public static class TerminusAssetBuilder
         Material bodyMaterial = CreateMaterial("matTerminusBody", "t_pc_terminus_skin00a");
         Material headMaterial = CreateMaterial("matTerminusHead", "t_acc_terminus_skin00a");
         Material crystalMaterial = CreateMaterial("matTerminusCrystal", "t_dpl_terminus_crystal_skin00a");
-        Material weaponMaterial = CreateMaterial("matTerminusWeapon", "t_wep_terminus_skin03a_1p");
+        Material weaponMaterial = CreateMaterial("matTerminusWeapon", "t_wep_terminus_skin01a_1p");
+        Material abomBodyMaterial = CreateMaterial("matTerminusAbomBody", "t_pc_terminus_id1_skin02a");
+        Material abomHeadMaterial = CreateMaterial("matTerminusAbomHead", "t_pc_terminus_id2_skin02a");
+        Material abomWeaponMaterial = CreateMaterial("matTerminusAbomWeapon", "t_wep_terminus_skin02a_1p");
 
         AnimatorController controller = CreateController(clips);
-        GameObject modelPrefab = CreateModelPrefab(controller, bodyMaterial, headMaterial, crystalMaterial, weaponMaterial);
+        GameObject modelPrefab = CreateModelPrefab(FbxPath, ModelPrefabPath, "mdlTerminus",
+            controller, bodyMaterial, headMaterial, crystalMaterial, weaponMaterial);
         CreateDisplayPrefab(modelPrefab);
+
+        // Abominable skin: meshes and materials only, no animation.
+        ModelImporter abomImporter = AssetImporter.GetAtPath(AbominableFbxPath) as ModelImporter;
+        if (abomImporter == null)
+            throw new InvalidOperationException("Abominable FBX was not imported: " + AbominableFbxPath);
+        abomImporter.animationType = ModelImporterAnimationType.Generic;
+        abomImporter.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        abomImporter.importAnimation = false;
+        abomImporter.importCameras = false;
+        abomImporter.importLights = false;
+        abomImporter.optimizeGameObjects = false;
+        abomImporter.isReadable = false;
+        abomImporter.bakeAxisConversion = false;
+        abomImporter.useFileScale = true;
+        abomImporter.globalScale = 1f;
+        abomImporter.SaveAndReimport();
+        AssetDatabase.Refresh();
+        CreateModelPrefab(AbominableFbxPath, AbominablePrefabPath, "mdlTerminusAbominable",
+            null, abomBodyMaterial, abomHeadMaterial, null, abomWeaponMaterial);
 
         string[] textures = Directory.GetFiles(TextureFolder, "*.png")
             .Select(path => path.Replace("\\", "/"))
@@ -76,13 +125,18 @@ public static class TerminusAssetBuilder
         string[] assets = new[]
         {
             FbxPath,
+            AbominableFbxPath,
             ControllerPath,
             ModelPrefabPath,
+            AbominablePrefabPath,
             DisplayPrefabPath,
             MaterialFolder + "/matTerminusBody.mat",
             MaterialFolder + "/matTerminusHead.mat",
             MaterialFolder + "/matTerminusCrystal.mat",
             MaterialFolder + "/matTerminusWeapon.mat",
+            MaterialFolder + "/matTerminusAbomBody.mat",
+            MaterialFolder + "/matTerminusAbomHead.mat",
+            MaterialFolder + "/matTerminusAbomWeapon.mat",
         }.Concat(textures).ToArray();
 
         AssetBundleBuild[] buildMap =
@@ -402,37 +456,30 @@ public static class TerminusAssetBuilder
         state.motion = clip;
     }
 
-    static GameObject CreateModelPrefab(AnimatorController controller, Material bodyMaterial,
-        Material headMaterial, Material crystalMaterial, Material weaponMaterial)
+    static GameObject CreateModelPrefab(string fbxPath, string prefabPath, string prefabName,
+        AnimatorController controller, Material bodyMaterial, Material headMaterial,
+        Material crystalMaterial, Material weaponMaterial)
     {
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
         if (source == null)
-            throw new InvalidOperationException("Could not load the Terminus model prefab.");
+            throw new InvalidOperationException("Could not load model prefab: " + fbxPath);
 
         GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
-        instance.name = "mdlTerminus";
+        instance.name = prefabName;
         // Paladins units are not RoR2 meters. Normalize, then scale at runtime.
         instance.transform.localScale = Vector3.one * 0.01f;
 
         SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-        if (renderers.Length != 4)
-            throw new InvalidOperationException("Terminus FBX must have four renderers. Found " + renderers.Length);
+        if (renderers.Length == 0)
+            throw new InvalidOperationException("No skinned renderers in " + fbxPath);
         foreach (SkinnedMeshRenderer renderer in renderers)
         {
-            Material material;
-            if (renderer.gameObject.name.Contains("TerminusHead"))
-                material = headMaterial;
-            else if (renderer.gameObject.name.Contains("TerminusCrystal"))
-                material = crystalMaterial;
-            else if (renderer.gameObject.name.ToLowerInvariant().Contains("wep_terminus"))
-                material = weaponMaterial;
-            else
-                material = bodyMaterial;
-            renderer.sharedMaterial = material;
+            renderer.sharedMaterial = MaterialForRenderer(renderer,
+                bodyMaterial, headMaterial, crystalMaterial, weaponMaterial);
             renderer.updateWhenOffscreen = true;
         }
 
-        Avatar avatar = AssetDatabase.LoadAllAssetsAtPath(FbxPath).OfType<Avatar>().FirstOrDefault();
+        Avatar avatar = AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
         Animator animator = instance.GetComponentInChildren<Animator>(true);
         if (animator == null)
             animator = instance.AddComponent<Animator>();
@@ -441,10 +488,26 @@ public static class TerminusAssetBuilder
         animator.applyRootMotion = false;
         animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
-        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, ModelPrefabPath);
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
         UnityEngine.Object.DestroyImmediate(instance);
-        Debug.Log("TERMINUS_MODEL_RENDERERS " + renderers.Length);
+        Debug.Log("TERMINUS_MODEL_RENDERERS " + prefabName + " " + renderers.Length);
         return prefab;
+    }
+
+    // Match by material role, because the FBX node names are armature-based
+    // (skl_pc_terminus_skin00a.001) and say nothing about body, head, or weapon.
+    static Material MaterialForRenderer(SkinnedMeshRenderer renderer, Material bodyMaterial,
+        Material headMaterial, Material crystalMaterial, Material weaponMaterial)
+    {
+        string material = renderer.sharedMaterial ? renderer.sharedMaterial.name.ToLowerInvariant() : string.Empty;
+        string name = renderer.gameObject.name.ToLowerInvariant();
+        if (material.Contains("_wep_") || name.Contains("wep") || name.Contains("axe"))
+            return weaponMaterial ?? bodyMaterial;
+        if (material.Contains("_acc_") || name.Contains("head"))
+            return headMaterial ?? bodyMaterial;
+        if (material.Contains("crystal"))
+            return crystalMaterial ?? bodyMaterial;
+        return bodyMaterial;
     }
 
     static GameObject CreateDisplayPrefab(GameObject modelPrefab)

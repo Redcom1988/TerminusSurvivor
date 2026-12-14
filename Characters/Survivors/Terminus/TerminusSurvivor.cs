@@ -65,6 +65,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "Death is only a delay.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The juggernaut falls.");
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
+            Modules.Language.Add(TokenPrefix + "SKIN_ABOMINABLE", "Abominable");
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Unfinished Death");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
@@ -134,6 +135,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             prefabCharacterBody.baseNameToken = TokenPrefix + "NAME";
             prefabCharacterBody.subtitleNameToken = TokenPrefix + "SUBTITLE";
             prefabCharacterBody.bodyColor = new Color(0.55f, 0.75f, 0.45f);
+            prefabCharacterBody.portraitIcon = Modules.TerminusIcons.Portrait ?
+                Modules.TerminusIcons.Portrait.texture : prefabCharacterBody.portraitIcon;
 
             prefabCharacterBody.autoCalculateLevelStats = false;
             prefabCharacterBody.baseMaxHealth = TerminusTuning.BaseHealth;
@@ -225,7 +228,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             }
             characterModel.baseRendererInfos = rendererInfos;
 
-            SetupDefaultSkin(commandoModel, characterModel, skinnedRenderers);
+            SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             GroundModel(instance, modelBase, skinnedRenderers);
 
             TerminusModelAnimator modelAnimator = bodyPrefab.GetComponent<TerminusModelAnimator>();
@@ -235,31 +238,131 @@ namespace TerminusSurvivor.Survivors.Terminus
             Log.Message($"Attached the bundled Terminus model with {skinnedRenderers.Length} renderers.");
         }
 
-        static void SetupDefaultSkin(Transform commandoModel, CharacterModel characterModel,
+        void SetupBodySkins(Transform commandoModel, CharacterModel characterModel,
             SkinnedMeshRenderer[] skinnedRenderers)
         {
             ModelSkinController skinController = commandoModel.GetComponent<ModelSkinController>();
             if (!skinController)
                 skinController = commandoModel.gameObject.AddComponent<ModelSkinController>();
 
-            SkinDef skin = ScriptableObject.CreateInstance<SkinDef>();
-            skin.name = "TerminusDefault";
-            skin.nameToken = TokenPrefix + "SKIN_DEFAULT";
-            skin.skinDefParams = ScriptableObject.CreateInstance<SkinDefParams>();
-            skin.skinDefParams.rendererInfos = characterModel.baseRendererInfos;
+            Sprite defaultIcon = Modules.Skins.CreatePaletteIcon(
+                new Color(0.36f, 0.44f, 0.32f), new Color(0.14f, 0.18f, 0.12f),
+                new Color(0.55f, 0.60f, 0.55f), new Color(0.08f, 0.10f, 0.08f));
+            SkinDef defaultSkin = Modules.Skins.CreateSkinDef("TerminusDefault", defaultIcon,
+                characterModel.baseRendererInfos, characterModel.gameObject);
+            defaultSkin.nameToken = TokenPrefix + "SKIN_DEFAULT";
+            defaultSkin.skinDefParams.meshReplacements = CurrentMeshReplacements(skinnedRenderers);
+
+            System.Collections.Generic.List<SkinDef> skins =
+                new System.Collections.Generic.List<SkinDef> { defaultSkin };
+            SkinDef abominable = BuildAbominableSkin(characterModel);
+            if (abominable)
+                skins.Add(abominable);
+            skinController.skins = skins.ToArray();
+        }
+
+        static SkinDefParams.MeshReplacement[] CurrentMeshReplacements(SkinnedMeshRenderer[] renderers)
+        {
             SkinDefParams.MeshReplacement[] replacements =
-                new SkinDefParams.MeshReplacement[skinnedRenderers.Length];
-            for (int i = 0; i < skinnedRenderers.Length; i++)
+                new SkinDefParams.MeshReplacement[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
             {
                 replacements[i] = new SkinDefParams.MeshReplacement
                 {
-                    renderer = skinnedRenderers[i],
-                    mesh = skinnedRenderers[i].sharedMesh
+                    renderer = renderers[i],
+                    mesh = renderers[i].sharedMesh
                 };
             }
-            skin.skinDefParams.meshReplacements = replacements;
-            skin.skinDefParams.gameObjectActivations = System.Array.Empty<SkinDefParams.GameObjectActivation>();
-            skinController.skins = new[] { skin };
+            return replacements;
+        }
+
+        SkinDef BuildAbominableSkin(CharacterModel characterModel)
+        {
+            GameObject abomPrefab = assetBundle ? assetBundle.LoadAsset<GameObject>("mdlTerminusAbominable") : null;
+            if (!abomPrefab)
+            {
+                Log.Warning("Abominable skin prefab is missing from the bundle.");
+                return null;
+            }
+
+            SkinnedMeshRenderer abomBody = FindRenderer(abomPrefab.transform, "TerminusBody");
+            SkinnedMeshRenderer abomHead = FindRenderer(abomPrefab.transform, "TerminusHead");
+            SkinnedMeshRenderer abomAxe = FindRenderer(abomPrefab.transform, "TerminusAxe");
+            if (!abomBody || !abomHead || !abomBody.sharedMesh || !abomHead.sharedMesh)
+            {
+                Log.Error("Abominable skin setup failed: body or head renderer is missing.");
+                return null;
+            }
+
+            Sprite icon = Modules.Skins.CreatePaletteIcon(
+                new Color(0.52f, 0.52f, 0.58f), new Color(0.10f, 0.10f, 0.12f),
+                new Color(0.38f, 0.12f, 0.10f), new Color(0.05f, 0.05f, 0.06f));
+            SkinDef skin = Modules.Skins.CreateSkinDef("TerminusAbominable", icon,
+                characterModel.baseRendererInfos, characterModel.gameObject);
+            skin.nameToken = TokenPrefix + "SKIN_ABOMINABLE";
+
+            CharacterModel.RendererInfo[] infos =
+                (CharacterModel.RendererInfo[])skin.skinDefParams.rendererInfos.Clone();
+            System.Collections.Generic.List<SkinDefParams.MeshReplacement> replacements =
+                new System.Collections.Generic.List<SkinDefParams.MeshReplacement>();
+            System.Collections.Generic.List<SkinDefParams.GameObjectActivation> activations =
+                new System.Collections.Generic.List<SkinDefParams.GameObjectActivation>();
+
+            for (int i = 0; i < infos.Length; i++)
+            {
+                Renderer renderer = infos[i].renderer;
+                string materialName = renderer.sharedMaterial ?
+                    renderer.sharedMaterial.name.ToLowerInvariant() : string.Empty;
+                string objectName = renderer.gameObject.name.ToLowerInvariant();
+
+                SkinnedMeshRenderer target;
+                if (materialName.Contains("_wep_") || objectName.Contains("axe"))
+                    target = abomAxe;
+                else if (materialName.Contains("_acc_") || objectName.Contains("head"))
+                    target = abomHead;
+                else if (materialName.Contains("crystal"))
+                {
+                    // The Abominable model has no crystal renderer.
+                    activations.Add(new SkinDefParams.GameObjectActivation
+                    {
+                        gameObject = renderer.gameObject,
+                        shouldActivate = false
+                    });
+                    continue;
+                }
+                else
+                    target = abomBody;
+
+                if (!target || !target.sharedMesh)
+                    continue;
+
+                Material material = target.sharedMaterial ?
+                    target.sharedMaterial.SetHopooMaterial() : infos[i].defaultMaterial;
+                infos[i].defaultMaterial = material;
+                replacements.Add(new SkinDefParams.MeshReplacement
+                {
+                    renderer = (SkinnedMeshRenderer)renderer,
+                    mesh = target.sharedMesh
+                });
+            }
+
+            skin.skinDefParams.rendererInfos = infos;
+            skin.skinDefParams.meshReplacements = replacements.ToArray();
+            skin.skinDefParams.gameObjectActivations = activations.ToArray();
+            Log.Message($"Abominable skin: {replacements.Count} mesh replacements, " +
+                $"{activations.Count} deactivations.");
+            return skin;
+        }
+
+        static SkinnedMeshRenderer FindRenderer(Transform root, string name)
+        {
+            SkinnedMeshRenderer[] renderers = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i].gameObject.name == name)
+                    return renderers[i];
+            }
+            return null;
         }
 
         static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)

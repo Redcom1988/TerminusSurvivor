@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 784470284
+CRC: 631637499
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 13506dba58d6e0d5607ec6f2a8f4014e
+    Hash: ba252df44bc4cdbcb5f73bb12a9ce864
   TypeTreeHash:
     serializedVersion: 2
     Hash: 24c5b26afe37101d2ff4dfdd668a7b23
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 13506dba58d6e0d5607ec6f2a8f4014e
+    Hash: ba252df44bc4cdbcb5f73bb12a9ce864
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -37,38 +37,49 @@ ClassTypes:
 SerializeReferenceClassIdentifiers: []
 Assets:
 - Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_spc.png
-- Assets/TerminusAssets/terminus_unity.fbx
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_diff.png
+- Assets/TerminusAssets/animTerminus.controller
+- Assets/TerminusAssets/Prefabs/mdlTerminus.prefab
+- Assets/TerminusAssets/Materials/matTerminusAbomBody.mat
+- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_diff.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_spc.png
+- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_msk02.png
+- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_nrm.png
+- Assets/TerminusAssets/Materials/matTerminusCrystal.mat
+- Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_msk02.png
+- Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_msk02.png
+- Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_nrm.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id2_skin02a_nrm.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id1_skin02a_spc.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id2_skin02a_spc.png
+- Assets/TerminusAssets/terminus_unity.fbx
 - Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_msk01.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id1_skin02a_diff.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_msk02.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin01a_1p_nrm.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_nrm.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_spc.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin01a_1p_diff.png
-- Assets/TerminusAssets/animTerminus.controller
-- Assets/TerminusAssets/Prefabs/mdlTerminus.prefab
 - Assets/TerminusAssets/Prefabs/TerminusDisplay.prefab
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_spc.png
 - Assets/TerminusAssets/Materials/matTerminusHead.mat
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin01a_1p_spc.png
-- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_diff.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id2_skin02a_diff.png
+- Assets/TerminusAssets/Textures/t_pc_terminus_id1_skin02a_nrm.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_spc.png
 - Assets/TerminusAssets/Materials/matTerminusBody.mat
-- Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_spc.png
 - Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_nrm.png
-- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_msk02.png
 - Assets/TerminusAssets/Materials/matTerminusWeapon.mat
-- Assets/TerminusAssets/Materials/matTerminusCrystal.mat
 - Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_diff.png
-- Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_nrm.png
+- Assets/TerminusAssets/Prefabs/mdlTerminusAbominable.prefab
+- Assets/TerminusAssets/Materials/matTerminusAbomHead.mat
 - Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_msk01.png
-- Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_msk02.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_diff.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_msk01.png
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_msk01.png
-- Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_msk02.png
-- Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_nrm.png
+- Assets/TerminusAssets/Materials/matTerminusAbomWeapon.mat
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin01a_1p_msk01.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_nrm.png
+- Assets/TerminusAssets/terminus_abominable.fbx
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_diff.png
 Dependencies: []
