@@ -91,7 +91,7 @@ namespace TerminusSurvivor.SkillStates
                 : TerminusTuning.BlastRadius;
 
             TerminusSounds.PlayCalamityFire(origin);
-            FireHitscan(origin, aimRay.direction, coefficient, proc, blastRadius, decimation);
+            FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
             // Decimation's second hit follows 0.1s later.
             if (!staggered && decimation)
@@ -99,9 +99,13 @@ namespace TerminusSurvivor.SkillStates
         }
 
         // True hitscan: a bullet with a small splash at the hit point.
-        void FireHitscan(Vector3 origin, Vector3 direction, float coefficient, float proc,
+        void FireHitscan(Vector3 origin, Ray aimRay, float coefficient, float proc,
             float blastRadius, bool decimation)
         {
+            // Aim at what the camera ray actually hits, then fire from the hand
+            // toward that point, so the hand offset does not cause parallax misses.
+            Vector3 aimPoint = AimPoint(aimRay);
+            Vector3 direction = (aimPoint - origin).normalized;
             bool crit = RollCrit();
             BulletAttack bullet = new BulletAttack
             {
@@ -156,6 +160,27 @@ namespace TerminusSurvivor.SkillStates
                 return true;
             };
             bullet.Fire();
+        }
+
+        /// <summary>First point the camera ray hits, ignoring Terminus himself.</summary>
+        Vector3 AimPoint(Ray aimRay)
+        {
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, 200f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            Vector3 point = aimRay.origin + aimRay.direction * 200f;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].distance >= bestDistance)
+                    continue;
+                HealthComponent hitHealth = hits[i].collider
+                    ? hits[i].collider.GetComponentInParent<HealthComponent>() : null;
+                if (hitHealth && hitHealth == healthComponent)
+                    continue;
+                bestDistance = hits[i].distance;
+                point = hits[i].point;
+            }
+            return point;
         }
 
         public override void OnExit()

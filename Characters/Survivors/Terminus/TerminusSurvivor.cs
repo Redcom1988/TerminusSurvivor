@@ -556,15 +556,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 return;
 
             // Copy the params (Turtle-Camera_Orbit_Adjuster does the same) so the
-            // shared vanilla asset is not modified.
+            // shared vanilla asset is not modified. 15% further back and higher.
             CharacterCameraParams parameters = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
-            parameters.data.idealLocalCameraPos.value = new Vector3(0f, 0.8f, -13f);
-            parameters.data.pivotVerticalOffset.value += 0.8f;
+            Vector3 baseCameraPos = parameters.data.idealLocalCameraPos.value;
+            parameters.data.idealLocalCameraPos.value =
+                new Vector3(baseCameraPos.x, baseCameraPos.y * 1.15f, baseCameraPos.z * 1.15f);
+            parameters.data.pivotVerticalOffset.value *= 1.15f;
             cameraTarget.cameraParams = parameters;
 
             Transform pivot = bodyPrefab.transform.Find("CameraPivot");
             if (pivot)
-                pivot.localPosition = new Vector3(0f, 1.6f, 0f);
+                pivot.localPosition *= 1.15f;
             Log.Message("Terminus camera raised and pulled back.");
         }
 
