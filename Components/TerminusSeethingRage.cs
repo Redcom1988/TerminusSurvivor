@@ -16,10 +16,9 @@ namespace TerminusSurvivor.Components
         float lastDamageTime;
 
         Vector3 baseModelScale;
-        HurtBox mainHurtbox;
-        CapsuleCollider hurtboxCapsule;
-        float baseCapsuleHeight;
-        float baseCapsuleRadius;
+        CapsuleCollider[] hurtboxCapsules;
+        float[] baseCapsuleHeights;
+        float[] baseCapsuleRadii;
         CameraTargetParams cameraTarget;
         Transform cameraPivot;
         Vector3 basePivotPosition;
@@ -57,15 +56,26 @@ namespace TerminusSurvivor.Components
             Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
             if (model)
                 baseModelScale = model.localScale;
-            mainHurtbox = body ? body.mainHurtBox : null;
-            if (mainHurtbox)
+            // Every hurtbox on the body, not just the main one.
+            System.Collections.Generic.List<CapsuleCollider> capsules =
+                new System.Collections.Generic.List<CapsuleCollider>();
+            HurtBox[] hurtboxes = body ? body.GetComponentsInChildren<HurtBox>(true) : null;
+            if (hurtboxes != null)
             {
-                hurtboxCapsule = mainHurtbox.GetComponent<CapsuleCollider>();
-                if (hurtboxCapsule)
+                for (int i = 0; i < hurtboxes.Length; i++)
                 {
-                    baseCapsuleHeight = hurtboxCapsule.height;
-                    baseCapsuleRadius = hurtboxCapsule.radius;
+                    CapsuleCollider capsule = hurtboxes[i].GetComponent<CapsuleCollider>();
+                    if (capsule)
+                        capsules.Add(capsule);
                 }
+            }
+            hurtboxCapsules = capsules.ToArray();
+            baseCapsuleHeights = new float[hurtboxCapsules.Length];
+            baseCapsuleRadii = new float[hurtboxCapsules.Length];
+            for (int i = 0; i < hurtboxCapsules.Length; i++)
+            {
+                baseCapsuleHeights[i] = hurtboxCapsules[i].height;
+                baseCapsuleRadii[i] = hurtboxCapsules[i].radius;
             }
 
             cameraTarget = body ? body.GetComponent<CameraTargetParams>() : null;
@@ -86,10 +96,13 @@ namespace TerminusSurvivor.Components
             Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
             if (model)
                 model.localScale = baseModelScale;
-            if (hurtboxCapsule)
+            if (hurtboxCapsules != null)
             {
-                hurtboxCapsule.height = baseCapsuleHeight;
-                hurtboxCapsule.radius = baseCapsuleRadius;
+                for (int i = 0; i < hurtboxCapsules.Length; i++)
+                {
+                    hurtboxCapsules[i].height = baseCapsuleHeights[i];
+                    hurtboxCapsules[i].radius = baseCapsuleRadii[i];
+                }
             }
             if (cameraPivot)
                 cameraPivot.localPosition = basePivotPosition;
@@ -124,10 +137,13 @@ namespace TerminusSurvivor.Components
             Transform modelTransform = body.modelLocator ? body.modelLocator.modelTransform : null;
             if (modelTransform)
                 modelTransform.localScale = baseModelScale * scale;
-            if (hurtboxCapsule)
+            if (hurtboxCapsules != null)
             {
-                hurtboxCapsule.height = baseCapsuleHeight * scale;
-                hurtboxCapsule.radius = baseCapsuleRadius * scale;
+                for (int i = 0; i < hurtboxCapsules.Length; i++)
+                {
+                    hurtboxCapsules[i].height = baseCapsuleHeights[i] * scale;
+                    hurtboxCapsules[i].radius = baseCapsuleRadii[i] * scale;
+                }
             }
 
             // Camera follows the growth: higher pivot, further back.

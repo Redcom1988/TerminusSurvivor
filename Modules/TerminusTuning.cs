@@ -90,7 +90,7 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisPerEliteKill = 10f;
         public static float ApoptosisPerBossKill = 35f;
         public static float CollapseDuration = 1.5f;        public static float ReanimateDelay = 1f;
-        public static float SeethingRageScalePerPercent = 1f;
+        public static float SeethingRageScalePerPercent = 1.4667f;
         public static float SeethingRageOverchargeMax = 150f;
         public static float SeethingRageOverchargeDelay = 2f;
         public static float SeethingRageOverchargeDecay = 8f;

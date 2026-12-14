@@ -39,7 +39,8 @@ namespace TerminusSurvivor.SkillStates
                 float t = Mathf.Max(0.2f, duration);
                 // Mostly upward by default, with a shorter forward hop.
                 float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t);
-                characterMotor.velocity = flat / t * 0.45f + Vector3.up * vertical;
+                float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
+                characterMotor.velocity = flat / t * 0.45f + Vector3.up * vertical * seethingScale;
                 characterMotor.Motor?.ForceUnground();
             }
         }

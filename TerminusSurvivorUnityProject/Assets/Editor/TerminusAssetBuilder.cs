@@ -273,6 +273,7 @@ public static class TerminusAssetBuilder
 
         AddFloat(controller, "MoveX");
         AddFloat(controller, "MoveY");
+        AddFloat(controller, "LocomotionSpeed", 1f);
         AddFloat(controller, "VerticalSpeed");
         AddBool(controller, "Grounded", true);
 
@@ -294,6 +295,8 @@ public static class TerminusAssetBuilder
 
         AnimatorStateMachine baseMachine = controller.layers[0].stateMachine;
         baseMachine.defaultState = locomotion;
+        locomotion.speedParameter = "LocomotionSpeed";
+        locomotion.speedParameterActive = true;
         // Named state for display previews that play "Idle" directly.
         AddState(baseMachine, "Idle", idle);
         AnimatorState jump = AddState(baseMachine, "Jump", FindClip(clips, "jump_com_upstate"));

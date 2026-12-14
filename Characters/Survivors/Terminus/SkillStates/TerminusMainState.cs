@@ -49,10 +49,10 @@ namespace TerminusSurvivor.SkillStates
             if (!characterDirection || !inputBank)
                 return;
 
-            // Face the aim direction at all times, pitch included, so the axe
-            // swings follow where you look.
-            characterDirection.shouldDirectPitch = true;
+            // Face the aim direction at all times. The body only turns on yaw;
+            // the torso follows the pitch through the masked Aim layer.
             Vector3 modelFacing = inputBank.aimDirection;
+            modelFacing.y = 0f;
             if (modelFacing.sqrMagnitude < 0.0001f)
                 return;
             modelFacing.Normalize();
@@ -88,6 +88,8 @@ namespace TerminusSurvivor.SkillStates
 
             animator.SetFloat("MoveX", smoothedMove.x);
             animator.SetFloat("MoveY", smoothedMove.y);
+            // Bigger and heavier means the walk cycle plays slower.
+            animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.ScaleFactor(characterBody)));
             animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
@@ -118,6 +120,9 @@ namespace TerminusSurvivor.SkillStates
                 return;
             lastFootstepStep = step;
             TerminusSounds.PlayWalk(characterBody ? characterBody.corePosition : transform.position);
+            float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+            TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
+                0.06f * scale, 0.08f, 8f);
         }
 
         const float TurnSpeedThreshold = 120f;
@@ -210,15 +215,20 @@ namespace TerminusSurvivor.SkillStates
 
             if (aimLayerIndex >= 0)
             {
-                // Do not let the aim pose override an axe swing, blast, or any
-                // full-body action such as Shatterfall.
+                // Keep the aim pose off full-body actions, and only partially
+                // over the axe so the torso follows the look without killing the swing.
                 float layerWeight = aimWeight;
-                int gestureLayer = animator.GetLayerIndex("Gesture, Override");
                 int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
-                if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
-                    layerWeight = 0f;
                 if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
+                {
                     layerWeight = 0f;
+                }
+                else
+                {
+                    int gestureLayer = animator.GetLayerIndex("Gesture, Override");
+                    if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
+                        layerWeight *= 0.6f;
+                }
                 animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }
         }
