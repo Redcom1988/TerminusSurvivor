@@ -10,29 +10,24 @@ namespace TerminusSurvivor.Components
     public class TerminusModelAnimator : MonoBehaviour
     {
         public Animator animator;
-        const float ComboWindowStart = 20f / 30f; // fire_01 frame 20, end of the swing
-        const float ComboWindowEnd = 55f / 30f;   // fire_01 frame 55, back to idle
-        string lastAxeClip;
-        float lastAxeTime;
 
         /// <summary>
-        /// fire_01 swings until frame 20, holds, and returns to idle after frame 55.
-        /// An attack during frames 20-55 continues the combo with fire_02.
-        /// Otherwise the combo restarts with fire_01.
+        /// The spliced fire_01 hold state decides the combo: an attack while the
+        /// wait loop plays continues with fire_02, otherwise fire_01 restarts.
         /// </summary>
         public string NextAxeClip()
         {
-            float now = Time.time;
-            string clip = "Shoot";
-            if (lastAxeClip == "Shoot")
+            bool inWait = false;
+            if (animator)
             {
-                float elapsed = now - lastAxeTime;
-                if (elapsed >= ComboWindowStart && elapsed <= ComboWindowEnd)
-                    clip = "Shoot2";
+                int layer = animator.GetLayerIndex("Gesture, Override");
+                if (layer >= 0)
+                {
+                    AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
+                    inWait = info.IsName("WaitLoop");
+                }
             }
-            lastAxeClip = clip;
-            lastAxeTime = now;
-            return clip;
+            return inWait ? "Shoot2" : "Shoot";
         }
 
         public static string NextAxe(CharacterBody body)

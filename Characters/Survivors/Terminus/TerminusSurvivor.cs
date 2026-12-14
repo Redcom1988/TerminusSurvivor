@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 {
     public class TerminusSurvivor
     {
-        public const float ModelScale = 1.15f;
+        public const float ModelScale = 2.1f;
         public const string BodyName = "TerminusBody";
         public const string DisplayName = "TerminusDisplay";
         public const string TokenPrefix = TerminusSurvivorPlugin.DEVELOPER_PREFIX + "_TERMINUS_";
@@ -242,6 +242,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             GroundModel(instance, modelBase, skinnedRenderers);
+            FitHurtboxToModel(skinnedRenderers);
 
             TerminusModelAnimator modelAnimator = bodyPrefab.GetComponent<TerminusModelAnimator>();
             if (!modelAnimator)
@@ -375,6 +376,64 @@ namespace TerminusSurvivor.Survivors.Terminus
                     return renderers[i];
             }
             return null;
+        }
+
+        // Same handling as Drogoz: fit the main hurtbox to the model bounds and
+        // make it the body's core transform.
+        void FitHurtboxToModel(SkinnedMeshRenderer[] renderers)
+        {
+            if (!prefabCharacterBody)
+                return;
+            HurtBox mainHurtbox = prefabCharacterBody.mainHurtBox;
+            if (!mainHurtbox)
+            {
+                Log.Warning("Terminus: no main hurtbox to fit.");
+                return;
+            }
+
+            Physics.SyncTransforms();
+            Bounds bounds = new Bounds();
+            bool hasBounds = false;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                string name = renderers[i].gameObject.name.ToLowerInvariant();
+                string material = renderers[i].sharedMaterial ?
+                    renderers[i].sharedMaterial.name.ToLowerInvariant() : string.Empty;
+                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_"))
+                    continue;
+                if (!hasBounds)
+                {
+                    bounds = renderers[i].bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
+            }
+            if (!hasBounds)
+                return;
+
+            Transform hurtboxTransform = mainHurtbox.transform;
+            Transform parent = hurtboxTransform.parent;
+            Vector3 bodyScale = parent ? parent.lossyScale : Vector3.one;
+            float horizontalScale = Mathf.Max(0.0001f,
+                Mathf.Max(Mathf.Abs(bodyScale.x), Mathf.Abs(bodyScale.z)));
+            float verticalScale = Mathf.Max(0.0001f, Mathf.Abs(bodyScale.y));
+
+            CapsuleCollider capsule = hurtboxTransform.GetComponent<CapsuleCollider>();
+            if (!capsule)
+                capsule = hurtboxTransform.gameObject.AddComponent<CapsuleCollider>();
+            capsule.direction = 1;
+            capsule.height = Mathf.Max(0.2f, bounds.size.y / verticalScale);
+            capsule.radius = Mathf.Max(0.1f,
+                Mathf.Min(bounds.size.x, bounds.size.z) * 0.3f / horizontalScale);
+            capsule.center = Vector3.zero;
+            capsule.isTrigger = true;
+
+            hurtboxTransform.position = bounds.center;
+            prefabCharacterBody.overrideCoreTransform = hurtboxTransform;
+            Log.Message($"Terminus hurtbox fitted: height={capsule.height:0.##}, radius={capsule.radius:0.##}.");
         }
 
         static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)

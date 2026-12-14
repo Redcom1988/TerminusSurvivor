@@ -68,6 +68,7 @@ public static class TerminusAssetBuilder
         importer.bakeAxisConversion = false;
         importer.useFileScale = true;
         importer.globalScale = 1f;
+        SpliceFireClips(importer);
         importer.SaveAndReimport();
         AssetDatabase.Refresh();
 
@@ -158,7 +159,52 @@ public static class TerminusAssetBuilder
     static bool IsLoopingClip(string clipName)
     {
         return clipName.StartsWith("idle_") || clipName.StartsWith("run_") ||
-               clipName == "ability_q_idle";
+               clipName == "ability_q_idle" || clipName.EndsWith("_waitloop");
+    }
+
+    // fire_01 swings until frame 20, holds until frame 55, then returns to idle.
+    // Split it so the hold can loop and the return can play on its own.
+    static void SpliceFireClips(ModelImporter importer)
+    {
+        ModelImporterClipAnimation[] defaults = importer.defaultClipAnimations;
+        System.Collections.Generic.List<ModelImporterClipAnimation> result =
+            new System.Collections.Generic.List<ModelImporterClipAnimation>();
+        int spliced = 0;
+        foreach (ModelImporterClipAnimation clip in defaults)
+        {
+            if (!clip.name.EndsWith("fire_01"))
+            {
+                result.Add(clip);
+                continue;
+            }
+            spliced++;
+            result.Add(CreateRange(clip, "fire_01_swing", 0, 20, false));
+            result.Add(CreateRange(clip, "fire_01_waitloop", 20, 55, true));
+            result.Add(CreateRange(clip, "fire_01_return", 55, 98, false));
+        }
+        if (spliced > 0)
+            importer.clipAnimations = result.ToArray();
+        Debug.Log("TERMINUS_SPLICED " + spliced);
+    }
+
+    static ModelImporterClipAnimation CreateRange(ModelImporterClipAnimation source,
+        string name, int firstFrame, int lastFrame, bool loop)
+    {
+        return new ModelImporterClipAnimation
+        {
+            name = name,
+            takeName = source.takeName,
+            firstFrame = firstFrame,
+            lastFrame = lastFrame,
+            loopTime = loop,
+            loopPose = loop,
+            lockRootRotation = source.lockRootRotation,
+            lockRootHeightY = source.lockRootHeightY,
+            lockRootPositionXZ = source.lockRootPositionXZ,
+            keepOriginalOrientation = source.keepOriginalOrientation,
+            keepOriginalPositionY = source.keepOriginalPositionY,
+            keepOriginalPositionXZ = source.keepOriginalPositionXZ,
+        };
     }
 
     static AnimationClip FindClip(AnimationClip[] clips, string simpleName)
@@ -258,13 +304,19 @@ public static class TerminusAssetBuilder
         AddTransition(turnLeft, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnLeft");
         AddTransition(turnRight, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnRight");
 
-        // ---- Gesture layer: axe combo and blast ----
+        // ---- Gesture layer: spliced axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
         AnimatorState gestureEmpty = AddState(gesture, "Empty");
         gesture.defaultState = gestureEmpty;
-        AddState(gesture, "Shoot", FindClip(clips, "fire_01") ?? idle);
+        AnimatorState shoot = AddState(gesture, "Shoot",
+            FindClip(clips, "fire_01_swing") ?? FindClip(clips, "fire_01") ?? idle);
+        AnimatorState waitLoop = AddState(gesture, "WaitLoop", FindClip(clips, "fire_01_waitloop"));
+        AnimatorState axeReturn = AddState(gesture, "Return", FindClip(clips, "fire_01_return"));
         AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
         AddState(gesture, "Blast", FindClip(clips, "ability_rmb") ?? idle);
+        AddExitTimeTransition(shoot, waitLoop, 1f);
+        AddExitTimeTransition(waitLoop, axeReturn, 1f);
+        AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);
 
         // ---- Full body layer: Shatterfall, Unfinished Death, death ----
         AnimatorStateMachine fullBody = AddLayer(controller, "FullBody, Override", 1f);
