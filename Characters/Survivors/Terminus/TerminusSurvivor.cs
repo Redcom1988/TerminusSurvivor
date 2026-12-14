@@ -147,7 +147,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
                 $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits also build up " +
                 $"<style=cIsUtility>Apoptosis</style>. The higher it gets, the <style=cIsHealth>larger and bulkier</style> " +
-                $"you become: more <style=cIsHealing>armor</style> and <style=cIsDamage>damage</style>, but slower. " +
+                $"you become: up to <style=cIsDamage>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * TerminusTuning.SeethingRageOverchargeMax / 100f)}x size</style> at max overcharge, with " +
+                $"<style=cIsHealing>+{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style> and " +
+                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent)} damage</style> per 100%, " +
+                $"but slower: <style=cIsUtility>{Percent(TerminusTuning.SeethingRageHighMoveSpeedPenalty)} move speed</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.SeethingRageHighAttackSpeedPenalty)} attack speed</style> at 100%. " +
                 $"<style=cIsUtility>Overcharge</style>.");
         }
 
