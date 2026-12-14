@@ -183,7 +183,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             Transform modelBase = modelLocator.modelBaseTransform;
             Transform commandoModel = modelLocator.modelTransform;
 
-            GameObject instance = UnityEngine.Object.Instantiate(bundledModel, modelBase, false);
+            // Parent under the CharacterModel root, not ModelBase: SkinDef baking
+            // resolves renderer paths relative to the CharacterModel.
+            GameObject instance = UnityEngine.Object.Instantiate(bundledModel, commandoModel, false);
             instance.name = "mdlTerminus";
             instance.transform.localPosition = Vector3.zero;
             instance.transform.localRotation = Quaternion.identity;
