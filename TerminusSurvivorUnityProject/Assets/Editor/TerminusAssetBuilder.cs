@@ -424,7 +424,7 @@ public static class TerminusAssetBuilder
     {
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = false;
-        transition.duration = 0.05f;
+        transition.duration = 0.1f;
         transition.AddCondition(mode, threshold, parameter);
     }
 
@@ -433,7 +433,7 @@ public static class TerminusAssetBuilder
         AnimatorStateTransition transition = from.AddTransition(to);
         transition.hasExitTime = true;
         transition.exitTime = exitTime;
-        transition.duration = 0.05f;
+        transition.duration = 0.1f;
     }
 
     static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)

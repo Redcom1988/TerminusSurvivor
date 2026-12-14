@@ -10,30 +10,32 @@ namespace TerminusSurvivor.Components
     public class TerminusModelAnimator : MonoBehaviour
     {
         public Animator animator;
+        int comboIndex;
 
         /// <summary>
-        /// The spliced fire_01 hold state decides the combo: an attack while the
-        /// wait loop plays continues with fire_02, otherwise fire_01 restarts.
+        /// Alternates fire_01 and fire_02 for a chained combo. The swing state
+        /// resets it when the chain ends without buffered input.
         /// </summary>
         public string NextAxeClip()
         {
-            bool inWait = false;
-            if (animator)
-            {
-                int layer = animator.GetLayerIndex("Gesture, Override");
-                if (layer >= 0)
-                {
-                    AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
-                    inWait = info.IsName("WaitLoop");
-                    string stateName = inWait ? "WaitLoop"
-                        : info.IsName("Shoot") ? "Shoot"
-                        : info.IsName("Return") ? "Return"
-                        : info.IsName("Shoot2") ? "Shoot2"
-                        : info.IsName("Empty") ? "Empty" : "other";
-                    Log.Debug("Anim", $"Combo check: state={stateName} normalizedTime={info.normalizedTime:0.##} inWait={inWait}");
-                }
-            }
-            return inWait ? "Shoot2" : "Shoot";
+            string clip = comboIndex % 2 == 0 ? "Shoot" : "Shoot2";
+            Log.Debug("Anim", $"Combo swing {comboIndex % 2 + 1}: {clip}");
+            comboIndex++;
+            return clip;
+        }
+
+        public void ResetCombo()
+        {
+            if (comboIndex != 0)
+                Log.Debug("Anim", "Combo reset.");
+            comboIndex = 0;
+        }
+
+        public static void ResetCombo(CharacterBody body)
+        {
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            if (holder)
+                holder.ResetCombo();
         }
 
         public static string NextAxe(CharacterBody body)
@@ -48,6 +50,9 @@ namespace TerminusSurvivor.Components
             return holder ? holder.animator : null;
         }
 
+        // Slightly longer fades smooth the transitions between states.
+        public const float FadeMultiplier = 1.5f;
+
         public static void Play(CharacterBody body, string layer, string state, float fade)
         {
             Animator target = Get(body);
@@ -57,7 +62,7 @@ namespace TerminusSurvivor.Components
             if (index < 0)
                 return;
             Log.Debug("Anim", layer + "/" + state + " fade=" + fade);
-            target.CrossFadeInFixedTime(state, fade, index);
+            target.CrossFadeInFixedTime(state, fade * FadeMultiplier, index);
         }
 
         public static void SetBool(CharacterBody body, string parameter, bool value)

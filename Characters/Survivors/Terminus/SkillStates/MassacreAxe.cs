@@ -15,8 +15,10 @@ namespace TerminusSurvivor.SkillStates
     public class MassacreAxe : BaseSkillState
     {
         float duration;
+        float swingEnd;
         float hitAge;
         bool hasHit;
+        bool bufferedInput;
 
         public override void OnEnter()
         {
@@ -26,7 +28,8 @@ namespace TerminusSurvivor.SkillStates
             // its fixed duration and attack speed raises damage at 66%
             // effectiveness instead. See THIRD_PARTY_NOTICES.md.
             duration = TerminusTuning.AxeDuration;
-            hitAge = duration * 0.35f;
+            swingEnd = TerminusTuning.AxeSwingFraction * duration;
+            hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override",
                 TerminusModelAnimator.NextAxe(characterBody), 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
@@ -38,13 +41,32 @@ namespace TerminusSurvivor.SkillStates
             base.FixedUpdate();
             if (!isAuthority)
                 return;
+
+            // Buffer a held or pressed attack so the combo chains on the next swing.
+            if (inputBank && inputBank.skill1.down && fixedAge > 0.1f)
+                bufferedInput = true;
+
             if (!hasHit && fixedAge >= hitAge)
             {
                 hasHit = true;
                 DoHit();
             }
+
+            if (bufferedInput && fixedAge >= swingEnd)
+            {
+                outer.SetNextState(new MassacreAxe());
+                return;
+            }
             if (fixedAge >= duration)
                 outer.SetNextStateToMain();
+        }
+
+        public override void OnExit()
+        {
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Primary);
+            if (!bufferedInput)
+                TerminusModelAnimator.ResetCombo(characterBody);
+            base.OnExit();
         }
 
         void DoHit()
@@ -147,12 +169,6 @@ namespace TerminusSurvivor.SkillStates
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.Skill;
-        }
-
-        public override void OnExit()
-        {
-            GetComponent<TerminusActionLock>()?.End(SkillSlot.Primary);
-            base.OnExit();
         }
     }
 }

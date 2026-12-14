@@ -550,6 +550,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             PowerSiphonDef.cancelSprintingOnActivation = false;
             PowerSiphonDef.dontAllowPastMaxStocks = true;
             PowerSiphonDef.beginSkillCooldownOnSkillEnd = false;
+            // Holding the key must not re-trigger the state (sound and VFX spam).
+            PowerSiphonDef.mustKeyPress = true;
 
             Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef);

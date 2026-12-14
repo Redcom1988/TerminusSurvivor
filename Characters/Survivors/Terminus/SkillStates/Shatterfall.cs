@@ -37,9 +37,9 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 to = leapPoint - transform.position;
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 float t = Mathf.Max(0.2f, duration);
-                // Leap up more than forward: a high arc, not a dash.
-                float vertical = Mathf.Max(18f, (to.y + 0.5f * 30f * t * t) / t);
-                characterMotor.velocity = flat / t + Vector3.up * vertical;
+                // Mostly upward by default, with a shorter forward hop.
+                float vertical = Mathf.Max(22f, (to.y + 0.5f * 30f * t * t) / t);
+                characterMotor.velocity = flat / t * 0.45f + Vector3.up * vertical;
                 characterMotor.Motor?.ForceUnground();
             }
         }
@@ -58,14 +58,7 @@ namespace TerminusSurvivor.SkillStates
             UpdateLeapAnimation();
             if (!isAuthority)
                 return;
-            // Slam only on ground contact. The timeout is only a safety net.
-            const float MaxAirTime = 2.5f;
             if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
-            {
-                Slam();
-                return;
-            }
-            if (fixedAge >= MaxAirTime)
                 Slam();
         }
 
