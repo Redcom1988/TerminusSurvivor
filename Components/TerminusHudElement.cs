@@ -24,7 +24,7 @@ namespace TerminusSurvivor.Components
         const float ArcCenterY = 512f;
         const int MaxBlips = 16;
         const int PipsPerColumn = 8;
-        const float PipBaseOffsetX = 22f;
+        const float PipBaseOffsetX = 0f;
 
         Image siphonFill;
         Image[] blips;

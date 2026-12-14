@@ -52,6 +52,10 @@ namespace TerminusSurvivor.Modules
                 if (apoptosis)
                     apoptosis.TryInterceptLethal(damageInfo, self);
 
+                TerminusSiphonMeter siphon = self.body.GetComponent<TerminusSiphonMeter>();
+                if (siphon)
+                    siphon.TryAbsorbHit(damageInfo);
+
                 if (NetworkServer.active && damageInfo.attacker && damageInfo.damage > 0f)
                 {
                     CharacterBody attackerBody = damageInfo.attacker.GetComponent<CharacterBody>();

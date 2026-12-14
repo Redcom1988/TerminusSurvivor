@@ -40,7 +40,6 @@ namespace TerminusSurvivor.Modules
             Calamity.isHidden = customHud;
             ChargeProgress.isHidden = customHud;
             Siphon.isHidden = customHud;
-            Apoptosis.isHidden = customHud;
         }
 
         static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)

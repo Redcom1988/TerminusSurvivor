@@ -658,6 +658,9 @@ public static class TerminusAssetBuilder
         rect.anchoredPosition = new Vector2(-220f, 0f);
         rect.sizeDelta = new Vector2(80f, 320f);
 
+        Image back = CreateImageChild(rect, "SiphonBack", arc, Vector2.zero, rect.sizeDelta);
+        back.color = new Color(0.05f, 0.05f, 0.07f, 0.85f);
+
         Image fill = CreateImageChild(rect, "SiphonFill", arc, Vector2.zero, rect.sizeDelta);
         fill.type = Image.Type.Filled;
         fill.fillMethod = Image.FillMethod.Vertical;

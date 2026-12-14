@@ -157,11 +157,11 @@ namespace TerminusSurvivor.Components
                 float absorbed = damage ? Mathf.Max(1f, damage.damage) : 10f;
 
                 NetworkServer.Destroy(projectile.gameObject);
-                OnAbsorbed(absorbed);
+                AbsorbAmount(absorbed);
             }
         }
 
-        void OnAbsorbed(float amount)
+        void AbsorbAmount(float amount)
         {
             float threshold = Mathf.Max(1f,
                 LevelHealth() * TerminusTuning.SiphonChargeThresholdFraction);
@@ -177,6 +177,43 @@ namespace TerminusSurvivor.Components
             TerminusSounds.PlaySiphonCharge(transform.position);
             if (healthComponent && body)
                 healthComponent.AddBarrier(body.maxHealth * TerminusTuning.SiphonBarrierFraction);
+        }
+
+        /// <summary>
+        /// Absorbs hitscan shots and explosions, not only projectiles, as long as
+        /// they come from the front. Melee range is never absorbed.
+        /// </summary>
+        public bool TryAbsorbHit(DamageInfo damageInfo)
+        {
+            if (!NetworkServer.active)
+                return false;
+            if (!active || !body || damageInfo == null || damageInfo.damage <= 0f)
+                return false;
+
+            DamageType flags = damageInfo.damageType.damageType;
+            if ((flags & (DamageType.DoT | DamageType.FallDamage | DamageType.OutOfBounds)) != 0)
+                return false;
+            if (damageInfo.attacker == gameObject)
+                return false;
+
+            Vector3 origin = transform.position + Vector3.up * 1.5f;
+            Vector3 source = damageInfo.attacker
+                ? damageInfo.attacker.transform.position
+                : damageInfo.position;
+            Vector3 toSource = source - origin;
+            float distance = toSource.magnitude;
+            if (distance < 3f)
+                return false;
+            Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
+            float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
+            if (toSource.sqrMagnitude > 0.0001f && Vector3.Dot(toSource.normalized, aim) < minDot)
+                return false;
+
+            float amount = damageInfo.damage;
+            damageInfo.damage = 0f;
+            AbsorbAmount(amount);
+            Log.Debug("Buffs", $"Siphon absorbed {amount:0.#} damage from {distance:0.#}m.");
+            return true;
         }
 
         float LevelHealth()
