@@ -1,0 +1,56 @@
+Parent = Material3'pc_mastermaterial.materials.mat_pc_master'
+ScalarParameterValues[0] = {}
+TextureParameterValues[5] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin00a.textures.t_pc_terminus_arms_skin00a_diff'
+        ParameterName = diffuse
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin00a.textures.t_pc_terminus_arms_skin00a_nrm'
+        ParameterName = normal
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin00a.textures.t_pc_terminus_arms_skin00a_msk01'
+        ParameterName = rgbmask
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin00a.textures.t_pc_terminus_arms_skin00a_msk02'
+        ParameterName = rgbmask 2
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin00a.textures.t_pc_terminus_arms_skin00a_spc'
+        ParameterName = specular
+    }
+}
+VectorParameterValues[1] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=3, G=0, B=3, A=1 }
+        ParameterName = emissive color
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

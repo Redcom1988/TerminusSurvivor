@@ -1,0 +1,97 @@
+using R2API;
+using RoR2;
+using TerminusSurvivor.Components;
+using TerminusSurvivor.Modules;
+using UnityEngine.Networking;
+
+namespace TerminusSurvivor.Modules
+{
+    internal static class TerminusHooks
+    {
+        static bool hooked;
+
+        internal static void Init()
+        {
+            if (hooked)
+                return;
+
+            On.RoR2.HealthComponent.TakeDamage += OnTakeDamage;
+#pragma warning disable CS0618 // Global death event still carries the full DamageReport.
+            GlobalEventManager.onCharacterDeathGlobal += OnCharacterDeath;
+#pragma warning restore CS0618
+            Stage.onStageStartGlobal += OnStageStart;
+            RecalculateStatsAPI.GetStatCoefficients += GetStatCoefficients;
+
+            hooked = true;
+        }
+
+        static void OnTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
+            HealthComponent self, DamageInfo damageInfo)
+        {
+            if (self && damageInfo != null)
+            {
+                TerminusNecrosis necrosis = self.body ? self.body.GetComponent<TerminusNecrosis>() : null;
+                if (necrosis)
+                    necrosis.TryInterceptLethal(damageInfo, self);
+
+                if (NetworkServer.active && damageInfo.attacker && damageInfo.damage > 0f)
+                {
+                    CharacterBody attackerBody = damageInfo.attacker.GetComponent<CharacterBody>();
+                    CharacterBody victimBody = self.body;
+                    if (attackerBody && victimBody && attackerBody.GetComponent<TerminusTalent>() &&
+                        TerminusTalent.Has(attackerBody, TerminusTalent.Talent.Crush) &&
+                        TerminusBuffs.Crushed && victimBody.HasBuff(TerminusBuffs.Crushed))
+                    {
+                        damageInfo.damage *= 1f + TerminusTuning.CrushDamageBonus;
+                    }
+                }
+            }
+
+            orig(self, damageInfo);
+
+            // Undying is health-conditional, so refresh stats after damage.
+            if (self && self.body && self.body.GetComponent<TerminusTalent>())
+                self.body.MarkAllStatsDirty();
+        }
+
+        static void OnCharacterDeath(DamageReport report)
+        {
+            if (!NetworkServer.active || report == null)
+                return;
+
+            CharacterBody attacker = report.attackerBody;
+            CharacterBody victim = report.victimBody;
+            if (!attacker || !victim)
+                return;
+
+            TerminusNecrosis necrosis = attacker.GetComponent<TerminusNecrosis>();
+            if (necrosis)
+                necrosis.AddFromKill(victim);
+        }
+
+        static void OnStageStart(Stage stage)
+        {
+            TerminusNecrosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusNecrosis>();
+            for (int i = 0; i < all.Length; i++)
+                all[i].ResetForStage();
+        }
+
+        static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)
+        {
+            if (!self)
+                return;
+
+            TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
+            if (charges)
+                args.armorAdd += charges.ArmorBonus;
+
+            TerminusTalent talent = self.GetComponent<TerminusTalent>();
+            if (talent && talent.Active == TerminusTalent.Talent.Undying &&
+                self.healthComponent &&
+                self.healthComponent.health < self.healthComponent.fullHealth * TerminusTuning.UndyingHealthThreshold)
+            {
+                args.armorAdd += TerminusTuning.UndyingArmor;
+            }
+        }
+    }
+}

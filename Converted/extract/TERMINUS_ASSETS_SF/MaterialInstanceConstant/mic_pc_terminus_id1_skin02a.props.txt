@@ -1,0 +1,118 @@
+Parent = Material3'pc_mastermaterial.materials.mat_pc_master'
+ScalarParameterValues[3] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 3
+        ParameterName = cloth fresnel falloff
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = cloth fresnel power
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 256
+        ParameterName = spec power high
+    }
+}
+TextureParameterValues[7] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_diff'
+        ParameterName = diffuse
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = TextureCube3'pc_mastermaterial.cubes.cube_hairsoft_tex'
+        ParameterName = hair cube
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_nrm'
+        ParameterName = normal_uncomp
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_msk01'
+        ParameterName = rgbmask
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_msk02'
+        ParameterName = rgbmask 2
+    }
+    TextureParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_msk04'
+        ParameterName = rgbmask 4
+    }
+    TextureParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin02a.textures.t_pc_terminus_id1_skin02a_spc'
+        ParameterName = specular
+    }
+}
+VectorParameterValues[6] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.132554, G=0.196148, B=0.458547, A=1 }
+        ParameterName = cloth fresne inner color
+    }
+    VectorParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.293109, G=0.385848, B=0.414349, A=1 }
+        ParameterName = cloth fresnel rim color
+    }
+    VectorParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=3.78908, G=5, B=0, A=1 }
+        ParameterName = emissive color
+    }
+    VectorParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.0412132, G=0.124031, B=0.15, A=1 }
+        ParameterName = reflection halo
+    }
+    VectorParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0, G=0, B=0, A=3 }
+        ParameterName = rim
+    }
+    VectorParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.1, G=0.025, B=0.0208333, A=1 }
+        ParameterName = transmission color
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

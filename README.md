@@ -1,0 +1,75 @@
+# Terminus Survivor
+
+A work-in-progress fan port of Terminus from Paladins to Risk of Rain 2. He is a heavy undead bruiser: a wide axe, a charge-fed blast, a leaping slam, and a projectile-absorbing funnel. The kit follows `docs/plan.md`.
+
+Third-party asset notices are in `THIRD_PARTY_NOTICES.md`.
+
+## Requirements
+
+- Risk of Rain 2
+- BepInEx
+- R2API Core
+- R2API Prefab
+- R2API Language
+- R2API RecalculateStats
+- R2API Sound
+
+All players in a network session must use the same mod version.
+
+## Current content
+
+- **Version 0.1.0.**
+- Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
+- **Calamity Charges.** Up to 4 charges (5 with Decimation), +10 armor each. The armor lingers for 4 seconds after the charges are spent.
+- **Unfinished Death.** The Necrosis bar fills from kills: 3% for a normal enemy, 10% for an elite, 35% for a boss. At full, lethal damage makes him collapse for 1.5 seconds, erupt for 1500% damage in 15m, and rise at 50% health with 2 seconds of invulnerability. Once per stage. It triggers before Dio's Best Friend. The bar carries between stages.
+- **Massacre Axe (Primary).** 320% damage in a 180° arc with 8m reach that extends upward. Hits grant 2% max health barrier. He steps into the swing. Each enemy hit fills 20% of a charge, up to 60% per swing.
+- **Fleeting.** Every swing forces flying enemies within 12m toward the ground. The axe keeps a fixed swing time, and attack speed instead adds 66% of its bonus as damage. Method adapted from HIFUComms-EscanorPaladinSkills.
+- **Calamity Blast (Secondary).** Fires 2 orbs of 200% damage each, plus one per stored charge, up to 6. 2.5 second cooldown, 2m splash. Runs on its own state machine, so it never interrupts the axe. Spends all charges.
+- **Shatterfall (Utility).** A fast leap toward the aim point, ending in a 500% slam in a 10m sphere with a 1 second stun. 5 second cooldown, no fall damage. Each enemy hit grants 5% barrier, up to 25%.
+- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles in a 120° frontal cone while he keeps full movement and can attack. The meter holds 100, drains 25 per second, and refills at 10 per second after 1 second. At least 20 is needed to raise it. Absorbed damage builds charges and barrier. Beams, ground hazards, melee, and attacks from behind go through.
+- **Talents.** Undying (below 50% health: +30 armor and axe hits heal), Crush (Shatterfall pulls enemies in, stuns 1.5 seconds, stunned enemies take 25% more damage), Decimation (5 max charges, homing orbs, 4m explosions).
+- Animated Paladins Terminus model with 69 animation clips and the baked axe.
+- Paladins body, head, crystal, and weapon textures.
+- Skills, movement, and impacts use a Wwise soundbank built from the Paladins banks.
+- The charge count, Siphon meter, and Necrosis bar are shown as buff icons for now. A custom HUD is still to do.
+
+## Controls
+
+- Primary: swing the axe.
+- Secondary: Calamity Blast.
+- Utility: Shatterfall.
+- Hold Special: raise Power Siphon while the meter lasts.
+
+## Unlocks
+
+None yet.
+
+## Work in progress
+
+- Custom HUD for charges, the Siphon meter, and the Necrosis bar.
+- Multiplayer authority test.
+- Abominable skin.
+- Unlock challenges.
+- Alternate skills (Cleaver Combo, Calamity Lance, Grave March, Grave Ward).
+
+## Asset folders
+
+- `Converted/Default/`: default skin blends and previews.
+- `Converted/Abominable/`: Abominable skin and weapon blends.
+- `Converted/textures/`: extracted Paladins textures.
+- `Converted/extract/`: raw UE Viewer exports.
+- `TerminusSurvivorUnityProject/`: Unity project and the built `terminusassetbundle`.
+- `TerminusSurvivorWWISE/`: Wwise project for the soundbank.
+- `Assets/Audio/`: rendered OGG clips and `TerminusSoundbank.bnk`.
+
+## License
+
+Paladins and all related game assets belong to Hi-Rez Studios. They are used here for personal development only. See `THIRD_PARTY_NOTICES.md`.
+
+## Credits
+
+- Fleeting method adapted from HIFUComms-EscanorPaladinSkills by HIFUComms.
+- Terminus and Paladins assets belong to Hi-Rez Studios.
+- Terminus audio was extracted from the Paladins Wwise banks.
+
+This is an unofficial fan project.

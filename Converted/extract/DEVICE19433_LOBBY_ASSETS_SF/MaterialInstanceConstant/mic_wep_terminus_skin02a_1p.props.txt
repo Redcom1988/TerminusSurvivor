@@ -1,0 +1,70 @@
+Parent = Material3'pc_mastermaterial.materials.mat_pc_master'
+ScalarParameterValues[2] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = cubemap intensity
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 128
+        ParameterName = spec power high
+    }
+}
+TextureParameterValues[5] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = TextureCube3'pc_mastermaterial.cubes.t_dr_cubemap_rough_diff'
+        ParameterName = cube map
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'wep_terminus_skin02a.textures.t_wep_terminus_skin02a_1p_diff'
+        ParameterName = diffuse
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'wep_terminus_skin02a.textures.t_wep_terminus_skin02a_1p_nrm'
+        ParameterName = normal
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'wep_terminus_skin02a.textures.t_wep_terminus_skin02a_1p_msk01'
+        ParameterName = rgbmask
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'wep_terminus_skin02a.textures.t_wep_terminus_skin02a_1p_spc'
+        ParameterName = specular
+    }
+}
+VectorParameterValues[1] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0, G=0, B=0, A=3 }
+        ParameterName = rim
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

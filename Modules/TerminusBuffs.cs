@@ -1,0 +1,55 @@
+using RoR2;
+using UnityEngine;
+
+namespace TerminusSurvivor.Modules
+{
+    // Graybox HUD: the charge count, the Siphon meter and the Necrosis bar are
+    // shown as stacking vanilla buff icons until a custom HUD element exists.
+    internal static class TerminusBuffs
+    {
+        public static BuffDef Calamity;
+        public static BuffDef Siphon;
+        public static BuffDef Necrosis;
+        public static BuffDef Crushed;
+
+        static Sprite whiteSprite;
+
+        internal static void Init()
+        {
+            if (Calamity)
+                return;
+
+            Calamity = Create("TerminusCalamity", new Color(0.45f, 0.70f, 1f), true, false);
+            Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false);
+            Necrosis = Create("TerminusNecrosis", new Color(0.55f, 0.85f, 0.35f), true, false);
+            Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true);
+        }
+
+        static BuffDef Create(string name, Color color, bool canStack, bool isDebuff)
+        {
+            BuffDef buff = ScriptableObject.CreateInstance<BuffDef>();
+            buff.name = name;
+            buff.buffColor = color;
+            buff.canStack = canStack;
+            buff.isDebuff = isDebuff;
+            buff.eliteDef = null;
+            buff.iconSprite = GetWhiteSprite();
+            Modules.Content.AddBuffDef(buff);
+            return buff;
+        }
+
+        static Sprite GetWhiteSprite()
+        {
+            if (whiteSprite)
+                return whiteSprite;
+            Texture2D texture = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            Color[] pixels = new Color[16];
+            for (int i = 0; i < pixels.Length; i++)
+                pixels[i] = Color.white;
+            texture.SetPixels(pixels);
+            texture.Apply();
+            whiteSprite = Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
+            return whiteSprite;
+        }
+    }
+}

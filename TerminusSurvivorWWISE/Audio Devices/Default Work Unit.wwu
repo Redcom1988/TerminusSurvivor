@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{C62D6191-033D-4E02-9A98-B8B6E1771273}" SchemaVersion="119">
+	<AudioDevices>
+		<WorkUnit Name="Default Work Unit" ID="{C62D6191-033D-4E02-9A98-B8B6E1771273}" PersistMode="Standalone">
+			<ChildrenList>
+				<AudioDevice Name="System" ID="{56E32F62-5B89-4D27-BC6C-BF82A7CBF182}" PluginName="System" CompanyID="0" PluginID="174" PluginType="7"/>
+				<AudioDevice Name="No_Output" ID="{84D3994C-BA9D-42C5-83D3-ADC3C0B33317}" PluginName="No Output" CompanyID="0" PluginID="181" PluginType="7"/>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioDevices>
+</WwiseDocument>

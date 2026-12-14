@@ -1,0 +1,11 @@
+Diffuse=t_wep_terminus_skin01a_1p_diff
+Normal=t_wep_terminus_skin01a_1p_nrm
+Specular=t_wep_terminus_skin01a_1p_spc
+SpecPower=t_mastertexturesamples_spec
+Emissive=wep_terminus_skin01a_msk02_temp
+Other[0]=t_wep_terminus_skin01a_1p_msk01
+Other[1]=t_mastertexturesamples_norm
+Other[2]=cube_hair_tex
+Other[3]=t_mastertexturesamples_msk2
+Other[4]=t_mastertexturesamples_diffuse
+Other[5]=t_ramp

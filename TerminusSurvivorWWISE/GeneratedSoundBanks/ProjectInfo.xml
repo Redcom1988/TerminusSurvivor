@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectInfo>
+	<Project Name="TerminusSurvivorWWISE" GUID="{19F64C76-E27D-4CB9-AF40-C4E7BB73FBC2}" Generator="2023.1.8.8601"/>
+	<CacheRoot>../.cache</CacheRoot>
+	<Platforms>
+		<Platform Name="Windows" GUID="{FCA27AEE-A1D8-40EE-9BAE-A589ED588498}" BasePlatform="Windows" BasePlatformGUID="{6E0CB257-C6C8-4C5C-8366-2740DFC441EB}" Path="Windows"/>
+	</Platforms>
+	<Languages>
+		<Language Name="English(US)" Id="684519430" GUID="{42CC9C87-6531-48AE-A311-54E13AF50D3A}" Default="true" UseAsStandIn="true"/>
+	</Languages>
+	<FileHash>{D1AC90B7-A575-1323-4C74-FC0062CCE10F}</FileHash>
+</ProjectInfo>

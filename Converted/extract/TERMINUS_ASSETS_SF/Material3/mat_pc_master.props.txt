@@ -1,0 +1,566 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_norm'
+    ReferencedTextures[2] = TextureCube3'pc_mastermaterial.textures.cube_hair_tex'
+    ReferencedTextures[3] = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_msk2'
+    ReferencedTextures[4] = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_spec'
+    ReferencedTextures[5] = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_diffuse'
+    ReferencedTextures[7] = Texture2D'pc_mastermaterial.textures.t_ramp'
+}
+Expressions[355] =
+{
+    Expressions[3] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_6'
+    Expressions[5] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_1'
+    Expressions[7] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_5'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_4'
+    Expressions[25] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_1'
+    Expressions[27] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_8'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_9'
+    Expressions[31] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_16'
+    Expressions[33] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_14'
+    Expressions[34] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_0'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_2'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_4'
+    Expressions[37] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_6'
+    Expressions[38] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_8'
+    Expressions[40] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_14'
+    Expressions[43] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_15'
+    Expressions[51] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_3'
+    Expressions[52] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_6'
+    Expressions[58] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_2'
+    Expressions[70] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_22'
+    Expressions[86] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_26'
+    Expressions[90] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_3'
+    Expressions[95] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_3'
+    Expressions[97] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_5'
+    Expressions[99] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_7'
+    Expressions[105] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_3'
+    Expressions[106] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_13'
+    Expressions[107] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_15'
+    Expressions[114] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_12'
+    Expressions[116] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_9'
+    Expressions[119] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_2'
+    Expressions[122] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_1'
+    Expressions[123] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_10'
+    Expressions[125] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_12'
+    Expressions[127] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_15'
+    Expressions[129] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_29'
+    Expressions[130] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_34'
+    Expressions[131] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_16'
+    Expressions[134] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_1'
+    Expressions[139] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_5'
+    Expressions[140] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_7'
+    Expressions[141] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_11'
+    Expressions[142] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_4'
+    Expressions[143] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_16'
+    Expressions[144] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_8'
+    Expressions[145] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_19'
+    Expressions[146] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_23'
+    Expressions[148] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_27'
+    Expressions[150] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_30'
+    Expressions[152] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_35'
+    Expressions[155] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_38'
+    Expressions[156] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_40'
+    Expressions[160] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_9'
+    Expressions[161] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_11'
+    Expressions[163] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_14'
+    Expressions[165] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_17'
+    Expressions[167] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_4'
+    Expressions[171] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_22'
+    Expressions[175] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_20'
+    Expressions[178] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_13'
+    Expressions[182] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_6'
+    Expressions[183] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_18'
+    Expressions[184] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_2'
+    Expressions[185] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_0'
+    Expressions[188] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_8'
+    Expressions[191] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_12'
+    Expressions[193] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_24'
+    Expressions[195] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_20'
+    Expressions[198] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_10'
+    Expressions[199] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_13'
+    Expressions[201] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_16'
+    Expressions[202] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_10'
+    Expressions[204] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_11'
+    Expressions[205] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_21'
+    Expressions[211] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_19'
+    Expressions[212] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_24'
+    Expressions[213] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_25'
+    Expressions[214] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_17'
+    Expressions[223] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_28'
+    Expressions[224] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_33'
+    Expressions[225] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_41'
+    Expressions[231] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_0'
+    Expressions[232] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_26'
+    Expressions[233] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_31'
+    Expressions[236] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_7'
+    Expressions[237] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_36'
+    Expressions[238] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_9'
+    Expressions[243] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_18'
+    Expressions[244] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_32'
+    Expressions[249] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_44'
+    Expressions[250] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_46'
+    Expressions[252] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_33'
+    Expressions[253] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_23'
+    Expressions[254] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_26'
+    Expressions[255] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_27'
+    Expressions[258] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_29'
+    Expressions[263] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_46'
+    Expressions[265] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_47'
+    Expressions[266] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_21'
+    Expressions[267] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_37'
+    Expressions[273] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_20'
+    Expressions[274] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_7'
+    Expressions[279] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_21'
+    Expressions[280] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_25'
+    Expressions[282] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_30'
+    Expressions[283] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_39'
+    Expressions[294] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_22'
+    Expressions[298] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_28'
+    Expressions[302] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_12'
+    Expressions[304] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_42'
+    Expressions[306] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_45'
+    Expressions[308] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_43'
+    Expressions[310] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_31'
+    Expressions[312] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_47'
+    Expressions[313] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_10'
+    Expressions[314] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_54'
+    Expressions[322] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_32'
+    Expressions[323] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_33'
+    Expressions[332] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_50'
+    Expressions[335] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_24'
+    Expressions[337] = MaterialExpressionVectorParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionvectorparameter_25'
+    Expressions[338] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_18'
+    Expressions[341] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_64'
+    Expressions[344] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_65'
+    Expressions[347] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_48'
+    Expressions[351] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_34'
+    Expressions[352] = MaterialExpressionScalarParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionscalarparameter_35'
+    Expressions[353] = MaterialExpressionTextureSampleParameter2D'pc_mastermaterial.materials.mat_pc_master.materialexpressiontexturesampleparameter2d_11'
+    Expressions[354] = MaterialExpressionStaticSwitchParameter'pc_mastermaterial.materials.mat_pc_master.materialexpressionstaticswitchparameter_49'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[19] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_diffuse'
+        Name = diffuse
+        Group = textures
+    }
+    CollectedTextureParameters[1] = { Texture=None, Name=rgbmask, Group=textures }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_spec'
+        Name = specular
+        Group = textures
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_msk2'
+        Name = rgbmask 2
+        Group = textures
+    }
+    CollectedTextureParameters[4] = { Texture=None, Name=rgbmask, Group=textures }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_msk2'
+        Name = rgbmask 2
+        Group = textures
+    }
+    CollectedTextureParameters[6] = { Texture=None, Name=rgbmask, Group=textures }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_msk2'
+        Name = rgbmask 2
+        Group = textures
+    }
+    CollectedTextureParameters[8] = { Texture=None, Name=rgbmask, Group=textures }
+    CollectedTextureParameters[9] =
+    {
+        Texture = Texture2D'fx_gen_textures.textures.t_gen_noise_pack'
+        Name = epanner
+        Group = textures
+    }
+    CollectedTextureParameters[10] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_norm'
+        Name = normal
+        Group = textures
+    }
+    CollectedTextureParameters[11] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_norm_uncomp'
+        Name = normal_uncomp
+        Group = textures
+    }
+    CollectedTextureParameters[12] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_masktemplate_msk03'
+        Name = multiuseemissivetexture
+        Group = textures
+    }
+    CollectedTextureParameters[13] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_crystalprism_diff'
+        Name = crystalprism diffuse
+        Group = textures
+    }
+    CollectedTextureParameters[14] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_crystalprism_diff'
+        Name = crystalprism diffuse
+        Group = textures
+    }
+    CollectedTextureParameters[15] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_crystalprism_diff'
+        Name = crystalprism diffuse
+        Group = textures
+    }
+    CollectedTextureParameters[16] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_msk2'
+        Name = rgbmask 2
+        Group = textures
+    }
+    CollectedTextureParameters[17] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesample_msk04'
+        Name = rgbmask 4
+        Group = textures
+    }
+    CollectedTextureParameters[18] =
+    {
+        Texture = Texture2D'pc_mastermaterial.textures.t_mastertexturesamples_diffuse'
+        Name = diffuse
+        Group = textures
+    }
+}
+CollectedScalarParameters[40] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 3
+        Name = spec power
+        Group = specularadjustments
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 40
+        Name = spec power high
+        Group = specularadjustments
+    }
+    CollectedScalarParameters[2] = { Value=1, Name=selectionglow_fade, Group=lobby }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = epanner speed
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = epanner brightness
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = eflash speed
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = efunc minbrightness
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = epanner x tile
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = epanner y tile
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 1
+        Name = eflash entire mesh brightness
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = efunc curvesharpness
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[11] = { Value=0, Name=redchannel, Group=multiuseemissive }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0
+        Name = greenchannel
+        Group = multiuseemissive
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 0
+        Name = bluechannel
+        Group = multiuseemissive
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 1
+        Name = efunc amplitude
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 1
+        Name = eflash falloff
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 1
+        Name = eflash intensity
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 1
+        Name = fx_glowramp
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 0
+        Name = healglowcolor_hijack
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 1
+        Name = emissive ramp mask
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 1
+        Name = fresnel falloff
+        Group = emissiveadjustments
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = crystalprism brightness
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 1
+        Name = crystal x tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[23] =
+    {
+        Value = 1
+        Name = crystal y tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[24] =
+    {
+        Value = -0.2
+        Name = crystalbumpoffset height 
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[25] =
+    {
+        Value = 1
+        Name = bump x tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[26] =
+    {
+        Value = 1
+        Name = bump y tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[27] =
+    {
+        Value = 1
+        Name = crystal cubemap brightness
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[28] =
+    {
+        Value = 1
+        Name = cubemap x tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[29] =
+    {
+        Value = 1
+        Name = cubemap y tile
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[30] =
+    {
+        Value = 1
+        Name = cubemapramp
+        Group = crystaladjustments
+    }
+    CollectedScalarParameters[31] =
+    {
+        Value = 0.4
+        Name = animationspeed
+        Group = vertexanimation
+    }
+    CollectedScalarParameters[32] = { Value=0, Name=offsetwave, Group=vertexanimation }
+    CollectedScalarParameters[33] =
+    {
+        Value = 1
+        Name = cubemap intensity
+        Group = cubemapadjustments
+    }
+    CollectedScalarParameters[34] =
+    {
+        Value = 1
+        Name = fresnel multiplier
+        Group = adjustments
+    }
+    CollectedScalarParameters[35] = { Value=10, Name=fresnel power, Group=adjustments }
+    CollectedScalarParameters[36] = { Value=1, Name=cloth fresnel falloff, Group=cloth }
+    CollectedScalarParameters[37] = { Value=10, Name=cloth fresnel power, Group=cloth }
+    CollectedScalarParameters[38] = { Value=0, Name=diffuse add, Group=cloth }
+    CollectedScalarParameters[39] = { Value=-1.5, Name=fresnelsaturation, Group=cloth }
+}
+CollectedVectorParameters[18] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=100, G=100, B=100, A=1 }
+        Name = reflection metal
+        Group = cubemapadjustments
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.1, G=0.1, B=0.1, A=1 }
+        Name = reflection halo
+        Group = hairadjustments
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.12, G=0.03, B=0.025, A=1 }
+        Name = transmission color
+        Group = transmissionadjustments
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=4, G=0.25, B=0, A=1 }
+        Name = emissive color
+        Group = emissiveadjustments
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=0, B=0, A=1 }
+        Name = emissive fresnel color
+        Group = emissiveadjustments
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=15, G=15, B=15, A=1 }
+        Name = spec metal color
+        Group = specularadjustments
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=3, G=3.5, B=4, A=3 }
+        Name = rim
+        Group = rimadjustments
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=0.1875, G=1.75, B=1.75, A=1 }
+        Name = lobbyglow
+        Group = lobby
+    }
+    CollectedVectorParameters[8] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = spec color
+        Group = adjustments
+    }
+    CollectedVectorParameters[9] =
+    {
+        Value = { R=0.333, G=0.333, B=0.333, A=1 }
+        Name = diffuse color
+        Group = adjustments
+    }
+    CollectedVectorParameters[10] =
+    {
+        Value = { R=0, G=1, B=0, A=1 }
+        Name = healglowfres
+        Group = emissiveadjustments
+    }
+    CollectedVectorParameters[11] =
+    {
+        Value = { R=0.2, G=4, B=0.6, A=1 }
+        Name = healglow1
+        Group = emissiveadjustments
+    }
+    CollectedVectorParameters[12] =
+    {
+        Value = { R=1, G=0, B=0, A=1 }
+        Name = colorize red
+        Group = multiuseemissive
+    }
+    CollectedVectorParameters[13] =
+    {
+        Value = { R=0, G=1, B=0, A=1 }
+        Name = colorize green
+        Group = multiuseemissive
+    }
+    CollectedVectorParameters[14] =
+    {
+        Value = { R=0, G=0, B=1, A=1 }
+        Name = colorize blue
+        Group = multiuseemissive
+    }
+    CollectedVectorParameters[15] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = direction+strength
+        Group = vertexanimation
+    }
+    CollectedVectorParameters[16] =
+    {
+        Value = { R=0, G=0, B=0.3, A=1 }
+        Name = cloth fresne inner color
+        Group = cloth
+    }
+    CollectedVectorParameters[17] =
+    {
+        Value = { R=0, G=0.2, B=0.3, A=1 }
+        Name = cloth fresnel rim color
+        Group = cloth
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

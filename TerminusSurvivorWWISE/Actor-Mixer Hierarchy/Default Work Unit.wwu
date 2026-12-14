@@ -1,0 +1,1210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}" SchemaVersion="119">
+	<AudioObjects>
+		<WorkUnit Name="Default Work Unit" ID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Terminus" ID="{A4AEA114-773A-41CC-92A4-D9886AEE5493}" ShortID="600745395">
+					<ChildrenList>
+						<Folder Name="AxeSwing" ID="{8BD91EE1-15E6-450A-96C7-9C2737860A1A}" ShortID="118441958">
+							<ChildrenList>
+								<Sound Name="wep_lazarus_swing_a_play" ID="{8BEB318C-D9DC-4C44-84F3-7F1C8FF008FD}" ShortID="494360776">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-9.89700043360188</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusWeaponAttenuation" ID="{D27EB22E-E057-4694-9943-ACA0A24017FF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="wep_lazarus_swing_a_play" ID="{A09FAADE-598D-4923-9887-5FB722E74FCC}">
+											<Language>SFX</Language>
+											<AudioFile>wep_lazarus_swing_a_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="880118977"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="wep_lazarus_swing_a_play" ID="{A09FAADE-598D-4923-9887-5FB722E74FCC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="wep_lazarus_swing_b_play" ID="{8A9DF931-4B03-45C7-9909-56650966A66F}" ShortID="499899306">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-9.89700043360188</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusWeaponAttenuation" ID="{D27EB22E-E057-4694-9943-ACA0A24017FF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="wep_lazarus_swing_b_play" ID="{800F0868-3524-4773-A280-32282F0331FC}">
+											<Language>SFX</Language>
+											<AudioFile>wep_lazarus_swing_b_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="192230087"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="wep_lazarus_swing_b_play" ID="{800F0868-3524-4773-A280-32282F0331FC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="AxeImpact" ID="{6C7A04E3-EF7B-4DC3-85B5-16E5114437B2}" ShortID="787187145">
+							<ChildrenList>
+								<Sound Name="wep_lazarus_impact_play" ID="{F381067B-3CF5-45FB-BE36-78114EF451CA}" ShortID="952483156">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-9.11863911299449</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusWeaponAttenuation" ID="{D27EB22E-E057-4694-9943-ACA0A24017FF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="wep_lazarus_impact_play" ID="{58AB6B3C-24CF-4FD9-8595-EFFCBC4C4591}">
+											<Language>SFX</Language>
+											<AudioFile>wep_lazarus_impact_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="224925172"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="wep_lazarus_impact_play" ID="{58AB6B3C-24CF-4FD9-8595-EFFCBC4C4591}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityFire" ID="{60E7B955-770C-49E7-8809-219F9C358E04}" ShortID="790937261">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_calamity_fire_play" ID="{AE031F54-CC03-433E-974E-7A5D63B852A6}" ShortID="397790161">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-9.11863911299449</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_calamity_fire_play" ID="{7E50A523-89E8-48D9-84CC-71D0947C1608}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_calamity_fire_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="974716486"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_calamity_fire_play" ID="{7E50A523-89E8-48D9-84CC-71D0947C1608}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityImpact" ID="{1B1CE8BD-4A2D-401A-AF75-89D4C6BB7DFD}" ShortID="695160084">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_calamity_impact_play" ID="{14738C26-0019-49E2-A119-F626356B8734}" ShortID="762594652">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-7.95880017344075</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_calamity_impact_play" ID="{0E804F26-EC40-4E2F-90A4-0A56454C527A}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_calamity_impact_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="665395624"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_calamity_impact_play" ID="{0E804F26-EC40-4E2F-90A4-0A56454C527A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityTail" ID="{E681FFBD-33AF-43A2-93F2-D8794DE342EE}" ShortID="962055026">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_calamity_tail_play" ID="{D0C5A226-6A2C-4686-96CA-8EDA22251BC4}" ShortID="560782970">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-12.0411998265592</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_calamity_tail_play" ID="{82407B10-065C-4B65-8FCE-87B9A8500AFD}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_calamity_tail_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="372270291"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_calamity_tail_play" ID="{82407B10-065C-4B65-8FCE-87B9A8500AFD}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonActivate" ID="{319198E5-AC26-4CF3-936F-23A7E96DD03B}" ShortID="445004782">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_powersiphon_activate_play" ID="{CBB2EE08-884A-4660-AB44-5A0C4CCAFE2B}" ShortID="539080357">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusSiphonAttenuation" ID="{DFC00A45-6D96-44A7-845B-4B50888C55BF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_powersiphon_activate_play" ID="{F833E7C2-D65D-483F-94B8-A3FEB42BDBDE}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_powersiphon_activate_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="856347697"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_powersiphon_activate_play" ID="{F833E7C2-D65D-483F-94B8-A3FEB42BDBDE}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonLoop" ID="{042BDBCB-81FA-441E-9D16-5244CC358FC3}" ShortID="351312311">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_powersiphon_loop_play" ID="{BB49BD8A-FB20-4B20-A5DD-F37C1678C588}" ShortID="634688028">
+									<PropertyList>
+										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusSiphonAttenuation" ID="{DFC00A45-6D96-44A7-845B-4B50888C55BF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_powersiphon_loop_play" ID="{B29141DA-2BF8-4E18-8BC3-4589A6DD3223}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_powersiphon_loop_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1004500257"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_powersiphon_loop_play" ID="{B29141DA-2BF8-4E18-8BC3-4589A6DD3223}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonEnd" ID="{E016BE4C-636E-4C9D-977E-07B1424B4765}" ShortID="871347955">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_powersiphon_end_play" ID="{2EE56B81-2A96-4085-9573-141D23E53283}" ShortID="960360762">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-12.0411998265592</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusSiphonAttenuation" ID="{DFC00A45-6D96-44A7-845B-4B50888C55BF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_powersiphon_end_play" ID="{DFBEACCD-ADF0-4FF8-9526-A598726D5711}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_powersiphon_end_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="428269053"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_powersiphon_end_play" ID="{DFBEACCD-ADF0-4FF8-9526-A598726D5711}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonImpact" ID="{8749B8AC-1B06-4325-9CD6-353270BDD4CB}" ShortID="637864608">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_powersiphon_impact_play" ID="{F89E45FE-CB7B-4F0A-88CD-2344F446AC5D}" ShortID="752765138">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-10.4575749056068</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusSiphonAttenuation" ID="{DFC00A45-6D96-44A7-845B-4B50888C55BF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_powersiphon_impact_play" ID="{F97AFF67-D7B5-4FEC-9F60-6731A4FEC07B}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_powersiphon_impact_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="62441461"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_powersiphon_impact_play" ID="{F97AFF67-D7B5-4FEC-9F60-6731A4FEC07B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonCharge" ID="{AB192AE7-EF4A-4ADB-9B75-53C1DB9CF836}" ShortID="184168983">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_powersiphon_charge_play" ID="{4EF09693-F1F9-4E13-BC01-1CC16B01A8EA}" ShortID="24017766">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-12.0411998265592</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusSiphonAttenuation" ID="{DFC00A45-6D96-44A7-845B-4B50888C55BF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_powersiphon_charge_play" ID="{D7CEC0A0-3472-42C4-9283-8033A0657E6D}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_powersiphon_charge_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="104367282"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_powersiphon_charge_play" ID="{D7CEC0A0-3472-42C4-9283-8033A0657E6D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ShatterfallLeap" ID="{73F4A683-B724-4B63-B83F-2184A56FD8E8}" ShortID="94285906">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_shatterfall_leap_play" ID="{5281529F-C82A-4744-9AF0-A957D7B0203D}" ShortID="969322212">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-9.11863911299449</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_shatterfall_leap_play" ID="{EF715326-D8A5-4BF3-8097-4D3FD0F1135F}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_shatterfall_leap_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1041603566"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_shatterfall_leap_play" ID="{EF715326-D8A5-4BF3-8097-4D3FD0F1135F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ShatterfallImpact" ID="{2BCE7403-4E83-4892-9E8A-6BE3DB3A21B5}" ShortID="143123639">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_shatterfall_impact_play" ID="{161D1B9B-03E3-4031-A340-23B4ED530D7C}" ShortID="182205672">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_shatterfall_impact_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="131513827"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateActivation" ID="{202A6AA4-EAB9-4C10-AA38-806529F9A24F}" ShortID="183809231">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_ultimate_activation_play" ID="{974286DB-82EB-4AE8-993B-460B116E806A}" ShortID="774782332">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6.93574972449313</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusUltimateAttenuation" ID="{1F64A5F2-342F-47B4-B3D3-0E498654853C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_ultimate_activation_play" ID="{9C522508-B728-4A3B-A8D3-9754E3D84836}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_ultimate_activation_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="179669024"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_ultimate_activation_play" ID="{9C522508-B728-4A3B-A8D3-9754E3D84836}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateForming" ID="{C1D52987-43E9-43C4-8CEB-C07EB8A2A750}" ShortID="771466173">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_ultimate_forming_play" ID="{22C34A63-DA59-4F82-8721-4C6E3E81D145}" ShortID="27936592">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-7.95880017344075</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusUltimateAttenuation" ID="{1F64A5F2-342F-47B4-B3D3-0E498654853C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_ultimate_forming_play" ID="{FBAA84BB-9A2B-43F3-8176-35463E689F2A}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_ultimate_forming_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="205042163"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_ultimate_forming_play" ID="{FBAA84BB-9A2B-43F3-8176-35463E689F2A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateExplosion" ID="{3EAD9A44-49B3-42ED-B522-E6B6CEF310B8}" ShortID="642403542">
+							<ChildrenList>
+								<Sound Name="lazarus_sp_ultimate_explo_play" ID="{5A37CCEE-052C-4A04-BFBB-6B1D934134A8}" ShortID="852985499">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-5.19274621011512</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusUltimateAttenuation" ID="{1F64A5F2-342F-47B4-B3D3-0E498654853C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_sp_ultimate_explo_play" ID="{9000C647-845F-44C2-AAD1-6D34BF626514}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_ultimate_explo_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="803477082"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_ultimate_explo_play" ID="{9000C647-845F-44C2-AAD1-6D34BF626514}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Footsteps" ID="{037EA5F4-BA36-4BE1-BB73-068457D91E30}" ShortID="703870991">
+							<ChildrenList>
+								<Sound Name="lazarus_mvt_footsteps_play" ID="{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}" ShortID="571311078">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play" ID="{FD586A2C-C659-40C8-9244-A759F26BD2C5}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="584589036"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play" ID="{FD586A2C-C659-40C8-9244-A759F26BD2C5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_02" ID="{8AA1441C-A323-4CEC-9343-95827A3F422D}" ShortID="920953749">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_02" ID="{9A89E2E9-A928-45AA-9BBC-98B801841583}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="911050280"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_02" ID="{9A89E2E9-A928-45AA-9BBC-98B801841583}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_03" ID="{E8F38A39-4E41-4AC7-9509-C91E8779DA1D}" ShortID="358248966">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_03" ID="{296E2369-C1CC-4820-893E-EF77FD2068D0}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="861741838"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_03" ID="{296E2369-C1CC-4820-893E-EF77FD2068D0}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_04" ID="{6483EB0C-6209-440C-9127-98E70851F9BA}" ShortID="199986669">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_04" ID="{6B4A4BBF-BAC5-44BC-9038-D92B56477111}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="983769942"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_04" ID="{6B4A4BBF-BAC5-44BC-9038-D92B56477111}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_05" ID="{87820C3D-D601-464B-8CD6-ADC70353C23C}" ShortID="545018444">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_05" ID="{51C061C7-2F8E-4AF3-97B9-1CD37B169145}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="854369860"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_05" ID="{51C061C7-2F8E-4AF3-97B9-1CD37B169145}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_06" ID="{18E269CC-524A-41C9-BCEA-A69A74A20EC9}" ShortID="1064474439">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_06" ID="{858AEE43-9038-45A0-BFEE-91B2714EACD8}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="149082617"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_06" ID="{858AEE43-9038-45A0-BFEE-91B2714EACD8}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_07" ID="{B406D7E3-5734-47DC-B23A-85D578718DE9}" ShortID="696853470">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_07" ID="{DCA3344F-C1A4-4CB1-A202-61DFBBA71B6F}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="640096611"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_07" ID="{DCA3344F-C1A4-4CB1-A202-61DFBBA71B6F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_08" ID="{0E5894C0-49BD-4F61-893B-18904CB47FB1}" ShortID="69120755">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_08" ID="{569F45FA-210A-427B-8931-FB12A6C5EDE6}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="244248268"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_08" ID="{569F45FA-210A-427B-8931-FB12A6C5EDE6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_09" ID="{882F1F14-414E-4ADB-A6E8-DB89A6559F6C}" ShortID="919920952">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_09" ID="{59945991-923D-44C9-9391-61679D56E16A}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_09.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="137741656"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_09" ID="{59945991-923D-44C9-9391-61679D56E16A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_10" ID="{7F67C3FE-EF2B-4898-BF67-37717A1F29BD}" ShortID="973030701">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_10" ID="{99FF04FB-4B2C-4DC2-8309-FA9C4B78E842}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_10.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="136884225"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_10" ID="{99FF04FB-4B2C-4DC2-8309-FA9C4B78E842}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_11" ID="{6B92B402-CC9F-4002-997C-2346895E05DE}" ShortID="658167420">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_11" ID="{655867ED-3BA7-42AD-9481-47F330BC256B}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_11.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="642295070"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_11" ID="{655867ED-3BA7-42AD-9481-47F330BC256B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_12" ID="{2F369C6C-39FE-424A-AF64-6F271B70C326}" ShortID="885878787">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_12" ID="{D320BCCD-88B8-4976-803C-F27D0C7BF3BC}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_12.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1042601942"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_12" ID="{D320BCCD-88B8-4976-803C-F27D0C7BF3BC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_13" ID="{8ADA4F0C-9992-4526-A4FB-B698349AF2F5}" ShortID="19866764">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_13" ID="{FBFB06D9-AC6F-480D-8115-B96CBB9A8FD3}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_13.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1003822538"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_13" ID="{FBFB06D9-AC6F-480D-8115-B96CBB9A8FD3}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_footsteps_play_14" ID="{BC23CAD4-63E7-4BC9-B716-8087F859FE58}" ShortID="629051051">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-15.9176003468815</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_footsteps_play_14" ID="{0FC59E0D-B634-4763-B9CC-9E836B356873}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_footsteps_play_14.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="648232706"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_footsteps_play_14" ID="{0FC59E0D-B634-4763-B9CC-9E836B356873}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Jump" ID="{67ADAC57-F807-42CE-9B0A-DE1F21C92023}" ShortID="804019835">
+							<ChildrenList>
+								<Sound Name="lazarus_mvt_jump_play" ID="{B748C004-6BEE-4C52-AF43-61A3E1A5790C}" ShortID="1071116963">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-14.8945498979339</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_jump_play" ID="{AB76528B-BB96-40F1-9B66-0939EEF2CE9F}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_jump_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="711685163"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_jump_play" ID="{AB76528B-BB96-40F1-9B66-0939EEF2CE9F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_jump_play_02" ID="{1895EFFB-8462-4AAD-86F5-D3C119E470B5}" ShortID="138783893">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-14.8945498979339</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_jump_play_02" ID="{B6C3B138-21B4-4137-A689-110BDF3842A2}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_jump_play_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="765700816"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_jump_play_02" ID="{B6C3B138-21B4-4137-A689-110BDF3842A2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Land" ID="{2E59089C-0D71-401D-8860-8779440C0B40}" ShortID="304851522">
+							<ChildrenList>
+								<Sound Name="lazarus_mvt_land_play" ID="{3803F6C3-3A2C-4035-8D8C-6B4CD1D1A5D4}" ShortID="341510884">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_land_play" ID="{70D69D31-1EC0-4FD9-8DCF-253241D39C54}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_land_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="90703153"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_land_play" ID="{70D69D31-1EC0-4FD9-8DCF-253241D39C54}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="lazarus_mvt_land_play_02" ID="{F9A7135A-5057-4639-AF2E-E21F067F70F1}" ShortID="98733598">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-13.1515463835559</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_land_play_02" ID="{C3EF8C9E-374A-411C-8AF5-6C887D43C51F}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_land_play_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="17510401"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_land_play_02" ID="{C3EF8C9E-374A-411C-8AF5-6C887D43C51F}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ArmorHeavy" ID="{984A597C-6617-41B2-BA4E-C35E89B950C2}" ShortID="339296828">
+							<ChildrenList>
+								<Sound Name="lazarus_mvt_armor_heavy_play" ID="{2C566D9E-3384-4C73-B16A-EEC09107E7CF}" ShortID="318693940">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-14.8945498979339</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="lazarus_mvt_armor_heavy_play" ID="{D4E1A2D2-C0EE-4F51-A39A-69C9A2846947}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_mvt_armor_heavy_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="255723738"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_mvt_armor_heavy_play" ID="{D4E1A2D2-C0EE-4F51-A39A-69C9A2846947}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
+	</AudioObjects>
+</WwiseDocument>

@@ -1,0 +1,67 @@
+using EntityStates;
+using RoR2;
+using TerminusSurvivor.Components;
+using TerminusSurvivor.Modules;
+using UnityEngine;
+
+namespace TerminusSurvivor.SkillStates
+{
+    /// <summary>
+    /// Special: raises the Siphon funnel while the button is held.
+    /// The meter itself lives on TerminusSiphonMeter.
+    /// </summary>
+    public class PowerSiphon : BaseSkillState
+    {
+        TerminusSiphonMeter meter;
+        bool raised;
+        GameObject siphonLoop;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            meter = GetComponent<TerminusSiphonMeter>();
+            if (meter && !meter.CanActivate)
+            {
+                outer.SetNextStateToMain();
+                return;
+            }
+
+            raised = true;
+            if (meter)
+                meter.SetActive(true);
+            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Shoot", 0.1f);
+            TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
+            TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody);
+            siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (!isAuthority)
+                return;
+
+            bool held = inputBank && inputBank.skill4.down;
+            if (!meter || !meter.active || !held)
+                outer.SetNextStateToMain();
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = null;
+            if (raised)
+            {
+                if (meter)
+                    meter.SetActive(false);
+                TerminusSounds.PlaySiphonEnd(characterBody ? characterBody.corePosition : transform.position);
+            }
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.PrioritySkill;
+        }
+    }
+}

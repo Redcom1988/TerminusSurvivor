@@ -1,0 +1,9 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+TerminusSurvivorUnityProject/Library/
+TerminusSurvivorUnityProject/Temp/
+TerminusSurvivorUnityProject/Logs/
+*.blend1

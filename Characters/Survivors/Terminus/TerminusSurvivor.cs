@@ -1,0 +1,439 @@
+using R2API;
+using RoR2;
+using RoR2.Skills;
+using TerminusSurvivor.Components;
+using InterruptPriority = EntityStates.InterruptPriority;
+using TerminusSurvivor.Modules;
+using TerminusSurvivor.SkillStates;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+
+namespace TerminusSurvivor.Survivors.Terminus
+{
+    public class TerminusSurvivor
+    {
+        public const float ModelScale = 1.15f;
+        public const string BodyName = "TerminusBody";
+        public const string DisplayName = "TerminusDisplay";
+        public const string TokenPrefix = TerminusSurvivorPlugin.DEVELOPER_PREFIX + "_TERMINUS_";
+
+        public static TerminusSurvivor instance;
+
+        public GameObject bodyPrefab;
+        public GameObject displayPrefab;
+        public SurvivorDef survivorDef;
+        public CharacterBody prefabCharacterBody;
+        public AssetBundle assetBundle;
+
+        public SkillDef MassacreAxeDef;
+        public SkillDef CalamityBlastDef;
+        public SkillDef ShatterfallDef;
+        public SkillDef PowerSiphonDef;
+
+        public SkillDef UndyingDef;
+        public SkillDef CrushDef;
+        public SkillDef DecimationDef;
+
+        public void Initialize()
+        {
+            instance = this;
+            RegisterLanguage();
+            RegisterStates();
+            CreatePlaceholderBody();
+            AttachBundledModel();
+            InitializeEntityStateMachines();
+            InitializeSkills();
+            CreateDisplay();
+            InitializeCharacterMaster();
+            RegisterSurvivor();
+        }
+
+        void RegisterLanguage()
+        {
+            Modules.Language.Add(TokenPrefix + "NAME", "Terminus");
+            Modules.Language.Add(TokenPrefix + "SUBTITLE", "Undead Juggernaut");
+            Modules.Language.Add(TokenPrefix + "DESCRIPTION",
+                "Terminus is a heavy undead bruiser who keeps moving forward. " +
+                "His axe clears crowds, his blast handles flyers and distant targets, and " +
+                "<style=cIsUtility>Calamity Charges</style> reward him for mixing the two." +
+                "<style=cSub>\r\n\r\n" +
+                "< ! > Unfinished Death: a Necrosis bar fills from kills. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
+                "< ! > Massacre Axe swings in a wide arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
+                "< ! > Calamity Blast spends every charge to fire more orbs.\r\n\r\n" +
+                "< ! > Shatterfall leaps toward your aim and slams down, stunning enemies.\r\n\r\n" +
+                "< ! > Power Siphon raises a funnel that absorbs enemy projectiles and refills the meter.</style>");
+            Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "Death is only a delay.");
+            Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The juggernaut falls.");
+            Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
+
+            Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Unfinished Death");
+            Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
+                "Kills fill the <style=cIsUtility>Necrosis</style> bar. When it is full, lethal damage makes you " +
+                "<style=cIsUtility>collapse</style>, erupt for <style=cIsDamage>1500% damage</style>, and rise at " +
+                "<style=cIsHealing>50% health</style>. It can trigger once per stage, and it triggers before Dio's Best Friend.");
+
+            Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
+            Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
+                "Swing the axe for <style=cIsDamage>320% damage</style> in a wide arc. " +
+                "Each enemy hit builds <style=cIsUtility>Calamity Charges</style> and grants barrier. " +
+                "Forces flying enemies down.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
+                "<style=cKeywordName>Fleeting</style><style=cSub>Every swing forces flying enemies nearby toward the ground.</style>");
+
+            Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
+            Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
+                "Fire <style=cIsDamage>2 orbs for 200% damage</style> each, plus one per " +
+                "<style=cIsUtility>Calamity Charge</style>. Spends all charges. " +
+                "Can be fired between axe swings.");
+
+            Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
+            Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
+                "Leap toward your aim and slam down for <style=cIsDamage>500% damage</style> in a 10 m sphere, " +
+                "<style=cIsUtility>stunning</style> for 1 second. Each enemy hit grants barrier.");
+
+            Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
+            Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
+                "Hold to raise a funnel that absorbs enemy projectiles in front of you, draining the " +
+                "<style=cIsUtility>Siphon meter</style>. Absorbing damage builds charges and barrier. " +
+                "You keep full movement and can attack while it is up.");
+
+            Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
+            Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
+            Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
+                "Below <style=cIsHealth>50% health</style>: gain <style=cIsHealing>+30 armor</style>, and " +
+                "each enemy hit by the axe heals <style=cIsHealing>1.5% health</style> (max 4.5% per swing).");
+            Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
+            Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
+                "Shatterfall pulls enemies inward and stuns for <style=cIsUtility>1.5 seconds</style>. " +
+                "Stunned enemies take <style=cIsDamage>25% more damage</style> from you.");
+            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
+            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
+                "<style=cIsUtility>Maximum charges rise to 5</style>. Blast orbs home slightly and explode in " +
+                "<style=cIsDamage>4 m</style>.");
+        }
+
+        void RegisterStates()
+        {
+            Modules.Content.AddEntityState(typeof(TerminusMainState));
+            Modules.Content.AddEntityState(typeof(MassacreAxe));
+            Modules.Content.AddEntityState(typeof(CalamityBlast));
+            Modules.Content.AddEntityState(typeof(Shatterfall));
+            Modules.Content.AddEntityState(typeof(PowerSiphon));
+            Modules.Content.AddEntityState(typeof(TalentState));
+        }
+
+        void CreatePlaceholderBody()
+        {
+            GameObject commandoBody = LegacyResourcesAPI.Load<GameObject>(
+                "Prefabs/CharacterBodies/CommandoBody");
+            if (!commandoBody)
+                throw new System.InvalidOperationException("Could not load the Commando body.");
+
+            bodyPrefab = PrefabAPI.InstantiateClone(commandoBody, BodyName);
+            prefabCharacterBody = bodyPrefab.GetComponent<CharacterBody>();
+            prefabCharacterBody.baseNameToken = TokenPrefix + "NAME";
+            prefabCharacterBody.subtitleNameToken = TokenPrefix + "SUBTITLE";
+            prefabCharacterBody.bodyColor = new Color(0.55f, 0.75f, 0.45f);
+
+            prefabCharacterBody.autoCalculateLevelStats = false;
+            prefabCharacterBody.baseMaxHealth = TerminusTuning.BaseHealth;
+            prefabCharacterBody.levelMaxHealth = TerminusTuning.HealthPerLevel;
+            prefabCharacterBody.baseRegen = TerminusTuning.BaseRegen;
+            prefabCharacterBody.levelRegen = TerminusTuning.RegenPerLevel;
+            prefabCharacterBody.baseArmor = TerminusTuning.BaseArmor;
+            prefabCharacterBody.levelArmor = 0f;
+            prefabCharacterBody.baseDamage = TerminusTuning.BaseDamage;
+            prefabCharacterBody.levelDamage = TerminusTuning.DamagePerLevel;
+            prefabCharacterBody.baseMoveSpeed = TerminusTuning.BaseMoveSpeed;
+            prefabCharacterBody.levelMoveSpeed = 0f;
+            prefabCharacterBody.baseJumpCount = 1;
+            prefabCharacterBody.sprintingSpeedMultiplier = 1.45f;
+
+            if (!bodyPrefab.GetComponent<TerminusCalamityCharge>())
+                bodyPrefab.AddComponent<TerminusCalamityCharge>();
+            if (!bodyPrefab.GetComponent<TerminusSiphonMeter>())
+                bodyPrefab.AddComponent<TerminusSiphonMeter>();
+            if (!bodyPrefab.GetComponent<TerminusNecrosis>())
+                bodyPrefab.AddComponent<TerminusNecrosis>();
+            if (!bodyPrefab.GetComponent<TerminusTalent>())
+                bodyPrefab.AddComponent<TerminusTalent>();
+
+            Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
+            Log.Message("Created the Terminus placeholder body from Commando.");
+        }
+
+        /// <summary>
+        /// Swaps the Commando geometry for the bundled Terminus model.
+        /// Falls back to the placeholder when the bundle is missing.
+        /// </summary>
+        void AttachBundledModel()
+        {
+            assetBundle = Modules.Asset.LoadAssetBundle("terminusassetbundle");
+            GameObject bundledModel = assetBundle ? assetBundle.LoadAsset<GameObject>("mdlTerminus") : null;
+            if (!bundledModel)
+            {
+                Log.Message("Terminus model bundle not found. Using the Commando placeholder.");
+                return;
+            }
+
+            ModelLocator modelLocator = bodyPrefab.GetComponent<ModelLocator>();
+            Transform modelBase = modelLocator.modelBaseTransform;
+            Transform commandoModel = modelLocator.modelTransform;
+
+            GameObject instance = UnityEngine.Object.Instantiate(bundledModel, modelBase, false);
+            instance.name = "mdlTerminus";
+            instance.transform.localPosition = Vector3.zero;
+            instance.transform.localRotation = Quaternion.identity;
+            instance.transform.localScale = bundledModel.transform.localScale * ModelScale;
+
+            Renderer[] renderers = instance.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Renderer renderer = renderers[i];
+                if (renderer.sharedMaterial)
+                    renderer.sharedMaterial = renderer.sharedMaterial.SetHopooMaterial();
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            }
+
+            // Hide the Commando geometry but keep its hurtbox and animator.
+            Renderer[] commandoRenderers = commandoModel.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < commandoRenderers.Length; i++)
+                commandoRenderers[i].enabled = false;
+
+            ChildLocator locator = commandoModel.GetComponent<ChildLocator>();
+            if (locator)
+            {
+                for (int i = 0; i < renderers.Length; i++)
+                    locator.AddChild(renderers[i].gameObject.name, renderers[i].transform);
+            }
+
+            CharacterModel characterModel = commandoModel.GetComponent<CharacterModel>();
+            SkinnedMeshRenderer[] skinnedRenderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            CharacterModel.RendererInfo[] rendererInfos = new CharacterModel.RendererInfo[skinnedRenderers.Length];
+            for (int i = 0; i < skinnedRenderers.Length; i++)
+            {
+                rendererInfos[i] = new CharacterModel.RendererInfo
+                {
+                    renderer = skinnedRenderers[i],
+                    defaultMaterial = skinnedRenderers[i].sharedMaterial,
+                    ignoreOverlays = false
+                };
+            }
+            characterModel.baseRendererInfos = rendererInfos;
+
+            SetupDefaultSkin(commandoModel, characterModel, skinnedRenderers);
+            GroundModel(instance, modelBase, skinnedRenderers);
+
+            TerminusModelAnimator modelAnimator = bodyPrefab.GetComponent<TerminusModelAnimator>();
+            if (!modelAnimator)
+                modelAnimator = bodyPrefab.AddComponent<TerminusModelAnimator>();
+            modelAnimator.animator = instance.GetComponentInChildren<Animator>(true);
+            Log.Message($"Attached the bundled Terminus model with {skinnedRenderers.Length} renderers.");
+        }
+
+        static void SetupDefaultSkin(Transform commandoModel, CharacterModel characterModel,
+            SkinnedMeshRenderer[] skinnedRenderers)
+        {
+            ModelSkinController skinController = commandoModel.GetComponent<ModelSkinController>();
+            if (!skinController)
+                skinController = commandoModel.gameObject.AddComponent<ModelSkinController>();
+
+            SkinDef skin = ScriptableObject.CreateInstance<SkinDef>();
+            skin.name = "TerminusDefault";
+            skin.nameToken = TokenPrefix + "SKIN_DEFAULT";
+            skin.skinDefParams.rendererInfos = characterModel.baseRendererInfos;
+            SkinDefParams.MeshReplacement[] replacements =
+                new SkinDefParams.MeshReplacement[skinnedRenderers.Length];
+            for (int i = 0; i < skinnedRenderers.Length; i++)
+            {
+                replacements[i] = new SkinDefParams.MeshReplacement
+                {
+                    renderer = skinnedRenderers[i],
+                    mesh = skinnedRenderers[i].sharedMesh
+                };
+            }
+            skin.skinDefParams.meshReplacements = replacements;
+            skin.skinDefParams.gameObjectActivations = System.Array.Empty<SkinDefParams.GameObjectActivation>();
+            skinController.skins = new[] { skin };
+        }
+
+        static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)
+        {
+            if (renderers.Length == 0)
+                return;
+            Physics.SyncTransforms();
+            Bounds bounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+                bounds.Encapsulate(renderers[i].bounds);
+
+            Vector3 position = instance.transform.localPosition;
+            position.y += (modelBase.position.y - bounds.min.y) /
+                Mathf.Max(0.01f, modelBase.lossyScale.y);
+            instance.transform.localPosition = position;
+            Physics.SyncTransforms();
+        }
+
+        void InitializeEntityStateMachines()
+        {
+            Modules.Prefabs.ClearEntityStateMachines(bodyPrefab);
+            Modules.Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body",
+                typeof(TerminusMainState), typeof(EntityStates.SpawnTeleporterState));
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
+            // Each slot gets its own machine so the axe and the blast never
+            // interrupt each other, and Siphon keeps running while attacking.
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Secondary");
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Utility");
+            Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Special");
+
+            CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
+            if (deathBehavior)
+                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.GenericCharacterDeath));
+        }
+
+        void InitializeSkills()
+        {
+            Modules.Skills.ClearGenericSkills(bodyPrefab);
+            GenericSkill talent = Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "Talent", false);
+            talent.loadoutTitleToken = TokenPrefix + "TALENT";
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Primary);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Secondary);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Utility);
+            Modules.Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, SkillSlot.Special);
+
+            Sprite primaryIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFirePistol.asset");
+            Sprite secondaryIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFireShotgunBlast.asset");
+            Sprite utilityIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyRoll.asset");
+            Sprite specialIcon = LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyBarrage.asset");
+
+            MassacreAxeDef = CreateSkill("TerminusMassacreAxe",
+                TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
+                typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
+            MassacreAxeDef.cancelSprintingOnActivation = false;
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING" };
+
+            CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
+                TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
+                typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
+            CalamityBlastDef.cancelSprintingOnActivation = false;
+            CalamityBlastDef.keywordTokens = new[] { "KEYWORD_AGILE" };
+
+            ShatterfallDef = CreateSkill("TerminusShatterfall",
+                TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
+                typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
+            ShatterfallDef.cancelSprintingOnActivation = false;
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_STUNNING" };
+
+            PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
+                TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
+                typeof(PowerSiphon), "Special", 1, 0f, 0, 0, true, specialIcon);
+            PowerSiphonDef.cancelSprintingOnActivation = false;
+            PowerSiphonDef.dontAllowPastMaxStocks = true;
+            PowerSiphonDef.beginSkillCooldownOnSkillEnd = false;
+
+            Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef);
+            Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef);
+            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef);
+
+            UndyingDef = CreateSkill("TerminusUndying",
+                TokenPrefix + "TALENT_UNDYING_NAME", TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
+                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
+            CrushDef = CreateSkill("TerminusCrush",
+                TokenPrefix + "TALENT_CRUSH_NAME", TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
+                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
+            DecimationDef = CreateSkill("TerminusDecimation",
+                TokenPrefix + "TALENT_DECIMATION_NAME", TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
+                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
+            Modules.Skills.AddSkillsToFamily(talent.skillFamily,
+                UndyingDef, CrushDef, DecimationDef);
+
+            bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
+            {
+                enabled = true,
+                skillNameToken = TokenPrefix + "PASSIVE_NAME",
+                skillDescriptionToken = TokenPrefix + "PASSIVE_DESCRIPTION",
+                icon = primaryIcon
+            };
+        }
+
+        Sprite LoadVanillaIcon(string path)
+        {
+            try
+            {
+                SkillDef skillDef = Addressables.LoadAssetAsync<SkillDef>(path).WaitForCompletion();
+                return skillDef ? skillDef.icon : null;
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning($"Could not load icon {path}: {exception.Message}");
+                return null;
+            }
+        }
+
+        SkillDef CreateSkill(string name, string nameToken, string descriptionToken,
+            System.Type stateType, string machineName, int maxStock, float cooldown,
+            int requiredStock, int stockToConsume, bool combatSkill, Sprite icon)
+        {
+            return Modules.Skills.CreateSkillDef(new Modules.SkillDefInfo
+            {
+                skillName = name,
+                skillNameToken = nameToken,
+                skillDescriptionToken = descriptionToken,
+                skillIcon = icon,
+                activationState = new EntityStates.SerializableEntityStateType(stateType),
+                activationStateMachineName = machineName,
+                interruptPriority = InterruptPriority.Skill,
+                baseMaxStock = maxStock,
+                baseRechargeInterval = cooldown,
+                rechargeStock = 1,
+                requiredStock = requiredStock,
+                stockToConsume = stockToConsume,
+                resetCooldownTimerOnUse = true,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = false,
+                beginSkillCooldownOnSkillEnd = false,
+                isCombatSkill = combatSkill,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = true,
+                forceSprintDuringState = false
+            });
+        }
+
+        void CreateDisplay()
+        {
+            GameObject commandoDisplay = Addressables.LoadAssetAsync<GameObject>(
+                "RoR2/Base/Commando/CommandoDisplay.prefab").WaitForCompletion();
+            if (!commandoDisplay)
+                throw new System.InvalidOperationException("Could not load the Commando display.");
+
+            displayPrefab = PrefabAPI.InstantiateClone(commandoDisplay, DisplayName, false);
+            CharacterSelectSurvivorPreviewDisplayController preview =
+                displayPrefab.GetComponent<CharacterSelectSurvivorPreviewDisplayController>();
+            if (preview)
+                preview.bodyPrefab = bodyPrefab;
+        }
+
+        void InitializeCharacterMaster()
+        {
+            GameObject master = Modules.Prefabs.CloneDopplegangerMaster(bodyPrefab, "TerminusMonsterMaster", "Commando");
+            Modules.TerminusAI.Configure(master);
+        }
+
+        void RegisterSurvivor()
+        {
+            survivorDef = ScriptableObject.CreateInstance<SurvivorDef>();
+            survivorDef.bodyPrefab = bodyPrefab;
+            survivorDef.displayPrefab = displayPrefab;
+            survivorDef.primaryColor = new Color(0.55f, 0.75f, 0.45f);
+            survivorDef.cachedName = "Terminus";
+            survivorDef.displayNameToken = TokenPrefix + "NAME";
+            survivorDef.descriptionToken = TokenPrefix + "DESCRIPTION";
+            survivorDef.outroFlavorToken = TokenPrefix + "OUTRO_FLAVOR";
+            survivorDef.mainEndingEscapeFailureFlavorToken = TokenPrefix + "OUTRO_FAILURE";
+            survivorDef.desiredSortPosition = 100f;
+            Modules.Content.AddSurvivorDef(survivorDef);
+            Log.Message("Registered the Terminus survivor and skill loadout.");
+        }
+    }
+}

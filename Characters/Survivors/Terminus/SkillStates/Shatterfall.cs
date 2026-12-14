@@ -1,0 +1,145 @@
+using EntityStates;
+using RoR2;
+using TerminusSurvivor.Components;
+using TerminusSurvivor.Modules;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace TerminusSurvivor.SkillStates
+{
+    /// <summary>
+    /// Utility: a long fast leap that ends in a slam. Stuns, grants barrier,
+    /// and with the Crush talent pulls enemies in for extra damage.
+    /// </summary>
+    public class Shatterfall : BaseSkillState
+    {
+        float duration;
+        bool slammed;
+        Vector3 leapPoint;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            duration = TerminusTuning.ShatterfallLeapDuration;
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.1f);
+            TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
+
+            Ray aimRay = GetAimRay();
+            leapPoint = aimRay.origin + aimRay.direction * 20f;
+            RaycastHit hitInfo;
+            if (Physics.Raycast(aimRay, out hitInfo, 40f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
+                leapPoint = hitInfo.point;
+
+            if (isAuthority && characterMotor)
+            {
+                Vector3 to = leapPoint - transform.position;
+                Vector3 flat = new Vector3(to.x, 0f, to.z);
+                float t = Mathf.Max(0.2f, duration);
+                float vertical = Mathf.Max(4f, (to.y + 0.5f * 30f * t * t) / t);
+                characterMotor.velocity = flat / t + Vector3.up * vertical;
+                characterMotor.Motor?.ForceUnground();
+            }
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            if (!isAuthority)
+                return;
+
+            if (!slammed && fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
+            {
+                Slam();
+                return;
+            }
+            if (fixedAge >= duration)
+                Slam();
+        }
+
+        void Slam()
+        {
+            if (slammed)
+                return;
+            slammed = true;
+
+            Vector3 position = transform.position;
+            TerminusSounds.PlayShatterfallImpact(position);
+            TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
+            TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
+            bool crush = talent == TerminusTalent.Talent.Crush;
+            float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
+
+            BlastAttack.Result result = new BlastAttack
+            {
+                attacker = gameObject,
+                inflictor = gameObject,
+                baseDamage = damageStat * TerminusTuning.ShatterfallDamageCoefficient,
+                baseForce = 0f,
+                radius = TerminusTuning.ShatterfallRadius,
+                position = position,
+                procCoefficient = 1f,
+                teamIndex = GetTeam(),
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
+                crit = RollCrit()
+            }.Fire();
+
+            int hitCount = result.hitCount;
+
+            Collider[] overlaps = Physics.OverlapSphere(position, TerminusTuning.ShatterfallRadius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            int stunned = 0;
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || health == healthComponent || seen.Contains(health))
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                    continue;
+                seen.Add(health);
+                stunned++;
+
+                SetStateOnHurt setStateOnHurt = health.body.GetComponent<SetStateOnHurt>();
+                if (setStateOnHurt)
+                    setStateOnHurt.SetStun(stunDuration);
+
+                if (crush)
+                {
+                    if (TerminusBuffs.Crushed)
+                        health.body.AddTimedBuff(TerminusBuffs.Crushed, stunDuration);
+
+                    CharacterMotor motor = health.body.characterMotor;
+                    if (motor)
+                    {
+                        Vector3 pull = position - health.body.corePosition;
+                        pull.y = 0f;
+                        if (pull.sqrMagnitude < 0.01f)
+                            pull = Vector3.up;
+                        pull = (pull.normalized + Vector3.up * 0.35f).normalized;
+                        motor.ApplyForce(pull * 900f, true, false);
+                    }
+                }
+            }
+
+            if (NetworkServer.active && healthComponent && characterBody)
+            {
+                int barrierEnemies = Mathf.Max(hitCount, stunned);
+                float barrierFraction = Mathf.Min(
+                    barrierEnemies * TerminusTuning.ShatterfallBarrierPerEnemy,
+                    TerminusTuning.ShatterfallBarrierCap);
+                if (barrierFraction > 0f)
+                    healthComponent.AddBarrier(characterBody.maxHealth * barrierFraction);
+            }
+
+            outer.SetNextStateToMain();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.PrioritySkill;
+        }
+    }
+}

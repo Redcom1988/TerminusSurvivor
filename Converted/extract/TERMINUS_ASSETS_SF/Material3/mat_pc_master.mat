@@ -1,0 +1,6 @@
+Diffuse=t_mastertexturesamples_diffuse
+Normal=t_mastertexturesamples_norm
+SpecPower=t_mastertexturesamples_spec
+Other[0]=cube_hair_tex
+Other[1]=t_mastertexturesamples_msk2
+Other[2]=t_ramp

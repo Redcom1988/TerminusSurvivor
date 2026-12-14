@@ -1,0 +1,170 @@
+{
+  "AxeSwing": {
+    "events": [
+      "Play_wep_lazarus_swing_a_play",
+      "Play_wep_lazarus_swing_b_play"
+    ],
+    "volume": 0.32,
+    "max_distance": 40,
+    "loop": false
+  },
+  "AxeImpact": {
+    "events": [
+      "Play_wep_lazarus_impact_play"
+    ],
+    "volume": 0.35,
+    "max_distance": 45,
+    "loop": false
+  },
+  "CalamityFire": {
+    "events": [
+      "Play_lazarus_sp_calamity_fire_play"
+    ],
+    "volume": 0.35,
+    "max_distance": 45,
+    "loop": false
+  },
+  "CalamityImpact": {
+    "events": [
+      "Play_lazarus_sp_calamity_impact_play"
+    ],
+    "volume": 0.4,
+    "max_distance": 50,
+    "loop": false
+  },
+  "CalamityTail": {
+    "events": [
+      "Play_lazarus_sp_calamity_tail_play"
+    ],
+    "volume": 0.25,
+    "max_distance": 35,
+    "loop": false
+  },
+  "SiphonActivate": {
+    "events": [
+      "Play_lazarus_sp_powersiphon_activate_play"
+    ],
+    "volume": 0.3,
+    "max_distance": 35,
+    "loop": false
+  },
+  "SiphonLoop": {
+    "events": [
+      "Play_lazarus_sp_powersiphon_loop_play"
+    ],
+    "volume": 0.22,
+    "max_distance": 30,
+    "loop": true
+  },
+  "SiphonEnd": {
+    "events": [
+      "Play_lazarus_sp_powersiphon_end_play"
+    ],
+    "volume": 0.25,
+    "max_distance": 30,
+    "loop": false
+  },
+  "SiphonImpact": {
+    "events": [
+      "Play_lazarus_sp_powersiphon_impact_play"
+    ],
+    "volume": 0.3,
+    "max_distance": 35,
+    "loop": false
+  },
+  "SiphonCharge": {
+    "events": [
+      "Play_lazarus_sp_powersiphon_charge_play"
+    ],
+    "volume": 0.25,
+    "max_distance": 30,
+    "loop": false
+  },
+  "ShatterfallLeap": {
+    "events": [
+      "Play_lazarus_sp_shatterfall_leap_play"
+    ],
+    "volume": 0.35,
+    "max_distance": 45,
+    "loop": false
+  },
+  "ShatterfallImpact": {
+    "events": [
+      "Play_lazarus_sp_shatterfall_impact_play"
+    ],
+    "volume": 0.45,
+    "max_distance": 55,
+    "loop": false
+  },
+  "UltimateActivation": {
+    "events": [
+      "Play_lazarus_sp_ultimate_activation_play"
+    ],
+    "volume": 0.45,
+    "max_distance": 60,
+    "loop": false
+  },
+  "UltimateForming": {
+    "events": [
+      "Play_lazarus_sp_ultimate_forming_play"
+    ],
+    "volume": 0.4,
+    "max_distance": 55,
+    "loop": false
+  },
+  "UltimateExplosion": {
+    "events": [
+      "Play_lazarus_sp_ultimate_explo_play"
+    ],
+    "volume": 0.55,
+    "max_distance": 70,
+    "loop": false
+  },
+  "Footsteps": {
+    "events": [
+      "Play_lazarus_mvt_footsteps_play",
+      "Play_lazarus_mvt_footsteps_play_02",
+      "Play_lazarus_mvt_footsteps_play_03",
+      "Play_lazarus_mvt_footsteps_play_04",
+      "Play_lazarus_mvt_footsteps_play_05",
+      "Play_lazarus_mvt_footsteps_play_06",
+      "Play_lazarus_mvt_footsteps_play_07",
+      "Play_lazarus_mvt_footsteps_play_08",
+      "Play_lazarus_mvt_footsteps_play_09",
+      "Play_lazarus_mvt_footsteps_play_10",
+      "Play_lazarus_mvt_footsteps_play_11",
+      "Play_lazarus_mvt_footsteps_play_12",
+      "Play_lazarus_mvt_footsteps_play_13",
+      "Play_lazarus_mvt_footsteps_play_14"
+    ],
+    "volume": 0.16,
+    "max_distance": 18,
+    "loop": false
+  },
+  "Jump": {
+    "events": [
+      "Play_lazarus_mvt_jump_play",
+      "Play_lazarus_mvt_jump_play_02"
+    ],
+    "volume": 0.18,
+    "max_distance": 20,
+    "loop": false
+  },
+  "Land": {
+    "events": [
+      "Play_lazarus_mvt_land_play",
+      "Play_lazarus_mvt_land_play_02"
+    ],
+    "volume": 0.22,
+    "max_distance": 22,
+    "loop": false
+  },
+  "ArmorHeavy": {
+    "events": [
+      "Play_lazarus_mvt_armor_heavy_play"
+    ],
+    "volume": 0.18,
+    "max_distance": 20,
+    "loop": false
+  }
+}

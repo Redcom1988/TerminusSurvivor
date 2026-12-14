@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoundBanksInfo Platform="Windows" BasePlatform="Windows" SchemaVersion="16" SoundBankVersion="150">
+	<RootPaths>
+		<ProjectRoot>../..</ProjectRoot>
+		<SourceFilesRoot>../../.cache/Windows</SourceFilesRoot>
+		<SoundBanksRoot>.</SoundBanksRoot>
+		<ExternalSourcesInputFile></ExternalSourcesInputFile>
+		<ExternalSourcesOutputRoot>.</ExternalSourcesOutputRoot>
+	</RootPaths>
+	<DialogueEvents/>
+	<SoundBanks>
+		<SoundBank Id="1212288029" Type="User" Language="SFX" Hash="{72863015-81E6-9ADF-3F4C-AD1509E510C4}">
+			<ShortName>TerminusSoundbank</ShortName>
+			<Path>TerminusSoundbank.bnk</Path>
+			<Media>
+				<File Id="17510401" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_land_play_02.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_land_play_02_818F3B66.wem</CachePath>
+				</File>
+				<File Id="62441461" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_powersiphon_impact_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_powersiphon_impact_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="90703153" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_land_play.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_land_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="104367282" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_powersiphon_charge_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_powersiphon_charge_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="131513827" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_shatterfall_impact_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_shatterfall_impact_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="136884225" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_10.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_10_818F3B66.wem</CachePath>
+				</File>
+				<File Id="137741656" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_09.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_09_818F3B66.wem</CachePath>
+				</File>
+				<File Id="149082617" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_06.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_06_818F3B66.wem</CachePath>
+				</File>
+				<File Id="179669024" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_ultimate_activation_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_ultimate_activation_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="192230087" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>wep_lazarus_swing_b_play.wav</ShortName>
+					<CachePath>SFX/wep_lazarus_swing_b_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="205042163" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_ultimate_forming_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_ultimate_forming_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="224925172" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>wep_lazarus_impact_play.wav</ShortName>
+					<CachePath>SFX/wep_lazarus_impact_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="244248268" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_08.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_08_818F3B66.wem</CachePath>
+				</File>
+				<File Id="255723738" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_armor_heavy_play.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_armor_heavy_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="372270291" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_calamity_tail_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_calamity_tail_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="428269053" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_powersiphon_end_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_powersiphon_end_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="584589036" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="640096611" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_07.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_07_818F3B66.wem</CachePath>
+				</File>
+				<File Id="642295070" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_11.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_11_818F3B66.wem</CachePath>
+				</File>
+				<File Id="648232706" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_14.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_14_818F3B66.wem</CachePath>
+				</File>
+				<File Id="665395624" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_calamity_impact_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_calamity_impact_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="711685163" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_jump_play.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_jump_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="765700816" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_jump_play_02.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_jump_play_02_818F3B66.wem</CachePath>
+				</File>
+				<File Id="803477082" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_ultimate_explo_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_ultimate_explo_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="854369860" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_05.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_05_818F3B66.wem</CachePath>
+				</File>
+				<File Id="856347697" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_powersiphon_activate_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_powersiphon_activate_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="861741838" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_03.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_03_818F3B66.wem</CachePath>
+				</File>
+				<File Id="880118977" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>wep_lazarus_swing_a_play.wav</ShortName>
+					<CachePath>SFX/wep_lazarus_swing_a_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="911050280" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_02.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_02_818F3B66.wem</CachePath>
+				</File>
+				<File Id="974716486" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_calamity_fire_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_calamity_fire_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="983769942" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_04.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_04_818F3B66.wem</CachePath>
+				</File>
+				<File Id="1003822538" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_13.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_13_818F3B66.wem</CachePath>
+				</File>
+				<File Id="1004500257" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_powersiphon_loop_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_powersiphon_loop_play_FBC78EF0.wem</CachePath>
+				</File>
+				<File Id="1041603566" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_sp_shatterfall_leap_play.wav</ShortName>
+					<CachePath>SFX/lazarus_sp_shatterfall_leap_play_818F3B66.wem</CachePath>
+				</File>
+				<File Id="1042601942" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>lazarus_mvt_footsteps_play_12.wav</ShortName>
+					<CachePath>SFX/lazarus_mvt_footsteps_play_12_818F3B66.wem</CachePath>
+				</File>
+			</Media>
+			<Events>
+				<Event Id="1904864369" Name="Play_lazarus_mvt_armor_heavy_play">
+					<MediaRefs>
+						<MediaRef Id="255723738"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1056807637" Name="Play_lazarus_mvt_footsteps_play">
+					<MediaRefs>
+						<MediaRef Id="584589036"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277682" Name="Play_lazarus_mvt_footsteps_play_02">
+					<MediaRefs>
+						<MediaRef Id="911050280"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277683" Name="Play_lazarus_mvt_footsteps_play_03">
+					<MediaRefs>
+						<MediaRef Id="861741838"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277684" Name="Play_lazarus_mvt_footsteps_play_04">
+					<MediaRefs>
+						<MediaRef Id="983769942"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277685" Name="Play_lazarus_mvt_footsteps_play_05">
+					<MediaRefs>
+						<MediaRef Id="854369860"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277686" Name="Play_lazarus_mvt_footsteps_play_06">
+					<MediaRefs>
+						<MediaRef Id="149082617"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277687" Name="Play_lazarus_mvt_footsteps_play_07">
+					<MediaRefs>
+						<MediaRef Id="640096611"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277688" Name="Play_lazarus_mvt_footsteps_play_08">
+					<MediaRefs>
+						<MediaRef Id="244248268"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3998277689" Name="Play_lazarus_mvt_footsteps_play_09">
+					<MediaRefs>
+						<MediaRef Id="137741656"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4015055267" Name="Play_lazarus_mvt_footsteps_play_10">
+					<MediaRefs>
+						<MediaRef Id="136884225"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4015055266" Name="Play_lazarus_mvt_footsteps_play_11">
+					<MediaRefs>
+						<MediaRef Id="642295070"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4015055265" Name="Play_lazarus_mvt_footsteps_play_12">
+					<MediaRefs>
+						<MediaRef Id="1042601942"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4015055264" Name="Play_lazarus_mvt_footsteps_play_13">
+					<MediaRefs>
+						<MediaRef Id="1003822538"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="4015055271" Name="Play_lazarus_mvt_footsteps_play_14">
+					<MediaRefs>
+						<MediaRef Id="648232706"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1516626380" Name="Play_lazarus_mvt_jump_play">
+					<MediaRefs>
+						<MediaRef Id="711685163"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3638184817" Name="Play_lazarus_mvt_jump_play_02">
+					<MediaRefs>
+						<MediaRef Id="765700816"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2741333633" Name="Play_lazarus_mvt_land_play">
+					<MediaRefs>
+						<MediaRef Id="90703153"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3077487310" Name="Play_lazarus_mvt_land_play_02">
+					<MediaRefs>
+						<MediaRef Id="17510401"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="305379733" Name="Play_lazarus_sp_calamity_fire_play">
+					<MediaRefs>
+						<MediaRef Id="974716486"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2311203615" Name="Play_lazarus_sp_calamity_impact_play">
+					<MediaRefs>
+						<MediaRef Id="665395624"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="820374079" Name="Play_lazarus_sp_calamity_tail_play">
+					<MediaRefs>
+						<MediaRef Id="372270291"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2860037492" Name="Play_lazarus_sp_powersiphon_activate_play">
+					<MediaRefs>
+						<MediaRef Id="856347697"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2432550157" Name="Play_lazarus_sp_powersiphon_charge_play">
+					<MediaRefs>
+						<MediaRef Id="104367282"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="316353272" Name="Play_lazarus_sp_powersiphon_end_play">
+					<MediaRefs>
+						<MediaRef Id="428269053"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3620860479" Name="Play_lazarus_sp_powersiphon_impact_play">
+					<MediaRefs>
+						<MediaRef Id="62441461"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="892885531" Name="Play_lazarus_sp_powersiphon_loop_play">
+					<MediaRefs>
+						<MediaRef Id="1004500257"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="375619119" Name="Play_lazarus_sp_shatterfall_impact_play">
+					<MediaRefs>
+						<MediaRef Id="131513827"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3244547775" Name="Play_lazarus_sp_shatterfall_leap_play">
+					<MediaRefs>
+						<MediaRef Id="1041603566"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1408014886" Name="Play_lazarus_sp_ultimate_activation_play">
+					<MediaRefs>
+						<MediaRef Id="179669024"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1574944762" Name="Play_lazarus_sp_ultimate_explo_play">
+					<MediaRefs>
+						<MediaRef Id="803477082"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2780098546" Name="Play_lazarus_sp_ultimate_forming_play">
+					<MediaRefs>
+						<MediaRef Id="205042163"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="1133554997" Name="Play_wep_lazarus_impact_play">
+					<MediaRefs>
+						<MediaRef Id="224925172"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="2698476701" Name="Play_wep_lazarus_swing_a_play">
+					<MediaRefs>
+						<MediaRef Id="880118977"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="3050589560" Name="Play_wep_lazarus_swing_b_play">
+					<MediaRefs>
+						<MediaRef Id="192230087"/>
+					</MediaRefs>
+				</Event>
+			</Events>
+		</SoundBank>
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{B6CBD692-12EC-CDBA-0932-48F63C40C91F}">
+			<ShortName>Init</ShortName>
+			<Path>Init.bnk</Path>
+			<Plugins>
+				<AudioDevices>
+					<Plugin Id="2317455096" Name="No_Output" LibName="No Output" LibId="11862023"/>
+					<Plugin Id="3859886410" Name="System" LibName="System" LibId="11403271"/>
+				</AudioDevices>
+			</Plugins>
+			<Busses>
+				<Bus Id="3803692087" Name="Master Audio Bus"/>
+			</Busses>
+		</SoundBank>
+	</SoundBanks>
+	<FileHash>{96CE32DE-4C60-2A03-FD6C-970DE0E42796}</FileHash>
+</SoundBanksInfo>

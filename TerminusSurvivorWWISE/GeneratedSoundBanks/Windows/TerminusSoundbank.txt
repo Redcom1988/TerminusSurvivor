@@ -1,0 +1,74 @@
+Event	ID	Name			Wwise Object Path	Notes
+	305379733	Play_lazarus_sp_calamity_fire_play			\Default Work Unit\Terminus\CalamityFire\Play_lazarus_sp_calamity_fire_play	
+	316353272	Play_lazarus_sp_powersiphon_end_play			\Default Work Unit\Terminus\SiphonEnd\Play_lazarus_sp_powersiphon_end_play	
+	375619119	Play_lazarus_sp_shatterfall_impact_play			\Default Work Unit\Terminus\ShatterfallImpact\Play_lazarus_sp_shatterfall_impact_play	
+	820374079	Play_lazarus_sp_calamity_tail_play			\Default Work Unit\Terminus\CalamityTail\Play_lazarus_sp_calamity_tail_play	
+	892885531	Play_lazarus_sp_powersiphon_loop_play			\Default Work Unit\Terminus\SiphonLoop\Play_lazarus_sp_powersiphon_loop_play	
+	1056807637	Play_lazarus_mvt_footsteps_play			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play	
+	1133554997	Play_wep_lazarus_impact_play			\Default Work Unit\Terminus\AxeImpact\Play_wep_lazarus_impact_play	
+	1408014886	Play_lazarus_sp_ultimate_activation_play			\Default Work Unit\Terminus\UltimateActivation\Play_lazarus_sp_ultimate_activation_play	
+	1516626380	Play_lazarus_mvt_jump_play			\Default Work Unit\Terminus\Jump\Play_lazarus_mvt_jump_play	
+	1574944762	Play_lazarus_sp_ultimate_explo_play			\Default Work Unit\Terminus\UltimateExplosion\Play_lazarus_sp_ultimate_explo_play	
+	1904864369	Play_lazarus_mvt_armor_heavy_play			\Default Work Unit\Terminus\ArmorHeavy\Play_lazarus_mvt_armor_heavy_play	
+	2311203615	Play_lazarus_sp_calamity_impact_play			\Default Work Unit\Terminus\CalamityImpact\Play_lazarus_sp_calamity_impact_play	
+	2432550157	Play_lazarus_sp_powersiphon_charge_play			\Default Work Unit\Terminus\SiphonCharge\Play_lazarus_sp_powersiphon_charge_play	
+	2698476701	Play_wep_lazarus_swing_a_play			\Default Work Unit\Terminus\AxeSwing\Play_wep_lazarus_swing_a_play	
+	2741333633	Play_lazarus_mvt_land_play			\Default Work Unit\Terminus\Land\Play_lazarus_mvt_land_play	
+	2780098546	Play_lazarus_sp_ultimate_forming_play			\Default Work Unit\Terminus\UltimateForming\Play_lazarus_sp_ultimate_forming_play	
+	2860037492	Play_lazarus_sp_powersiphon_activate_play			\Default Work Unit\Terminus\SiphonActivate\Play_lazarus_sp_powersiphon_activate_play	
+	3050589560	Play_wep_lazarus_swing_b_play			\Default Work Unit\Terminus\AxeSwing\Play_wep_lazarus_swing_b_play	
+	3077487310	Play_lazarus_mvt_land_play_02			\Default Work Unit\Terminus\Land\Play_lazarus_mvt_land_play_02	
+	3244547775	Play_lazarus_sp_shatterfall_leap_play			\Default Work Unit\Terminus\ShatterfallLeap\Play_lazarus_sp_shatterfall_leap_play	
+	3620860479	Play_lazarus_sp_powersiphon_impact_play			\Default Work Unit\Terminus\SiphonImpact\Play_lazarus_sp_powersiphon_impact_play	
+	3638184817	Play_lazarus_mvt_jump_play_02			\Default Work Unit\Terminus\Jump\Play_lazarus_mvt_jump_play_02	
+	3998277682	Play_lazarus_mvt_footsteps_play_02			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_02	
+	3998277683	Play_lazarus_mvt_footsteps_play_03			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_03	
+	3998277684	Play_lazarus_mvt_footsteps_play_04			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_04	
+	3998277685	Play_lazarus_mvt_footsteps_play_05			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_05	
+	3998277686	Play_lazarus_mvt_footsteps_play_06			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_06	
+	3998277687	Play_lazarus_mvt_footsteps_play_07			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_07	
+	3998277688	Play_lazarus_mvt_footsteps_play_08			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_08	
+	3998277689	Play_lazarus_mvt_footsteps_play_09			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_09	
+	4015055264	Play_lazarus_mvt_footsteps_play_13			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_13	
+	4015055265	Play_lazarus_mvt_footsteps_play_12			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_12	
+	4015055266	Play_lazarus_mvt_footsteps_play_11			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_11	
+	4015055267	Play_lazarus_mvt_footsteps_play_10			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_10	
+	4015055271	Play_lazarus_mvt_footsteps_play_14			\Default Work Unit\Terminus\Footsteps\Play_lazarus_mvt_footsteps_play_14	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	17510401	lazarus_mvt_land_play_02	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_land_play_02_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Land\lazarus_mvt_land_play_02		76188
+	62441461	lazarus_sp_powersiphon_impact_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_powersiphon_impact_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\SiphonImpact\lazarus_sp_powersiphon_impact_play		139324
+	90703153	lazarus_mvt_land_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_land_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Land\lazarus_mvt_land_play		147196
+	104367282	lazarus_sp_powersiphon_charge_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_powersiphon_charge_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\SiphonCharge\lazarus_sp_powersiphon_charge_play		136988
+	131513827	lazarus_sp_shatterfall_impact_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_shatterfall_impact_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\ShatterfallImpact\lazarus_sp_shatterfall_impact_play		755120
+	136884225	lazarus_mvt_footsteps_play_10	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_10_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_10		114248
+	137741656	lazarus_mvt_footsteps_play_09	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_09_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_09		114008
+	149082617	lazarus_mvt_footsteps_play_06	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_06_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_06		136352
+	179669024	lazarus_sp_ultimate_activation_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_ultimate_activation_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\UltimateActivation\lazarus_sp_ultimate_activation_play		413692
+	192230087	wep_lazarus_swing_b_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\wep_lazarus_swing_b_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\AxeSwing\wep_lazarus_swing_b_play		220296
+	205042163	lazarus_sp_ultimate_forming_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_ultimate_forming_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\UltimateForming\lazarus_sp_ultimate_forming_play		479724
+	224925172	wep_lazarus_impact_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\wep_lazarus_impact_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\AxeImpact\wep_lazarus_impact_play		132960
+	244248268	lazarus_mvt_footsteps_play_08	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_08_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_08		109108
+	255723738	lazarus_mvt_armor_heavy_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_armor_heavy_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\ArmorHeavy\lazarus_mvt_armor_heavy_play		139104
+	372270291	lazarus_sp_calamity_tail_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_calamity_tail_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\CalamityTail\lazarus_sp_calamity_tail_play		205396
+	428269053	lazarus_sp_powersiphon_end_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_powersiphon_end_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\SiphonEnd\lazarus_sp_powersiphon_end_play		105184
+	584589036	lazarus_mvt_footsteps_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play		140640
+	640096611	lazarus_mvt_footsteps_play_07	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_07_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_07		136352
+	642295070	lazarus_mvt_footsteps_play_11	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_11_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_11		114168
+	648232706	lazarus_mvt_footsteps_play_14	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_14_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_14		109108
+	665395624	lazarus_sp_calamity_impact_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_calamity_impact_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\CalamityImpact\lazarus_sp_calamity_impact_play		221936
+	711685163	lazarus_mvt_jump_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_jump_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Jump\lazarus_mvt_jump_play		139344
+	765700816	lazarus_mvt_jump_play_02	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_jump_play_02_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Jump\lazarus_mvt_jump_play_02		73016
+	803477082	lazarus_sp_ultimate_explo_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_ultimate_explo_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\UltimateExplosion\lazarus_sp_ultimate_explo_play		655120
+	854369860	lazarus_mvt_footsteps_play_05	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_05_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_05		136352
+	856347697	lazarus_sp_powersiphon_activate_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_powersiphon_activate_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\SiphonActivate\lazarus_sp_powersiphon_activate_play		308912
+	861741838	lazarus_mvt_footsteps_play_03	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_03_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_03		136352
+	880118977	wep_lazarus_swing_a_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\wep_lazarus_swing_a_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\AxeSwing\wep_lazarus_swing_a_play		232476
+	911050280	lazarus_mvt_footsteps_play_02	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_02_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_02		136352
+	974716486	lazarus_sp_calamity_fire_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_calamity_fire_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\CalamityFire\lazarus_sp_calamity_fire_play		205396
+	983769942	lazarus_mvt_footsteps_play_04	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_04_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_04		136352
+	1003822538	lazarus_mvt_footsteps_play_13	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_13_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_13		109108
+	1004500257	lazarus_sp_powersiphon_loop_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_powersiphon_loop_play_FBC78EF0.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\SiphonLoop\lazarus_sp_powersiphon_loop_play		688572
+	1041603566	lazarus_sp_shatterfall_leap_play	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_sp_shatterfall_leap_play_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\ShatterfallLeap\lazarus_sp_shatterfall_leap_play		206300
+	1042601942	lazarus_mvt_footsteps_play_12	C:\Personal\projects\TerminusSurvivor\TerminusSurvivorWWISE\.cache\Windows\SFX\lazarus_mvt_footsteps_play_12_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\Terminus\Footsteps\lazarus_mvt_footsteps_play_12		109108
+

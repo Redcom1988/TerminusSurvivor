@@ -1,0 +1,97 @@
+using R2API;
+using RoR2;
+using RoR2.Projectile;
+using TerminusSurvivor.Components;
+using TerminusSurvivor.Modules;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+
+namespace TerminusSurvivor.Modules
+{
+    internal static class Projectiles
+    {
+        internal static GameObject BlastOrbPrefab;
+        internal static GameObject DecimationOrbPrefab;
+
+        internal static void Init()
+        {
+            if (BlastOrbPrefab)
+                return;
+
+            GameObject source = Addressables.LoadAssetAsync<GameObject>(
+                "RoR2/Base/Commando/CommandoGrenadeProjectile.prefab").WaitForCompletion();
+            if (!source)
+            {
+                Log.Error("Could not load the Commando grenade projectile.");
+                return;
+            }
+
+            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, false);
+            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, true);
+            Log.Message("Created the Terminus Calamity Blast projectiles.");
+        }
+
+        static GameObject CreateOrb(GameObject source, string name, float radius, bool homing)
+        {
+            GameObject orb = PrefabAPI.InstantiateClone(source, name, true);
+
+            ProjectileController controller = orb.GetComponent<ProjectileController>();
+            if (controller)
+            {
+                controller.procCoefficient = TerminusTuning.BlastProcCoefficient;
+                controller.startSound = string.Empty;
+
+                // Purple void orb look.
+                GameObject voidGhost = Addressables.LoadAssetAsync<GameObject>(
+                    "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
+                if (voidGhost)
+                {
+                    controller.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
+#pragma warning disable CS0618 // Runtime-created ghosts cannot use an addressable asset reference.
+                    controller.ghostPrefab = voidGhost;
+#pragma warning restore CS0618
+                }
+            }
+
+            ProjectileDamage damage = orb.GetComponent<ProjectileDamage>();
+            if (damage)
+                damage.damageType = new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Secondary);
+
+            ProjectileSimple simple = orb.GetComponent<ProjectileSimple>();
+            if (simple)
+            {
+                simple.desiredForwardSpeed = 90f;
+                simple.lifetime = 8f;
+                simple.updateAfterFiring = false;
+            }
+
+            ProjectileImpactExplosion explosion = orb.GetComponent<ProjectileImpactExplosion>();
+            if (explosion)
+            {
+                explosion.blastDamageCoefficient = 1f;
+                explosion.blastProcCoefficient = TerminusTuning.BlastProcCoefficient;
+                explosion.blastRadius = radius;
+                explosion.falloffModel = BlastAttack.FalloffModel.None;
+                explosion.destroyOnEnemy = true;
+                explosion.destroyOnWorld = true;
+                explosion.impactOnWorld = true;
+                explosion.lifetime = 8f;
+                explosion.lifetimeAfterImpact = 0f;
+                explosion.childrenCount = 0;
+                explosion.fireChildren = false;
+                explosion.applyDot = false;
+                explosion.impactEffect = null;
+                explosion.explosionEffect = TerminusEffects.BlastExplosion;
+            }
+
+            if (!orb.GetComponent<TerminusBlastOrb>())
+                orb.AddComponent<TerminusBlastOrb>();
+            if (homing && !orb.GetComponent<TerminusHomingProjectile>())
+                orb.AddComponent<TerminusHomingProjectile>();
+
+            Content.AddProjectilePrefab(orb);
+            return orb;
+        }
+    }
+}

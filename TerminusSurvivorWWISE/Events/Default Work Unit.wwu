@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{1EA995AC-AEB1-4D66-ACB2-0EFDBCE9BF9C}" SchemaVersion="119">
+	<Events>
+		<WorkUnit Name="Default Work Unit" ID="{1EA995AC-AEB1-4D66-ACB2-0EFDBCE9BF9C}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Terminus" ID="{822CFA24-4E24-440E-8E76-A4018C4C4D6A}" ShortID="898801564">
+					<ChildrenList>
+						<Folder Name="AxeSwing" ID="{41F19305-14CE-432B-86FE-5EAE94189F97}" ShortID="618854211">
+							<ChildrenList>
+								<Event Name="Play_wep_lazarus_swing_a_play" ID="{B8DDBD27-6412-4A32-8C8E-CA707F96543D}">
+									<ChildrenList>
+										<Action Name="" ID="{C12D84D3-8DB0-4248-9073-AC5B6476A07C}" ShortID="160616192">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="wep_lazarus_swing_a_play" ID="{8BEB318C-D9DC-4C44-84F3-7F1C8FF008FD}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_wep_lazarus_swing_b_play" ID="{42CCE921-2486-47A7-8F1D-69433C60746C}">
+									<ChildrenList>
+										<Action Name="" ID="{CC0C3F39-8A85-4CFC-97E3-F3052110797E}" ShortID="1010366806">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="wep_lazarus_swing_b_play" ID="{8A9DF931-4B03-45C7-9909-56650966A66F}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="AxeImpact" ID="{0F07E877-D006-4DC3-99D5-78875242B16C}" ShortID="454268268">
+							<ChildrenList>
+								<Event Name="Play_wep_lazarus_impact_play" ID="{78AD0E5F-94F9-47AB-80FF-65AF5E32EE96}">
+									<ChildrenList>
+										<Action Name="" ID="{61DCC4F3-F72A-4BDF-9CB7-E26FAB63D7A0}" ShortID="10133819">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="wep_lazarus_impact_play" ID="{F381067B-3CF5-45FB-BE36-78114EF451CA}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityFire" ID="{30CD37DD-398C-40D0-BC77-33D69A694EFB}" ShortID="1354050">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_calamity_fire_play" ID="{CE3A0BA0-AAD6-43F5-B80E-6D259FC71B94}">
+									<ChildrenList>
+										<Action Name="" ID="{6B525E0E-E205-43B2-854A-FCB7AFC97CD2}" ShortID="320163394">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_calamity_fire_play" ID="{AE031F54-CC03-433E-974E-7A5D63B852A6}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityImpact" ID="{A6F9F4F7-C105-4FFD-AE98-0E12EB91C2E2}" ShortID="411129235">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_calamity_impact_play" ID="{726EECC4-6681-43ED-A4CD-66648CD92519}">
+									<ChildrenList>
+										<Action Name="" ID="{FA8D3946-1E2D-413B-8185-9036F1616E1A}" ShortID="899924047">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_calamity_impact_play" ID="{14738C26-0019-49E2-A119-F626356B8734}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="CalamityTail" ID="{0DC2AE52-330B-40BC-8919-83DAC7583D67}" ShortID="765009093">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_calamity_tail_play" ID="{F8AD8C52-0F0D-4017-8093-634601CE95F6}">
+									<ChildrenList>
+										<Action Name="" ID="{59EAF7C9-FF25-4595-976A-386674821B2A}" ShortID="817959413">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_calamity_tail_play" ID="{D0C5A226-6A2C-4686-96CA-8EDA22251BC4}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonActivate" ID="{D6E423D5-1487-4DF7-8784-8B5B33143828}" ShortID="336546544">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_powersiphon_activate_play" ID="{3EAE25A4-6A58-4DBF-9158-DBE9FDA91C28}">
+									<ChildrenList>
+										<Action Name="" ID="{5B465BA4-8DBB-4FBD-BFBB-CA48BEA8734A}" ShortID="488703781">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_powersiphon_activate_play" ID="{CBB2EE08-884A-4660-AB44-5A0C4CCAFE2B}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonLoop" ID="{50705C0A-7703-4A11-818A-EC671390A221}" ShortID="724411067">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_powersiphon_loop_play" ID="{F719CC78-D22F-4E93-A7FD-B39AC5178988}">
+									<ChildrenList>
+										<Action Name="" ID="{DBEB5D6B-AD13-4020-B55D-D5D396F58B87}" ShortID="1006134120">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_powersiphon_loop_play" ID="{BB49BD8A-FB20-4B20-A5DD-F37C1678C588}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonEnd" ID="{0BCF32FB-EDA7-481A-8081-6F3E84FD96B6}" ShortID="739007990">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_powersiphon_end_play" ID="{ACCDCD4C-E972-4C6C-8946-76377BCF80A9}">
+									<ChildrenList>
+										<Action Name="" ID="{E403B034-5A5A-46D1-A4E7-ACF07934092E}" ShortID="745369050">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_powersiphon_end_play" ID="{2EE56B81-2A96-4085-9573-141D23E53283}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonImpact" ID="{A8F83453-80B0-4FD9-A421-0D1C5D8EB7FB}" ShortID="590779032">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_powersiphon_impact_play" ID="{870159E9-CFAA-4A4B-A641-51830CE0AA6A}">
+									<ChildrenList>
+										<Action Name="" ID="{86DB578A-5E59-4F98-9A19-B94011D090C8}" ShortID="851889452">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_powersiphon_impact_play" ID="{F89E45FE-CB7B-4F0A-88CD-2344F446AC5D}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="SiphonCharge" ID="{F49DC92D-54C0-40A6-A952-E992EC6D3F7C}" ShortID="602057033">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_powersiphon_charge_play" ID="{1D4F524A-023A-4A1E-B074-BA36BD8DAA48}">
+									<ChildrenList>
+										<Action Name="" ID="{70257A5D-3131-49BA-A5CA-825933ADA5D5}" ShortID="224167453">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_powersiphon_charge_play" ID="{4EF09693-F1F9-4E13-BC01-1CC16B01A8EA}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ShatterfallLeap" ID="{091B51E5-B618-4B21-8059-3DAB1B2841DD}" ShortID="407933071">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_shatterfall_leap_play" ID="{E275580F-01B3-47F5-812A-3F3EAAB1F799}">
+									<ChildrenList>
+										<Action Name="" ID="{6442E3FE-7B92-4ACD-8D45-98D368E9396D}" ShortID="735726318">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_shatterfall_leap_play" ID="{5281529F-C82A-4744-9AF0-A957D7B0203D}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ShatterfallImpact" ID="{2DA3CDDD-9056-418A-8BE7-A688513B8537}" ShortID="853566221">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_shatterfall_impact_play" ID="{0506D66A-A35A-4353-8A11-AE89799402CC}">
+									<ChildrenList>
+										<Action Name="" ID="{76845A00-6270-4399-9E82-DE63BFC778B9}" ShortID="802945209">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_shatterfall_impact_play" ID="{161D1B9B-03E3-4031-A340-23B4ED530D7C}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateActivation" ID="{0EFC9A5E-5953-47E6-BBEE-897C5522E985}" ShortID="152681897">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_ultimate_activation_play" ID="{32B97665-A863-4C0B-9458-3F401041A459}">
+									<ChildrenList>
+										<Action Name="" ID="{8225CE40-D99E-4CE5-9530-95252826CCD1}" ShortID="921652364">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_ultimate_activation_play" ID="{974286DB-82EB-4AE8-993B-460B116E806A}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateForming" ID="{34F347F0-6B40-456E-B2C7-4EB88C5F3546}" ShortID="782046544">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_ultimate_forming_play" ID="{EF93D6CB-0757-4D2F-AF2B-83EE238C3142}">
+									<ChildrenList>
+										<Action Name="" ID="{B749C2B0-37A5-41F3-B5D6-F1EF096CC897}" ShortID="9924057">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_ultimate_forming_play" ID="{22C34A63-DA59-4F82-8721-4C6E3E81D145}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="UltimateExplosion" ID="{17A3E4A8-5342-47A7-BB21-7A7EFDD5551E}" ShortID="840630508">
+							<ChildrenList>
+								<Event Name="Play_lazarus_sp_ultimate_explo_play" ID="{D18C8A30-C065-41CF-A904-BD33BF8143DF}">
+									<ChildrenList>
+										<Action Name="" ID="{0111AEBB-C85E-4751-8BCF-1F1B62928146}" ShortID="730793991">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_sp_ultimate_explo_play" ID="{5A37CCEE-052C-4A04-BFBB-6B1D934134A8}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Footsteps" ID="{F628B08F-A73F-4971-9AE7-26B0469D321A}" ShortID="954623299">
+							<ChildrenList>
+								<Event Name="Play_lazarus_mvt_footsteps_play" ID="{6C2449C5-F704-4723-AC14-B54B35A333B2}">
+									<ChildrenList>
+										<Action Name="" ID="{EC19552F-8AD9-4760-A176-6BEFD9499255}" ShortID="897900355">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play" ID="{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_02" ID="{91FCA49C-6F2A-46A2-9C1C-0A27D457081D}">
+									<ChildrenList>
+										<Action Name="" ID="{E4AACC9B-D008-41D8-BF2F-3DE47910025D}" ShortID="571390162">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_02" ID="{8AA1441C-A323-4CEC-9343-95827A3F422D}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_03" ID="{2A887D41-4CC9-47C9-9F61-5C948062EF86}">
+									<ChildrenList>
+										<Action Name="" ID="{E1BF8E63-3210-4A30-9A0C-EAE8D79DC06F}" ShortID="921794892">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_03" ID="{E8F38A39-4E41-4AC7-9509-C91E8779DA1D}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_04" ID="{A5D8648C-3741-4FFC-9305-5FC7C6854F03}">
+									<ChildrenList>
+										<Action Name="" ID="{6E097DCB-0595-4907-9EE2-41C93C875387}" ShortID="626779527">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_04" ID="{6483EB0C-6209-440C-9127-98E70851F9BA}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_05" ID="{20C9883D-2C6E-4269-8841-63D39A07B5ED}">
+									<ChildrenList>
+										<Action Name="" ID="{1757878B-1613-458A-B328-2AA9A71E5AC3}" ShortID="732636972">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_05" ID="{87820C3D-D601-464B-8CD6-ADC70353C23C}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_06" ID="{328A8142-14B6-4226-BD7C-71FE021385D7}">
+									<ChildrenList>
+										<Action Name="" ID="{65C8ABB0-0983-4366-B04F-F7B72E7F7E3D}" ShortID="937642417">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_06" ID="{18E269CC-524A-41C9-BCEA-A69A74A20EC9}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_07" ID="{7E1A62BD-55B6-4EDD-99F2-17817D8C4EE7}">
+									<ChildrenList>
+										<Action Name="" ID="{E9413FD2-40B7-4DF1-9963-B9A30D95B94A}" ShortID="955107586">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_07" ID="{B406D7E3-5734-47DC-B23A-85D578718DE9}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_08" ID="{A4B470FF-158E-4BD9-97DD-F6E9C18A1C48}">
+									<ChildrenList>
+										<Action Name="" ID="{15F93A8D-4B31-4EE8-9DDD-FA99CFC8A53F}" ShortID="105857600">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_08" ID="{0E5894C0-49BD-4F61-893B-18904CB47FB1}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_09" ID="{8DDE6400-D774-48A0-BF32-248FA9D6FEA5}">
+									<ChildrenList>
+										<Action Name="" ID="{B426A871-630F-4FAB-8F0E-165C996A3377}" ShortID="365075899">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_09" ID="{882F1F14-414E-4ADB-A6E8-DB89A6559F6C}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_10" ID="{61D2F8BE-8AA9-4D50-9F72-835A7903069D}">
+									<ChildrenList>
+										<Action Name="" ID="{FE4627B8-E66A-493E-B163-E179F3C811CA}" ShortID="719870780">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_10" ID="{7F67C3FE-EF2B-4898-BF67-37717A1F29BD}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_11" ID="{51CB8BF4-4317-4E6A-A521-72F5ACBB0279}">
+									<ChildrenList>
+										<Action Name="" ID="{CA763B20-3239-4929-803E-544F9A4F5CA3}" ShortID="1037619408">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_11" ID="{6B92B402-CC9F-4002-997C-2346895E05DE}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_12" ID="{505CCE1C-9777-457E-B655-3739C95B1865}">
+									<ChildrenList>
+										<Action Name="" ID="{85A3EE18-BE45-4EF0-A7EF-17CA2AB4367E}" ShortID="326597810">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_12" ID="{2F369C6C-39FE-424A-AF64-6F271B70C326}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_13" ID="{7C692BA4-0670-4373-BA8F-ED61D6C01B03}">
+									<ChildrenList>
+										<Action Name="" ID="{F07BED7C-73DB-4D27-9073-5450E14AD263}" ShortID="738526636">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_13" ID="{8ADA4F0C-9992-4526-A4FB-B698349AF2F5}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_footsteps_play_14" ID="{47DC4962-DEE6-47A3-BDFD-49E67EE14D0D}">
+									<ChildrenList>
+										<Action Name="" ID="{30B0E826-E951-46BC-8A23-A0152D6A3D53}" ShortID="194566504">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_footsteps_play_14" ID="{BC23CAD4-63E7-4BC9-B716-8087F859FE58}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Jump" ID="{91362302-0271-48EC-9345-387E6DA74F0B}" ShortID="218809339">
+							<ChildrenList>
+								<Event Name="Play_lazarus_mvt_jump_play" ID="{3A68F992-32F0-4AC1-A1A4-2474702D9BD5}">
+									<ChildrenList>
+										<Action Name="" ID="{DD728EB2-1480-4E40-B110-89D24D0A5395}" ShortID="656591501">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_jump_play" ID="{B748C004-6BEE-4C52-AF43-61A3E1A5790C}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_jump_play_02" ID="{82082578-DA36-4C43-9088-DB6B72D26CF1}">
+									<ChildrenList>
+										<Action Name="" ID="{8B88C800-90BD-4657-BC2A-05F58B75C82F}" ShortID="1033260245">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_jump_play_02" ID="{1895EFFB-8462-4AAD-86F5-D3C119E470B5}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Land" ID="{F9D21EAC-42CC-48F7-8F53-A06F4B840CD9}" ShortID="47233818">
+							<ChildrenList>
+								<Event Name="Play_lazarus_mvt_land_play" ID="{9C890CD2-1FF2-4DAE-8058-B6E77ACCD0B6}">
+									<ChildrenList>
+										<Action Name="" ID="{F70EDE74-3A13-453A-90FE-7F891D294BEC}" ShortID="696438528">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_land_play" ID="{3803F6C3-3A2C-4035-8D8C-6B4CD1D1A5D4}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Play_lazarus_mvt_land_play_02" ID="{B0A0E7F6-E1FD-4CCF-9B7F-E09C1859FF3C}">
+									<ChildrenList>
+										<Action Name="" ID="{243A2C38-7F69-4515-A75C-213BBBFECAFF}" ShortID="168411704">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_land_play_02" ID="{F9A7135A-5057-4639-AF2E-E21F067F70F1}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="ArmorHeavy" ID="{0F2A3126-955E-4A18-A8B6-2C9502DCAE31}" ShortID="166316422">
+							<ChildrenList>
+								<Event Name="Play_lazarus_mvt_armor_heavy_play" ID="{3B6AAFE6-68C1-4069-9A38-F2586AEF1C9E}">
+									<ChildrenList>
+										<Action Name="" ID="{F4FAA8EE-7272-4497-A76C-5F693DAF24F5}" ShortID="150856958">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="lazarus_mvt_armor_heavy_play" ID="{2C566D9E-3384-4C73-B16A-EEC09107E7CF}" WorkUnitID="{F8C0CEA8-516A-4362-AA1A-EE5B55E0332D}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

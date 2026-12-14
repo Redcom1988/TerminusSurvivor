@@ -1,0 +1,88 @@
+Parent = Material3'pc_mastermaterial.materials.mat_pc_master'
+ScalarParameterValues[3] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = cubemap intensity
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = spec power
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 256
+        ParameterName = spec power high
+    }
+}
+TextureParameterValues[5] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = TextureCube3'dr_materials.t_dr_cubemap_rough3_tex'
+        ParameterName = cube map
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin03a.textures.t_pc_terminus_id1_skin03a_diff'
+        ParameterName = diffuse
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin03a.textures.t_pc_terminus_id1_skin03a_nrm'
+        ParameterName = normal_uncomp
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin03a.textures.t_pc_terminus_id1_skin03a_msk01'
+        ParameterName = rgbmask
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'pc_terminus_skin03a.textures.t_pc_terminus_id1_skin03a_spc'
+        ParameterName = specular
+    }
+}
+VectorParameterValues[3] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=5, G=5, B=10, A=1 }
+        ParameterName = reflection metal
+    }
+    VectorParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=5, G=0.416667, B=-0.5, A=1 }
+        ParameterName = emissive color
+    }
+    VectorParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0, G=0, B=0, A=3 }
+        ParameterName = rim
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

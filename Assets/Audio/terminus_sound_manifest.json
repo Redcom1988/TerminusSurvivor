@@ -1,0 +1,247 @@
+[
+  {
+    "event": "lazarus_sp_calamity_fire_play",
+    "event_id": 115814152,
+    "ogg": "lazarus_sp_calamity_fire_play.ogg",
+    "duration": 1.164,
+    "recipe": "tools/terminus_txtp_pc/00000000-0993-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_powersiphon_charge_play",
+    "event_id": 402140274,
+    "ogg": "lazarus_sp_powersiphon_charge_play.ogg",
+    "duration": 0.779,
+    "recipe": "tools/terminus_txtp_pc/00000000-0997-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_calamity_impact_play",
+    "event_id": 590569378,
+    "ogg": "lazarus_sp_calamity_impact_play.ogg",
+    "duration": 1.258,
+    "recipe": "tools/terminus_txtp_pc/00000000-1001-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_shatterfall_impact_play",
+    "event_id": 1438061892,
+    "ogg": "lazarus_sp_shatterfall_impact_play.ogg",
+    "duration": 4.28,
+    "recipe": "tools/terminus_txtp_pc/00000000-1011-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_powersiphon_end_play",
+    "event_id": 1519998529,
+    "ogg": "lazarus_sp_powersiphon_end_play.ogg",
+    "duration": 0.599,
+    "recipe": "tools/terminus_txtp_pc/00000000-1015-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_shatterfall_leap_play",
+    "event_id": 1718203740,
+    "ogg": "lazarus_sp_shatterfall_leap_play.ogg",
+    "duration": 1.169,
+    "recipe": "tools/terminus_txtp_pc/00000000-1027-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_powersiphon_activate_play",
+    "event_id": 2021846507,
+    "ogg": "lazarus_sp_powersiphon_activate_play.ogg",
+    "duration": 1.751,
+    "recipe": "tools/terminus_txtp_pc/00000000-1031-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_ultimate_forming_play",
+    "event_id": 2064229069,
+    "ogg": "lazarus_sp_ultimate_forming_play.ogg",
+    "duration": 2.719,
+    "recipe": "tools/terminus_txtp_pc/00000000-1033-event.txtp"
+  },
+  {
+    "event": "lazarus_mvt_jump_play",
+    "event_id": 2088253221,
+    "ogg": "lazarus_mvt_jump_play.ogg",
+    "duration": 0.792,
+    "recipe": "tools/terminus_txtp_pc/00000000-1035-event [2469620754=2195636714] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_jump_play",
+    "event_id": 2088253221,
+    "ogg": "lazarus_mvt_jump_play_02.ogg",
+    "duration": 0.416,
+    "recipe": "tools/terminus_txtp_pc/00000000-1035-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_calamity_tail_play",
+    "event_id": 2324226590,
+    "ogg": "lazarus_sp_calamity_tail_play.ogg",
+    "duration": 1.164,
+    "recipe": "tools/terminus_txtp_pc/00000000-1039-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_powersiphon_impact_play",
+    "event_id": 2347769180,
+    "ogg": "lazarus_sp_powersiphon_impact_play.ogg",
+    "duration": 0.792,
+    "recipe": "tools/terminus_txtp_pc/00000000-1041-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_armor_heavy_play",
+    "event_id": 2585010670,
+    "ogg": "lazarus_mvt_armor_heavy_play.ogg",
+    "duration": 0.765,
+    "recipe": "tools/terminus_txtp_pc/00000000-1051-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_ultimate_activation_play",
+    "event_id": 2928694567,
+    "ogg": "lazarus_sp_ultimate_activation_play.ogg",
+    "duration": 2.345,
+    "recipe": "tools/terminus_txtp_pc/00000000-1061-event.txtp"
+  },
+  {
+    "event": "lazarus_sp_ultimate_explo_play",
+    "event_id": 3052431605,
+    "ogg": "lazarus_sp_ultimate_explo_play.ogg",
+    "duration": 3.713,
+    "recipe": "tools/terminus_txtp_pc/00000000-1065-event.txtp"
+  },
+  {
+    "event": "lazarus_mvt_land_play",
+    "event_id": 4080757824,
+    "ogg": "lazarus_mvt_land_play.ogg",
+    "duration": 0.837,
+    "recipe": "tools/terminus_txtp_pc/00000000-1083-event [2469620754=2195636714] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_land_play",
+    "event_id": 4080757824,
+    "ogg": "lazarus_mvt_land_play_02.ogg",
+    "duration": 0.434,
+    "recipe": "tools/terminus_txtp_pc/00000000-1083-event {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=1216965916] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_02.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=1806089561] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_03.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=2195636714] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_04.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=4096098228] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_05.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=4248645337] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_06.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] [2469620754=787898836] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_07.ogg",
+    "duration": 0.775,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=1838667140] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_08.ogg",
+    "duration": 0.621,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=1216965916] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_09.ogg",
+    "duration": 0.649,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=1806089561] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_10.ogg",
+    "duration": 0.65,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=2195636714] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_11.ogg",
+    "duration": 0.65,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=4096098228] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_12.ogg",
+    "duration": 0.621,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=4248645337] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_13.ogg",
+    "duration": 0.621,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] [2469620754=787898836] {r}.txtp"
+  },
+  {
+    "event": "lazarus_mvt_footsteps_play",
+    "event_id": 4160950998,
+    "ogg": "lazarus_mvt_footsteps_play_14.ogg",
+    "duration": 0.621,
+    "recipe": "tools/terminus_txtp_pc/00000000-1085-event [973285255=2299321487] {r}.txtp"
+  },
+  {
+    "event": "lazarus_sp_powersiphon_loop_play",
+    "event_id": 4183366580,
+    "ogg": "lazarus_sp_powersiphon_loop_play.ogg",
+    "duration": 3.903,
+    "recipe": "tools/terminus_txtp_pc/00000000-1087-event.txtp"
+  },
+  {
+    "event": "wep_lazarus_impact_play",
+    "event_id": 4835864,
+    "ogg": "wep_lazarus_impact_play.ogg",
+    "duration": 0.732,
+    "recipe": "tools/terminus_txtp_wep/00000000-0163-event {r}.txtp"
+  },
+  {
+    "event": "wep_lazarus_swing_a_play",
+    "event_id": 530706186,
+    "ogg": "wep_lazarus_swing_a_play.ogg",
+    "duration": 1.317,
+    "recipe": "tools/terminus_txtp_wep/00000000-0171-event {r}.txtp"
+  },
+  {
+    "event": "wep_lazarus_swing_b_play",
+    "event_id": 834423739,
+    "ogg": "wep_lazarus_swing_b_play.ogg",
+    "duration": 1.248,
+    "recipe": "tools/terminus_txtp_wep/00000000-0179-event {r}.txtp"
+  }
+]

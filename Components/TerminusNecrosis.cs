@@ -1,0 +1,148 @@
+using RoR2;
+using TerminusSurvivor.Modules;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace TerminusSurvivor.Components
+{
+    /// <summary>
+    /// Unfinished Death: a Necrosis bar that fills from kills. At full, lethal
+    /// damage makes Terminus collapse, erupt, and rise again.
+    /// </summary>
+    public class TerminusNecrosis : MonoBehaviour
+    {
+        public float necrosis;
+        public bool usedThisStage;
+
+        CharacterBody body;
+        HealthComponent healthComponent;
+        CharacterMotor motor;
+        TeamComponent teamComponent;
+
+        bool collapsing;
+        float collapseTimer;
+        float invulnerabilityTimer;
+        int displayed = -1;
+
+        void Awake()
+        {
+            body = GetComponent<CharacterBody>();
+            healthComponent = GetComponent<HealthComponent>();
+            motor = GetComponent<CharacterMotor>();
+            teamComponent = GetComponent<TeamComponent>();
+        }
+
+        public void ResetForStage()
+        {
+            usedThisStage = false;
+        }
+
+        public void AddFromKill(CharacterBody victim)
+        {
+            if (!NetworkServer.active || !victim)
+                return;
+            float gain = victim.isBoss ? TerminusTuning.NecrosisPerBossKill
+                : (victim.isElite ? TerminusTuning.NecrosisPerEliteKill : TerminusTuning.NecrosisPerNormalKill);
+            necrosis = Mathf.Min(100f, necrosis + gain);
+            SyncBuff();
+        }
+
+        /// <summary>Returns true when the incoming damage was consumed.</summary>
+        public bool TryInterceptLethal(DamageInfo damageInfo, HealthComponent self)
+        {
+            if (!NetworkServer.active || damageInfo == null || damageInfo.damage <= 0f || !self)
+                return false;
+
+            if (invulnerabilityTimer > 0f || collapsing)
+            {
+                damageInfo.damage = 0f;
+                return true;
+            }
+
+            float pool = self.health + self.shield + self.barrier;
+            if (damageInfo.damage < pool)
+                return false;
+            if (necrosis < 100f || usedThisStage)
+                return false;
+
+            usedThisStage = true;
+            necrosis = 0f;
+            SyncBuff();
+            damageInfo.damage = 0f;
+            StartCollapse();
+            return true;
+        }
+
+        void StartCollapse()
+        {
+            collapsing = true;
+            collapseTimer = TerminusTuning.CollapseDuration;
+            if (motor)
+                motor.velocity = Vector3.zero;
+            TerminusSounds.PlayUltimateForming(body ? body.corePosition : transform.position);
+            Log.Message("Unfinished Death: collapsing.");
+        }
+
+        void FixedUpdate()
+        {
+            float dt = Time.fixedDeltaTime;
+            if (invulnerabilityTimer > 0f)
+                invulnerabilityTimer -= dt;
+
+            if (!collapsing)
+                return;
+
+            collapseTimer -= dt;
+            if (motor)
+                motor.velocity = Vector3.zero;
+
+            if (collapseTimer <= 0f)
+                Erupt();
+        }
+
+        void Erupt()
+        {
+            collapsing = false;
+            Vector3 position = body ? body.corePosition : transform.position;
+            TerminusSounds.PlayUltimateExplosion(position);
+            TerminusEffects.Spawn(TerminusEffects.NecrosisEruption, position, Quaternion.identity, 1.5f);
+
+            new BlastAttack
+            {
+                attacker = gameObject,
+                inflictor = gameObject,
+                baseDamage = body ? body.damage * TerminusTuning.EruptionDamageCoefficient : 100f,
+                baseForce = 0f,
+                radius = TerminusTuning.EruptionRadius,
+                position = position,
+                procCoefficient = 1f,
+                teamIndex = teamComponent ? teamComponent.teamIndex : TeamIndex.Player,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Special),
+                crit = false
+            }.Fire();
+
+            if (healthComponent)
+            {
+                float target = healthComponent.fullHealth * TerminusTuning.EruptionHealFraction;
+                float missing = target - healthComponent.health;
+                if (missing > 0f)
+                    healthComponent.Heal(missing, default, false);
+            }
+
+            invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
+            Log.Message("Unfinished Death: eruption.");
+        }
+
+        void SyncBuff()
+        {
+            if (!NetworkServer.active || !body || TerminusBuffs.Necrosis == null)
+                return;
+            int count = Mathf.Clamp(Mathf.CeilToInt(necrosis / 10f), 0, 10);
+            if (count == displayed)
+                return;
+            displayed = count;
+            body.SetBuffCount(TerminusBuffs.Necrosis.buffIndex, count);
+        }
+    }
+}

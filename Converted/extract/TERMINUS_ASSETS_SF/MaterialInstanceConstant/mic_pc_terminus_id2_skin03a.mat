@@ -1,0 +1,15 @@
+Diffuse=t_pc_terminus_id2_skin03a_diff
+Normal=t_pc_terminus_id2_skin03a_nrm
+Specular=t_pc_terminus_id2_skin03a_spc
+SpecPower=t_mastertexturesamples_spec
+Cube=t_dr_cubemap_rough3_tex
+Other[0]=t_pc_terminus_id2_skin03a_msk01
+Other[1]=t_pc_terminus_id1_skin03a_diff
+Other[2]=t_pc_terminus_id1_skin03a_nrm
+Other[3]=t_pc_terminus_id1_skin03a_msk01
+Other[4]=t_pc_terminus_id1_skin03a_spc
+Other[5]=t_mastertexturesamples_norm
+Other[6]=cube_hair_tex
+Other[7]=t_mastertexturesamples_msk2
+Other[8]=t_mastertexturesamples_diffuse
+Other[9]=t_ramp
