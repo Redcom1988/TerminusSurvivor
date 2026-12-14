@@ -157,7 +157,9 @@ namespace TerminusSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.Skill;
+            // Higher than the skill's own priority, so holding the button cannot
+            // re-interrupt this state every frame (which spammed the swing sound).
+            return InterruptPriority.PrioritySkill;
         }
     }
 }
