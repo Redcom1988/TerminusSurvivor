@@ -184,7 +184,8 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body || TerminusBuffs.Siphon == null)
                 return;
-            int stacks = Mathf.Clamp(Mathf.CeilToInt(meter / 20f), 0, 5);
+            // One stack per percent, drawn as a percentage.
+            int stacks = Mathf.Clamp(Mathf.FloorToInt(meter), 0, 100);
             if (stacks == displayedStacks)
                 return;
             displayedStacks = stacks;

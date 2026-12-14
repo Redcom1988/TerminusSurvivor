@@ -27,6 +27,9 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
             Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
+            // One stack per percent, drawn as a percentage like Hex of Leaping.
+            Necrosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
+            Siphon.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
         }
 
         static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)
