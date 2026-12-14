@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <Compile Remove="TerminusSurvivorUnityProject/**/*.cs" />
+    <Compile Remove="tools/tmp/**/*.cs" />
     <EmbeddedResource Include="Assets/Icons/Champion_Terminus_Icon_nobg.png" LogicalName="TerminusSurvivor.Champion_Terminus_Icon_nobg.png" />
     <EmbeddedResource Include="Assets/Icons/Ability_Calamity_Blast.png" LogicalName="TerminusSurvivor.Ability_Calamity_Blast.png" />
     <EmbeddedResource Include="Assets/Icons/Ability_Power_Siphon.png" LogicalName="TerminusSurvivor.Ability_Power_Siphon.png" />

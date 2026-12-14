@@ -18,6 +18,7 @@ namespace TerminusSurvivor.Components
 
         float progress;
         int displayedCharges = -1;
+        int displayedProgress = -1;
 
         float lingeringCharges;
         float lingerTimer;
@@ -155,10 +156,22 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active || !body || TerminusBuffs.Calamity == null)
                 return;
             int count = Charges;
-            if (count == displayedCharges)
-                return;
-            displayedCharges = count;
-            body.SetBuffCount(TerminusBuffs.Calamity.buffIndex, count);
+            if (count != displayedCharges)
+            {
+                displayedCharges = count;
+                body.SetBuffCount(TerminusBuffs.Calamity.buffIndex, count);
+            }
+
+            // Partial progress toward the next charge, shown as a percentage.
+            if (TerminusBuffs.ChargeProgress != null)
+            {
+                int partial = count >= MaxCharges ? 0 : Mathf.FloorToInt((progress - count) * 100f);
+                if (partial != displayedProgress)
+                {
+                    displayedProgress = partial;
+                    body.SetBuffCount(TerminusBuffs.ChargeProgress.buffIndex, partial);
+                }
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ namespace TerminusSurvivor.Modules
     internal static class TerminusBuffs
     {
         public static BuffDef Calamity;
+        public static BuffDef ChargeProgress;
         public static BuffDef Siphon;
         public static BuffDef Necrosis;
         public static BuffDef Crushed;
@@ -21,6 +22,8 @@ namespace TerminusSurvivor.Modules
 
             Calamity = Create("TerminusCalamity", new Color(0.45f, 0.70f, 1f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
+            ChargeProgress = Create("TerminusChargeProgress", new Color(0.65f, 0.80f, 1f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
             Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
             Necrosis = Create("TerminusNecrosis", new Color(0.55f, 0.85f, 0.35f), true, false,
@@ -28,8 +31,16 @@ namespace TerminusSurvivor.Modules
             Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
             // One stack per percent, drawn as a percentage like Hex of Leaping.
+            ChargeProgress.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Necrosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Siphon.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
+
+            // With the custom HUD on, hide the duplicate buff indicators.
+            bool customHud = TerminusConfig.UseHudElement != null && TerminusConfig.UseHudElement.Value;
+            Calamity.isHidden = customHud;
+            ChargeProgress.isHidden = customHud;
+            Siphon.isHidden = customHud;
+            Necrosis.isHidden = customHud;
         }
 
         static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)

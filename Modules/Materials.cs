@@ -44,5 +44,30 @@ namespace TerminusSurvivor.Modules
             }
             return material;
         }
+
+        /// <summary>
+        /// The look Drogoz and Mal'Damba apply after the shader swap. Terminus's
+        /// textures are very dark, so the brightness lift matters.
+        /// </summary>
+        internal static Material ApplyCharacterLook(this Material material, float brightness = 1.35f)
+        {
+            if (!material)
+                return material;
+            if (material.HasProperty("_NormalStrength"))
+                material.SetFloat("_NormalStrength", 0.55f);
+            if (material.HasProperty("_SpecularStrength"))
+                material.SetFloat("_SpecularStrength", 0.08f);
+            if (material.HasProperty("SpecularExponent"))
+                material.SetFloat("SpecularExponent", 12f);
+            if (material.HasProperty("_Color"))
+            {
+                Color color = material.GetColor("_Color");
+                color.r = Mathf.Clamp01(color.r * brightness);
+                color.g = Mathf.Clamp01(color.g * brightness);
+                color.b = Mathf.Clamp01(color.b * brightness);
+                material.SetColor("_Color", color);
+            }
+            return material;
+        }
     }
 }

@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
+using TMPro;
+using UnityEngine.UI;
 using UnityEngine;
 
 public static class TerminusAssetBuilder
@@ -17,6 +19,7 @@ public static class TerminusAssetBuilder
     const string ModelPrefabPath = PrefabFolder + "/mdlTerminus.prefab";
     const string AbominablePrefabPath = PrefabFolder + "/mdlTerminusAbominable.prefab";
     const string DisplayPrefabPath = PrefabFolder + "/TerminusDisplay.prefab";
+    const string HudPrefabPath = PrefabFolder + "/TerminusHud.prefab";
     const string BundleName = "terminusassetbundle";
     const string BundleOutput = "AssetBundles";
 
@@ -100,6 +103,7 @@ public static class TerminusAssetBuilder
         GameObject modelPrefab = CreateModelPrefab(FbxPath, ModelPrefabPath, "mdlTerminus",
             controller, bodyMaterial, headMaterial, crystalMaterial, weaponMaterial);
         CreateDisplayPrefab(modelPrefab);
+        CreateHudPrefab();
 
         // Abominable skin: meshes and materials only, no animation.
         ModelImporter abomImporter = AssetImporter.GetAtPath(AbominableFbxPath) as ModelImporter;
@@ -131,6 +135,7 @@ public static class TerminusAssetBuilder
             ModelPrefabPath,
             AbominablePrefabPath,
             DisplayPrefabPath,
+            HudPrefabPath,
             MaterialFolder + "/matTerminusBody.mat",
             MaterialFolder + "/matTerminusHead.mat",
             MaterialFolder + "/matTerminusCrystal.mat",
@@ -627,6 +632,184 @@ public static class TerminusAssetBuilder
         if (material.Contains("crystal"))
             return crystalMaterial ?? bodyMaterial;
         return bodyMaterial;
+    }
+
+    // ---- Custom HUD: curved Siphon bar with charge pips and percentages ----
+    // Arc geometry is mirrored in Components/TerminusHudElement.cs.
+    const int ArcTexWidth = 512;
+    const int ArcTexHeight = 1024;
+    const float ArcRadius = 900f;
+    const float ArcCenterX = 1028f;
+    const float ArcCenterY = 512f;
+    const float ArcHalfAngle = 30f;
+    const float ArcThickness = 30f;
+
+    static GameObject CreateHudPrefab()
+    {
+        Sprite arc = LoadOrCreateSprite(TextureFolder + "/texSiphonArc.png", GenerateArcTexture);
+        Sprite pip = LoadOrCreateSprite(TextureFolder + "/texChargePip.png", GeneratePipTexture);
+
+        GameObject root = new GameObject("TerminusHud", typeof(RectTransform));
+        RectTransform rect = root.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(1f, 0.5f);
+        rect.anchorMax = new Vector2(1f, 0.5f);
+        rect.pivot = new Vector2(1f, 0.5f);
+        rect.anchoredPosition = new Vector2(-220f, 0f);
+        rect.sizeDelta = new Vector2(80f, 320f);
+
+        Image fill = CreateImageChild(rect, "SiphonFill", arc, Vector2.zero, rect.sizeDelta);
+        fill.type = Image.Type.Filled;
+        fill.fillMethod = Image.FillMethod.Vertical;
+        fill.fillOrigin = (int)Image.OriginVertical.Bottom;
+        fill.fillAmount = 0f;
+        fill.color = new Color(0.6f, 0.9f, 0.85f, 0.9f);
+
+        for (int i = 0; i < 8; i++)
+        {
+            Image blip = CreateImageChild(rect, "Blip" + i, pip, Vector2.zero, new Vector2(20f, 20f));
+            blip.gameObject.SetActive(false);
+        }
+
+        CreateTextChild(rect, "PercentText", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+            new Vector2(0f, -8f), new Vector2(140f, 30f), TextAlignmentOptions.Top);
+        CreateTextChild(rect, "NecrosisText", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+            new Vector2(0f, 8f), new Vector2(140f, 30f), TextAlignmentOptions.Bottom);
+
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
+        UnityEngine.Object.DestroyImmediate(root);
+        return prefab;
+    }
+
+    static Image CreateImageChild(RectTransform parent, string name, Sprite sprite,
+        Vector2 position, Vector2 size)
+    {
+        GameObject child = new GameObject(name, typeof(RectTransform), typeof(Image));
+        RectTransform rect = child.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        Image image = child.GetComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    static void CreateTextChild(RectTransform parent, string name, Vector2 anchor,
+        Vector2 pivot, Vector2 position, Vector2 size, TextAlignmentOptions alignment)
+    {
+        GameObject child = new GameObject(name, typeof(RectTransform));
+        RectTransform rect = child.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = anchor;
+        rect.anchorMax = anchor;
+        rect.pivot = pivot;
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        TextMeshProUGUI text = child.AddComponent<TextMeshProUGUI>();
+        text.text = string.Empty;
+        text.fontSize = 24f;
+        text.alignment = alignment;
+        text.raycastTarget = false;
+    }
+
+    static Sprite LoadOrCreateSprite(string pngPath, System.Func<Texture2D> generate)
+    {
+        if (!File.Exists(pngPath))
+        {
+            Texture2D texture = generate();
+            File.WriteAllBytes(pngPath, texture.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(texture);
+        }
+        AssetDatabase.ImportAsset(pngPath);
+        TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(pngPath);
+        importer.textureType = TextureImporterType.Sprite;
+        importer.spriteImportMode = SpriteImportMode.Single;
+        importer.alphaIsTransparency = true;
+        importer.mipmapEnabled = false;
+        importer.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(pngPath);
+    }
+
+    static Texture2D GenerateArcTexture()
+    {
+        Texture2D texture = new Texture2D(ArcTexWidth, ArcTexHeight, TextureFormat.RGBA32, false);
+        Color[] pixels = new Color[ArcTexWidth * ArcTexHeight];
+        float halfThickness = ArcThickness * 0.5f;
+        for (int y = 0; y < ArcTexHeight; y++)
+        {
+            for (int x = 0; x < ArcTexWidth; x++)
+            {
+                float dx = x + 0.5f - ArcCenterX;
+                float dy = y + 0.5f - ArcCenterY;
+                float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                float angle = Mathf.Atan2(dy, dx) * Mathf.Rad2Deg;
+                float fromLeft = Mathf.Abs(Mathf.DeltaAngle(180f, angle));
+                float band = Mathf.Abs(distance - ArcRadius);
+                float alpha = fromLeft <= ArcHalfAngle && band <= halfThickness
+                    ? Mathf.Clamp01(halfThickness - band) * Mathf.Clamp01(ArcHalfAngle - fromLeft + 1f)
+                    : 0f;
+                pixels[y * ArcTexWidth + x] = new Color(1f, 1f, 1f, alpha);
+            }
+        }
+        texture.SetPixels(pixels);
+        texture.Apply();
+        return texture;
+    }
+
+    // Paladins-style gem pip: an elongated hexagon, not a plain diamond.
+    static Texture2D GeneratePipTexture()
+    {
+        const int size = 64;
+        Vector2[] polygon =
+        {
+            new Vector2(0f, 1f),
+            new Vector2(0.5f, 0.45f),
+            new Vector2(0.5f, -0.45f),
+            new Vector2(0f, -1f),
+            new Vector2(-0.5f, -0.45f),
+            new Vector2(-0.5f, 0.45f)
+        };
+        const int samples = 3;
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        Color[] pixels = new Color[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                int inside = 0;
+                for (int sy = 0; sy < samples; sy++)
+                {
+                    for (int sx = 0; sx < samples; sx++)
+                    {
+                        Vector2 p = new Vector2(
+                            ((x + (sx + 0.5f) / samples) / size) * 2f - 1f,
+                            ((y + (sy + 0.5f) / samples) / size) * 2f - 1f);
+                        if (PointInPolygon(p, polygon))
+                            inside++;
+                    }
+                }
+                pixels[y * size + x] = new Color(1f, 1f, 1f, inside / (float)(samples * samples));
+            }
+        }
+        texture.SetPixels(pixels);
+        texture.Apply();
+        return texture;
+    }
+
+    static bool PointInPolygon(Vector2 point, Vector2[] polygon)
+    {
+        bool inside = false;
+        for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
+        {
+            if ((polygon[i].y > point.y) != (polygon[j].y > point.y) &&
+                point.x < (polygon[j].x - polygon[i].x) * (point.y - polygon[i].y) /
+                (polygon[j].y - polygon[i].y) + polygon[i].x)
+                inside = !inside;
+        }
+        return inside;
     }
 
     static GameObject CreateDisplayPrefab(GameObject modelPrefab)

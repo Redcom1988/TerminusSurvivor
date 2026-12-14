@@ -199,7 +199,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             {
                 Renderer renderer = renderers[i];
                 if (renderer.sharedMaterial)
-                    renderer.sharedMaterial = renderer.sharedMaterial.SetHopooMaterial();
+                    renderer.sharedMaterial = renderer.sharedMaterial.SetHopooMaterial().ApplyCharacterLook();
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
             }
 
@@ -359,7 +359,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                     continue;
 
                 Material material = target.sharedMaterial ?
-                    target.sharedMaterial.SetHopooMaterial() : infos[i].defaultMaterial;
+                    target.sharedMaterial.SetHopooMaterial().ApplyCharacterLook() : infos[i].defaultMaterial;
                 infos[i].defaultMaterial = material;
                 replacements.Add(new SkinDefParams.MeshReplacement
                 {
@@ -697,7 +697,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 infos[i] = new CharacterModel.RendererInfo
                 {
                     renderer = renderers[i],
-                    defaultMaterial = renderers[i].sharedMaterial,
+                    defaultMaterial = renderers[i].sharedMaterial
+                        ? renderers[i].sharedMaterial.SetHopooMaterial().ApplyCharacterLook(1.5f)
+                        : null,
                     ignoreOverlays = false
                 };
             }

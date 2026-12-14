@@ -22,6 +22,7 @@ namespace TerminusSurvivor.Modules
 #pragma warning restore CS0618
             Stage.onStageStartGlobal += OnStageStart;
             RecalculateStatsAPI.GetStatCoefficients += GetStatCoefficients;
+            On.RoR2.UI.HUD.Awake += OnHudAwake;
 
             hooked = true;
         }
@@ -79,6 +80,30 @@ namespace TerminusSurvivor.Modules
             TerminusNecrosis necrosis = attacker.GetComponent<TerminusNecrosis>();
             if (necrosis)
                 necrosis.AddFromKill(victim);
+        }
+
+        static void OnHudAwake(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
+        {
+            orig(self);
+            if (TerminusConfig.UseHudElement == null || !TerminusConfig.UseHudElement.Value)
+                return;
+            try
+            {
+                AssetBundle bundle = TerminusSurvivor.Survivors.Terminus.TerminusSurvivor.instance != null
+                    ? TerminusSurvivor.Survivors.Terminus.TerminusSurvivor.instance.assetBundle : null;
+                GameObject prefab = bundle ? bundle.LoadAsset<GameObject>("TerminusHud") : null;
+                if (!prefab || !self.mainContainer)
+                    return;
+                GameObject instance = UnityEngine.Object.Instantiate(prefab, self.mainContainer.transform);
+                TerminusHudElement element = instance.GetComponent<TerminusHudElement>();
+                if (!element)
+                    element = instance.AddComponent<TerminusHudElement>();
+                element.hud = self;
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("Terminus HUD setup failed: " + exception.Message);
+            }
         }
 
         static void OnStageStart(Stage stage)
