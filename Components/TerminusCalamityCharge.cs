@@ -56,10 +56,32 @@ namespace TerminusSurvivor.Components
         /// <summary>Armor for a charge count, with diminishing returns past the base cap.</summary>
         public float ArmorFor(float charges)
         {
+            bool undying = TerminusTalent.Has(body, TerminusTalent.Talent.Undying) &&
+                body.healthComponent &&
+                body.healthComponent.health <
+                body.healthComponent.fullHealth * TerminusTuning.UndyingHealthThreshold;
+            float perPip = undying
+                ? TerminusTuning.UndyingArmorPerCharge
+                : TerminusTuning.ArmorPerCharge;
+            return Scaled(charges, perPip);
+        }
+
+        float Scaled(float charges, float perPip)
+        {
             int baseCap = BaseMaxCharges;
             float capped = Mathf.Min(charges, baseCap);
             float extra = Mathf.Max(0f, charges - baseCap);
-            return capped * TerminusTuning.ArmorPerCharge + extra * TerminusTuning.ExtraArmorPerCharge;
+            return (capped + extra * TerminusTuning.ChargeBeyondCapFactor) * perPip;
+        }
+
+        public float MoveSpeedBonus
+        {
+            get { return Scaled(Charges, TerminusTuning.MoveSpeedPerCharge); }
+        }
+
+        public float AttackSpeedBonus
+        {
+            get { return Scaled(Charges, TerminusTuning.AttackSpeedPerCharge); }
         }
 
         public void AddCharge(float amount)

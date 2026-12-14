@@ -127,6 +127,8 @@ namespace TerminusSurvivor.Modules
             if (charges)
             {
                 args.armorAdd += charges.ArmorBonus;
+                args.moveSpeedMultAdd += charges.MoveSpeedBonus;
+                args.attackSpeedMultAdd += charges.AttackSpeedBonus;
                 // Let the game's own stock calculation show the charges on the HUD.
                 args.secondarySkill.bonusStockAdd += charges.Charges;
             }

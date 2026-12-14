@@ -15,12 +15,15 @@ namespace TerminusSurvivor.Modules
 
         // Calamity Charges.
         public static int MaxCharges = 4;
-        public static float ArmorPerCharge = 10f;
+        public static float ArmorPerCharge = 6f;
+        public static float UndyingArmorPerCharge = 8f;
         public static float ChargeLingerDuration = 4f;
         public static float AxeChargePerHit = 0.2f;
         public static int AxeChargeHitsPerSwingCap = 3;
         // Charges past the base cap are worth less armor (diminishing returns).
-        public static float ExtraArmorPerCharge = 4f;
+        public static float ChargeBeyondCapFactor = 0.4f;
+        public static float MoveSpeedPerCharge = 0.07f;
+        public static float AttackSpeedPerCharge = 0.04f;
 
         // Massacre Axe.
         public static float AxeDamageCoefficient = 3.2f;
