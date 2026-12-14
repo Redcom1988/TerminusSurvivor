@@ -104,13 +104,13 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
-                "Capacity and recharge increased from sources that increase special stock. " +
-                $"Calamity Blast direct hits restore {Number(TerminusTuning.BlastMeterRefund)}.</style>");
+                "Capacity and recharge increased from sources that increase special stock.</style>");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
                 $"Fire a mass of calamity dealing <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> " +
                 $"and an additional one for every stored <style=cIsUtility>Calamity Charge</style>. " +
-                $"Each direct hit restores <style=cIsUtility>Abyssal Energy</style>.");
+                $"Each direct hit restores <style=cIsUtility>Abyssal Energy</style> and heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} health</style>.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
