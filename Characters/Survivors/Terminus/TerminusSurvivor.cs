@@ -139,10 +139,11 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
                 $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
-            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} orbs per shot at " +
-                $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each. " +
-                $"Its orbs home slightly, explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style> " +
+            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
+            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
+                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} hits per shot at " +
+                $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
+                $"They explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style> " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",

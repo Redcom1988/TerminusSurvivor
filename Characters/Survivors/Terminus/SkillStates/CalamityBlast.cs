@@ -50,19 +50,29 @@ namespace TerminusSurvivor.SkillStates
                 Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent} decimation={decimation}");
             }
 
+            if (pendingSecondShot >= 0f && fixedAge >= pendingSecondShot)
+            {
+                pendingSecondShot = -1f;
+                FireOne(staggered: true);
+            }
+
             if (shotsRemaining > 0 && fixedAge >= nextShotTime)
             {
-                FireOne();
+                FireOne(staggered: false);
                 shotsRemaining--;
                 shotsFired++;
-                nextShotTime = fixedAge + shotInterval;
+                // Decimation fires its second hit 0.1s later, then waits 0.2s.
+                bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
+                nextShotTime = fixedAge + (decimation ? shotInterval * 2f : shotInterval);
             }
 
             if (shotsRemaining <= 0 && fixedAge >= nextShotTime + RecoverDuration)
                 outer.SetNextStateToMain();
         }
 
-        void FireOne()
+        float pendingSecondShot = -1f;
+
+        void FireOne(bool staggered)
         {
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
@@ -70,7 +80,6 @@ namespace TerminusSurvivor.SkillStates
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-            int orbsPerShot = decimation ? TerminusTuning.DecimationOrbsPerShot : 1;
             float coefficient = decimation
                 ? TerminusTuning.DecimationBlastDamageCoefficient
                 : TerminusTuning.BlastDamageCoefficient;
@@ -82,11 +91,11 @@ namespace TerminusSurvivor.SkillStates
                 : TerminusTuning.BlastRadius;
 
             TerminusSounds.PlayCalamityFire(origin);
+            FireHitscan(origin, aimRay.direction, coefficient, proc, blastRadius, decimation);
 
-            for (int i = 0; i < orbsPerShot; i++)
-            {
-                FireHitscan(origin, aimRay.direction, coefficient, proc, blastRadius, decimation);
-            }
+            // Decimation's second hit follows 0.1s later.
+            if (!staggered && decimation)
+                pendingSecondShot = fixedAge + 0.1f;
         }
 
         // True hitscan: a bullet with a small splash at the hit point.
