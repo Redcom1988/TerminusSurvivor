@@ -37,7 +37,7 @@ namespace TerminusSurvivor.Modules
             if (AxeImpact)
                 return;
             AxeImpact = Load("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab");
-            AxeSwing = Load("RoR2/Base/Bandit2/Bandit2SlashBlade.prefab");
+            AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");

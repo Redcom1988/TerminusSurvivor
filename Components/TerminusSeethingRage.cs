@@ -45,8 +45,9 @@ namespace TerminusSurvivor.Components
             if (!body || !TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
                 return 1f;
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
+            // Overcharge never grows him past the 100% size.
             return apoptosis
-                ? 1f + (apoptosis.apoptosis / 100f) * TerminusTuning.SeethingRageScalePerPercent
+                ? 1f + Mathf.Clamp01(apoptosis.apoptosis / 100f) * TerminusTuning.SeethingRageScalePerPercent
                 : 1f;
         }
 
@@ -65,6 +66,9 @@ namespace TerminusSurvivor.Components
             Transform model = ScaleTarget();
             if (model)
                 baseModelScale = model.localScale;
+            Log.Debug("Model", $"Scale target: {(model ? model.name : "none")} " +
+                $"localPos={(model ? model.localPosition.ToString() : "none")} " +
+                $"localScale={(model ? model.localScale.ToString() : "none")}");
             // Every hurtbox on the body, not just the main one.
             System.Collections.Generic.List<CapsuleCollider> capsules =
                 new System.Collections.Generic.List<CapsuleCollider>();
@@ -142,7 +146,7 @@ namespace TerminusSurvivor.Components
                 Time.time - lastDamageTime > TerminusTuning.SeethingRageOverchargeDelay)
                 apoptosis.DecayOvercharge(TerminusTuning.SeethingRageOverchargeDecay * Time.fixedDeltaTime);
 
-            float percent = apoptosis.apoptosis / 100f;
+            float percent = Mathf.Clamp01(apoptosis.apoptosis / 100f);
             float scale = 1f + percent * TerminusTuning.SeethingRageScalePerPercent;
             Transform modelTransform = ScaleTarget();
             if (modelTransform)

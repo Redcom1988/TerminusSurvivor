@@ -569,19 +569,10 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!cameraTarget || !cameraTarget.cameraParams)
                 return;
 
-            // Copy the params (Turtle-Camera_Orbit_Adjuster does the same) so the
-            // shared vanilla asset is not modified. 15% further back and higher.
-            CharacterCameraParams parameters = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
-            Vector3 baseCameraPos = parameters.data.idealLocalCameraPos.value;
-            parameters.data.idealLocalCameraPos.value =
-                new Vector3(baseCameraPos.x, baseCameraPos.y * 1.15f, baseCameraPos.z * 1.15f);
-            parameters.data.pivotVerticalOffset.value *= 1.15f;
-            cameraTarget.cameraParams = parameters;
-
-            Transform pivot = bodyPrefab.transform.Find("CameraPivot");
-            if (pivot)
-                pivot.localPosition *= 1.15f;
-            Log.Message("Terminus camera raised and pulled back.");
+            // Vanilla offsets. A per-body copy lets Seething Rage scale the
+            // distance with his size without touching the shared asset.
+            cameraTarget.cameraParams = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
+            Log.Message("Terminus camera uses vanilla offsets (per-body copy).");
         }
 
         // Same handling as Drogoz: fit the main hurtbox to the model bounds and
