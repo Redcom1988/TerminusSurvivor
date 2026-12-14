@@ -107,7 +107,6 @@ namespace TerminusSurvivor.Modules
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
-        public static float UndyingHealthThreshold = 0.5f;
         public static float AxeHealPerHit = 0.015f;
         public static int AxeHealHitsPerSwingCap = 3;
     }

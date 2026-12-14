@@ -128,8 +128,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: " +
-                $"each <style=cIsUtility>Calamity Charge</style> grants " +
+                $"Each <style=cIsUtility>Calamity Charge</style> grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> " +
                 $"instead of {Number(TerminusTuning.ArmorPerCharge)}, and charges grant " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
