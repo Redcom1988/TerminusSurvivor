@@ -18,6 +18,7 @@ namespace TerminusSurvivor.SkillStates
         float swingEnd;
         float hitAge;
         bool hasHit;
+        bool comboFinisher;
 
         public override void OnEnter()
         {
@@ -29,8 +30,9 @@ namespace TerminusSurvivor.SkillStates
             duration = TerminusTuning.AxeDuration + TerminusTuning.AxeGrace;
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override",
-                TerminusModelAnimator.NextAxe(characterBody), 0.1f);
+            string axeClip = TerminusModelAnimator.NextAxe(characterBody);
+            comboFinisher = axeClip == "Shoot2";
+            TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             TerminusEffects.SpawnAtBody(TerminusEffects.AxeSwing, characterBody);
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
@@ -141,8 +143,10 @@ namespace TerminusSurvivor.SkillStates
             {
                 // Swing healing is part of the base kit now, hit-capped.
                 int healHits = Mathf.Min(swingHits, TerminusTuning.AxeHealHitsPerSwingCap);
-                healthComponent.Heal(healthComponent.fullHealth *
-                    TerminusTuning.AxeHealPerHit * healHits, default);
+                float healPerHit = comboFinisher
+                    ? TerminusTuning.ComboHealPerHit
+                    : TerminusTuning.AxeHealPerHit;
+                healthComponent.Heal(healthComponent.fullHealth * healPerHit * healHits, default);
             }
         }
 

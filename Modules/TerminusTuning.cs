@@ -75,6 +75,8 @@ namespace TerminusSurvivor.Modules
         public static float SiphonMax = 100f;
         public static float SiphonDrainPerSecond = 22.5f;
         public static float SiphonRefillPerSecond = 6.25f;
+        // Extra Special stock (Lysate Cell and similar) also speeds the refill.
+        public static float SiphonRefillPerStock = 0.25f;
         public static float SiphonRefillDelay = 1f;
         public static float SiphonMinToRaise = 20f;
         public static float SiphonAbsorbRadius = 8f;
@@ -109,7 +111,8 @@ namespace TerminusSurvivor.Modules
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
-        public static float AxeHealPerHit = 0.015f;
+        public static float AxeHealPerHit = 0.02f;
+        public static float ComboHealPerHit = 0.03f;
         public static int AxeHealHitsPerSwingCap = 3;
     }
 }

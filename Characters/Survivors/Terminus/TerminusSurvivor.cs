@@ -92,7 +92,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
                 $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
                 $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
-                $"(max {Percent(TerminusTuning.AxeHealPerHit * TerminusTuning.AxeHealHitsPerSwingCap)} per swing). " +
+                $"({Percent(TerminusTuning.ComboHealPerHit)} on the combo finisher). " +
                 $"<style=cIsDamage>Grounding</style>. Builds <style=cIsUtility>Calamity Charges</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +

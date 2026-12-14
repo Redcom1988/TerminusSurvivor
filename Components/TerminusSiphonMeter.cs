@@ -67,6 +67,17 @@ namespace TerminusSurvivor.Components
             get { return meter >= TerminusTuning.SiphonMinToRaise; }
         }
 
+        /// <summary>Refill speed multiplier from extra Special stock.</summary>
+        public float RechargeMultiplier
+        {
+            get
+            {
+                GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
+                int extraStocks = special ? Mathf.Max(0, special.maxStock - 1) : 0;
+                return 1f + extraStocks * TerminusTuning.SiphonRefillPerStock;
+            }
+        }
+
         public void SetActive(bool value)
         {
             if (active == value)
@@ -107,7 +118,7 @@ namespace TerminusSurvivor.Components
                 if (refillDelay > 0f)
                     refillDelay -= dt;
                 else
-                    meter += TerminusTuning.SiphonRefillPerSecond * dt;
+                    meter += TerminusTuning.SiphonRefillPerSecond * RechargeMultiplier * dt;
             }
 
             meter = Mathf.Clamp(meter, 0f, MaxMeter);

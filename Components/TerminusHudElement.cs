@@ -24,7 +24,8 @@ namespace TerminusSurvivor.Components
         const float ArcCenterY = 512f;
         const int MaxBlips = 16;
         const int PipsPerColumn = 8;
-        const float PipBaseOffsetX = 0f;
+        const float PipBaseOffsetX = 24f;
+        const float PipBaseOffsetY = -10f;
 
         Image siphonFill;
         Image[] blips;
@@ -125,7 +126,7 @@ namespace TerminusSurvivor.Components
                 Vector2 point = ArcPoint((indexInColumn + 1f) / perColumn);
                 blip.rectTransform.anchoredPosition = new Vector2(
                     point.x * barWidth + PipBaseOffsetX + column * columnStep + PipOffsetX,
-                    point.y * barHeight + PipOffsetY);
+                    point.y * barHeight + PipBaseOffsetY + PipOffsetY);
                 blip.rectTransform.sizeDelta = new Vector2(20f, 20f) * pipScale;
 
                 // Charged pips are full, the next one fills, the rest stay dark.
