@@ -152,7 +152,9 @@ namespace TerminusSurvivor.Modules
                 args.attackSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowAttackSpeedBonus,
                     TerminusTuning.SeethingRageHighAttackSpeedPenalty, percent);
                 args.armorAdd += percent * TerminusTuning.SeethingRageArmorPerPercent;
-                args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
+                // Overcharge keeps increasing damage, even though it no longer grows him.
+                float damagePercent = Mathf.Max(0f, apoptosis.apoptosis) / 100f;
+                args.damageMultAdd += damagePercent * TerminusTuning.SeethingRageDamagePerPercent;
             }
         }
     }

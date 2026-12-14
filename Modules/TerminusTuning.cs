@@ -110,6 +110,8 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health.
         public static float OverchargeSelfDamageFraction = 0.01f;
+        // Extra self-damage at full overcharge (150%).
+        public static float OverchargeSelfDamageExtraFraction = 0.02f;
         public static float ApoptosisLevelGainFalloff = 0.05f;
         public static float DecimationChargeGainMultiplier = 1.5f;
         public static float EruptionOverchargeDamageBonus = 0.5f;

@@ -60,6 +60,31 @@ namespace TerminusSurvivor.Components
             return pivot ? pivot : model;
         }
 
+        /// <summary>Overcharged actions cost health that grows with the overcharge.</summary>
+        public static void ApplyOverchargeCost(CharacterBody body)
+        {
+            if (!body)
+                return;
+            TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
+            HealthComponent health = body.healthComponent;
+            if (!apoptosis || apoptosis.apoptosis <= 100f || !health)
+                return;
+            float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
+            float fraction = TerminusTuning.OverchargeSelfDamageFraction +
+                over * TerminusTuning.OverchargeSelfDamageExtraFraction;
+            health.TakeDamage(new DamageInfo
+            {
+                attacker = body.gameObject,
+                inflictor = body.gameObject,
+                damage = health.fullHealth * fraction,
+                position = body.corePosition,
+                force = Vector3.zero,
+                procCoefficient = 0f,
+                damageType = new DamageTypeCombo(DamageType.NonLethal, DamageTypeExtended.Generic, DamageSource.Primary)
+            });
+            Log.Debug("Passive", $"Overcharge cost {fraction:0.###} of max health.");
+        }
+
         void CaptureBase()
         {
             captured = true;

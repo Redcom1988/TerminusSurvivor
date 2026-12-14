@@ -639,9 +639,28 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (renderers.Length == 0)
                 return;
             Physics.SyncTransforms();
-            Bounds bounds = renderers[0].bounds;
-            for (int i = 1; i < renderers.Length; i++)
-                bounds.Encapsulate(renderers[i].bounds);
+            // Ground the body, not the axe: the weapon hangs below his feet.
+            Bounds bounds = new Bounds();
+            bool hasBounds = false;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                string name = renderers[i].gameObject.name.ToLowerInvariant();
+                string material = renderers[i].sharedMaterial ?
+                    renderers[i].sharedMaterial.name.ToLowerInvariant() : string.Empty;
+                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_"))
+                    continue;
+                if (!hasBounds)
+                {
+                    bounds = renderers[i].bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
+            }
+            if (!hasBounds)
+                return;
 
             Vector3 position = instance.transform.localPosition;
             position.y += (modelBase.position.y - bounds.min.y) /

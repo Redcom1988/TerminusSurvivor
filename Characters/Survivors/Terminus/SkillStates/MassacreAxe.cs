@@ -69,19 +69,7 @@ namespace TerminusSurvivor.SkillStates
 
         void ApplyOverchargeCost()
         {
-            TerminusApoptosis apoptosis = GetComponent<TerminusApoptosis>();
-            if (!apoptosis || apoptosis.apoptosis <= 100f || !healthComponent)
-                return;
-            healthComponent.TakeDamage(new DamageInfo
-            {
-                attacker = gameObject,
-                inflictor = gameObject,
-                damage = healthComponent.fullHealth * TerminusTuning.OverchargeSelfDamageFraction,
-                position = characterBody ? characterBody.corePosition : transform.position,
-                force = Vector3.zero,
-                procCoefficient = 0f,
-                damageType = new DamageTypeCombo(DamageType.NonLethal, DamageTypeExtended.Generic, DamageSource.Primary)
-            });
+            TerminusSeethingRage.ApplyOverchargeCost(characterBody);
         }
 
         void DoHit()
