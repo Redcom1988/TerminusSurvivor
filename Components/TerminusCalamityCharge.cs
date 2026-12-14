@@ -34,12 +34,7 @@ namespace TerminusSurvivor.Components
         /// <summary>Charge cap before item stock bonuses.</summary>
         public int BaseMaxCharges
         {
-            get
-            {
-                return TerminusTalent.Has(body, TerminusTalent.Talent.Decimation)
-                    ? TerminusTuning.DecimationMaxCharges
-                    : TerminusTuning.MaxCharges;
-            }
+            get { return TerminusTuning.MaxCharges; }
         }
 
         public int MaxCharges

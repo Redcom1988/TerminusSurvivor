@@ -15,7 +15,6 @@ namespace TerminusSurvivor.Modules
 
         // Calamity Charges.
         public static int MaxCharges = 4;
-        public static int DecimationMaxCharges = 5;
         public static float ArmorPerCharge = 10f;
         public static float ChargeLingerDuration = 4f;
         public static float AxeChargePerHit = 0.2f;
