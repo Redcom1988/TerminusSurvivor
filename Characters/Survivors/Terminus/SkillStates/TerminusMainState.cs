@@ -1,4 +1,5 @@
 using EntityStates;
+using RoR2;
 using TerminusSurvivor.Components;
 using UnityEngine;
 
@@ -63,6 +64,7 @@ namespace TerminusSurvivor.SkillStates
             UpdateLocomotionParams();
             UpdateAim();
             UpdateDeath();
+            LogModelState();
         }
 
         bool deathPlayed;
@@ -116,6 +118,23 @@ namespace TerminusSurvivor.SkillStates
                 return;
             deathPlayed = true;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Death", 0.1f);
+        }
+
+        float lastModelLog;
+
+        void LogModelState()
+        {
+            if (Time.time - lastModelLog < 3f)
+                return;
+            lastModelLog = Time.time;
+            ModelLocator locator = characterBody ? characterBody.modelLocator : null;            Transform model = locator ? locator.modelTransform : null;
+            Transform cameraPivot = characterBody && characterBody.transform
+                ? characterBody.transform.Find("CameraPivot") : null;
+            Log.Debug("Model",
+                $"core={characterBody.corePosition} modelPos={(model ? model.position.ToString() : "none")} " +
+                $"modelScale={(model ? model.lossyScale.y : 0f):0.###} " +
+                $"pivot={(cameraPivot ? cameraPivot.position.y : 0f):0.##} " +
+                $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##}");
         }
 
         void UpdateAim()

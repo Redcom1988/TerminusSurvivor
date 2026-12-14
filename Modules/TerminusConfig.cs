@@ -14,7 +14,7 @@ namespace TerminusSurvivor.Modules
 
         internal static readonly string[] DebugTags =
         {
-            "Abilities", "Passive", "Talents", "Anim", "Audio", "Buffs", "Skins", "General"
+            "Abilities", "Passive", "Talents", "Anim", "Audio", "Buffs", "Skins", "Model", "General"
         };
 
         static readonly Dictionary<string, ConfigEntry<bool>> toggles =
@@ -25,10 +25,28 @@ namespace TerminusSurvivor.Modules
         {
             File = new ConfigFile(Path.Combine(BepInEx.Paths.ConfigPath,
                 TerminusSurvivorPlugin.MODNAME + ".cfg"), true);
-            debugEnabled = File.Bind("Debug", "Enabled", false,
-                "Master switch for debug logging. Each tag below can be turned on separately.");
+            debugEnabled = File.Bind("Debug", "Enabled", DevBuild,
+                "Master switch for debug logging. Each tag below can be turned on separately." +
+                (DevBuild ? " Dev build: defaults to on." : string.Empty));
             foreach (string tag in DebugTags)
-                toggles[tag] = File.Bind("Debug", tag, false, "Log " + tag + " debug messages.");
+                toggles[tag] = File.Bind("Debug", tag, DevBuild,
+                    "Log " + tag + " debug messages." +
+                    (DevBuild ? " Dev build: defaults to on." : string.Empty));
+            if (DevBuild)
+                Log.Message("Terminus dev build: debug logging defaults to on.");
+        }
+
+        /// <summary>True when the DLL was built with -p:Dev=true.</summary>
+        internal static bool DevBuild
+        {
+            get
+            {
+#if TERMINUS_DEV
+                return true;
+#else
+                return false;
+#endif
+            }
         }
 
         internal static bool IsDebugTagEnabled(string tag)

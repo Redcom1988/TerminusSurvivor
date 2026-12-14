@@ -243,6 +243,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             GroundModel(instance, modelBase, skinnedRenderers);
             FitHurtboxToModel(skinnedRenderers);
+            DumpModelDebug(instance, modelBase, skinnedRenderers);
 
             TerminusModelAnimator modelAnimator = bodyPrefab.GetComponent<TerminusModelAnimator>();
             if (!modelAnimator)
@@ -376,6 +377,38 @@ namespace TerminusSurvivor.Survivors.Terminus
                     return renderers[i];
             }
             return null;
+        }
+
+        void DumpModelDebug(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)
+        {
+            if (!Modules.TerminusConfig.IsDebugTagEnabled("Model"))
+                return;
+
+            Log.Debug("Model", $"ModelScale={ModelScale} localScale={instance.transform.localScale} " +
+                $"lossyScale={instance.transform.lossyScale} localPos={instance.transform.localPosition}");
+            Log.Debug("Model", $"modelBase pos={modelBase.position} scale={modelBase.lossyScale} " +
+                $"bodyRoot pos={bodyPrefab.transform.position} scale={bodyPrefab.transform.lossyScale}");
+
+            Physics.SyncTransforms();
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SkinnedMeshRenderer renderer = renderers[i];
+                Log.Debug("Model", $"renderer {renderer.gameObject.name} enabled={renderer.enabled} " +
+                    $"mat={(renderer.sharedMaterial ? renderer.sharedMaterial.name : "null")} " +
+                    $"boundsC={renderer.bounds.center} boundsS={renderer.bounds.size} " +
+                    $"localBoundsC={renderer.localBounds.center} localBoundsS={renderer.localBounds.size} " +
+                    $"offScreen={renderer.updateWhenOffscreen}");
+            }
+
+            CapsuleCollider bodyCapsule = bodyPrefab.GetComponent<CapsuleCollider>();
+            if (bodyCapsule)
+                Log.Debug("Model", $"body capsule height={bodyCapsule.height:0.##} radius={bodyCapsule.radius:0.##} " +
+                    $"center={bodyCapsule.center} direction={bodyCapsule.direction}");
+            Transform cameraPivot = bodyPrefab.transform.Find("CameraPivot");
+            if (cameraPivot)
+                Log.Debug("Model", $"camera pivot local={cameraPivot.localPosition} world={cameraPivot.position}");
+            Log.Debug("Model", $"coreTransform={prefabCharacterBody.overrideCoreTransform} " +
+                $"mainHurtbox={prefabCharacterBody.mainHurtBox}");
         }
 
         // Same handling as Drogoz: fit the main hurtbox to the model bounds and
