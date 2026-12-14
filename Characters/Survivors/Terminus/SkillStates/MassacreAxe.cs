@@ -35,7 +35,7 @@ namespace TerminusSurvivor.SkillStates
             comboFinisher = axeClip == "Shoot2";
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
-            Transform handBone = TerminusModelAnimator.FindBone(characterBody, "r_wep_root_bn");
+            Transform handBone = TerminusModelAnimator.FindBone(characterBody, "skin03a_blades_base");
             if (handBone)
                 TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing, handBone,
                     Vector3.zero, Quaternion.identity);
