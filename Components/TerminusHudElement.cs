@@ -22,6 +22,8 @@ namespace TerminusSurvivor.Components
         const float ArcRadius = 900f;
         const float ArcCenterX = 1028f;
         const float ArcCenterY = 512f;
+        const int MaxBlips = 16;
+        const int PipsPerColumn = 8;
 
         Image siphonFill;
         Image[] blips;
@@ -36,7 +38,7 @@ namespace TerminusSurvivor.Components
             siphonFill = FindChildComponent<Image>("SiphonFill");
             percentText = FindChildComponent<TMP_Text>("PercentText");
             necrosisText = FindChildComponent<TMP_Text>("NecrosisText");
-            blips = new Image[8];
+            blips = new Image[MaxBlips];
             for (int i = 0; i < blips.Length; i++)
                 blips[i] = FindChildComponent<Image>("Blip" + i);
         }
@@ -104,6 +106,15 @@ namespace TerminusSurvivor.Components
             int count = charges ? charges.Charges : 0;
             float partial = charges ? Mathf.Clamp01(charges.Progress - count) : 0f;
 
+            // One column up to 8 pips, then a second column. The scale is shared
+            // by both columns and only shrinks past 16 pips.
+            int columns = max <= PipsPerColumn ? 1 : 2;
+            int perColumn = Mathf.CeilToInt(max / (float)columns);
+            float pipScale = Mathf.Clamp(PipsPerColumn / (float)perColumn, 0.6f, 1f);
+            float barWidth = barRect ? barRect.rect.width : 80f;
+            float barHeight = barRect ? barRect.rect.height : 320f;
+            float columnStep = 20f * pipScale + 6f;
+
             for (int i = 0; i < blips.Length; i++)
             {
                 Image blip = blips[i];
@@ -113,12 +124,12 @@ namespace TerminusSurvivor.Components
                 blip.gameObject.SetActive(active);
                 if (!active)
                     continue;
-                Vector2 point = ArcPoint((i + 1f) / max);
-                blip.rectTransform.anchoredPosition = barRect
-                    ? new Vector2(point.x * barRect.rect.width, point.y * barRect.rect.height)
-                    : point;
-                // Shrink the pips as the charge count grows, so they never overlap.
-                float pipScale = Mathf.Clamp01(8f / max);
+
+                int column = i / perColumn;
+                int indexInColumn = i % perColumn;
+                Vector2 point = ArcPoint((indexInColumn + 1f) / perColumn);
+                blip.rectTransform.anchoredPosition = new Vector2(
+                    point.x * barWidth - column * columnStep, point.y * barHeight);
                 blip.rectTransform.sizeDelta = new Vector2(20f, 20f) * pipScale;
                 blip.color = i < count
                     ? Color.white

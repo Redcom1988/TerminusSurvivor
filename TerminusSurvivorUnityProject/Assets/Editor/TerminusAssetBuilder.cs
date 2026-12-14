@@ -664,7 +664,8 @@ public static class TerminusAssetBuilder
         fill.fillAmount = 0f;
         fill.color = new Color(0.6f, 0.9f, 0.85f, 0.9f);
 
-        for (int i = 0; i < 8; i++)
+        // Two columns of pips so a high charge cap stays readable.
+        for (int i = 0; i < 16; i++)
         {
             Image blip = CreateImageChild(rect, "Blip" + i, pip, Vector2.zero, new Vector2(20f, 20f));
             blip.gameObject.SetActive(false);
