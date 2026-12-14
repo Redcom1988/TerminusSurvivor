@@ -121,8 +121,7 @@ namespace TerminusSurvivor.SkillStates
 
             ApplyFleeting();
 
-            if (swingHits > 0)
-                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
+            if (swingHits > 0)                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
 
             if (swingHits > 0 && NetworkServer.active && healthComponent && characterBody)
             {
@@ -140,27 +139,7 @@ namespace TerminusSurvivor.SkillStates
 
         void ApplyFleeting()
         {
-            if (!NetworkServer.active)
-                return;
-
-            Collider[] overlaps = Physics.OverlapSphere(transform.position, TerminusTuning.FleetingRadius,
-                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
-            HashSet<CharacterBody> bodies = new HashSet<CharacterBody>();
-            for (int i = 0; i < overlaps.Length; i++)
-            {
-                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
-                CharacterBody body = hurtBox && hurtBox.healthComponent ? hurtBox.healthComponent.body : null;
-                if (!body || body == characterBody || bodies.Contains(body))
-                    continue;
-                bodies.Add(body);
-
-                CharacterMotor motor = body.characterMotor;
-                if (!motor || motor.isGrounded)
-                    continue;
-
-                float force = body.isBoss ? 800f : 1600f;
-                motor.ApplyForce(Vector3.down * force, true, false);
-            }
+            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

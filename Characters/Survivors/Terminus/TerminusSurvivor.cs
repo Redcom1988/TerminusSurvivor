@@ -433,7 +433,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             hurtboxTransform.position = bounds.center;
             prefabCharacterBody.overrideCoreTransform = hurtboxTransform;
-            Log.Message($"Terminus hurtbox fitted: height={capsule.height:0.##}, radius={capsule.radius:0.##}.");
+            Log.Message($"Terminus hurtbox fitted: height={capsule.height:0.##}, radius={capsule.radius:0.##}, " +
+                $"model height={bounds.size.y:0.##}, body scale={prefabCharacterBody.transform.lossyScale.y:0.##}.");
         }
 
         static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)
@@ -505,7 +506,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
             ShatterfallDef.cancelSprintingOnActivation = false;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_STUNNING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_STUNNING", TokenPrefix + "KEYWORD_FLEETING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",

@@ -88,6 +88,7 @@ namespace TerminusSurvivor.SkillStates
             Vector3 position = transform.position;
             TerminusSounds.PlayShatterfallImpact(position);
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
+            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.05f);
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
