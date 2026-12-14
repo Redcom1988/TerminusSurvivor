@@ -48,9 +48,6 @@ namespace TerminusSurvivor.SkillStates
         float recoveryTimer;
         float damageCoefficient;
         Vector3 slamPosition;
-        bool crushSlam;
-        int shockwavesFired;
-        float recoveryStart;
 
         public override void FixedUpdate()
         {
@@ -66,7 +63,6 @@ namespace TerminusSurvivor.SkillStates
                     characterMotor.velocity = velocity;
                 }
                 recoveryTimer -= Time.fixedDeltaTime;
-                UpdateCrushShockwaves();
                 if (recoveryTimer <= 0f)
                     outer.SetNextStateToMain();
                 return;
@@ -109,47 +105,9 @@ namespace TerminusSurvivor.SkillStates
             Log.Debug("Abilities", $"Crush kills={kills} cooldown reduction={reduction:0.##}");
         }
 
-        void UpdateCrushShockwaves()
-        {
-            if (!crushSlam || !isAuthority)
-                return;
-            float elapsed = recoveryStart - recoveryTimer;
-            if (shockwavesFired == 0 && elapsed >= 0.8f)
-            {
-                shockwavesFired = 1;
-                FireShockwave(0.8f, 0.5f);
-            }
-            else if (shockwavesFired == 1 && elapsed >= 1.6f)
-            {
-                shockwavesFired = 2;
-                FireShockwave(0.55f, 0.35f);
-            }
-        }
-
-        // Crush follow-ups: Stone Golem shockwaves that damage and knock back,
-        // with no status effect.
-        void FireShockwave(float radiusScale, float damageScale)
-        {
-            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, slamPosition, Quaternion.identity);
-            new BlastAttack
-            {
-                attacker = gameObject,
-                inflictor = gameObject,
-                baseDamage = damageStat * damageCoefficient * damageScale,
-                baseForce = 1200f,
-                radius = TerminusTuning.CrushRadius * radiusScale,
-                position = slamPosition,
-                procCoefficient = TerminusTuning.CrushShockwaveProcCoefficient,
-                teamIndex = GetTeam(),
-                falloffModel = BlastAttack.FalloffModel.None,
-                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
-                crit = RollCrit()
-            }.Fire();
-            Log.Debug("Abilities", $"Crush shockwave radiusScale={radiusScale:0.##} damageScale={damageScale:0.##}");
-        }
-
         void Slam()
-        {            if (slammed)
+        {
+            if (slammed)
                 return;
             slammed = true;
 
@@ -176,9 +134,9 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
-            recoveryTimer = crush ? 1.8f : TerminusTuning.ShatterfallRecovery;
-            recoveryStart = recoveryTimer;
-            crushSlam = crush;
+            recoveryTimer = TerminusTuning.ShatterfallRecovery;
+            if (crush && NetworkServer.active)
+                TerminusShockwaveSequence.Spawn(characterBody, position, damageStat * damageCoefficient);
 
             BlastAttack.Result result = new BlastAttack
             {

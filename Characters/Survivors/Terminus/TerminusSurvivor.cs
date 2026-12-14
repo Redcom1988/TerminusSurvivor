@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 {
     public class TerminusSurvivor
     {
-        public const float ModelScale = 1.95f;
+        public const float ModelScale = 2.3f;
         public const string BodyName = "TerminusBody";
         public const string DisplayName = "TerminusDisplay";
         public const string TokenPrefix = TerminusSurvivorPlugin.DEVELOPER_PREFIX + "_TERMINUS_";
