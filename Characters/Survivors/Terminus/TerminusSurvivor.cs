@@ -309,6 +309,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             characterModel.baseRendererInfos = rendererInfos;
 
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
+            SetupItemDisplays(characterModel);
             GroundModel(instance, modelBase, skinnedRenderers);
             FitHurtboxToModel(skinnedRenderers);
             DumpModelDebug(instance, modelBase, skinnedRenderers);
@@ -435,6 +436,84 @@ namespace TerminusSurvivor.Survivors.Terminus
             Log.Message($"Abominable skin: {replacements.Count} mesh replacements, " +
                 $"{activations.Count} deactivations.");
             return skin;
+        }
+
+        void SetupItemDisplays(CharacterModel characterModel)
+        {
+            if (!characterModel)
+                return;
+            ItemDisplayRuleSet ruleSet = ScriptableObject.CreateInstance<ItemDisplayRuleSet>();
+            ruleSet.name = "idrsTerminus";
+            characterModel.itemDisplayRuleSet = ruleSet;
+
+            GameObject commandoBody = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/CommandoBody");
+            CharacterModel commandoModel = commandoBody
+                ? commandoBody.GetComponent<ModelLocator>().modelTransform.GetComponent<CharacterModel>()
+                : null;
+            ItemDisplayRuleSet sourceSet = commandoModel ? commandoModel.itemDisplayRuleSet : null;
+            if (!sourceSet)
+            {
+                Log.Warning("Terminus: no source display rules to copy item prefabs from.");
+                return;
+            }
+
+            System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup> groups =
+                new System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup>();
+            AddDisplayRule(groups, sourceSet, "GoatHoof", "pelvis", new Vector3(0f, 0.2f, 0.3f), Vector3.zero, 1f);
+            AddDisplayRule(groups, sourceSet, "Hoof", "pelvis", new Vector3(0.3f, 0.2f, 0f), Vector3.zero, 1f);
+            AddDisplayRule(groups, sourceSet, "Feather", "spine2", new Vector3(0f, 0.5f, -0.2f), Vector3.zero, 1f);
+            AddDisplayRule(groups, sourceSet, "BackupMagazine", "spine2", new Vector3(-0.3f, 0.3f, 0.2f), Vector3.zero, 1f);
+            AddDisplayRule(groups, sourceSet, "Bear", "spine2", new Vector3(0.3f, 0.4f, 0f), Vector3.zero, 1f);
+            AddDisplayRule(groups, sourceSet, "Syringe", "r_hand", new Vector3(0f, 0.1f, 0f), Vector3.zero, 1f);
+            ruleSet.keyAssetRuleGroups = groups.ToArray();
+            Log.Message($"Terminus item display rules: {groups.Count}.");
+        }
+
+        static void AddDisplayRule(System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup> groups,
+            ItemDisplayRuleSet sourceSet, string itemName, string bone, Vector3 position, Vector3 rotation, float scale)
+        {
+            ItemIndex index = ItemCatalog.FindItemIndex(itemName);
+            if (index == ItemIndex.None)
+            {
+                Log.Warning("Terminus display: unknown item " + itemName);
+                return;
+            }
+            ItemDef itemDef = ItemCatalog.GetItemDef(index);
+            GameObject prefab = null;
+            ItemDisplayRuleSet.KeyAssetRuleGroup[] sourceGroups = sourceSet.keyAssetRuleGroups;
+            for (int i = 0; i < sourceGroups.Length && !prefab; i++)
+            {
+                if (sourceGroups[i].keyAsset != itemDef)
+                    continue;
+                ItemDisplayRule[] rules = sourceGroups[i].displayRuleGroup.rules;
+                for (int j = 0; j < rules.Length && !prefab; j++)
+                    prefab = rules[j].followerPrefab;
+            }
+            if (!prefab)
+            {
+                Log.Warning("Terminus display: no prefab for " + itemName);
+                return;
+            }
+            groups.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
+            {
+                keyAsset = itemDef,
+                displayRuleGroup = new DisplayRuleGroup
+                {
+                    rules = new[]
+                    {
+                        new ItemDisplayRule
+                        {
+                            ruleType = ItemDisplayRuleType.ParentedPrefab,
+                            childName = bone,
+                            followerPrefab = prefab,
+                            localPos = position,
+                            localAngles = rotation,
+                            localScale = Vector3.one * scale,
+                            limbMask = LimbFlags.None
+                        }
+                    }
+                }
+            });
         }
 
         static SkinnedMeshRenderer FindRenderer(Transform root, string name)
