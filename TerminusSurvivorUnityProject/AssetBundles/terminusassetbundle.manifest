@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 2114653833
+CRC: 2410638603
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: f6c89dfda403e746f92068871fe3287a
+    Hash: 5a8c92b2813ecc8811637392d75184f0
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 0ba1e59b290f88d8bb946421daba19e5
+    Hash: baf53e79be5dae9d57756e3854aacb17
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: f6c89dfda403e746f92068871fe3287a
+    Hash: 5a8c92b2813ecc8811637392d75184f0
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -34,8 +34,6 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 114
   Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-- Class: 114
-  Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
 - Class: 115
   Script: {instanceID: 0}
 - Class: 137
@@ -47,8 +45,6 @@ ClassTypes:
 - Class: 224
   Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
-- AssemblyName: Unity.TextMeshPro
-  ClassName: TMPro.VertexGradient
 - AssemblyName: UnityEngine.CoreModule
   ClassName: UnityEngine.Events.PersistentCallGroup
 - AssemblyName: UnityEngine.UI

@@ -79,7 +79,7 @@ namespace TerminusSurvivor.Modules
         public static float SiphonMinToRaise = 20f;
         public static float SiphonAbsorbRadius = 8f;
         public static float SiphonConeHalfAngle = 60f;
-        public static float SiphonChargeThresholdFraction = 0.10f;
+        public static float SiphonChargeThresholdFraction = 0.2f;
         public static float SiphonBarrierFraction = 0.05f;
         public static float SiphonGrantInterval = 0.5f;
 

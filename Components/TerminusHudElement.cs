@@ -24,19 +24,17 @@ namespace TerminusSurvivor.Components
         const float ArcCenterY = 512f;
         const int MaxBlips = 16;
         const int PipsPerColumn = 8;
+        const float PipBaseOffsetX = 22f;
 
         Image siphonFill;
         Image[] blips;
         Image[] blipFills;
-        TMP_Text percentText;
         RectTransform barRect;
-        bool fontCopied;
 
         void Awake()
         {
             barRect = transform as RectTransform;
             siphonFill = FindChildComponent<Image>("SiphonFill");
-            percentText = FindChildComponent<TMP_Text>("PercentText");
             blips = new Image[MaxBlips];
             blipFills = new Image[MaxBlips];
             for (int i = 0; i < blips.Length; i++)
@@ -78,32 +76,10 @@ namespace TerminusSurvivor.Components
                 float y = TerminusConfig.HudOffsetY != null ? TerminusConfig.HudOffsetY.Value : 0f;
                 barRect.anchoredPosition = new Vector2(-220f + x, y);
             }
-            if (percentText)
-            {
-                float x = TerminusConfig.HudTextOffsetX != null ? TerminusConfig.HudTextOffsetX.Value : 0f;
-                float y = TerminusConfig.HudTextOffsetY != null ? TerminusConfig.HudTextOffsetY.Value : 0f;
-                percentText.rectTransform.anchoredPosition = new Vector2(x, -8f + y);
-            }
-        }
-
-        void CopyFont()
-        {
-            if (fontCopied || !hud)
-                return;
-            TMP_Text source = hud.GetComponentInChildren<TMP_Text>(true);
-            if (!source)
-                return;
-            fontCopied = true;
-            if (percentText)
-            {
-                percentText.font = source.font;
-                percentText.fontSharedMaterial = source.fontSharedMaterial;
-            }
         }
 
         void Update()
         {
-            CopyFont();
             ApplyOffsets();
 
             LocalUser localUser = LocalUserManager.GetFirstLocalUser();
@@ -138,9 +114,7 @@ namespace TerminusSurvivor.Components
                 Image blip = blips[i];
                 if (!blip)
                     continue;
-                bool charged = i < count;
-                bool charging = i == count && partial > 0.01f;
-                bool active = i < max && (charged || charging);
+                bool active = i < max;
                 blip.gameObject.SetActive(active);
                 if (!active)
                     continue;
@@ -150,18 +124,15 @@ namespace TerminusSurvivor.Components
                 int indexInColumn = i % perColumn;
                 Vector2 point = ArcPoint((indexInColumn + 1f) / perColumn);
                 blip.rectTransform.anchoredPosition = new Vector2(
-                    point.x * barWidth + column * columnStep + PipOffsetX,
+                    point.x * barWidth + PipBaseOffsetX + column * columnStep + PipOffsetX,
                     point.y * barHeight + PipOffsetY);
                 blip.rectTransform.sizeDelta = new Vector2(20f, 20f) * pipScale;
 
-                // Full pips are fully lit; the next one fills with the partial charge.
+                // Charged pips are full, the next one fills, the rest stay dark.
                 Image fill = blipFills[i];
                 if (fill)
-                    fill.fillAmount = charged ? 1f : partial;
+                    fill.fillAmount = i < count ? 1f : (i == count ? partial : 0f);
             }
-
-            if (percentText)
-                percentText.text = Mathf.RoundToInt(partial * 100f) + "%";
         }
     }
 }

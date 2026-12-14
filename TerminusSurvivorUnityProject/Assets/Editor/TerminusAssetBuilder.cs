@@ -685,9 +685,6 @@ public static class TerminusAssetBuilder
             blip.gameObject.SetActive(false);
         }
 
-        CreateTextChild(rect, "PercentText", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-            new Vector2(0f, -8f), new Vector2(140f, 30f), TextAlignmentOptions.Top);
-
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
         UnityEngine.Object.DestroyImmediate(root);
         return prefab;
