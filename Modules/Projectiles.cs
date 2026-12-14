@@ -26,19 +26,19 @@ namespace TerminusSurvivor.Modules
                 return;
             }
 
-            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, false);
-            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, true);
+            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, false);
+            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, true);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 
-        static GameObject CreateOrb(GameObject source, string name, float radius, bool homing)
+        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, bool homing)
         {
             GameObject orb = PrefabAPI.InstantiateClone(source, name, true);
 
             ProjectileController controller = orb.GetComponent<ProjectileController>();
             if (controller)
             {
-                controller.procCoefficient = TerminusTuning.BlastProcCoefficient;
+                controller.procCoefficient = procCoefficient;
                 controller.startSound = string.Empty;
 
                 // Purple void orb look, 25% smaller than the vanilla ghost.
@@ -77,7 +77,7 @@ namespace TerminusSurvivor.Modules
             if (explosion)
             {
                 explosion.blastDamageCoefficient = 1f;
-                explosion.blastProcCoefficient = TerminusTuning.BlastProcCoefficient;
+                explosion.blastProcCoefficient = procCoefficient;
                 explosion.blastRadius = radius;
                 explosion.falloffModel = BlastAttack.FalloffModel.None;
                 explosion.destroyOnEnemy = true;

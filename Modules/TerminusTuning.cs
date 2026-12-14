@@ -39,6 +39,7 @@ namespace TerminusSurvivor.Modules
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
+        public static float DecimationOrbProcCoefficient = 0.5f;
         public static float BlastCooldown = 2f;
         public static float BlastShotInterval = 0.15f;
         public static int BlastBaseOrbs = 1;
@@ -57,6 +58,7 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
         public static float CrushRadius = 14f;
+        public static float CrushShockwaveProcCoefficient = 0.7f;
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;

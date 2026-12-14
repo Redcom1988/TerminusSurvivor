@@ -128,7 +128,7 @@ namespace TerminusSurvivor.SkillStates
                 baseForce = 1200f,
                 radius = TerminusTuning.CrushRadius * radiusScale,
                 position = slamPosition,
-                procCoefficient = 1f,
+                procCoefficient = TerminusTuning.CrushShockwaveProcCoefficient,
                 teamIndex = GetTeam(),
                 falloffModel = BlastAttack.FalloffModel.None,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
