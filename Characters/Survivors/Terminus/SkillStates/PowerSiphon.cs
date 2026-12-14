@@ -35,7 +35,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
-            TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody);
+            TerminusEffects.SpawnAtBody(TerminusEffects.SiphonEffectFor(characterBody), characterBody);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
         }
 
@@ -54,12 +54,12 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
             }
 
-            // Keep a visible funnel up while the Siphon holds.
+            // Keep a visible funnel up only while the Siphon is actually active.
             vfxTimer -= Time.fixedDeltaTime;
-            if (vfxTimer <= 0f)
+            if (vfxTimer <= 0f && meter && meter.active)
             {
-                vfxTimer = 0.35f;
-                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody, 0.7f);
+                vfxTimer = 0.25f;
+                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonEffectFor(characterBody), characterBody, 0.47f);
             }
 
             bool held = inputBank && inputBank.skill4.down;

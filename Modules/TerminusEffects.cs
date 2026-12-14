@@ -16,9 +16,18 @@ namespace TerminusSurvivor.Modules
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
         internal static GameObject SiphonRaise;
+        internal static GameObject SiphonRaiseAbominable;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
+
+        /// <summary>Abominable uses an icy blue funnel; the default is purple.</summary>
+        internal static GameObject SiphonEffectFor(CharacterBody body)
+        {
+            if (body && body.skinIndex >= 1 && SiphonRaiseAbominable)
+                return SiphonRaiseAbominable;
+            return SiphonRaise;
+        }
         internal static GameObject ApoptosisEruption;
 
         internal static void Init()
@@ -37,8 +46,12 @@ namespace TerminusSurvivor.Modules
                     new Vector3(1f, 0.5f, 1f));
             GolemShockwave = Load("RoR2/Base/Golem/ExplosionGolem.prefab");
             if (SiphonRaise)
+            {
                 SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",
                     new Color(0.62f, 0.25f, 1f));
+                SiphonRaiseAbominable = CreateTintedEffect(SiphonRaise, "fxTerminusSiphonAbominable",
+                    new Color(0.55f, 0.85f, 1f));
+            }
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
         }
 

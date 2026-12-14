@@ -68,12 +68,13 @@ namespace TerminusSurvivor.SkillStates
             // The blast comes out of his left hand.
             Transform leftHand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
-            Quaternion rotation = Util.QuaternionSafeLookRotation(aimRay.direction) *
-                Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
-                Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
+            Quaternion rotation = Util.QuaternionSafeLookRotation(aimRay.direction);
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-            GameObject prefab = decimation ? Projectiles.DecimationOrbPrefab : Projectiles.BlastOrbPrefab;
+            bool abominable = characterBody && characterBody.skinIndex >= 1;
+            GameObject prefab = decimation
+                ? (abominable ? Projectiles.DecimationOrbAbominablePrefab : Projectiles.DecimationOrbPrefab)
+                : (abominable ? Projectiles.BlastOrbAbominablePrefab : Projectiles.BlastOrbPrefab);
             if (!prefab)
                 prefab = Projectiles.BlastOrbPrefab;
             if (!prefab)
@@ -87,13 +88,10 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayCalamityFire(origin);
             for (int i = 0; i < orbsPerShot; i++)
             {
-                Quaternion orbRotation = rotation *
-                    Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
-                    Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
                 ProjectileManager.instance.FireProjectile(
                     prefab,
                     origin,
-                    orbRotation,
+                    rotation,
                     gameObject,
                     damageStat * coefficient,
                     0f,

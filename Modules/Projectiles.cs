@@ -12,6 +12,8 @@ namespace TerminusSurvivor.Modules
     {
         internal static GameObject BlastOrbPrefab;
         internal static GameObject DecimationOrbPrefab;
+        internal static GameObject BlastOrbAbominablePrefab;
+        internal static GameObject DecimationOrbAbominablePrefab;
 
         internal static void Init()
         {
@@ -26,12 +28,16 @@ namespace TerminusSurvivor.Modules
                 return;
             }
 
-            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, false);
-            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, true);
+            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 60f, null);
+            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, 220f, null);
+            // Abominable skin: white "snowball" orbs.
+            Color abominableTint = new Color(0.9f, 0.95f, 1f);
+            BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 60f, abominableTint);
+            DecimationOrbAbominablePrefab = CreateOrb(source, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationOrbProcCoefficient, 220f, abominableTint);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 
-        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, bool homing)
+        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, float homingTurnRate, Color? ghostTint)
         {
             GameObject orb = PrefabAPI.InstantiateClone(source, name, true);
 
@@ -49,6 +55,19 @@ namespace TerminusSurvivor.Modules
                     GameObject scaledGhost = PrefabAPI.InstantiateClone(voidGhost,
                         voidGhost.name + "TerminusOrb", false);
                     scaledGhost.transform.localScale *= 0.75f;
+                    if (ghostTint.HasValue)
+                    {
+                        Renderer[] ghostRenderers = scaledGhost.GetComponentsInChildren<Renderer>(true);
+                        for (int i = 0; i < ghostRenderers.Length; i++)
+                        {
+                            Material material = new Material(ghostRenderers[i].sharedMaterial);
+                            if (material.HasProperty("_Color"))
+                                material.SetColor("_Color", ghostTint.Value);
+                            if (material.HasProperty("_EmColor"))
+                                material.SetColor("_EmColor", ghostTint.Value);
+                            ghostRenderers[i].sharedMaterial = material;
+                        }
+                    }
                     controller.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
 #pragma warning disable CS0618 // Runtime-created ghosts cannot use an addressable asset reference.
                     controller.ghostPrefab = scaledGhost;
@@ -94,8 +113,18 @@ namespace TerminusSurvivor.Modules
 
             if (!orb.GetComponent<TerminusBlastOrb>())
                 orb.AddComponent<TerminusBlastOrb>();
-            if (homing && !orb.GetComponent<TerminusHomingProjectile>())
-                orb.AddComponent<TerminusHomingProjectile>();
+            if (homingTurnRate > 0f && !orb.GetComponent<TerminusHomingProjectile>())
+            {
+                TerminusHomingProjectile homing = orb.AddComponent<TerminusHomingProjectile>();
+                homing.turnRate = homingTurnRate;
+                homing.searchRadius = 14f;
+                homing.homingDuration = 1.5f;
+            }
+
+            // Very slight hitbox forgiveness.
+            SphereCollider sphere = orb.GetComponentInChildren<SphereCollider>();
+            if (sphere)
+                sphere.radius *= 1.3f;
 
             Content.AddProjectilePrefab(orb);
             return orb;
