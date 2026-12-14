@@ -82,9 +82,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "At 100% the next lethal damage is consumed: you collapse, erupt, and revive. " +
                 "Each revival in a stage makes the next one charge slower.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OVERCHARGE",
-                $"<style=cKeywordName>Overcharge</style><style=cSub>At 100% Apoptosis, hits push it up to " +
-                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts the eruption's damage and radius, " +
-                "and decays when you stop dealing damage.</style>");
+                $"<style=cKeywordName>Overcharge</style><style=cSub>Apoptosis can overcharge, up to " +
+                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts eruption damage and radius, " +
+                "and additionally boosts all ability damage, at the cost of your own health. " +
+                "It slowly decays over time.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
