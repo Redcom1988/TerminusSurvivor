@@ -23,7 +23,6 @@ namespace TerminusSurvivor.Components
         TerminusCalamityCharge charges;
 
         float refillDelay;
-        float absorbAccumulator;
         float grantTimer;
         int displayedStacks = -1;
 
@@ -164,21 +163,20 @@ namespace TerminusSurvivor.Components
 
         void OnAbsorbed(float amount)
         {
-            absorbAccumulator += amount;
             float threshold = Mathf.Max(1f,
                 LevelHealth() * TerminusTuning.SiphonChargeThresholdFraction);
 
-            while (absorbAccumulator >= threshold && grantTimer <= 0f)
-            {
-                absorbAccumulator -= threshold;
-                grantTimer = TerminusTuning.SiphonGrantInterval;
-                TerminusSounds.PlaySiphonCharge(transform.position);
+            // Proportional to absorbed damage, not whole charges per threshold.
+            if (charges)
+                charges.AddCharge(amount / threshold);
 
-                if (charges)
-                    charges.AddCharge(1f);
-                if (healthComponent && body)
-                    healthComponent.AddBarrier(body.maxHealth * TerminusTuning.SiphonBarrierFraction);
-            }
+            // Barrier and its sound stay rate-limited.
+            if (grantTimer > 0f)
+                return;
+            grantTimer = TerminusTuning.SiphonGrantInterval;
+            TerminusSounds.PlaySiphonCharge(transform.position);
+            if (healthComponent && body)
+                healthComponent.AddBarrier(body.maxHealth * TerminusTuning.SiphonBarrierFraction);
         }
 
         float LevelHealth()
