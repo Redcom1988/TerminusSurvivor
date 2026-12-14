@@ -434,7 +434,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             hurtboxTransform.position = bounds.center;
             prefabCharacterBody.overrideCoreTransform = hurtboxTransform;
             Log.Message($"Terminus hurtbox fitted: height={capsule.height:0.##}, radius={capsule.radius:0.##}, " +
-                $"model height={bounds.size.y:0.##}, body scale={prefabCharacterBody.transform.lossyScale.y:0.##}.");
+                $"model height={bounds.size.y:0.##}, body scale={prefabCharacterBody.gameObject.transform.lossyScale.y:0.##}.");
         }
 
         static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)

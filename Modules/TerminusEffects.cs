@@ -61,7 +61,7 @@ namespace TerminusSurvivor.Modules
         {
             if (!body)
                 return;
-            Spawn(prefab, body.corePosition, body.transform.rotation, scale);
+            Spawn(prefab, body.corePosition, body.gameObject.transform.rotation, scale);
         }
     }
 }
