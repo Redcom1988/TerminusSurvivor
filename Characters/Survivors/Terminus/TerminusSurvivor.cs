@@ -438,6 +438,22 @@ namespace TerminusSurvivor.Survivors.Terminus
             return skin;
         }
 
+        static readonly System.Collections.Generic.Dictionary<string, string> BoneMap =
+            new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+        {
+            { "chest", "spine2" }, { "upperchest", "spine2" }, { "spine", "spine1" },
+            { "pelvis", "pelvis" }, { "hips", "pelvis" },
+            { "neck", "neck" }, { "head", "head" },
+            { "shoulder.l", "l_clavicle" }, { "shoulder.r", "r_clavicle" },
+            { "upperarm.l", "l_upperarm" }, { "upperarm.r", "r_upperarm" },
+            { "lowerarm.l", "l_forearm" }, { "lowerarm.r", "r_forearm" },
+            { "hand.l", "l_hand" }, { "hand.r", "r_hand" },
+            { "thigh.l", "l_thigh" }, { "thigh.r", "r_thigh" },
+            { "calf.l", "l_calf" }, { "calf.r", "r_calf" },
+            { "foot.l", "l_foot" }, { "foot.r", "r_foot" },
+            { "toe.l", "l_toe0" }, { "toe.r", "r_toe0" }
+        };
+
         void SetupItemDisplays(CharacterModel characterModel)
         {
             if (!characterModel)
@@ -453,67 +469,44 @@ namespace TerminusSurvivor.Survivors.Terminus
             ItemDisplayRuleSet sourceSet = commandoModel ? commandoModel.itemDisplayRuleSet : null;
             if (!sourceSet)
             {
-                Log.Warning("Terminus: no source display rules to copy item prefabs from.");
+                Log.Warning("Terminus: no source display rules to copy from.");
                 return;
             }
 
+            // Copy every Commando rule, remapping its bone to the Terminus rig.
             System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup> groups =
                 new System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup>();
-            AddDisplayRule(groups, sourceSet, "GoatHoof", "pelvis", new Vector3(0f, 0.2f, 0.3f), Vector3.zero, 1f);
-            AddDisplayRule(groups, sourceSet, "Hoof", "pelvis", new Vector3(0.3f, 0.2f, 0f), Vector3.zero, 1f);
-            AddDisplayRule(groups, sourceSet, "Feather", "spine2", new Vector3(0f, 0.5f, -0.2f), Vector3.zero, 1f);
-            AddDisplayRule(groups, sourceSet, "BackupMagazine", "spine2", new Vector3(-0.3f, 0.3f, 0.2f), Vector3.zero, 1f);
-            AddDisplayRule(groups, sourceSet, "Bear", "spine2", new Vector3(0.3f, 0.4f, 0f), Vector3.zero, 1f);
-            AddDisplayRule(groups, sourceSet, "Syringe", "r_hand", new Vector3(0f, 0.1f, 0f), Vector3.zero, 1f);
-            ruleSet.keyAssetRuleGroups = groups.ToArray();
-            Log.Message($"Terminus item display rules: {groups.Count}.");
-        }
-
-        static void AddDisplayRule(System.Collections.Generic.List<ItemDisplayRuleSet.KeyAssetRuleGroup> groups,
-            ItemDisplayRuleSet sourceSet, string itemName, string bone, Vector3 position, Vector3 rotation, float scale)
-        {
-            ItemIndex index = ItemCatalog.FindItemIndex(itemName);
-            if (index == ItemIndex.None)
-            {
-                Log.Warning("Terminus display: unknown item " + itemName);
-                return;
-            }
-            ItemDef itemDef = ItemCatalog.GetItemDef(index);
-            GameObject prefab = null;
             ItemDisplayRuleSet.KeyAssetRuleGroup[] sourceGroups = sourceSet.keyAssetRuleGroups;
-            for (int i = 0; i < sourceGroups.Length && !prefab; i++)
+            int rulesCopied = 0;
+            for (int i = 0; i < sourceGroups.Length; i++)
             {
-                if (sourceGroups[i].keyAsset != itemDef)
+                if (!sourceGroups[i].keyAsset)
                     continue;
-                ItemDisplayRule[] rules = sourceGroups[i].displayRuleGroup.rules;
-                for (int j = 0; j < rules.Length && !prefab; j++)
-                    prefab = rules[j].followerPrefab;
-            }
-            if (!prefab)
-            {
-                Log.Warning("Terminus display: no prefab for " + itemName);
-                return;
-            }
-            groups.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
-            {
-                keyAsset = itemDef,
-                displayRuleGroup = new DisplayRuleGroup
+                ItemDisplayRule[] sourceRules = sourceGroups[i].displayRuleGroup.rules;
+                System.Collections.Generic.List<ItemDisplayRule> rules =
+                    new System.Collections.Generic.List<ItemDisplayRule>(sourceRules.Length);
+                for (int j = 0; j < sourceRules.Length; j++)
                 {
-                    rules = new[]
-                    {
-                        new ItemDisplayRule
-                        {
-                            ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            childName = bone,
-                            followerPrefab = prefab,
-                            localPos = position,
-                            localAngles = rotation,
-                            localScale = Vector3.one * scale,
-                            limbMask = LimbFlags.None
-                        }
-                    }
+                    ItemDisplayRule rule = sourceRules[j];
+                    if (rule.ruleType != ItemDisplayRuleType.ParentedPrefab || !rule.followerPrefab)
+                        continue;
+                    string bone;
+                    if (!BoneMap.TryGetValue(rule.childName, out bone))
+                        bone = "spine2";
+                    rule.childName = bone;
+                    rules.Add(rule);
+                    rulesCopied++;
                 }
-            });
+                if (rules.Count == 0)
+                    continue;
+                groups.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
+                {
+                    keyAsset = sourceGroups[i].keyAsset,
+                    displayRuleGroup = new DisplayRuleGroup { rules = rules.ToArray() }
+                });
+            }
+            ruleSet.keyAssetRuleGroups = groups.ToArray();
+            Log.Message($"Terminus item display rules: {groups.Count} items, {rulesCopied} rules.");
         }
 
         static SkinnedMeshRenderer FindRenderer(Transform root, string name)
