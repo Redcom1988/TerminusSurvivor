@@ -120,14 +120,13 @@ namespace TerminusSurvivor.SkillStates
                 isCrit = crit,
                 hitMask = LayerIndex.entityPrecise.mask,
                 stopperMask = LayerIndex.world.mask,
-                tracerEffectPrefab = null,
-                hitEffectPrefab = null
+                tracerEffectPrefab = TerminusEffects.BlastTracer,
+                hitEffectPrefab = TerminusEffects.BlastExplosion
             };
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
             {
                 Vector3 hitPoint = hitInfo.point;
-                TerminusEffects.Spawn(TerminusEffects.BlastExplosion, hitPoint,
-                    Quaternion.identity, blastRadius * 0.5f);
+                // The hit effect prefab already covers the impact VFX, on ground too.
                 new BlastAttack
                 {
                     attacker = gameObject,

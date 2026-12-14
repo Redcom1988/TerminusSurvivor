@@ -15,6 +15,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AxeSwing;
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
+        internal static GameObject BlastTracer;
         internal static GameObject SiphonRaise;
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject FaultLine;
@@ -38,6 +39,7 @@ namespace TerminusSurvivor.Modules
             AxeSwing = Load("RoR2/Base/Merc/MercSwordSlashWhirlwind.prefab");
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
+            BlastTracer = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
