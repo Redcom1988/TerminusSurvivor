@@ -159,23 +159,70 @@ public static class TerminusAssetBuilder
     {
         AssetDatabase.DeleteAsset(ControllerPath);
         AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
-
-        // Base layer: locomotion driven by the moveSpeed parameter.
         AnimationClip idle = FindClip(clips, "idle_com") ?? clips[0];
-        AnimationClip run = FindClip(clips, "run_com_f") ?? idle;
+
+        AddFloat(controller, "MoveX");
+        AddFloat(controller, "MoveY");
+        AddFloat(controller, "VerticalSpeed");
+        AddBool(controller, "Grounded", true);
+
+        // ---- Base layer: 8-way locomotion plus air states ----
         AnimatorState locomotion = controller.CreateBlendTreeInController("Locomotion", out BlendTree tree, 0);
-        tree.blendType = BlendTreeType.Simple1D;
-        tree.blendParameter = "moveSpeed";
+        tree.blendType = BlendTreeType.FreeformDirectional2D;
+        tree.blendParameter = "MoveX";
+        tree.blendParameterY = "MoveY";
         tree.useAutomaticThresholds = false;
-        tree.AddChild(idle, 0f);
-        tree.AddChild(run, 1f);
-        controller.layers[0].stateMachine.defaultState = locomotion;
+        AddBlendMotion(tree, clips, "idle_com", 0f, 0f);
+        AddBlendMotion(tree, clips, "run_com_f", 0f, 1f);
+        AddBlendMotion(tree, clips, "run_com_b", 0f, -1f);
+        AddBlendMotion(tree, clips, "run_com_l", -1f, 0f);
+        AddBlendMotion(tree, clips, "run_com_r", 1f, 0f);
+        AddBlendMotion(tree, clips, "run_com_fl", -1f, 1f);
+        AddBlendMotion(tree, clips, "run_com_fr", 1f, 1f);
+        AddBlendMotion(tree, clips, "run_com_bl", -1f, -1f);
+        AddBlendMotion(tree, clips, "run_com_br", 1f, -1f);
 
-        // Gesture layer: axe swing, played by PlayCrossfade("Gesture, Override", "Shoot").
-        AddOverrideLayer(controller, "Gesture, Override", "Shoot", FindClip(clips, "fire_01") ?? idle);
+        AnimatorStateMachine baseMachine = controller.layers[0].stateMachine;
+        baseMachine.defaultState = locomotion;
+        AnimatorState jump = AddState(baseMachine, "Jump", FindClip(clips, "jump_com_upstate"));
+        AnimatorState fall = AddState(baseMachine, "Fall", FindClip(clips, "jump_com_downstate"));
+        AnimatorState land = AddState(baseMachine, "Land", FindClip(clips, "jump_com_land"));
+        AddTransition(locomotion, jump, AnimatorConditionMode.IfNot, 0f, "Grounded");
+        AddTransition(locomotion, fall, AnimatorConditionMode.Less, 0f, "VerticalSpeed");
+        AddTransition(jump, fall, AnimatorConditionMode.Less, 0f, "VerticalSpeed");
+        AddTransition(jump, land, AnimatorConditionMode.If, 0f, "Grounded");
+        AddTransition(fall, land, AnimatorConditionMode.If, 0f, "Grounded");
+        AddExitTimeTransition(land, locomotion, 0.9f);
 
-        // Full body layer: Shatterfall leap, played by PlayCrossfade("FullBody, Override", "Roll").
-        AddOverrideLayer(controller, "FullBody, Override", "Roll", FindClip(clips, "ability_f_upstate") ?? idle);
+        // ---- Gesture layer: axe combo and blast ----
+        AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
+        AnimatorState gestureEmpty = AddState(gesture, "Empty");
+        gesture.defaultState = gestureEmpty;
+        AddState(gesture, "Shoot", FindClip(clips, "fire_01") ?? idle);
+        AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
+        AddState(gesture, "Blast", FindClip(clips, "ability_rmb") ?? idle);
+
+        // ---- Full body layer: Shatterfall, Unfinished Death, death ----
+        AnimatorStateMachine fullBody = AddLayer(controller, "FullBody, Override", 1f);
+        AnimatorState fullBodyEmpty = AddState(fullBody, "Empty");
+        fullBody.defaultState = fullBodyEmpty;
+        AddState(fullBody, "PreJump", FindClip(clips, "ability_f_prejump"));
+        AddState(fullBody, "Roll", FindClip(clips, "ability_f_upstate") ?? idle);
+        AddState(fullBody, "Apex", FindClip(clips, "ability_f_apex"));
+        AddState(fullBody, "Slam", FindClip(clips, "ability_f_downstate"));
+        AddState(fullBody, "FallLand", FindClip(clips, "ability_f_land"));
+        AddState(fullBody, "UltAssemble", FindClip(clips, "ability_ult_assemble"));
+        AddState(fullBody, "UltCharge", FindClip(clips, "ability_ult_charge"));
+        AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
+        AddState(fullBody, "Death", FindClip(clips, "death"));
+
+        // ---- Special layer: Power Siphon ----
+        AnimatorStateMachine special = AddLayer(controller, "Special", 1f);
+        AnimatorState specialEmpty = AddState(special, "Empty");
+        special.defaultState = specialEmpty;
+        AddState(special, "QIntro", FindClip(clips, "ability_q_intro"));
+        AddState(special, "QIdle", FindClip(clips, "ability_q_idle"));
+        AddState(special, "QOutro", FindClip(clips, "ability_q_outro"));
 
         // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. The runtime
         // TerminusMainState sets the layer weight from AimWeight.
@@ -183,6 +230,43 @@ public static class TerminusAssetBuilder
 
         AssetDatabase.SaveAssets();
         return controller;
+    }
+
+    static AnimatorStateMachine AddLayer(AnimatorController controller, string layerName, float weight)
+    {
+        controller.AddLayer(layerName);
+        int index = controller.layers.Length - 1;
+        AnimatorControllerLayer[] layers = controller.layers;
+        layers[index].defaultWeight = weight;
+        layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
+        controller.layers = layers;
+        return controller.layers[index].stateMachine;
+    }
+
+    static AnimatorState AddState(AnimatorStateMachine machine, string stateName, AnimationClip clip = null)
+    {
+        AnimatorState state = machine.AddState(stateName);
+        state.motion = clip;
+        if (clip == null && stateName != "Empty")
+            Debug.LogWarning("Missing clip for animator state: " + stateName);
+        return state;
+    }
+
+    static void AddTransition(AnimatorState from, AnimatorState to, AnimatorConditionMode mode,
+        float threshold, string parameter)
+    {
+        AnimatorStateTransition transition = from.AddTransition(to);
+        transition.hasExitTime = false;
+        transition.duration = 0.05f;
+        transition.AddCondition(mode, threshold, parameter);
+    }
+
+    static void AddExitTimeTransition(AnimatorState from, AnimatorState to, float exitTime)
+    {
+        AnimatorStateTransition transition = from.AddTransition(to);
+        transition.hasExitTime = true;
+        transition.exitTime = exitTime;
+        transition.duration = 0.05f;
     }
 
     static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)
@@ -224,6 +308,16 @@ public static class TerminusAssetBuilder
             return;
         }
         tree.AddChild(clip, new Vector2(x, y));
+    }
+
+    static void AddBool(AnimatorController controller, string name, bool defaultValue = false)
+    {
+        if (controller.parameters.Any(parameter => parameter.name == name))
+            return;
+        controller.AddParameter(name, AnimatorControllerParameterType.Bool);
+        AnimatorControllerParameter[] parameters = controller.parameters;
+        parameters[parameters.Length - 1].defaultBool = defaultValue;
+        controller.parameters = parameters;
     }
 
     static void AddFloat(AnimatorController controller, string name, float defaultValue = 0f)

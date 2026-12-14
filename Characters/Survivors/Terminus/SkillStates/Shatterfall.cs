@@ -21,7 +21,7 @@ namespace TerminusSurvivor.SkillStates
         {
             base.OnEnter();
             duration = TerminusTuning.ShatterfallLeapDuration;
-            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.1f);
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
             TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
 
             Ray aimRay = GetAimRay();
@@ -41,9 +41,12 @@ namespace TerminusSurvivor.SkillStates
             }
         }
 
+        int animPhase;
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            UpdateLeapAnimation();
             if (!isAuthority)
                 return;
 
@@ -56,6 +59,25 @@ namespace TerminusSurvivor.SkillStates
                 Slam();
         }
 
+        void UpdateLeapAnimation()
+        {
+            if (animPhase == 0 && fixedAge >= 0.1f)
+            {
+                animPhase = 1;
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
+            }
+            else if (animPhase == 1 && fixedAge >= duration * 0.6f)
+            {
+                animPhase = 2;
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.05f);
+            }
+            else if (animPhase == 2 && fixedAge >= duration * 0.85f)
+            {
+                animPhase = 3;
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.05f);
+            }
+        }
+
         void Slam()
         {
             if (slammed)
@@ -65,6 +87,7 @@ namespace TerminusSurvivor.SkillStates
             Vector3 position = transform.position;
             TerminusSounds.PlayShatterfallImpact(position);
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.05f);
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
             float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;

@@ -26,7 +26,8 @@ namespace TerminusSurvivor.SkillStates
             // effectiveness instead. See THIRD_PARTY_NOTICES.md.
             duration = TerminusTuning.AxeDuration;
             hitAge = duration * 0.35f;
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Shoot", 0.1f);
+            TerminusModelAnimator.Play(characterBody, "Gesture, Override",
+                TerminusModelAnimator.NextAxe(characterBody), 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             TerminusEffects.SpawnAtBody(TerminusEffects.AxeSwing, characterBody);
         }

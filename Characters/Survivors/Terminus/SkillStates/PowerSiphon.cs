@@ -29,17 +29,25 @@ namespace TerminusSurvivor.SkillStates
             raised = true;
             if (meter)
                 meter.SetActive(true);
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Shoot", 0.1f);
+            TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
             TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
         }
+
+        bool idleStarted;
+        const float IntroDuration = 0.13f;
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
             if (!isAuthority)
                 return;
+            if (!idleStarted && fixedAge >= IntroDuration)
+            {
+                idleStarted = true;
+                TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
+            }
 
             bool held = inputBank && inputBank.skill4.down;
             if (!meter || !meter.active || !held)
@@ -55,6 +63,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 if (meter)
                     meter.SetActive(false);
+                TerminusModelAnimator.Play(characterBody, "Special", "QOutro", 0.05f);
                 TerminusSounds.PlaySiphonEnd(characterBody ? characterBody.corePosition : transform.position);
             }
         }

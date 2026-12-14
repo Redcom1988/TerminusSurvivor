@@ -60,12 +60,34 @@ namespace TerminusSurvivor.SkillStates
             if (!animator || !characterMotor || !characterBody)
                 return;
 
-            Vector3 velocity = characterMotor.velocity;
-            float speed = new Vector2(velocity.x, velocity.z).magnitude;
-            float normalized = characterBody.moveSpeed > 0.05f ? speed / characterBody.moveSpeed : 0f;
-            animator.SetFloat("moveSpeed", Mathf.Clamp01(normalized));
-
+            UpdateLocomotionParams();
             UpdateAim();
+            UpdateDeath();
+        }
+
+        bool deathPlayed;
+
+        void UpdateLocomotionParams()
+        {
+            Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
+            Vector3 localMove = Quaternion.Inverse(GetFacingTransform().rotation) * move;
+            localMove.y = 0f;
+            float amount = Mathf.Clamp01(localMove.magnitude);
+            if (localMove.sqrMagnitude > 0.0001f)
+                localMove.Normalize();
+
+            animator.SetFloat("MoveX", localMove.x * amount);
+            animator.SetFloat("MoveY", localMove.z * amount);
+            animator.SetBool("Grounded", characterMotor.isGrounded);
+            animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
+        }
+
+        void UpdateDeath()
+        {
+            if (deathPlayed || !healthComponent || healthComponent.alive)
+                return;
+            deathPlayed = true;
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Death", 0.1f);
         }
 
         void UpdateAim()

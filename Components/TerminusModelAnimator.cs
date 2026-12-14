@@ -10,6 +10,26 @@ namespace TerminusSurvivor.Components
     public class TerminusModelAnimator : MonoBehaviour
     {
         public Animator animator;
+        int comboIndex;
+        float lastComboTime;
+
+        /// <summary>Alternates the axe swing clips like a combo.</summary>
+        public string NextAxeClip()
+        {
+            float now = Time.time;
+            if (now - lastComboTime > 1.2f)
+                comboIndex = 0;
+            lastComboTime = now;
+            string clip = comboIndex == 0 ? "Shoot" : "Shoot2";
+            comboIndex = (comboIndex + 1) % 2;
+            return clip;
+        }
+
+        public static string NextAxe(CharacterBody body)
+        {
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            return holder ? holder.NextAxeClip() : "Shoot";
+        }
 
         public static Animator Get(CharacterBody body)
         {

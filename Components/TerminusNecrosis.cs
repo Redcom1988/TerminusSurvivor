@@ -79,6 +79,7 @@ namespace TerminusSurvivor.Components
             collapseTimer = TerminusTuning.CollapseDuration;
             if (motor)
                 motor.velocity = Vector3.zero;
+            TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
             TerminusSounds.PlayUltimateForming(body ? body.corePosition : transform.position);
             Log.Message("Unfinished Death: collapsing.");
         }
@@ -96,14 +97,23 @@ namespace TerminusSurvivor.Components
             if (motor)
                 motor.velocity = Vector3.zero;
 
+            if (!chargePlayed && collapseTimer <= TerminusTuning.CollapseDuration * 0.5f)
+            {
+                chargePlayed = true;
+                TerminusModelAnimator.Play(body, "FullBody, Override", "UltCharge", 0.1f);
+            }
+
             if (collapseTimer <= 0f)
                 Erupt();
         }
+
+        bool chargePlayed;
 
         void Erupt()
         {
             collapsing = false;
             Vector3 position = body ? body.corePosition : transform.position;
+            TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
             TerminusSounds.PlayUltimateExplosion(position);
             TerminusEffects.Spawn(TerminusEffects.NecrosisEruption, position, Quaternion.identity, 1.5f);
 

@@ -23,7 +23,7 @@ namespace TerminusSurvivor.SkillStates
             base.OnEnter();
             duration = BaseDuration / Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Shoot", 0.1f);
+            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
         }
 
         public override void FixedUpdate()
