@@ -35,8 +35,9 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 to = leapPoint - transform.position;
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 float t = Mathf.Max(0.2f, duration);
-                float vertical = Mathf.Max(4f, (to.y + 0.5f * 30f * t * t) / t);
-                characterMotor.velocity = flat / t + Vector3.up * vertical;
+                // Leap up more than forward: a high arc, not a dash.
+                float vertical = Mathf.Max(12f, (to.y + 0.5f * 30f * t * t) / t);
+                characterMotor.velocity = flat / t * 0.75f + Vector3.up * vertical;
                 characterMotor.Motor?.ForceUnground();
             }
         }

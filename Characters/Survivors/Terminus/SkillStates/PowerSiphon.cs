@@ -38,6 +38,7 @@ namespace TerminusSurvivor.SkillStates
 
         bool idleStarted;
         const float IntroDuration = 0.13f;
+        float vfxTimer;
 
         public override void FixedUpdate()
         {
@@ -48,6 +49,14 @@ namespace TerminusSurvivor.SkillStates
             {
                 idleStarted = true;
                 TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
+            }
+
+            // Keep a visible funnel up while the Siphon holds.
+            vfxTimer -= Time.fixedDeltaTime;
+            if (vfxTimer <= 0f)
+            {
+                vfxTimer = 0.6f;
+                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody, 1.2f);
             }
 
             bool held = inputBank && inputBank.skill4.down;

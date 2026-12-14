@@ -589,6 +589,20 @@ namespace TerminusSurvivor.Survivors.Terminus
 
         void CreateDisplay()
         {
+            GameObject bundledDisplay = assetBundle ? assetBundle.LoadAsset<GameObject>(DisplayName) : null;
+            if (bundledDisplay)
+            {
+                displayPrefab = bundledDisplay;
+                CharacterSelectSurvivorPreviewDisplayController bundledPreview =
+                    displayPrefab.GetComponent<CharacterSelectSurvivorPreviewDisplayController>();
+                if (!bundledPreview)
+                    bundledPreview = displayPrefab.AddComponent<CharacterSelectSurvivorPreviewDisplayController>();
+                bundledPreview.bodyPrefab = bodyPrefab;
+                Log.Message("Using the bundled Terminus display prefab.");
+                return;
+            }
+
+            Log.Warning("Terminus display prefab missing from the bundle. Using Commando's.");
             GameObject commandoDisplay = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Commando/CommandoDisplay.prefab").WaitForCompletion();
             if (!commandoDisplay)

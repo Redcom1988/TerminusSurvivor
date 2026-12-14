@@ -419,6 +419,7 @@ public static class TerminusAssetBuilder
         AnimatorControllerLayer[] layers = controller.layers;
         layers[index].defaultWeight = 0f;
         layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
+        layers[index].avatarMask = CreateUpperBodyMask();
         controller.layers = layers;
 
         AddFloat(controller, "AimX");
@@ -459,6 +460,39 @@ public static class TerminusAssetBuilder
         AddBlendMotion(siphonTree, clips, "ability_q_aim_com_rd", 1f, -1f);
         AddTransition(state, siphonAim, AnimatorConditionMode.If, 0f, "Siphoning");
         AddTransition(siphonAim, state, AnimatorConditionMode.IfNot, 0f, "Siphoning");
+    }
+
+    static AvatarMask CreateUpperBodyMask()
+    {
+        string maskPath = AssetsFolder + "/animTerminusUpperBodyMask.mask";
+        if (AssetDatabase.LoadAssetAtPath<AvatarMask>(maskPath) != null)
+            AssetDatabase.DeleteAsset(maskPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load the Terminus FBX for the upper-body mask.");
+
+        Transform[] bones = source.GetComponentsInChildren<Transform>(true)
+            .Where(IsUpperBodyBone)
+            .ToArray();
+        AvatarMask mask = new AvatarMask();
+        for (int i = 0; i < mask.transformCount; i++)
+            mask.SetTransformActive(i, false);
+        foreach (Transform bone in bones)
+            mask.AddTransformPath(bone, true);
+        AssetDatabase.CreateAsset(mask, maskPath);
+        Debug.Log("TERMINUS_UPPER_BODY_BONES " + bones.Length);
+        return mask;
+    }
+
+    static bool IsUpperBodyBone(Transform bone)
+    {
+        string name = bone.name.ToLowerInvariant();
+        string[] tokens =
+        {
+            "spine", "neck", "head", "clavicle", "shoulder", "upperarm",
+            "forearm", "hand", "finger", "wep", "jaw"
+        };
+        return tokens.Any(token => name.Contains(token));
     }
 
     static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName, float x, float y)

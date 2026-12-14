@@ -1,0 +1,2125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: animTerminusUpperBodyMask
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: skl_pc_terminus_skin00a/root/chunk_forearm_break_sc
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/chunk_hand_break_sc
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/chunk_shoulder_break_sc
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn/hair_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn/l_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn/r_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/ult_crystal_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn/hair_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn/l_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn/r_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/ult_crystal_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn/hair_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn/l_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn/r_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/ult_crystal_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn/hair_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn/l_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn/r_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/l_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/brow_bn/r_brow03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/hair_01_bn/hair_02_bn/hair_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthcorner_bn/l_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_side_hair_01_bn/l_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/l_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_blink_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_cheek_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_eye_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_lowerlid_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_lower_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthcorner_bn/r_mouthcorner_top_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_mouthfrown_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_nose_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_side_hair_01_bn/r_side_hair_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_smileline_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/r_t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/t_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/l_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/head/jaw_bn/r_b_mouthcenter_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/prop2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger0/l_finger01/l_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger1/l_finger11/l_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger2/l_finger21/l_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger3/l_finger31/l_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_forearm/l_hand/l_finger4/l_finger41/l_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/l_clavicle/l_upperarm/l_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderdefcounter
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_shoulderpad_skin01a_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_forearmtwist03
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurback_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/axeblurfront_bn/axeblurfrontbottom_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/bottom_leaf_base_bn/bottom_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/muzzleflash_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_01_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_02_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_03_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_04_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_05_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_06_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_07_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_08_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_09_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_10_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_11_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_12_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_13_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_14_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_15_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_16_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_17_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_18_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_19_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/skin03a_blades_base/skin03a_blade_20_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/top_leaf_base_bn/top_leaf_bend_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/prop1/r_wep_root_bn/r_wep_com_bn/r_wep_base_bn/secondhandik_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger0/r_finger01/r_finger02
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger1/r_finger11/r_finger12
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger2/r_finger21/r_finger22
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger3/r_finger31/r_finger32
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_forearm/r_hand/r_finger4/r_finger41/r_finger42
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_pc_terminus_skin00a/root/pelvis/spine/spine1/spine2/neck/r_clavicle/r_upperarm/r_upperarmtwist_bn/r_shoulderpad_bn
+    m_Weight: 1
+  - m_Path: skl_wep_terminus_skin01a_lobby.001
+    m_Weight: 1
