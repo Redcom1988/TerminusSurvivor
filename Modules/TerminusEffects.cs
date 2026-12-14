@@ -63,5 +63,12 @@ namespace TerminusSurvivor.Modules
                 return;
             Spawn(prefab, body.corePosition, body.gameObject.transform.rotation, scale);
         }
+
+        internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
+        {
+            ShakeEmitter.CreateSimpleShakeEmitter(position,
+                new Wave { amplitude = amplitude, frequency = 20f, cycleOffset = 0f },
+                duration, radius, true);
+        }
     }
 }

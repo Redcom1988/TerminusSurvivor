@@ -11,13 +11,19 @@ namespace TerminusSurvivor.Components
     {
         public Animator animator;
         int comboIndex;
+        float lastAxeTime;
+        // Long enough for the 3/4-speed swing, wait loop and return (about 2.44 s).
+        const float ComboWindowEnd = 2.4f;
 
         /// <summary>
-        /// Alternates fire_01 and fire_02 for a chained combo. The swing state
-        /// resets it when the chain ends without buffered input.
+        /// Alternates fire_01 and fire_02. The combo restarts once the window
+        /// since the last swing has passed.
         /// </summary>
         public string NextAxeClip()
         {
+            if (Time.time - lastAxeTime > ComboWindowEnd)
+                comboIndex = 0;
+            lastAxeTime = Time.time;
             string clip = comboIndex % 2 == 0 ? "Shoot" : "Shoot2";
             Log.Debug("Anim", $"Combo swing {comboIndex % 2 + 1}: {clip}");
             comboIndex++;

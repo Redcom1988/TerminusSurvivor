@@ -26,6 +26,7 @@ namespace TerminusSurvivor.Modules
         // Massacre Axe.
         public const float AxeDamageCoefficient = 3.2f;
         public const float AxeDuration = 1.1f; // wiki swing interval
+        public const float AxeGrace = 0.1f;     // small pause between swings
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public const float AxeSwingFraction = 0.6f;
         public const float AxeProcCoefficient = 1f;

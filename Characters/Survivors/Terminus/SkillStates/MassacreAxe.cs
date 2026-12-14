@@ -18,7 +18,6 @@ namespace TerminusSurvivor.SkillStates
         float swingEnd;
         float hitAge;
         bool hasHit;
-        bool bufferedInput;
 
         public override void OnEnter()
         {
@@ -27,7 +26,7 @@ namespace TerminusSurvivor.SkillStates
             // Fleeting, as in HIFUComms-EscanorPaladinSkills: the swing keeps
             // its fixed duration and attack speed raises damage at 66%
             // effectiveness instead. See THIRD_PARTY_NOTICES.md.
-            duration = TerminusTuning.AxeDuration;
+            duration = TerminusTuning.AxeDuration + TerminusTuning.AxeGrace;
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override",
@@ -42,21 +41,12 @@ namespace TerminusSurvivor.SkillStates
             if (!isAuthority)
                 return;
 
-            // Buffer a held or pressed attack so the combo chains on the next swing.
-            if (inputBank && inputBank.skill1.down && fixedAge > 0.1f)
-                bufferedInput = true;
-
             if (!hasHit && fixedAge >= hitAge)
             {
                 hasHit = true;
                 DoHit();
             }
 
-            if (bufferedInput && fixedAge >= swingEnd)
-            {
-                outer.SetNextState(new MassacreAxe());
-                return;
-            }
             if (fixedAge >= duration)
                 outer.SetNextStateToMain();
         }
@@ -64,8 +54,6 @@ namespace TerminusSurvivor.SkillStates
         public override void OnExit()
         {
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Primary);
-            if (!bufferedInput)
-                TerminusModelAnimator.ResetCombo(characterBody);
             base.OnExit();
         }
 
@@ -134,6 +122,7 @@ namespace TerminusSurvivor.SkillStates
                 GlobalEventManager.instance.OnHitAll(damageInfo, health.gameObject);
                 TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
+                TerminusEffects.SpawnShake(health.body.corePosition, 0.12f, 0.12f, 12f);
 
                 if (charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)
                 {

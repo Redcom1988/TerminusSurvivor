@@ -38,7 +38,7 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 float t = Mathf.Max(0.2f, duration);
                 // Mostly upward by default, with a shorter forward hop.
-                float vertical = Mathf.Max(22f, (to.y + 0.5f * 30f * t * t) / t);
+                float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t);
                 characterMotor.velocity = flat / t * 0.45f + Vector3.up * vertical;
                 characterMotor.Motor?.ForceUnground();
             }
@@ -58,27 +58,28 @@ namespace TerminusSurvivor.SkillStates
             UpdateLeapAnimation();
             if (!isAuthority)
                 return;
+            // Quick drop after the apex, so the arc reads as a leap and a fall.
+            if (characterMotor && fixedAge > 0.15f && characterMotor.velocity.y < 0f)
+                characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
             if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
                 Slam();
         }
 
         void UpdateLeapAnimation()
         {
-            if (animPhase == 0 && fixedAge >= 0.1f)
-            {
-                animPhase = 1;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
-            }
-            else if (animPhase == 1 && fixedAge >= duration * 0.6f)
-            {
-                animPhase = 2;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.05f);
-            }
-            else if (animPhase == 2 && fixedAge >= duration * 0.85f)
-            {
-                animPhase = 3;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.05f);
-            }
+            if (!characterMotor)
+                return;
+            float vertical = characterMotor.velocity.y;
+            int phase = vertical > 3f ? 1 : (vertical > -3f ? 2 : 3);
+            if (phase == animPhase)
+                return;
+            animPhase = phase;
+            if (phase == 1)
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.1f);
+            else if (phase == 2)
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.1f);
+            else
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
         }
 
         void Slam()
@@ -88,10 +89,16 @@ namespace TerminusSurvivor.SkillStates
             slammed = true;
 
             Vector3 position = transform.position;
+            // Longer airtime means a harder slam.
+            float airBonus = Mathf.Clamp01(fixedAge / 1.2f);
+            float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient * (1f + airBonus);
+            float radius = TerminusTuning.ShatterfallRadius * (1f + 0.5f * airBonus);
+            Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##}");
             TerminusSounds.PlayShatterfallImpact(position);
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
+            TerminusEffects.SpawnShake(position, 0.3f + 0.6f * airBonus, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
-            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.05f);
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
             float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
@@ -100,9 +107,9 @@ namespace TerminusSurvivor.SkillStates
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = damageStat * TerminusTuning.ShatterfallDamageCoefficient,
+                baseDamage = damageStat * damageCoefficient,
                 baseForce = 0f,
-                radius = TerminusTuning.ShatterfallRadius,
+                radius = radius,
                 position = position,
                 procCoefficient = 1f,
                 teamIndex = GetTeam(),
@@ -113,7 +120,7 @@ namespace TerminusSurvivor.SkillStates
 
             int hitCount = result.hitCount;
 
-            Collider[] overlaps = Physics.OverlapSphere(position, TerminusTuning.ShatterfallRadius,
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             System.Collections.Generic.HashSet<HealthComponent> seen =
                 new System.Collections.Generic.HashSet<HealthComponent>();
