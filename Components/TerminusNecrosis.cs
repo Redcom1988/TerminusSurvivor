@@ -151,7 +151,8 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body || TerminusBuffs.Necrosis == null)
                 return;
-            int count = Mathf.Clamp(Mathf.CeilToInt(necrosis / 10f), 0, 10);
+            // One buff stack per percent, so a kill shows its exact gain (3/10/35).
+            int count = Mathf.Clamp(Mathf.FloorToInt(necrosis), 0, 100);
             if (count == displayed)
                 return;
             displayed = count;
