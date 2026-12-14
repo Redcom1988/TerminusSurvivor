@@ -649,28 +649,22 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (renderers.Length == 0)
                 return;
             Physics.SyncTransforms();
-            // Ground the body, not the axe: the weapon hangs below his feet.
-            Bounds bounds = new Bounds();
-            bool hasBounds = false;
-            for (int i = 0; i < renderers.Length; i++)
+            // Ground the body skin mesh only: the axe, crystal or cloth may hang
+            // below the feet and would lift him off the floor.
+            SkinnedMeshRenderer bodyRenderer = null;
+            for (int i = 0; i < renderers.Length && !bodyRenderer; i++)
             {
                 string name = renderers[i].gameObject.name.ToLowerInvariant();
                 string material = renderers[i].sharedMaterial ?
                     renderers[i].sharedMaterial.name.ToLowerInvariant() : string.Empty;
-                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_"))
+                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_") ||
+                    material.Contains("crystal") || material.Contains("_acc_"))
                     continue;
-                if (!hasBounds)
-                {
-                    bounds = renderers[i].bounds;
-                    hasBounds = true;
-                }
-                else
-                {
-                    bounds.Encapsulate(renderers[i].bounds);
-                }
+                bodyRenderer = renderers[i];
             }
-            if (!hasBounds)
+            if (!bodyRenderer)
                 return;
+            Bounds bounds = bodyRenderer.bounds;
 
             Vector3 position = instance.transform.localPosition;
             position.y += (modelBase.position.y - bounds.min.y) /

@@ -139,7 +139,7 @@ namespace TerminusSurvivor.SkillStates
             float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
             radius *= TerminusSeethingRage.ScaleFactor(characterBody);
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
-            TerminusSounds.PlayShatterfallImpact(position);
+            TerminusSounds.PlayShatterfallImpact(position, airBonus);
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);

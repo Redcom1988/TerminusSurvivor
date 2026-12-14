@@ -18,12 +18,15 @@ namespace TerminusSurvivor.SkillStates
 
         void SpawnSiphonVfx(float scale)
         {
-            if (!characterBody || !characterBody.modelLocator || !characterBody.modelLocator.modelTransform)
+            Transform hand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
+            Transform parent = hand;
+            if (!parent && characterBody && characterBody.modelLocator)
+                parent = characterBody.modelLocator.modelTransform;
+            if (!parent)
                 return;
-            // Attached to the model, so it follows him instead of lagging behind.
+            // Held in his left hand, so it follows the hand and stays small.
             TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
-                characterBody.modelLocator.modelTransform,
-                new Vector3(0f, 1.4f, 0.9f), Quaternion.identity, scale);
+                parent, Vector3.zero, Quaternion.identity, scale);
         }
 
         public override void OnEnter()
@@ -45,7 +48,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
-            SpawnSiphonVfx(1f);
+            SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
         }
 
@@ -69,7 +72,7 @@ namespace TerminusSurvivor.SkillStates
             if (vfxTimer <= 0f && meter && meter.active)
             {
                 vfxTimer = 0.25f;
-                SpawnSiphonVfx(0.47f);
+                SpawnSiphonVfx(0.3f);
             }
 
             bool held = inputBank && inputBank.skill4.down;

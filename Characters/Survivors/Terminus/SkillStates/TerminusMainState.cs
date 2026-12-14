@@ -119,15 +119,19 @@ namespace TerminusSurvivor.SkillStates
             if (step == lastFootstepStep)
                 return;
             lastFootstepStep = step;
-            TerminusSounds.PlayWalk(characterBody ? characterBody.corePosition : transform.position);
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+            Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
+            TerminusSounds.PlayWalk(soundPosition);
+            // Layer the heavy armor step on top once he is big; it may be quiet.
+            if (scale > 1.2f)
+                TerminusSounds.PlayArmorHeavy(soundPosition);
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.15f * scale, 0.1f, 10f);
             // Dust burst on the foot that stepped.
             Transform foot = TerminusModelAnimator.FindBone(characterBody, step % 2 == 0 ? "l_foot" : "r_foot");
             if (foot)
-                TerminusEffects.SpawnAttached(TerminusEffects.FootstepDust, foot,
-                    Vector3.zero, Quaternion.identity, 0.6f);
+                TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, foot.position,
+                    Quaternion.identity, Vector3.one * (0.8f * scale));
         }
 
         const float TurnSpeedThreshold = 120f;
