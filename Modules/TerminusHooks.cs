@@ -2,6 +2,7 @@ using R2API;
 using RoR2;
 using TerminusSurvivor.Components;
 using TerminusSurvivor.Modules;
+using UnityEngine;
 using UnityEngine.Networking;
 
 namespace TerminusSurvivor.Modules
@@ -28,9 +29,20 @@ namespace TerminusSurvivor.Modules
         static void OnTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
             HealthComponent self, DamageInfo damageInfo)
         {
-            if (self && damageInfo != null)
+            if (self && self.body && damageInfo != null)
             {
-                TerminusNecrosis necrosis = self.body ? self.body.GetComponent<TerminusNecrosis>() : null;
+                // Heavy body: only a fraction of knockback lands, and none during
+                // Shatterfall.
+                if (self.body.GetComponent<TerminusActionLock>())
+                {
+                    EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
+                    if (utility && utility.state is TerminusSurvivor.SkillStates.Shatterfall)
+                        damageInfo.force = Vector3.zero;
+                    else
+                        damageInfo.force *= 0.15f;
+                }
+
+                TerminusNecrosis necrosis = self.body.GetComponent<TerminusNecrosis>();
                 if (necrosis)
                     necrosis.TryInterceptLethal(damageInfo, self);
 

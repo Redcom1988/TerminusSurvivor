@@ -85,6 +85,14 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
+        /// <summary>Refills the meter, used when Terminus revives.</summary>
+        public void RefillFull()
+        {
+            meter = MaxMeter;
+            refillDelay = 0f;
+            SyncBuff();
+        }
+
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;

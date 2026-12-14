@@ -136,12 +136,12 @@ namespace TerminusSurvivor.SkillStates
                 seen.Add(health);
                 stunned++;
 
-                SetStateOnHurt setStateOnHurt = health.body.GetComponent<SetStateOnHurt>();
-                if (setStateOnHurt)
-                    setStateOnHurt.SetStun(stunDuration);
-
                 if (crush)
                 {
+                    SetStateOnHurt setStateOnHurt = health.body.GetComponent<SetStateOnHurt>();
+                    if (setStateOnHurt)
+                        setStateOnHurt.SetStun(stunDuration);
+
                     if (TerminusBuffs.Crushed)
                         health.body.AddTimedBuff(TerminusBuffs.Crushed, stunDuration);
 
@@ -155,6 +155,10 @@ namespace TerminusSurvivor.SkillStates
                         pull = (pull.normalized + Vector3.up * 0.35f).normalized;
                         motor.ApplyForce(pull * 900f, true, false);
                     }
+                }
+                else
+                {
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 2f);
                 }
             }
 

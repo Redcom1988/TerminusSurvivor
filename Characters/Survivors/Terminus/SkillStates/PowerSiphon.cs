@@ -62,9 +62,14 @@ namespace TerminusSurvivor.SkillStates
             }
 
             bool held = inputBank && inputBank.skill4.down;
+            // Cannot drop the funnel during the first half second.
+            if (fixedAge < MinHoldDuration)
+                held = true;
             if (!meter || !meter.active || !held)
                 outer.SetNextStateToMain();
         }
+
+        const float MinHoldDuration = 0.5f;
 
         public override void OnExit()
         {

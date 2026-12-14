@@ -167,7 +167,9 @@ namespace TerminusSurvivor.SkillStates
                 $"core={characterBody.corePosition} modelPos={(model ? model.position.ToString() : "none")} " +
                 $"modelScale={(model ? model.lossyScale.y : 0f):0.###} " +
                 $"pivot={(cameraPivot ? cameraPivot.position.y : 0f):0.##} " +
-                $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##}");
+                $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##} " +
+                $"dirMove={(characterDirection ? characterDirection.moveVector.ToString() : "none")} " +
+                $"aim={(inputBank ? inputBank.aimDirection.ToString() : "none")}");
         }
 
         void UpdateAim()

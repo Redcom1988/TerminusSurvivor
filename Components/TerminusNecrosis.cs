@@ -144,6 +144,7 @@ namespace TerminusSurvivor.Components
             }
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
+            GetComponent<TerminusSiphonMeter>()?.RefillFull();
             Log.Message("Unfinished Death: eruption.");
         }
 

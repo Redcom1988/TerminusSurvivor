@@ -32,8 +32,37 @@ namespace TerminusSurvivor.Modules
                 toggles[tag] = File.Bind("Debug", tag, DevBuild,
                     "Log " + tag + " debug messages." +
                     (DevBuild ? " Dev build: defaults to on." : string.Empty));
+            BindTuning();
             if (DevBuild)
                 Log.Message("Terminus dev build: debug logging defaults to on.");
+        }
+
+        /// <summary>
+        /// Binds every public static tuning field to a config entry, using the
+        /// field's current value as the default. Changes apply on restart.
+        /// </summary>
+        static void BindTuning()
+        {
+            int bound = 0;
+            foreach (System.Reflection.FieldInfo field in typeof(TerminusTuning).GetFields(
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            {
+                if (field.FieldType == typeof(float))
+                {
+                    float defaultValue = (float)field.GetValue(null);
+                    ConfigEntry<float> entry = File.Bind("Tuning", field.Name, defaultValue, string.Empty);
+                    field.SetValue(null, entry.Value);
+                    bound++;
+                }
+                else if (field.FieldType == typeof(int))
+                {
+                    int defaultValue = (int)field.GetValue(null);
+                    ConfigEntry<int> entry = File.Bind("Tuning", field.Name, defaultValue, string.Empty);
+                    field.SetValue(null, entry.Value);
+                    bound++;
+                }
+            }
+            Log.Message($"Bound {bound} tuning values from config.");
         }
 
         /// <summary>True when the DLL was built with -p:Dev=true.</summary>
