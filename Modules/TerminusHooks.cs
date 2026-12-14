@@ -134,11 +134,17 @@ namespace TerminusSurvivor.Modules
             }
 
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
-            if (talent && talent.Active == TerminusTalent.Talent.Undying &&
-                self.healthComponent &&
-                self.healthComponent.health < self.healthComponent.fullHealth * TerminusTuning.UndyingHealthThreshold)
+            TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
+            if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
-                args.armorAdd += TerminusTuning.UndyingArmor;
+                // Swift while uncharged, a bulky mountain as Apoptosis rises.
+                float percent = Mathf.Clamp01(apoptosis.apoptosis / 100f);
+                args.moveSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowMoveSpeedBonus,
+                    TerminusTuning.SeethingRageHighMoveSpeedPenalty, percent);
+                args.attackSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowAttackSpeedBonus,
+                    TerminusTuning.SeethingRageHighAttackSpeedPenalty, percent);
+                args.armorAdd += percent * TerminusTuning.SeethingRageArmorPerPercent;
+                args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
             }
         }
     }

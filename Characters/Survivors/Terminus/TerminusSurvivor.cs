@@ -33,6 +33,7 @@ namespace TerminusSurvivor.Survivors.Terminus
         public SkillDef UndyingDef;
         public SkillDef CrushDef;
         public SkillDef DecimationDef;
+        public SkillDef SeethingRageDef;
 
         public void Initialize()
         {
@@ -119,8 +120,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: gain " +
-                $"<style=cIsHealing>+{Number(TerminusTuning.UndyingArmor)} armor</style>, and each enemy hit by the axe heals " +
+                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: each enemy hit by the axe heals " +
+                $"Each enemy hit by the axe heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.UndyingHealPerHit)} health</style> " +
                 $"(max {Percent(TerminusTuning.UndyingHealPerHit * TerminusTuning.UndyingHealHitsPerSwingCap)} per swing).");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
@@ -128,11 +129,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Shatterfall pulls enemies inward and <style=cIsUtility>stuns</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
-            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
-            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
+            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} orbs per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each. " +
                 $"Its orbs home slightly and explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style>.");
+            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
+            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
+                $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits charge " +
+                $"<style=cIsUtility>Apoptosis</style>. The higher it gets, the <style=cIsHealth>larger and bulkier</style> " +
+                $"you become: more <style=cIsHealing>armor</style> and <style=cIsDamage>damage</style>, but slower. " +
+                $"At <style=cIsUtility>100%</style> hits overcharge it up to " +
+                $"<style=cIsUtility>{Number(TerminusTuning.SeethingRageOverchargeMax)}%</style> for a bigger eruption, " +
+                $"decaying when you stop dealing damage.");
         }
 
         static string Percent(float value)
@@ -194,6 +202,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusTalent>();
             if (!bodyPrefab.GetComponent<TerminusActionLock>())
                 bodyPrefab.AddComponent<TerminusActionLock>();
+            if (!bodyPrefab.GetComponent<TerminusSeethingRage>())
+                bodyPrefab.AddComponent<TerminusSeethingRage>();
 
             Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
             Log.Message("Created the Terminus placeholder body from Commando.");
@@ -609,11 +619,15 @@ namespace TerminusSurvivor.Survivors.Terminus
             DecimationDef = CreateSkill("TerminusDecimation",
                 TokenPrefix + "TALENT_DECIMATION_NAME", TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
+            SeethingRageDef = CreateSkill("TerminusSeethingRage",
+                TokenPrefix + "TALENT_SEETHINGRAGE_NAME", TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
+                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
-                UndyingDef, CrushDef, DecimationDef);
+                UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
             DecimationDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png");
+            SeethingRageDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_SeethingRage.png");
 
             bodyPrefab.GetComponent<SkillLocator>().passiveSkill = new SkillLocator.PassiveSkill
             {

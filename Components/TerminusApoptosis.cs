@@ -22,6 +22,7 @@ namespace TerminusSurvivor.Components
         bool collapsing;
         bool pendingReanimate;
         float pendingTimer;
+        float eruptionPower;
         float collapseTimer;
         float invulnerabilityTimer;
         int displayed = -1;
@@ -39,6 +40,45 @@ namespace TerminusSurvivor.Components
             triggersThisStage = 0;
         }
 
+        public float MaxApoptosis
+        {
+            get
+            {
+                return TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage)
+                    ? TerminusTuning.SeethingRageOverchargeMax
+                    : 100f;
+            }
+        }
+
+        public void AddHit(float amount)
+        {
+            if (!NetworkServer.active || amount <= 0f)
+                return;
+            apoptosis = Mathf.Min(MaxApoptosis, apoptosis + amount);
+            TerminusSeethingRage.NotifyHit(body);
+            SyncBuff();
+        }
+
+        /// <summary>Hit-based gain, only for the Seething Rage talent.</summary>
+        public static void AddFromHit(CharacterBody attacker, float amount)
+        {
+            if (!attacker || amount <= 0f)
+                return;
+            if (!TerminusTalent.Has(attacker, TerminusTalent.Talent.SeethingRage))
+                return;
+            TerminusApoptosis apoptosisComponent = attacker.GetComponent<TerminusApoptosis>();
+            if (apoptosisComponent)
+                apoptosisComponent.AddHit(amount);
+        }
+
+        public void DecayOvercharge(float amount)
+        {
+            if (apoptosis <= 100f || amount <= 0f)
+                return;
+            apoptosis = Mathf.Max(100f, apoptosis - amount);
+            SyncBuff();
+        }
+
         public void AddFromKill(CharacterBody victim)
         {
             if (!NetworkServer.active || !victim)
@@ -47,7 +87,11 @@ namespace TerminusSurvivor.Components
                 : (victim.isElite ? TerminusTuning.ApoptosisPerEliteKill : TerminusTuning.ApoptosisPerNormalKill);
             // Each revival this stage makes the next one harder to charge.
             float gain = baseGain / (1 + triggersThisStage);
-            apoptosis = Mathf.Min(100f, apoptosis + gain);
+            // Higher levels make the passive harder to obtain.
+            gain /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
+            if (TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
+                gain *= TerminusTuning.DecimationChargeGainMultiplier;
+            apoptosis = Mathf.Min(MaxApoptosis, apoptosis + gain);
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SyncBuff();
         }
@@ -70,6 +114,7 @@ namespace TerminusSurvivor.Components
             if (apoptosis < 100f)
                 return false;
 
+            eruptionPower = apoptosis;
             triggersThisStage++;
             apoptosis = 0f;
             SyncBuff();
@@ -136,13 +181,23 @@ namespace TerminusSurvivor.Components
             TerminusSounds.PlayUltimateExplosion(position);
             TerminusEffects.Spawn(TerminusEffects.ApoptosisEruption, position, Quaternion.identity, 1.5f);
 
+            // Overcharge above 100% adds eruption damage and radius.
+            float overcharge = Mathf.Clamp01((eruptionPower - 100f) / 50f);
+            float damage = body
+                ? body.damage * TerminusTuning.EruptionDamageCoefficient *
+                  (1f + overcharge * TerminusTuning.EruptionOverchargeDamageBonus)
+                : 100f;
+            float radius = TerminusTuning.EruptionRadius *
+                (1f + overcharge * TerminusTuning.EruptionOverchargeRadiusBonus);
+            Log.Debug("Passive", $"Eruption overcharge={overcharge:0.##} damage={damage:0.#} radius={radius:0.##}");
+
             new BlastAttack
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = body ? body.damage * TerminusTuning.EruptionDamageCoefficient : 100f,
+                baseDamage = damage,
                 baseForce = 0f,
-                radius = TerminusTuning.EruptionRadius,
+                radius = radius,
                 position = position,
                 procCoefficient = 1f,
                 teamIndex = teamComponent ? teamComponent.teamIndex : TeamIndex.Player,
@@ -169,7 +224,7 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active || !body || TerminusBuffs.Apoptosis == null)
                 return;
             // One buff stack per percent, so a kill shows its exact gain (3/10/35).
-            int count = Mathf.Clamp(Mathf.FloorToInt(apoptosis), 0, 100);
+            int count = Mathf.Clamp(Mathf.FloorToInt(apoptosis), 0, Mathf.FloorToInt(MaxApoptosis));
             if (count == displayed)
                 return;
             displayed = count;

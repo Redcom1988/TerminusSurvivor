@@ -82,15 +82,28 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisPerNormalKill = 3f;
         public static float ApoptosisPerEliteKill = 10f;
         public static float ApoptosisPerBossKill = 35f;
-        public static float CollapseDuration = 1.5f;
-        public static float ReanimateDelay = 1f;
+        public static float CollapseDuration = 1.5f;        public static float ReanimateDelay = 1f;
+        public static float SeethingRageScalePerPercent = 1f;
+        public static float SeethingRageOverchargeMax = 150f;
+        public static float SeethingRageOverchargeDelay = 2f;
+        public static float SeethingRageOverchargeDecay = 8f;
+        public static float SeethingRageLowMoveSpeedBonus = 0.15f;
+        public static float SeethingRageLowAttackSpeedBonus = 0.10f;
+        public static float SeethingRageHighMoveSpeedPenalty = -0.25f;
+        public static float SeethingRageHighAttackSpeedPenalty = -0.35f;
+        public static float SeethingRageArmorPerPercent = 20f;
+        public static float SeethingRageDamagePerPercent = 0.6f;
+        public static float SeethingRageHitGain = 1.5f;
+        public static float ApoptosisLevelGainFalloff = 0.05f;
+        public static float DecimationChargeGainMultiplier = 1.5f;
+        public static float EruptionOverchargeDamageBonus = 0.5f;
+        public static float EruptionOverchargeRadiusBonus = 0.5f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         public static float EruptionHealFraction = 0.5f;
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
-        public static float UndyingArmor = 30f;
         public static float UndyingHealthThreshold = 0.5f;
         public static float UndyingHealPerHit = 0.015f;
         public static int UndyingHealHitsPerSwingCap = 3;

@@ -22,6 +22,7 @@
     <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Crush.png" LogicalName="TerminusSurvivor.Talent_Terminus_Crush.png" />
     <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Decimation.png" LogicalName="TerminusSurvivor.Talent_Terminus_Decimation.png" />
     <EmbeddedResource Include="Assets/Icons/Talent_Terminus_Undying.png" LogicalName="TerminusSurvivor.Talent_Terminus_Undying.png" />
+    <EmbeddedResource Include="Assets/Icons/Talent_Terminus_SeethingRage.png" LogicalName="TerminusSurvivor.Talent_Terminus_SeethingRage.png" />
   </ItemGroup>
 
   <ItemGroup>

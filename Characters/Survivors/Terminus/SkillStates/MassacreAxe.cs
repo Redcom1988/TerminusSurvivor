@@ -79,7 +79,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
 
-            Collider[] overlaps = Physics.OverlapSphere(origin, TerminusTuning.AxeRadius,
+            float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            Collider[] overlaps = Physics.OverlapSphere(origin, TerminusTuning.AxeRadius * seethingScale,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             HashSet<HealthComponent> damaged = new HashSet<HealthComponent>();
             int swingHits = 0;
@@ -134,7 +135,8 @@ namespace TerminusSurvivor.SkillStates
             }
 
             ApplyFleeting();
-            Log.Debug("Abilities", $"Axe hits={swingHits} chargeHits={chargeHits}");
+            Log.Debug("Abilities", $"Axe hits={swingHits} chargeHits={chargeHits} scale={seethingScale:0.##}");
+            TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain * swingHits);
 
             if (swingHits > 0)                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
 

@@ -14,7 +14,8 @@ namespace TerminusSurvivor.Components
         {
             Undying,
             Crush,
-            Decimation
+            Decimation,
+            SeethingRage
         }
 
         GenericSkill talentSkill;
@@ -44,6 +45,8 @@ namespace TerminusSurvivor.Components
                 string skillName = talentSkill && talentSkill.skillDef ? talentSkill.skillDef.skillName : null;
                 if (skillName == "TerminusDecimation")
                     return Talent.Decimation;
+                if (skillName == "TerminusSeethingRage")
+                    return Talent.SeethingRage;
                 if (skillName == "TerminusCrush")
                     return Talent.Crush;
                 return Talent.Undying;

@@ -46,6 +46,7 @@ namespace TerminusSurvivor.Components
                     continue;
 
                 done = true;
+                TerminusApoptosis.AddFromHit(ownerBody, TerminusTuning.SeethingRageHitGain);
                 TerminusSounds.PlayCalamityImpact(transform.position);
                 TerminusSiphonMeter siphon = controller.owner.GetComponent<TerminusSiphonMeter>();
                 if (siphon && !siphon.active)
