@@ -40,6 +40,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
         public static float DecimationOrbProcCoefficient = 0.5f;
+        public static float DecimationBlastHealFraction = 0.01f;
         public static float BlastCooldown = 2f;
         public static float BlastShotInterval = 0.15f;
         public static int BlastBaseOrbs = 1;
