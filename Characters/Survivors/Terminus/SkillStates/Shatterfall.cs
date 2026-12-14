@@ -46,6 +46,11 @@ namespace TerminusSurvivor.SkillStates
 
         int animPhase;
         float recoveryTimer;
+        float damageCoefficient;
+        Vector3 slamPosition;
+        bool crushSlam;
+        int shockwavesFired;
+        float recoveryStart;
 
         public override void FixedUpdate()
         {
@@ -61,6 +66,7 @@ namespace TerminusSurvivor.SkillStates
                     characterMotor.velocity = velocity;
                 }
                 recoveryTimer -= Time.fixedDeltaTime;
+                UpdateCrushShockwaves();
                 if (recoveryTimer <= 0f)
                     outer.SetNextStateToMain();
                 return;
@@ -92,23 +98,64 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
         }
 
-        void Slam()
+        void UpdateCrushShockwaves()
         {
-            if (slammed)
+            if (!crushSlam || !isAuthority)
+                return;
+            float elapsed = recoveryStart - recoveryTimer;
+            if (shockwavesFired == 0 && elapsed >= 0.25f)
+            {
+                shockwavesFired = 1;
+                FireShockwave(0.8f, 0.5f);
+            }
+            else if (shockwavesFired == 1 && elapsed >= 0.55f)
+            {
+                shockwavesFired = 2;
+                FireShockwave(0.55f, 0.35f);
+            }
+        }
+
+        // Crush follow-ups: Stone Golem shockwaves that damage and knock back,
+        // with no status effect.
+        void FireShockwave(float radiusScale, float damageScale)
+        {
+            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, slamPosition, Quaternion.identity);
+            new BlastAttack
+            {
+                attacker = gameObject,
+                inflictor = gameObject,
+                baseDamage = damageStat * damageCoefficient * damageScale,
+                baseForce = 1200f,
+                radius = TerminusTuning.CrushRadius * radiusScale,
+                position = slamPosition,
+                procCoefficient = 1f,
+                teamIndex = GetTeam(),
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
+                crit = RollCrit()
+            }.Fire();
+            Log.Debug("Abilities", $"Crush shockwave radiusScale={radiusScale:0.##} damageScale={damageScale:0.##}");
+        }
+
+        void Slam()
+        {            if (slammed)
                 return;
             slammed = true;
 
             Vector3 position = transform.position;
-            // Longer airtime means a harder slam.
-            float airBonus = Mathf.Clamp01(fixedAge / 1.2f);
+            // Vertical momentum at impact drives the boost, not airtime.
+            float impactSpeed = Mathf.Abs(characterMotor ? characterMotor.velocity.y : 0f);
+            float airBonus = Mathf.Clamp01(impactSpeed / 30f);
             float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient * (1f + airBonus);
+            this.damageCoefficient = damageCoefficient;
+            slamPosition = position;
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
             // Default hits a small body AoE and sends a fault line forward.
             // Crush replaces the line with one big AoE.
             float radius = crush
                 ? TerminusTuning.CrushRadius
-                : TerminusTuning.ShatterfallImpactRadius;
+                : TerminusTuning.ShatterfallImpactRadius * (1f + 0.5f * airBonus);
             float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             TerminusSounds.PlayShatterfallImpact(position);
@@ -117,7 +164,9 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
-            recoveryTimer = TerminusTuning.ShatterfallRecovery;
+            recoveryTimer = crush ? 0.8f : TerminusTuning.ShatterfallRecovery;
+            recoveryStart = recoveryTimer;
+            crushSlam = crush;
 
             BlastAttack.Result result = new BlastAttack
             {
@@ -171,10 +220,12 @@ namespace TerminusSurvivor.SkillStates
                         pull = (pull.normalized + Vector3.up * 0.35f).normalized;
                         motor.ApplyForce(pull * 900f, true, false);
                     }
+
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
                 }
                 else
                 {
-                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 2f);
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
                 }
             }
 
@@ -207,7 +258,9 @@ namespace TerminusSurvivor.SkillStates
                     forward = transform.forward;
                 forward.y = 0f;
                 forward.Normalize();
-                for (int i = 1; i <= 3; i++)
+                int segments = 3 + Mathf.RoundToInt(airBonus * 2f);
+                float lineRadius = 3f + airBonus * 2f;
+                for (int i = 1; i <= segments; i++)
                 {
                     Vector3 linePosition = position + forward * (i * 6f);
                     TerminusEffects.Spawn(TerminusEffects.FaultLine, linePosition,
@@ -218,7 +271,7 @@ namespace TerminusSurvivor.SkillStates
                         inflictor = gameObject,
                         baseDamage = damageStat * damageCoefficient * 0.5f,
                         baseForce = 0f,
-                        radius = 3f,
+                        radius = lineRadius,
                         position = linePosition,
                         procCoefficient = 0.5f,
                         teamIndex = GetTeam(),
@@ -226,7 +279,7 @@ namespace TerminusSurvivor.SkillStates
                         damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
                         crit = RollCrit()
                     }.Fire();
-                    ApplySlow(linePosition, 4f, 2f);
+                    ApplySlow(linePosition, lineRadius + 1f, 3f);
                 }
             }
 
