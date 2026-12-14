@@ -47,11 +47,14 @@ namespace TerminusSurvivor.Components
 
                 done = true;
                 TerminusApoptosis.AddFromHit(ownerBody, TerminusTuning.SeethingRageHitGain);
-                // Decimation orbs heal a little on hit.
-                if (ownerBody && TerminusTalent.Has(ownerBody, TerminusTalent.Talent.Decimation) &&
-                    ownerBody.healthComponent)
-                    ownerBody.healthComponent.Heal(
-                        ownerBody.maxHealth * TerminusTuning.DecimationBlastHealFraction, default);
+                // Blast orbs heal a little on hit; Decimation heals more.
+                if (ownerBody && ownerBody.healthComponent)
+                {
+                    float heal = TerminusTalent.Has(ownerBody, TerminusTalent.Talent.Decimation)
+                        ? TerminusTuning.DecimationBlastHealFraction
+                        : TerminusTuning.BlastHealFraction;
+                    ownerBody.healthComponent.Heal(ownerBody.maxHealth * heal, default);
+                }
                 TerminusSounds.PlayCalamityImpact(transform.position);
                 TerminusSiphonMeter siphon = controller.owner.GetComponent<TerminusSiphonMeter>();
                 if (siphon && !siphon.active)

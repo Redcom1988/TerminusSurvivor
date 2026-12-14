@@ -73,10 +73,15 @@ namespace TerminusSurvivor.SkillStates
                 return;
             // Quick drop after the apex, scaled with size so the leap is not
             // floaty when he is big.
-            if (characterMotor && fixedAge > 0.15f && characterMotor.velocity.y < 0f)
+            if (characterMotor && fixedAge > 0.15f)
             {
-                float dropScale = TerminusSeethingRage.ScaleFactor(characterBody);
-                characterMotor.velocity += Vector3.down * (30f * dropScale) * Time.fixedDeltaTime;
+                float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+                // Extra gravity on the whole arc keeps airtime short at big sizes.
+                float extraGravity = 30f * (scale - 1f);
+                if (extraGravity > 0f)
+                    characterMotor.velocity += Vector3.down * extraGravity * Time.fixedDeltaTime;
+                if (characterMotor.velocity.y < 0f)
+                    characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
             }
             if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
                 Slam();
