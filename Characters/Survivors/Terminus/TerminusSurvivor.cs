@@ -110,8 +110,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Stunned enemies take <style=cIsDamage>25% more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                "<style=cIsUtility>Maximum charges rise to 5</style>. Blast orbs home slightly and explode in " +
-                "<style=cIsDamage>4 m</style>.");
+                "<style=cIsUtility>Maximum charges rise to 5</style>. Blast fires an extra base orb and its orbs home " +
+                "slightly and explode in <style=cIsDamage>4 m</style>.");
         }
 
         void RegisterStates()

@@ -44,8 +44,9 @@ namespace TerminusSurvivor.SkillStates
                 spentCharges = true;
                 TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
                 int spent = charges ? charges.SpendAll() : 0;
-                shotsRemaining = TerminusTuning.BlastBaseOrbs + spent;
-                Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent}");
+                bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
+                shotsRemaining = (decimation ? TerminusTuning.BlastBaseOrbs + 1 : TerminusTuning.BlastBaseOrbs) + spent;
+                Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent} decimation={decimation}");
             }
 
             if (shotsRemaining > 0 && fixedAge >= nextShotTime)
