@@ -200,10 +200,14 @@ namespace TerminusSurvivor.Survivors.Terminus
             for (int i = 0; i < commandoRenderers.Length; i++)
                 commandoRenderers[i].enabled = false;
 
-            ChildLocator locator = commandoModel.GetComponent<ChildLocator>();
-            if (locator)
+            // ChildLocator only accepts its own children, so register the
+            // Terminus renderers on a locator that lives on the Terminus model.
+            ChildLocator locator = instance.GetComponent<ChildLocator>();
+            if (!locator)
+                locator = instance.AddComponent<ChildLocator>();
+            for (int i = 0; i < renderers.Length; i++)
             {
-                for (int i = 0; i < renderers.Length; i++)
+                if (!locator.FindChild(renderers[i].gameObject.name))
                     locator.AddChild(renderers[i].gameObject.name, renderers[i].transform);
             }
 
