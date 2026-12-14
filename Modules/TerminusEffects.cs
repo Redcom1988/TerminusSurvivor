@@ -94,6 +94,16 @@ namespace TerminusSurvivor.Modules
             Spawn(prefab, body.corePosition, body.gameObject.transform.rotation, scale);
         }
 
+        internal static GameObject SpawnAt(GameObject prefab, Vector3 position, Quaternion rotation,
+            Vector3 scale)
+        {
+            if (!prefab)
+                return null;
+            GameObject instance = Object.Instantiate(prefab, position, rotation);
+            instance.transform.localScale = Vector3.Scale(instance.transform.localScale, scale);
+            return instance;
+        }
+
         internal static GameObject SpawnAttached(GameObject prefab, Transform parent,
             Vector3 localPosition, Quaternion localRotation, float scale = 1f)
         {

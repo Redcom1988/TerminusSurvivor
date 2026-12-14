@@ -570,10 +570,19 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!cameraTarget || !cameraTarget.cameraParams)
                 return;
 
-            // Vanilla offsets. A per-body copy lets Seething Rage scale the
-            // distance with his size without touching the shared asset.
-            cameraTarget.cameraParams = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
-            Log.Message("Terminus camera uses vanilla offsets (per-body copy).");
+            // Vanilla offsets, nudged 5%: a per-body copy lets Seething Rage scale
+            // the distance with his size without touching the shared asset.
+            CharacterCameraParams parameters = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
+            Vector3 baseCameraPos = parameters.data.idealLocalCameraPos.value;
+            parameters.data.idealLocalCameraPos.value =
+                new Vector3(baseCameraPos.x, baseCameraPos.y * 1.05f, baseCameraPos.z * 1.05f);
+            parameters.data.pivotVerticalOffset.value *= 1.05f;
+            cameraTarget.cameraParams = parameters;
+
+            Transform pivot = bodyPrefab.transform.Find("CameraPivot");
+            if (pivot)
+                pivot.localPosition *= 1.05f;
+            Log.Message("Terminus camera offset by 5%.");
         }
 
         // Same handling as Drogoz: fit the main hurtbox to the model bounds and

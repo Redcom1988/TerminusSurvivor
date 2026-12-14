@@ -35,12 +35,13 @@ namespace TerminusSurvivor.SkillStates
             comboFinisher = axeClip == "Shoot2";
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
-            Transform handBone = TerminusModelAnimator.FindBone(characterBody, "skin03a_blades_base");
-            if (handBone)
-                TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing, handBone,
-                    Vector3.zero, Quaternion.identity);
-            else
-                TerminusEffects.SpawnAtBody(TerminusEffects.AxeSwing, characterBody);
+            // In front of him, mirrored: fire_01 sweeps left, fire_02 sweeps right.
+            Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
+            Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
+                forward * 1.2f + Vector3.up * 0.6f;
+            TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
+                Quaternion.LookRotation(forward, Vector3.up),
+                comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one);
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.35f, 0.12f, 14f);
         }
