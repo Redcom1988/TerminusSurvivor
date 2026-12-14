@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Components
     public class TerminusNecrosis : MonoBehaviour
     {
         public float necrosis;
-        public bool usedThisStage;
+        public int triggersThisStage;
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -34,17 +34,19 @@ namespace TerminusSurvivor.Components
 
         public void ResetForStage()
         {
-            usedThisStage = false;
+            triggersThisStage = 0;
         }
 
         public void AddFromKill(CharacterBody victim)
         {
             if (!NetworkServer.active || !victim)
                 return;
-            float gain = victim.isBoss ? TerminusTuning.NecrosisPerBossKill
+            float baseGain = victim.isBoss ? TerminusTuning.NecrosisPerBossKill
                 : (victim.isElite ? TerminusTuning.NecrosisPerEliteKill : TerminusTuning.NecrosisPerNormalKill);
+            // Each revival this stage makes the next one harder to charge.
+            float gain = baseGain / (1 + triggersThisStage);
             necrosis = Mathf.Min(100f, necrosis + gain);
-            Log.Debug("Passive", $"Necrosis {necrosis:0.#} (+{gain:0.#}) from {victim.name}");
+            Log.Debug("Passive", $"Necrosis {necrosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SyncBuff();
         }
 
@@ -63,10 +65,10 @@ namespace TerminusSurvivor.Components
             float pool = self.health + self.shield + self.barrier;
             if (damageInfo.damage < pool)
                 return false;
-            if (necrosis < 100f || usedThisStage)
+            if (necrosis < 100f)
                 return false;
 
-            usedThisStage = true;
+            triggersThisStage++;
             necrosis = 0f;
             SyncBuff();
             damageInfo.damage = 0f;

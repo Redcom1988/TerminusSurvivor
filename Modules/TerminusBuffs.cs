@@ -19,13 +19,17 @@ namespace TerminusSurvivor.Modules
             if (Calamity)
                 return;
 
-            Calamity = Create("TerminusCalamity", new Color(0.45f, 0.70f, 1f), true, false);
-            Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false);
-            Necrosis = Create("TerminusNecrosis", new Color(0.55f, 0.85f, 0.35f), true, false);
-            Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true);
+            Calamity = Create("TerminusCalamity", new Color(0.45f, 0.70f, 1f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
+            Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
+            Necrosis = Create("TerminusNecrosis", new Color(0.55f, 0.85f, 0.35f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
+            Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
+                TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
         }
 
-        static BuffDef Create(string name, Color color, bool canStack, bool isDebuff)
+        static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)
         {
             BuffDef buff = ScriptableObject.CreateInstance<BuffDef>();
             buff.name = name;
@@ -33,7 +37,7 @@ namespace TerminusSurvivor.Modules
             buff.canStack = canStack;
             buff.isDebuff = isDebuff;
             buff.eliteDef = null;
-            buff.iconSprite = GetWhiteSprite();
+            buff.iconSprite = icon ? icon : GetWhiteSprite();
             Modules.Content.AddBuffDef(buff);
             return buff;
         }

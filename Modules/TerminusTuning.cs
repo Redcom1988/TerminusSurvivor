@@ -35,7 +35,7 @@ namespace TerminusSurvivor.Modules
         public const float BlastDamageCoefficient = 2.0f;
         public const float BlastProcCoefficient = 0.7f;
         public const float BlastCooldown = 2.5f;
-        public const int BlastBaseOrbs = 2;
+        public const int BlastBaseOrbs = 1;
         public const int BlastMaxOrbs = 6;
         public const float BlastRadius = 2f;
         public const float DecimationBlastRadius = 4f;

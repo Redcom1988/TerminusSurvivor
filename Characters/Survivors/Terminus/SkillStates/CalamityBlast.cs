@@ -8,21 +8,27 @@ using UnityEngine;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// M2: fires 2 orbs plus one per stored Calamity Charge (max 6).
-    /// Spends every charge.
+    /// M2: fires one orb of 200% damage, plus one per stored Calamity Charge,
+    /// one at a time. The shot interval scales with attack speed.
     /// </summary>
     public class CalamityBlast : BaseSkillState
     {
-        const float BaseDuration = 0.35f;
+        const float ShotInterval = 0.125f;
+        const float FirstShotDelay = 0.05f;
+        const float RecoverDuration = 0.1f;
 
-        float duration;
-        bool fired;
+        float shotInterval;
+        float nextShotTime;
+        int shotsRemaining;
+        int shotsFired;
+        bool spentCharges;
 
         public override void OnEnter()
         {
             base.OnEnter();
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Secondary);
-            duration = BaseDuration / Mathf.Max(0.01f, attackSpeedStat);
+            shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);
+            nextShotTime = FirstShotDelay / Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
         }
@@ -32,26 +38,34 @@ namespace TerminusSurvivor.SkillStates
             base.FixedUpdate();
             if (!isAuthority)
                 return;
-            if (!fired && fixedAge >= 0.08f)
+
+            if (!spentCharges)
             {
-                fired = true;
-                Fire();
+                spentCharges = true;
+                TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
+                int spent = charges ? charges.SpendAll() : 0;
+                shotsRemaining = TerminusTuning.BlastBaseOrbs + spent;
+                Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent}");
             }
-            if (fixedAge >= duration)
+
+            if (shotsRemaining > 0 && fixedAge >= nextShotTime)
+            {
+                FireOne();
+                shotsRemaining--;
+                shotsFired++;
+                nextShotTime = fixedAge + shotInterval;
+            }
+
+            if (shotsRemaining <= 0 && fixedAge >= nextShotTime + RecoverDuration)
                 outer.SetNextStateToMain();
         }
 
-        void Fire()
+        void FireOne()
         {
             Ray aimRay = GetAimRay();
-            Quaternion baseRotation = Util.QuaternionSafeLookRotation(aimRay.direction);
-
-            TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
-            int spent = charges ? charges.SpendAll() : 0;
-            int maxOrbs = charges
-                ? TerminusTuning.BlastBaseOrbs + charges.MaxCharges
-                : TerminusTuning.BlastMaxOrbs;
-            int orbCount = Mathf.Min(maxOrbs, TerminusTuning.BlastBaseOrbs + spent);
+            Quaternion rotation = Util.QuaternionSafeLookRotation(aimRay.direction) *
+                Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
+                Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             GameObject prefab = decimation ? Projectiles.DecimationOrbPrefab : Projectiles.BlastOrbPrefab;
@@ -60,42 +74,30 @@ namespace TerminusSurvivor.SkillStates
             if (!prefab)
                 return;
 
-            DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
-                DamageTypeExtended.Generic, DamageSource.Secondary);
-
-            Log.Debug("Abilities", $"Blast orbs={orbCount} spent={spent} decimation={decimation}");
             TerminusSounds.PlayCalamityFire(aimRay.origin);
-
-            for (int i = 0; i < orbCount; i++)
-            {
-                Quaternion rotation = baseRotation *
-                    Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
-                    Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
-
-                ProjectileManager.instance.FireProjectile(
-                    prefab,
-                    aimRay.origin,
-                    rotation,
-                    gameObject,
-                    damageStat * TerminusTuning.BlastDamageCoefficient,
-                    0f,
-                    RollCrit(),
-                    DamageColorIndex.Default,
-                    null,
-                    -1f,
-                    damageType);
-            }
-        }
-
-        public override InterruptPriority GetMinimumInterruptPriority()
-        {
-            return InterruptPriority.Skill;
+            ProjectileManager.instance.FireProjectile(
+                prefab,
+                aimRay.origin,
+                rotation,
+                gameObject,
+                damageStat * TerminusTuning.BlastDamageCoefficient,
+                0f,
+                RollCrit(),
+                DamageColorIndex.Default,
+                null,
+                -1f,
+                new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary));
         }
 
         public override void OnExit()
         {
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Secondary);
             base.OnExit();
+        }
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Skill;
         }
     }
 }
