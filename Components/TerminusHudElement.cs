@@ -9,7 +9,7 @@ namespace TerminusSurvivor.Components
 {
     /// <summary>
     /// Custom HUD: curved vertical Siphon bar with Calamity charge pips and
-    /// percentages for the next charge and for Unfinished Death.
+    /// percentages for the next charge and for Reanimate.
     /// Arc geometry mirrors TerminusAssetBuilder.
     /// <para>HudElement is sealed in this RoR2 version, so this is a plain
     /// MonoBehaviour parented under the HUD.</para>

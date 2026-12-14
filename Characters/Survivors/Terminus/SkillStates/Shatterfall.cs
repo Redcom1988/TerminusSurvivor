@@ -164,6 +164,37 @@ namespace TerminusSurvivor.SkillStates
 
             if (NetworkServer.active && healthComponent && characterBody)
             {
+                // Fault line: the slam's damage extends forward along a crack.
+                Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
+                forward.y = 0f;
+                if (forward.sqrMagnitude < 0.0001f)
+                    forward = transform.forward;
+                forward.y = 0f;
+                forward.Normalize();
+                for (int i = 1; i <= 3; i++)
+                {
+                    Vector3 linePosition = position + forward * (i * 6f);
+                    TerminusEffects.Spawn(TerminusEffects.FaultLine, linePosition,
+                        Quaternion.LookRotation(forward));
+                    new BlastAttack
+                    {
+                        attacker = gameObject,
+                        inflictor = gameObject,
+                        baseDamage = damageStat * damageCoefficient * 0.5f,
+                        baseForce = 0f,
+                        radius = 3f,
+                        position = linePosition,
+                        procCoefficient = 0.5f,
+                        teamIndex = GetTeam(),
+                        falloffModel = BlastAttack.FalloffModel.None,
+                        damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
+                        crit = RollCrit()
+                    }.Fire();
+                }
+            }
+
+            if (NetworkServer.active && healthComponent && characterBody)
+            {
                 int barrierEnemies = Mathf.Max(hitCount, stunned);
                 float barrierFraction = Mathf.Min(
                     barrierEnemies * TerminusTuning.ShatterfallBarrierPerEnemy,
@@ -181,7 +212,7 @@ namespace TerminusSurvivor.SkillStates
             return InterruptPriority.PrioritySkill;
         }
 
-        // Shatterfall interrupts every other ability. Unfinished Death is a
+        // Shatterfall interrupts every other ability. Reanimate is a
         // passive timer on the body, not a skill, so it is untouched.
         void InterruptOtherActions()
         {

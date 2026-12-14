@@ -6,12 +6,12 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Unfinished Death: a Necrosis bar that fills from kills. At full, lethal
+    /// Reanimate: a Apoptosis bar that fills from kills. At full, lethal
     /// damage makes Terminus collapse, erupt, and rise again.
     /// </summary>
-    public class TerminusNecrosis : MonoBehaviour
+    public class TerminusApoptosis : MonoBehaviour
     {
-        public float necrosis;
+        public float apoptosis;
         public int triggersThisStage;
 
         CharacterBody body;
@@ -20,6 +20,8 @@ namespace TerminusSurvivor.Components
         TeamComponent teamComponent;
 
         bool collapsing;
+        bool pendingReanimate;
+        float pendingTimer;
         float collapseTimer;
         float invulnerabilityTimer;
         int displayed = -1;
@@ -41,12 +43,12 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !victim)
                 return;
-            float baseGain = victim.isBoss ? TerminusTuning.NecrosisPerBossKill
-                : (victim.isElite ? TerminusTuning.NecrosisPerEliteKill : TerminusTuning.NecrosisPerNormalKill);
+            float baseGain = victim.isBoss ? TerminusTuning.ApoptosisPerBossKill
+                : (victim.isElite ? TerminusTuning.ApoptosisPerEliteKill : TerminusTuning.ApoptosisPerNormalKill);
             // Each revival this stage makes the next one harder to charge.
             float gain = baseGain / (1 + triggersThisStage);
-            necrosis = Mathf.Min(100f, necrosis + gain);
-            Log.Debug("Passive", $"Necrosis {necrosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
+            apoptosis = Mathf.Min(100f, apoptosis + gain);
+            Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SyncBuff();
         }
 
@@ -56,7 +58,7 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active || damageInfo == null || damageInfo.damage <= 0f || !self)
                 return false;
 
-            if (invulnerabilityTimer > 0f || collapsing)
+            if (invulnerabilityTimer > 0f || collapsing || pendingReanimate)
             {
                 damageInfo.damage = 0f;
                 return true;
@@ -65,14 +67,17 @@ namespace TerminusSurvivor.Components
             float pool = self.health + self.shield + self.barrier;
             if (damageInfo.damage < pool)
                 return false;
-            if (necrosis < 100f)
+            if (apoptosis < 100f)
                 return false;
 
             triggersThisStage++;
-            necrosis = 0f;
+            apoptosis = 0f;
             SyncBuff();
             damageInfo.damage = 0f;
-            StartCollapse();
+            // Short delay before the collapse, so it does not snap on instantly.
+            pendingReanimate = true;
+            pendingTimer = TerminusTuning.ReanimateDelay;
+            Log.Debug("Passive", $"Reanimate armed for {pendingTimer:0.##}s.");
             return true;
         }
 
@@ -84,7 +89,7 @@ namespace TerminusSurvivor.Components
                 motor.velocity = Vector3.zero;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
             TerminusSounds.PlayUltimateForming(body ? body.corePosition : transform.position);
-            Log.Message("Unfinished Death: collapsing.");
+            Log.Message("Reanimate: collapsing.");
         }
 
         void FixedUpdate()
@@ -92,6 +97,17 @@ namespace TerminusSurvivor.Components
             float dt = Time.fixedDeltaTime;
             if (invulnerabilityTimer > 0f)
                 invulnerabilityTimer -= dt;
+
+            if (pendingReanimate)
+            {
+                pendingTimer -= dt;
+                if (pendingTimer <= 0f)
+                {
+                    pendingReanimate = false;
+                    StartCollapse();
+                }
+                return;
+            }
 
             if (!collapsing)
                 return;
@@ -118,7 +134,7 @@ namespace TerminusSurvivor.Components
             Vector3 position = body ? body.corePosition : transform.position;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
             TerminusSounds.PlayUltimateExplosion(position);
-            TerminusEffects.Spawn(TerminusEffects.NecrosisEruption, position, Quaternion.identity, 1.5f);
+            TerminusEffects.Spawn(TerminusEffects.ApoptosisEruption, position, Quaternion.identity, 1.5f);
 
             new BlastAttack
             {
@@ -145,19 +161,19 @@ namespace TerminusSurvivor.Components
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
             GetComponent<TerminusSiphonMeter>()?.RefillFull();
-            Log.Message("Unfinished Death: eruption.");
+            Log.Message("Reanimate: eruption.");
         }
 
         void SyncBuff()
         {
-            if (!NetworkServer.active || !body || TerminusBuffs.Necrosis == null)
+            if (!NetworkServer.active || !body || TerminusBuffs.Apoptosis == null)
                 return;
             // One buff stack per percent, so a kill shows its exact gain (3/10/35).
-            int count = Mathf.Clamp(Mathf.FloorToInt(necrosis), 0, 100);
+            int count = Mathf.Clamp(Mathf.FloorToInt(apoptosis), 0, 100);
             if (count == displayed)
                 return;
             displayed = count;
-            body.SetBuffCount(TerminusBuffs.Necrosis.buffIndex, count);
+            body.SetBuffCount(TerminusBuffs.Apoptosis.buffIndex, count);
         }
     }
 }

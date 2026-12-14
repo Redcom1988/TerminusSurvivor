@@ -3,14 +3,14 @@ using UnityEngine;
 
 namespace TerminusSurvivor.Modules
 {
-    // Graybox HUD: the charge count, the Siphon meter and the Necrosis bar are
+    // Graybox HUD: the charge count, the Siphon meter and the Apoptosis bar are
     // shown as stacking vanilla buff icons until a custom HUD element exists.
     internal static class TerminusBuffs
     {
         public static BuffDef Calamity;
         public static BuffDef ChargeProgress;
         public static BuffDef Siphon;
-        public static BuffDef Necrosis;
+        public static BuffDef Apoptosis;
         public static BuffDef Crushed;
 
         static Sprite whiteSprite;
@@ -26,13 +26,13 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
             Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
-            Necrosis = Create("TerminusNecrosis", new Color(0.55f, 0.85f, 0.35f), true, false,
+            Apoptosis = Create("TerminusApoptosis", new Color(0.55f, 0.85f, 0.35f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
             Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
             // One stack per percent, drawn as a percentage like Hex of Leaping.
             ChargeProgress.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
-            Necrosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
+            Apoptosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Siphon.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
 
             // With the custom HUD on, hide the duplicate buff indicators.
@@ -40,7 +40,7 @@ namespace TerminusSurvivor.Modules
             Calamity.isHidden = customHud;
             ChargeProgress.isHidden = customHud;
             Siphon.isHidden = customHud;
-            Necrosis.isHidden = customHud;
+            Apoptosis.isHidden = customHud;
         }
 
         static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)

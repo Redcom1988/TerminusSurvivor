@@ -70,11 +70,12 @@ namespace TerminusSurvivor.Modules
         public static float SiphonBarrierFraction = 0.05f;
         public static float SiphonGrantInterval = 0.5f;
 
-        // Unfinished Death.
-        public static float NecrosisPerNormalKill = 3f;
-        public static float NecrosisPerEliteKill = 10f;
-        public static float NecrosisPerBossKill = 35f;
+        // Reanimate.
+        public static float ApoptosisPerNormalKill = 3f;
+        public static float ApoptosisPerEliteKill = 10f;
+        public static float ApoptosisPerBossKill = 35f;
         public static float CollapseDuration = 1.5f;
+        public static float ReanimateDelay = 1f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         public static float EruptionHealFraction = 0.5f;

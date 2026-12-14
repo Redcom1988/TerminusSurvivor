@@ -21,7 +21,7 @@ All players in a network session must use the same mod version.
 - **Version 0.1.0.**
 - Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
 - **Calamity Charges.** Up to 4 charges (5 with Decimation), +10 armor each. The armor lingers for 4 seconds after the charges are spent.
-- **Unfinished Death.** The Necrosis bar fills from kills: 3% for a normal enemy, 10% for an elite, 35% for a boss. At full, lethal damage makes him collapse for 1.5 seconds, erupt for 1500% damage in 15m, and rise at 50% health with 2 seconds of invulnerability. Once per stage. It triggers before Dio's Best Friend. The bar carries between stages.
+- **Reanimate.** The Apoptosis bar fills from kills: 3% for a normal enemy, 10% for an elite, 35% for a boss. At full, lethal damage makes him collapse for 1.5 seconds, erupt for 1500% damage in 15m, and rise at 50% health with 2 seconds of invulnerability. Once per stage. It triggers before Dio's Best Friend. The bar carries between stages.
 - **Massacre Axe (Primary).** 320% damage in a 180° arc with 8m reach that extends upward. Hits grant 2% max health barrier. He steps into the swing. Each enemy hit fills 20% of a charge, up to 60% per swing.
 - **Fleeting.** Every swing forces flying enemies within 12m toward the ground. The axe keeps a fixed swing time, and attack speed instead adds 66% of its bonus as damage. Method adapted from HIFUComms-EscanorPaladinSkills.
 - **Calamity Blast (Secondary).** Fires 2 orbs of 200% damage each, plus one per stored charge, up to 6. 2.5 second cooldown, 2m splash. Runs on its own state machine, so it never interrupts the axe. Spends all charges.
@@ -31,7 +31,7 @@ All players in a network session must use the same mod version.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
 - Skills, movement, and impacts use a Wwise soundbank built from the Paladins banks.
-- The charge count, Siphon meter, and Necrosis bar are shown as buff icons for now. A custom HUD is still to do.
+- The charge count, Siphon meter, and Apoptosis bar are shown as buff icons for now. A custom HUD is still to do.
 
 ## Controls
 
@@ -46,7 +46,7 @@ None yet.
 
 ## Work in progress
 
-- Custom HUD for charges, the Siphon meter, and the Necrosis bar.
+- Custom HUD for charges, the Siphon meter, and the Apoptosis bar.
 - Multiplayer authority test.
 - Abominable skin.
 - Unlock challenges.

@@ -16,7 +16,7 @@ Follows `ROR2Resources/PORTING_PIPELINE.md`. Champion internal audio name: **Laz
 | Audio render | 35 OGG clips in `Assets/Audio`, manifest `terminus_sound_manifest.json` |
 | Wwise project | `TerminusSurvivorWWISE/TerminusSurvivorWWISE.wproj`, 38 events in `TerminusSoundbank` |
 | Sound bank | `Assets/Audio/TerminusSoundbank.bnk`, BKHD v150, copied from `GeneratedSoundBanks/Windows` |
-| C# playback | `Modules/TerminusSounds.cs`, wired into the axe, blast, siphon, shatterfall and Unfinished Death |
+| C# playback | `Modules/TerminusSounds.cs`, wired into the axe, blast, siphon, shatterfall and Reanimate |
 
 ## Done: Unity asset bundle
 
@@ -45,7 +45,7 @@ Deploy `terminusassetbundle` next to the DLL (or in `AssetBundles/`).
 
 - Skins beyond the default, and a Terminus display prefab for character select.
 - In-game verification of scale, grounding, aim origin and clip timing.
-- Custom HUD for charges, the Siphon meter and the Necrosis bar.
+- Custom HUD for charges, the Siphon meter and the Apoptosis bar.
 - Multiplayer test.
 
 Reproduce the audio build:

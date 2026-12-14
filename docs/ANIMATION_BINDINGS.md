@@ -69,7 +69,7 @@ The leap is about 0.45 s in game, so play `ability_f_upstate` fast and cut to `a
 | `ability_q_jump_downstate` | 29 | 0.967 s | **yes** | falling while holding |
 | `ability_q_jump_land` | 4 | 0.133 s | **yes** | land while holding |
 
-## Unfinished Death
+## Reanimate
 
 | Clip | Frames | Duration | Used | Notes |
 | --- | --- | --- | --- | --- |
@@ -98,4 +98,4 @@ Assembling is 1.5 s in game, close to assemble plus charge.
 - 4 used now: `idle_com`, `run_com_f`, `fire_01`, `ability_f_upstate`.
 - 65 unused.
 - Recommended next picks: `ability_rmb` for the blast, `ability_q_intro`/`idle`/`outro` for Siphon,
-  `ability_ult_assemble`/`charge`/`explode` for Unfinished Death, `jump_com_*` and `death`.
+  `ability_ult_assemble`/`charge`/`explode` for Reanimate, `jump_com_*` and `death`.

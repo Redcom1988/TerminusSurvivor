@@ -57,7 +57,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "His axe clears crowds, his blast handles flyers and distant targets, and " +
                 "<style=cIsUtility>Calamity Charges</style> reward him for mixing the two." +
                 "<style=cSub>\r\n\r\n" +
-                "< ! > Unfinished Death: a Necrosis bar fills from kills. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
+                "< ! > Reanimate: an Apoptosis bar fills from kills. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
                 "< ! > Massacre Axe swings in a wide arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
                 "< ! > Calamity Blast spends every charge to fire more orbs.\r\n\r\n" +
                 "< ! > Shatterfall leaps toward your aim and slams down, stunning enemies.\r\n\r\n" +
@@ -67,12 +67,12 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
             Modules.Language.Add(TokenPrefix + "SKIN_ABOMINABLE", "Abominable");
 
-            Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Unfinished Death");
+            Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Kills fill the <style=cIsUtility>Necrosis</style> bar: " +
-                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerNormalKill)}%</style> per normal enemy, " +
-                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerEliteKill)}%</style> per elite, " +
-                $"<style=cIsDamage>{Number(TerminusTuning.NecrosisPerBossKill)}%</style> per boss. " +
+                $"Kills fill the <style=cIsUtility>Apoptosis</style> bar: " +
+                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerNormalKill)}%</style> per normal enemy, " +
+                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerEliteKill)}%</style> per elite, " +
+                $"<style=cIsDamage>{Number(TerminusTuning.ApoptosisPerBossKill)}%</style> per boss. " +
                 $"When it is full, lethal damage makes you <style=cIsUtility>collapse</style>, erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
@@ -188,8 +188,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusCalamityCharge>();
             if (!bodyPrefab.GetComponent<TerminusSiphonMeter>())
                 bodyPrefab.AddComponent<TerminusSiphonMeter>();
-            if (!bodyPrefab.GetComponent<TerminusNecrosis>())
-                bodyPrefab.AddComponent<TerminusNecrosis>();
+            if (!bodyPrefab.GetComponent<TerminusApoptosis>())
+                bodyPrefab.AddComponent<TerminusApoptosis>();
             if (!bodyPrefab.GetComponent<TerminusTalent>())
                 bodyPrefab.AddComponent<TerminusTalent>();
             if (!bodyPrefab.GetComponent<TerminusActionLock>())

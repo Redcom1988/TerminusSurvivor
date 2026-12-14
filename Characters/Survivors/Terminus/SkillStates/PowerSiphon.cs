@@ -57,8 +57,8 @@ namespace TerminusSurvivor.SkillStates
             vfxTimer -= Time.fixedDeltaTime;
             if (vfxTimer <= 0f)
             {
-                vfxTimer = 0.6f;
-                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody, 1.2f);
+                vfxTimer = 0.35f;
+                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonRaise, characterBody, 0.7f);
             }
 
             bool held = inputBank && inputBank.skill4.down;

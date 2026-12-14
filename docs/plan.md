@@ -37,9 +37,9 @@ Sources:
 - **Massacre Axe (main source):** each enemy hit fills 20% of a charge, up to 60% per swing.
 - **Power Siphon:** absorbed damage fills charges while the funnel is up.
 
-## Innate passive: Unfinished Death
+## Innate passive: Reanimate
 
-A visible **Necrosis** bar fills from kills: 3% per normal enemy, 10% per elite, 35% per boss. With a full bar, lethal damage makes him collapse for 1.5 s, erupt for **1500%** damage in 15 m, and rise at 50% health with 2 s of invulnerability.
+A visible **Apoptosis** bar fills from kills: 3% per normal enemy, 10% per elite, 35% per boss. With a full bar, lethal damage makes him collapse for 1.5 s, erupt for **1500%** damage in 15 m, and rise at 50% health with 2 s of invulnerability.
 
 - The bar carries over between stages until used.
 - It can trigger once per stage.
@@ -77,7 +77,7 @@ Beams, ground hazards, melee and attacks from behind go through.
 
 ## Talents
 
-The Paladins talents become selectable passive variants. Pick one per run. Unfinished Death stays active with all of them.
+The Paladins talents become selectable passive variants. Pick one per run. Reanimate stays active with all of them.
 
 | Talent | Effect | Playstyle |
 | --- | --- | --- |
@@ -117,14 +117,14 @@ The Paladins talents become selectable passive variants. Pick one per run. Unfin
 1. Set up a survivor from a current community character template on BepInEx and R2API.
 2. Graybox stats, axe hitbox with step-in, and Calamity Blast. Test feel before going further.
 3. Add charges and the Siphon meter to the HUD, then Shatterfall and Siphon.
-4. Add Unfinished Death and the three talents.
-5. Test multiplayer: charges, the Necrosis bar and absorption need correct server authority.
+4. Add Reanimate and the three talents.
+5. Test multiplayer: charges, the Apoptosis bar and absorption need correct server authority.
 6. Add final model, animations, sounds, item displays and unlock challenges.
 
 For a public release, use your own or properly licensed models and sounds instead of files extracted from Paladins.
 
 ## Open decisions
 
-- Is once per stage too generous for Unfinished Death?
+- Is once per stage too generous for Reanimate?
 - Should charges decay out of combat, or persist until spent?
 - Should talents be free from the start or unlocked through challenges?

@@ -38,14 +38,19 @@ namespace TerminusSurvivor.Modules
                 {
                     EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
                     if (utility && utility.state is TerminusSurvivor.SkillStates.Shatterfall)
+                    {
                         damageInfo.force = Vector3.zero;
+                        // Shatterfall cancels fall damage.
+                        if ((damageInfo.damageType.damageType & DamageType.FallDamage) != 0)
+                            damageInfo.damage = 0f;
+                    }
                     else
                         damageInfo.force *= 0.15f;
                 }
 
-                TerminusNecrosis necrosis = self.body.GetComponent<TerminusNecrosis>();
-                if (necrosis)
-                    necrosis.TryInterceptLethal(damageInfo, self);
+                TerminusApoptosis apoptosis = self.body.GetComponent<TerminusApoptosis>();
+                if (apoptosis)
+                    apoptosis.TryInterceptLethal(damageInfo, self);
 
                 if (NetworkServer.active && damageInfo.attacker && damageInfo.damage > 0f)
                 {
@@ -77,9 +82,9 @@ namespace TerminusSurvivor.Modules
             if (!attacker || !victim)
                 return;
 
-            TerminusNecrosis necrosis = attacker.GetComponent<TerminusNecrosis>();
-            if (necrosis)
-                necrosis.AddFromKill(victim);
+            TerminusApoptosis apoptosis = attacker.GetComponent<TerminusApoptosis>();
+            if (apoptosis)
+                apoptosis.AddFromKill(victim);
         }
 
         static void OnHudAwake(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
@@ -108,7 +113,7 @@ namespace TerminusSurvivor.Modules
 
         static void OnStageStart(Stage stage)
         {
-            TerminusNecrosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusNecrosis>();
+            TerminusApoptosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusApoptosis>();
             for (int i = 0; i < all.Length; i++)
                 all[i].ResetForStage();
         }

@@ -1,6 +1,7 @@
 using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using R2API;
 
 namespace TerminusSurvivor.Modules
 {
@@ -15,7 +16,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
         internal static GameObject SiphonRaise;
-        internal static GameObject NecrosisEruption;
+        internal static GameObject FaultLine;
+        internal static GameObject ApoptosisEruption;
 
         internal static void Init()
         {
@@ -26,7 +28,11 @@ namespace TerminusSurvivor.Modules
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
-            NecrosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
+            FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
+            if (SiphonRaise)
+                SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",
+                    new Color(0.62f, 0.25f, 1f));
+            ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
         }
 
         static GameObject Load(string path)
@@ -69,6 +75,65 @@ namespace TerminusSurvivor.Modules
             ShakeEmitter.CreateSimpleShakeEmitter(position,
                 new Wave { amplitude = amplitude, frequency = 20f, cycleOffset = 0f },
                 duration, radius, true);
+        }
+
+        // Clones a vanilla effect, tints it, and registers it as modded content.
+        static GameObject CreateTintedEffect(GameObject source, string name, Color tint)
+        {
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            ParticleSystem[] systems = clone.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < systems.Length; i++)
+            {
+                ParticleSystem.MainModule main = systems[i].main;
+                main.startColor = TintGradient(main.startColor, tint);
+                ParticleSystem.ColorOverLifetimeModule colorOverLifetime = systems[i].colorOverLifetime;
+                if (colorOverLifetime.enabled)
+                    colorOverLifetime.color = TintGradient(colorOverLifetime.color, tint);
+                ParticleSystem.ColorBySpeedModule colorBySpeed = systems[i].colorBySpeed;
+                if (colorBySpeed.enabled)
+                    colorBySpeed.color = TintGradient(colorBySpeed.color, tint);
+            }
+            Content.AddEffectDef(new EffectDef(clone));
+            return clone;
+        }
+
+        static ParticleSystem.MinMaxGradient TintGradient(ParticleSystem.MinMaxGradient gradient, Color tint)
+        {
+            switch (gradient.mode)
+            {
+                case ParticleSystemGradientMode.Color:
+                    gradient.color = MultiplyColor(gradient.color, tint);
+                    return gradient;
+                case ParticleSystemGradientMode.TwoColors:
+                    gradient.colorMin = MultiplyColor(gradient.colorMin, tint);
+                    gradient.colorMax = MultiplyColor(gradient.colorMax, tint);
+                    return gradient;
+                case ParticleSystemGradientMode.Gradient:
+                    gradient.gradient = TintGradient(gradient.gradient, tint);
+                    return gradient;
+                case ParticleSystemGradientMode.TwoGradients:
+                    gradient.gradientMin = TintGradient(gradient.gradientMin, tint);
+                    gradient.gradientMax = TintGradient(gradient.gradientMax, tint);
+                    return gradient;
+                default:
+                    return gradient;
+            }
+        }
+
+        static Gradient TintGradient(Gradient gradient, Color tint)
+        {
+            if (gradient == null)
+                return gradient;
+            GradientColorKey[] colorKeys = gradient.colorKeys;
+            for (int i = 0; i < colorKeys.Length; i++)
+                colorKeys[i].color = MultiplyColor(colorKeys[i].color, tint);
+            gradient.colorKeys = colorKeys;
+            return gradient;
+        }
+
+        static Color MultiplyColor(Color color, Color tint)
+        {
+            return new Color(color.r * tint.r, color.g * tint.g, color.b * tint.b, color.a);
         }
     }
 }
