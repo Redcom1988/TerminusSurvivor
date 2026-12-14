@@ -6,8 +6,11 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Calamity Charges: up to 4 (5 with Decimation), each worth +10 armor.
-    /// Spending them keeps the armor for a few seconds.
+    /// Calamity Charges. Each charge is one extra Calamity Blast orb and is
+    /// mirrored into the Secondary skill's stock, so the vanilla HUD shows the
+    /// charges as pips instead of a custom UI.
+    /// <para>Base cap is 4 (5 with Decimation). Each Backup Magazine adds 2 to
+    /// the cap. Armor is +10 per charge up to the base cap, and +4 beyond it.</para>
     /// </summary>
     public class TerminusCalamityCharge : MonoBehaviour
     {
@@ -24,7 +27,16 @@ namespace TerminusSurvivor.Components
             body = GetComponent<CharacterBody>();
         }
 
-        public int MaxCharges
+        static int BackupMagazines(CharacterBody characterBody)
+        {
+            if (!characterBody || !characterBody.inventory)
+                return 0;
+            ItemIndex index = ItemCatalog.FindItemIndex("BackupMagazine");
+            return index != ItemIndex.None ? characterBody.inventory.GetItemCountEffective(index) : 0;
+        }
+
+        /// <summary>Charge cap before Backup Magazine.</summary>
+        public int BaseMaxCharges
         {
             get
             {
@@ -32,6 +44,11 @@ namespace TerminusSurvivor.Components
                     ? TerminusTuning.DecimationMaxCharges
                     : TerminusTuning.MaxCharges;
             }
+        }
+
+        public int MaxCharges
+        {
+            get { return BaseMaxCharges + 2 * BackupMagazines(body); }
         }
 
         public int Charges
@@ -44,6 +61,15 @@ namespace TerminusSurvivor.Components
             get { return progress; }
         }
 
+        /// <summary>Armor for a charge count, with diminishing returns past the base cap.</summary>
+        public float ArmorFor(float charges)
+        {
+            int baseCap = BaseMaxCharges;
+            float capped = Mathf.Min(charges, baseCap);
+            float extra = Mathf.Max(0f, charges - baseCap);
+            return capped * TerminusTuning.ArmorPerCharge + extra * TerminusTuning.ExtraArmorPerCharge;
+        }
+
         public void AddCharge(float amount)
         {
             if (amount <= 0f)
@@ -53,6 +79,7 @@ namespace TerminusSurvivor.Components
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
+            SyncStock();
         }
 
         public int SpendAll()
@@ -66,6 +93,7 @@ namespace TerminusSurvivor.Components
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
+            SyncStock(true);
             return spent;
         }
 
@@ -74,13 +102,24 @@ namespace TerminusSurvivor.Components
             get
             {
                 if (lingerTimer > 0f)
-                    return lingeringCharges * TerminusTuning.ArmorPerCharge;
-                return Charges * TerminusTuning.ArmorPerCharge;
+                    return ArmorFor(lingeringCharges);
+                return ArmorFor(Charges);
             }
+        }
+
+        /// <summary>Meter refills that do not touch the armor linger.</summary>
+        public void AddProgressOnly(float amount)
+        {
+            if (amount <= 0f)
+                return;
+            progress = Mathf.Min(MaxCharges, progress + amount);
+            SyncBuff();
+            SyncStock();
         }
 
         void FixedUpdate()
         {
+            SyncStock();
             if (lingerTimer <= 0f)
                 return;
             lingerTimer -= Time.fixedDeltaTime;
@@ -91,6 +130,23 @@ namespace TerminusSurvivor.Components
                 if (body)
                     body.MarkAllStatsDirty();
             }
+        }
+
+        /// <summary>
+        /// Mirrors charges into Secondary stock: 1 base stock plus one per charge.
+        /// After firing, the stock drops to 0 and only recharges back to 1.
+        /// </summary>
+        void SyncStock(bool afterSpend = false)
+        {
+            if (!body || !body.skillLocator || !body.skillLocator.secondary)
+                return;
+            GenericSkill secondary = body.skillLocator.secondary;
+            int target = 1 + Mathf.Min(Charges, MaxCharges);
+            secondary.maxStock = target;
+            if (afterSpend)
+                secondary.stock = 0;
+            else if (Charges > 0)
+                secondary.stock = target;
         }
 
         void SyncBuff()

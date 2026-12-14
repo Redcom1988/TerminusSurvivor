@@ -47,7 +47,10 @@ namespace TerminusSurvivor.SkillStates
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             int spent = charges ? charges.SpendAll() : 0;
-            int orbCount = Mathf.Min(TerminusTuning.BlastMaxOrbs, TerminusTuning.BlastBaseOrbs + spent);
+            int maxOrbs = charges
+                ? TerminusTuning.BlastBaseOrbs + charges.MaxCharges
+                : TerminusTuning.BlastMaxOrbs;
+            int orbCount = Mathf.Min(maxOrbs, TerminusTuning.BlastBaseOrbs + spent);
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             GameObject prefab = decimation ? Projectiles.DecimationOrbPrefab : Projectiles.BlastOrbPrefab;

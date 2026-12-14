@@ -20,6 +20,8 @@ namespace TerminusSurvivor.Modules
         public const float ChargeLingerDuration = 4f;
         public const float AxeChargePerHit = 0.2f;
         public const int AxeChargeHitsPerSwingCap = 3;
+        // Charges past the base cap are worth less armor (diminishing returns).
+        public const float ExtraArmorPerCharge = 4f;
 
         // Massacre Axe.
         public const float AxeDamageCoefficient = 3.2f;

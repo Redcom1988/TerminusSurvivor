@@ -84,7 +84,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
                 "Fire <style=cIsDamage>2 orbs for 200% damage</style> each, plus one per " +
-                "<style=cIsUtility>Calamity Charge</style>. Spends all charges. " +
+                "<style=cIsUtility>Calamity Charge</style>. Charges show as Secondary stacks. " +
+                "Backup Magazine raises the charge cap. Spends all charges. " +
                 "Can be fired between axe swings.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
