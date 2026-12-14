@@ -102,12 +102,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cKeywordName>Grounding</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
                 "Heavy enemies and flying bosses only dip partway.</style>");
 
+            Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
+                $"<style=cKeywordName>Siphon</style><style=cSub>Holds {Number(TerminusTuning.SiphonMax)} resource. " +
+                $"Power Siphon drains {Number(TerminusTuning.SiphonDrainPerSecond)}/s while up, and it refills " +
+                $"{Number(TerminusTuning.SiphonRefillPerSecond)}/s when down. Needs {Number(TerminusTuning.SiphonMinToRaise)} to raise. " +
+                $"Absorbed damage builds Calamity Charges and barrier. Calamity Blast direct hits restore " +
+                $"{Number(TerminusTuning.BlastMeterRefund)}.</style>");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
                 $"Fire <style=cIsDamage>{TerminusTuning.BlastBaseOrbs} orb of {Percent(TerminusTuning.BlastDamageCoefficient)} damage</style>, " +
                 $"plus one per <style=cIsUtility>Calamity Charge</style>, every {Number(TerminusTuning.BlastShotInterval)}s. " +
                 $"Charges show as Secondary stacks. " +
-                $"Each direct hit restores <style=cIsUtility>{Number(TerminusTuning.BlastMeterRefund)}% Siphon</style> while the funnel is down. " +
+                $"Each direct hit restores <style=cIsUtility>Siphon</style>. " +
                 $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
@@ -615,7 +621,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
             CalamityBlastDef.cancelSprintingOnActivation = true;
-            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY" };
+            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
@@ -631,6 +637,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             PowerSiphonDef.beginSkillCooldownOnSkillEnd = true;
             // Holding the key must not re-trigger the state (sound and VFX spam).
             PowerSiphonDef.mustKeyPress = true;
+            PowerSiphonDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
             Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef);
