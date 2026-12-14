@@ -122,7 +122,12 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayWalk(characterBody ? characterBody.corePosition : transform.position);
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
-                0.06f * scale, 0.08f, 8f);
+                0.15f * scale, 0.1f, 10f);
+            // Dust burst on the foot that stepped.
+            Transform foot = TerminusModelAnimator.FindBone(characterBody, step % 2 == 0 ? "l_foot" : "r_foot");
+            if (foot)
+                TerminusEffects.SpawnAttached(TerminusEffects.FootstepDust, foot,
+                    Vector3.zero, Quaternion.identity, 0.6f);
         }
 
         const float TurnSpeedThreshold = 120f;

@@ -61,9 +61,8 @@ namespace TerminusSurvivor.SkillStates
                 FireOne(staggered: false);
                 shotsRemaining--;
                 shotsFired++;
-                // Decimation fires its second hit 0.1s later, then waits 0.2s.
-                bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-                nextShotTime = fixedAge + (decimation ? shotInterval * 2f : shotInterval);
+                // Decimation fires its second hit 0.075s later, within the same grace.
+                nextShotTime = fixedAge + shotInterval;
             }
 
             if (shotsRemaining <= 0 && fixedAge >= nextShotTime + RecoverDuration)
@@ -93,9 +92,9 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayCalamityFire(origin);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
-            // Decimation's second hit follows 0.1s later.
+            // Decimation's second hit follows a short stagger.
             if (!staggered && decimation)
-                pendingSecondShot = fixedAge + 0.1f;
+                pendingSecondShot = fixedAge + TerminusTuning.DecimationStagger;
         }
 
         // True hitscan: a bullet with a small splash at the hit point.
