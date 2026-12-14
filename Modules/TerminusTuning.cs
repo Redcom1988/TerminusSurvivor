@@ -29,6 +29,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeDamageCoefficient = 3.2f;
         public static float AxeDuration = 1.1f; // wiki swing interval
         public static float AxeGrace = 0.1f;     // small pause between swings
+        // Torso pitch during swings (1 = the pitch split across spine, neck, head).
+        public static float TorsoAimMultiplier = 1f;
         // Primary can be cancelled into Secondary or Special after this time.
         public static float AxeCancelWindow = 0.35f;
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.

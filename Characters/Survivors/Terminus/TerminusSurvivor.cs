@@ -223,6 +223,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusActionLock>();
             if (!bodyPrefab.GetComponent<TerminusSeethingRage>())
                 bodyPrefab.AddComponent<TerminusSeethingRage>();
+            if (!bodyPrefab.GetComponent<TerminusTorsoAim>())
+                bodyPrefab.AddComponent<TerminusTorsoAim>();
 
             Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
             Log.Message("Created the Terminus placeholder body from Commando.");
