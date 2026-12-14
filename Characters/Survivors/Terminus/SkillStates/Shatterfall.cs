@@ -71,9 +71,13 @@ namespace TerminusSurvivor.SkillStates
             UpdateLeapAnimation();
             if (!isAuthority)
                 return;
-            // Quick drop after the apex, so the arc reads as a leap and a fall.
+            // Quick drop after the apex, scaled with size so the leap is not
+            // floaty when he is big.
             if (characterMotor && fixedAge > 0.15f && characterMotor.velocity.y < 0f)
-                characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
+            {
+                float dropScale = TerminusSeethingRage.ScaleFactor(characterBody);
+                characterMotor.velocity += Vector3.down * (30f * dropScale) * Time.fixedDeltaTime;
+            }
             if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
                 Slam();
         }

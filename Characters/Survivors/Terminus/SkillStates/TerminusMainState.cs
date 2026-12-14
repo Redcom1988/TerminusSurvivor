@@ -215,21 +215,9 @@ namespace TerminusSurvivor.SkillStates
 
             if (aimLayerIndex >= 0)
             {
-                // Keep the aim pose off full-body actions, and only partially
-                // over the axe so the torso follows the look without killing the swing.
-                float layerWeight = aimWeight;
-                int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
-                if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
-                {
-                    layerWeight = 0f;
-                }
-                else
-                {
-                    int gestureLayer = animator.GetLayerIndex("Gesture, Override");
-                    if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
-                        layerWeight *= 0.6f;
-                }
-                animator.SetLayerWeight(aimLayerIndex, layerWeight);
+                // The Aim layer sits below the gesture and full-body layers, so a
+                // swing overrides it without any blending.
+                animator.SetLayerWeight(aimLayerIndex, aimWeight);
             }
         }
 

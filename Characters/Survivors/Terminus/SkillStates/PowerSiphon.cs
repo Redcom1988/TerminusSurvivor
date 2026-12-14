@@ -16,6 +16,14 @@ namespace TerminusSurvivor.SkillStates
         bool raised;
         GameObject siphonLoop;
 
+        void SpawnSiphonVfx(float scale)
+        {
+            Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
+            Vector3 position = (characterBody ? characterBody.corePosition : transform.position) + forward * 1.2f;
+            TerminusEffects.Spawn(TerminusEffects.SiphonEffectFor(characterBody), position,
+                Quaternion.LookRotation(forward), scale);
+        }
+
         public override void OnEnter()
         {
             base.OnEnter();
@@ -35,7 +43,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
-            TerminusEffects.SpawnAtBody(TerminusEffects.SiphonEffectFor(characterBody), characterBody);
+            SpawnSiphonVfx(1f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
         }
 
@@ -59,7 +67,7 @@ namespace TerminusSurvivor.SkillStates
             if (vfxTimer <= 0f && meter && meter.active)
             {
                 vfxTimer = 0.25f;
-                TerminusEffects.SpawnAtBody(TerminusEffects.SiphonEffectFor(characterBody), characterBody, 0.47f);
+                SpawnSiphonVfx(0.47f);
             }
 
             bool held = inputBank && inputBank.skill4.down;

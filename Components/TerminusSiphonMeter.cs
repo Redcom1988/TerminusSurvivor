@@ -179,7 +179,7 @@ namespace TerminusSurvivor.Components
 
             // Proportional to absorbed damage, not whole charges per threshold.
             if (charges)
-                charges.AddCharge(amount / threshold);
+                charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainScale);
 
             // Barrier and its sound stay rate-limited.
             if (grantTimer > 0f)

@@ -319,6 +319,11 @@ public static class TerminusAssetBuilder
         AddTransition(turnLeft, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnLeft");
         AddTransition(turnRight, locomotion, AnimatorConditionMode.IfNot, 0f, "TurnRight");
 
+        // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. It sits BELOW
+        // the gesture layer, so a swing fully overrides the aim pose instead of
+        // blending with it, while the torso still aims when nothing is playing.
+        AddAimLayer(controller, clips);
+
         // ---- Gesture layer: spliced axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
         SetLayerMask(controller, "Gesture, Override", UpperBodyMask());
@@ -389,10 +394,6 @@ public static class TerminusAssetBuilder
         AddTransition(qFall, qLand, AnimatorConditionMode.If, 0f, "Grounded");
         AddExitTimeTransition(qLand, qIdle, 0.8f);
         AddExitTimeTransition(qOutro, specialEmpty, 1f);
-
-        // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. The runtime
-        // TerminusMainState sets the layer weight from AimWeight.
-        AddAimLayer(controller, clips);
 
         AssetDatabase.SaveAssets();
         return controller;

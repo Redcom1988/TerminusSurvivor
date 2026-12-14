@@ -101,6 +101,9 @@ namespace TerminusSurvivor.Modules
         static GameObject CreateScaledEffect(GameObject source, string name, Vector3 scale)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
+            if (effectComponent)
+                effectComponent.applyScale = true;
             clone.transform.localScale = Vector3.Scale(clone.transform.localScale, scale);
             Content.AddEffectDef(new EffectDef(clone));
             return clone;
@@ -110,6 +113,9 @@ namespace TerminusSurvivor.Modules
         static GameObject CreateTintedEffect(GameObject source, string name, Color tint)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
+            if (effectComponent)
+                effectComponent.applyScale = true;
             ParticleSystem[] systems = clone.GetComponentsInChildren<ParticleSystem>(true);
             for (int i = 0; i < systems.Length; i++)
             {

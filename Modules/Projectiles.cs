@@ -83,7 +83,7 @@ namespace TerminusSurvivor.Modules
             ProjectileSimple simple = orb.GetComponent<ProjectileSimple>();
             if (simple)
             {
-                simple.desiredForwardSpeed = 90f;
+                simple.desiredForwardSpeed = TerminusTuning.BlastSpeed;
                 simple.lifetime = 12f;
                 simple.updateAfterFiring = false;
             }
