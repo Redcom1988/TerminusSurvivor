@@ -137,6 +137,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall pulls enemies inward and <style=cIsDamage>Stunning</style> for " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
+                $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
                 $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");            Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationOrbsPerShot} orbs per shot at " +
