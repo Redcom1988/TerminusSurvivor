@@ -16,8 +16,6 @@ namespace TerminusSurvivor.Components
         float lastDamageTime;
 
         Vector3 baseModelScale;
-        Vector3 baseModelPosition;
-        float baseFeetY;
         CapsuleCollider[] hurtboxCapsules;
         float[] baseCapsuleHeights;
         float[] baseCapsuleRadii;
@@ -52,29 +50,21 @@ namespace TerminusSurvivor.Components
                 : 1f;
         }
 
-        float ModelFeetY()
+        Transform ScaleTarget()
         {
-            SkinnedMeshRenderer[] renderers = body ? body.GetComponentsInChildren<SkinnedMeshRenderer>(true) : null;
-            if (renderers == null || renderers.Length == 0)
-                return 0f;
-            float min = float.MaxValue;
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                if (renderers[i])
-                    min = Mathf.Min(min, renderers[i].bounds.min.y);
-            }
-            return min == float.MaxValue ? 0f : min;
+            Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
+            if (!model)
+                return null;
+            Transform pivot = model.Find("TerminusScalePivot");
+            return pivot ? pivot : model;
         }
 
         void CaptureBase()
         {
             captured = true;
-            Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
+            Transform model = ScaleTarget();
             if (model)
                 baseModelScale = model.localScale;
-            if (model)
-                baseModelPosition = model.localPosition;
-            baseFeetY = ModelFeetY();
             // Every hurtbox on the body, not just the main one.
             System.Collections.Generic.List<CapsuleCollider> capsules =
                 new System.Collections.Generic.List<CapsuleCollider>();
@@ -112,11 +102,10 @@ namespace TerminusSurvivor.Components
         {
             if (!captured)
                 return;
-            Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
+            Transform model = ScaleTarget();
             if (model)
             {
                 model.localScale = baseModelScale;
-                model.localPosition = baseModelPosition;
             }
             if (hurtboxCapsules != null)
             {
@@ -155,14 +144,11 @@ namespace TerminusSurvivor.Components
 
             float percent = apoptosis.apoptosis / 100f;
             float scale = 1f + percent * TerminusTuning.SeethingRageScalePerPercent;
-            Transform modelTransform = body.modelLocator ? body.modelLocator.modelTransform : null;
+            Transform modelTransform = ScaleTarget();
             if (modelTransform)
             {
+                // Scaling the feet pivot grows him upward from the ground.
                 modelTransform.localScale = baseModelScale * scale;
-                // Keep the feet on the ground instead of scaling from the pivot.
-                Physics.SyncTransforms();
-                float feetDelta = ModelFeetY() - baseFeetY;
-                modelTransform.position -= Vector3.up * feetDelta;
             }
             if (hurtboxCapsules != null)
             {

@@ -308,6 +308,20 @@ namespace TerminusSurvivor.Survivors.Terminus
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             SetupItemDisplays(characterModel);
             GroundModel(instance, modelBase, skinnedRenderers);
+
+            // Scale pivot at the feet: Seething Rage scales this, so he grows
+            // upward from the ground instead of being shifted down each frame.
+            Transform scalePivot = commandoModel.Find("TerminusScalePivot");
+            if (!scalePivot)
+            {
+                scalePivot = new GameObject("TerminusScalePivot").transform;
+                scalePivot.SetParent(commandoModel, false);
+                scalePivot.position = new Vector3(instance.transform.position.x,
+                    modelBase.position.y, instance.transform.position.z);
+                scalePivot.rotation = Quaternion.identity;
+                instance.transform.SetParent(scalePivot, true);
+            }
+
             FitHurtboxToModel(skinnedRenderers);
             DumpModelDebug(instance, modelBase, skinnedRenderers);
             SetupCamera();
