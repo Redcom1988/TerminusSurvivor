@@ -21,6 +21,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary);
             // Fleeting, as in HIFUComms-EscanorPaladinSkills: the swing keeps
             // its fixed duration and attack speed raises damage at 66%
             // effectiveness instead. See THIRD_PARTY_NOTICES.md.
@@ -145,7 +146,13 @@ namespace TerminusSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return hasHit ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
+            return InterruptPriority.Skill;
+        }
+
+        public override void OnExit()
+        {
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Primary);
+            base.OnExit();
         }
     }
 }

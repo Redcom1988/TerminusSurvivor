@@ -161,6 +161,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusNecrosis>();
             if (!bodyPrefab.GetComponent<TerminusTalent>())
                 bodyPrefab.AddComponent<TerminusTalent>();
+            if (!bodyPrefab.GetComponent<TerminusActionLock>())
+                bodyPrefab.AddComponent<TerminusActionLock>();
 
             Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
             Log.Message("Created the Terminus placeholder body from Commando.");
@@ -554,6 +556,12 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef);
             Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef);
 
+            ((TerminusSkillDef)MassacreAxeDef).slot = SkillSlot.Primary;
+            ((TerminusSkillDef)CalamityBlastDef).slot = SkillSlot.Secondary;
+            ((TerminusSkillDef)ShatterfallDef).slot = SkillSlot.Utility;
+            ((TerminusSkillDef)PowerSiphonDef).slot = SkillSlot.Special;
+            ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
+
             UndyingDef = CreateSkill("TerminusUndying",
                 TokenPrefix + "TALENT_UNDYING_NAME", TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
@@ -596,7 +604,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             System.Type stateType, string machineName, int maxStock, float cooldown,
             int requiredStock, int stockToConsume, bool combatSkill, Sprite icon)
         {
-            return Modules.Skills.CreateSkillDef(new Modules.SkillDefInfo
+            Modules.SkillDefInfo info = new Modules.SkillDefInfo
             {
                 skillName = name,
                 skillNameToken = nameToken,
@@ -619,7 +627,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 canceledFromSprinting = false,
                 cancelSprintingOnActivation = true,
                 forceSprintDuringState = false
-            });
+            };
+            return combatSkill
+                ? Modules.Skills.CreateSkillDef<TerminusSkillDef>(info)
+                : Modules.Skills.CreateSkillDef(info);
         }
 
         void CreateDisplay()

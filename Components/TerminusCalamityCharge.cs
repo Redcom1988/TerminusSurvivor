@@ -27,15 +27,11 @@ namespace TerminusSurvivor.Components
             body = GetComponent<CharacterBody>();
         }
 
-        static int BackupMagazines(CharacterBody characterBody)
-        {
-            if (!characterBody || !characterBody.inventory)
-                return 0;
-            ItemIndex index = ItemCatalog.FindItemIndex("BackupMagazine");
-            return index != ItemIndex.None ? characterBody.inventory.GetItemCountEffective(index) : 0;
-        }
+        // Item-granted extra stock, read from the Secondary's own recalculated
+        // maxStock while no charges are held. No specific item is named.
+        int itemStockBonus;
 
-        /// <summary>Charge cap before Backup Magazine.</summary>
+        /// <summary>Charge cap before item stock bonuses.</summary>
         public int BaseMaxCharges
         {
             get
@@ -48,7 +44,7 @@ namespace TerminusSurvivor.Components
 
         public int MaxCharges
         {
-            get { return BaseMaxCharges + 2 * BackupMagazines(body); }
+            get { return BaseMaxCharges + itemStockBonus; }
         }
 
         public int Charges
@@ -119,6 +115,7 @@ namespace TerminusSurvivor.Components
 
         void FixedUpdate()
         {
+            UpdateItemStockBonus();
             SyncStock();
             if (lingerTimer <= 0f)
                 return;
@@ -132,21 +129,30 @@ namespace TerminusSurvivor.Components
             }
         }
 
+        void UpdateItemStockBonus()
+        {
+            GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
+            if (!secondary || Charges > 0)
+                return;
+            int bonus = Mathf.Max(0, secondary.maxStock - 1);
+            if (bonus != itemStockBonus)
+                itemStockBonus = bonus;
+        }
+
         /// <summary>
-        /// Mirrors charges into Secondary stock: 1 base stock plus one per charge.
-        /// After firing, the stock drops to 0 and only recharges back to 1.
+        /// Charges reach the HUD through RecalculateStats (secondarySkill.bonusStockAdd),
+        /// so this only fills the stock pips when a charge is gained and empties them
+        /// on spend, which leaves the normal cooldown to recharge one stock.
         /// </summary>
         void SyncStock(bool afterSpend = false)
         {
             if (!body || !body.skillLocator || !body.skillLocator.secondary)
                 return;
             GenericSkill secondary = body.skillLocator.secondary;
-            int target = 1 + Mathf.Min(Charges, MaxCharges);
-            secondary.maxStock = target;
             if (afterSpend)
                 secondary.stock = 0;
-            else if (Charges > 0)
-                secondary.stock = target;
+            else if (Charges > 0 && secondary.stock < secondary.maxStock)
+                secondary.stock = secondary.maxStock;
         }
 
         void SyncBuff()

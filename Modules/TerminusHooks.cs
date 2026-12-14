@@ -83,7 +83,11 @@ namespace TerminusSurvivor.Modules
 
             TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
             if (charges)
+            {
                 args.armorAdd += charges.ArmorBonus;
+                // Let the game's own stock calculation show the charges on the HUD.
+                args.secondarySkill.bonusStockAdd += charges.Charges;
+            }
 
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
             if (talent && talent.Active == TerminusTalent.Talent.Undying &&

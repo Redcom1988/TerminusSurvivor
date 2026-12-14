@@ -21,6 +21,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Secondary);
             duration = BaseDuration / Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
@@ -88,7 +89,13 @@ namespace TerminusSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return fired ? InterruptPriority.Skill : InterruptPriority.PrioritySkill;
+            return InterruptPriority.Skill;
+        }
+
+        public override void OnExit()
+        {
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Secondary);
+            base.OnExit();
         }
     }
 }

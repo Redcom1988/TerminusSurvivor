@@ -20,6 +20,8 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Utility);
+            InterruptOtherActions();
             duration = TerminusTuning.ShatterfallLeapDuration;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
             TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
@@ -173,6 +175,31 @@ namespace TerminusSurvivor.SkillStates
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;
+        }
+
+        // Shatterfall interrupts every other ability. Unfinished Death is a
+        // passive timer on the body, not a skill, so it is untouched.
+        void InterruptOtherActions()
+        {
+            if (!isAuthority || !skillLocator)
+                return;
+            GenericSkill[] slots = { skillLocator.primary, skillLocator.secondary, skillLocator.special };
+            for (int i = 0; i < slots.Length; i++)
+            {
+                GenericSkill skill = slots[i];
+                if (!skill || !skill.skillDef)
+                    continue;
+                EntityStateMachine machine = EntityStateMachine.FindByCustomName(
+                    gameObject, skill.skillDef.activationStateMachineName);
+                if (machine && machine != outer)
+                    machine.SetNextStateToMain();
+            }
+        }
+
+        public override void OnExit()
+        {
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Utility);
+            base.OnExit();
         }
     }
 }

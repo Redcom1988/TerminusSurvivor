@@ -27,6 +27,7 @@ namespace TerminusSurvivor.SkillStates
             }
 
             raised = true;
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
             if (meter)
                 meter.SetActive(true);
             Log.Debug("Abilities", $"Siphon raised, meter={meter.meter:0.#}");
@@ -68,6 +69,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnExit()
         {
             base.OnExit();
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
             if (raised)
@@ -82,7 +84,7 @@ namespace TerminusSurvivor.SkillStates
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return InterruptPriority.Skill;
         }
     }
 }
