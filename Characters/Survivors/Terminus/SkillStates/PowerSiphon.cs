@@ -27,6 +27,7 @@ namespace TerminusSurvivor.SkillStates
             }
 
             raised = true;
+            TerminusActionLock.TryCancelPrimary(gameObject);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
             if (meter)
                 meter.SetActive(true);

@@ -26,6 +26,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
+            TerminusActionLock.TryCancelPrimary(gameObject);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Secondary);
             shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);
             nextShotTime = FirstShotDelay / Mathf.Max(0.01f, attackSpeedStat);
