@@ -50,6 +50,7 @@ namespace TerminusSurvivor.Components
             int index = target.GetLayerIndex(layer);
             if (index < 0)
                 return;
+            Log.Debug("Anim", layer + "/" + state + " fade=" + fade);
             target.CrossFadeInFixedTime(state, fade, index);
         }
 

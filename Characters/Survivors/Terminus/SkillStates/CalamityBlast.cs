@@ -59,6 +59,7 @@ namespace TerminusSurvivor.SkillStates
             DamageTypeCombo damageType = new DamageTypeCombo(DamageType.Generic,
                 DamageTypeExtended.Generic, DamageSource.Secondary);
 
+            Log.Debug("Abilities", $"Blast orbs={orbCount} spent={spent} decimation={decimation}");
             TerminusSounds.PlayCalamityFire(aimRay.origin);
 
             for (int i = 0; i < orbCount; i++)

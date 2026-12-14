@@ -44,6 +44,7 @@ namespace TerminusSurvivor.Components
             float gain = victim.isBoss ? TerminusTuning.NecrosisPerBossKill
                 : (victim.isElite ? TerminusTuning.NecrosisPerEliteKill : TerminusTuning.NecrosisPerNormalKill);
             necrosis = Mathf.Min(100f, necrosis + gain);
+            Log.Debug("Passive", $"Necrosis {necrosis:0.#} (+{gain:0.#}) from {victim.name}");
             SyncBuff();
         }
 

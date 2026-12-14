@@ -127,6 +127,7 @@ namespace TerminusSurvivor.Modules
             string eventName = events[UnityEngine.Random.Range(0, events.Length)];
             if (string.IsNullOrEmpty(eventName))
                 return;
+            Log.Debug("Audio", eventName);
 
             GameObject sourceObject = new GameObject("TerminusOneShotSound");
             sourceObject.transform.position = position;

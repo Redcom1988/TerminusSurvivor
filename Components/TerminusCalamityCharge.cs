@@ -49,6 +49,7 @@ namespace TerminusSurvivor.Components
             if (amount <= 0f)
                 return;
             progress = Mathf.Min(MaxCharges, progress + amount);
+            Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();

@@ -11,10 +11,12 @@ namespace TerminusSurvivor
             _logSource = logSource;
         }
 
-        internal static void Debug(object data)
+        internal static void Debug(object data) => Debug("General", data);
+
+        internal static void Debug(string tag, object data)
         {
-            if (_logSource != null)
-                _logSource.LogDebug(data);
+            if (_logSource != null && Modules.TerminusConfig.IsDebugTagEnabled(tag))
+                _logSource.LogDebug("[" + tag + "] " + data);
         }
 
         internal static void Error(object data) => _logSource.LogError(data);

@@ -29,6 +29,7 @@ namespace TerminusSurvivor.SkillStates
             raised = true;
             if (meter)
                 meter.SetActive(true);
+            Log.Debug("Abilities", $"Siphon raised, meter={meter.meter:0.#}");
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);

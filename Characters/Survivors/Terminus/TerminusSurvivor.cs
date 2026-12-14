@@ -599,6 +599,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 if (!bundledPreview)
                     bundledPreview = displayPrefab.AddComponent<CharacterSelectSurvivorPreviewDisplayController>();
                 bundledPreview.bodyPrefab = bodyPrefab;
+                SetupDisplayModel();
                 Log.Message("Using the bundled Terminus display prefab.");
                 return;
             }
@@ -614,6 +615,60 @@ namespace TerminusSurvivor.Survivors.Terminus
                 displayPrefab.GetComponent<CharacterSelectSurvivorPreviewDisplayController>();
             if (preview)
                 preview.bodyPrefab = bodyPrefab;
+        }
+
+        void SetupDisplayModel()
+        {
+            Transform model = displayPrefab.transform.Find("TerminusDisplayModel");
+            if (!model)
+            {
+                SkinnedMeshRenderer first = displayPrefab.GetComponentInChildren<SkinnedMeshRenderer>(true);
+                model = first ? first.transform : displayPrefab.transform;
+            }
+            // The display uses the same 0.01-normalized model, so it needs the
+            // same scale as the body to stop looking tiny.
+            model.localScale *= ModelScale;
+
+            CharacterModel characterModel = displayPrefab.GetComponentInChildren<CharacterModel>();
+            if (!characterModel)
+                characterModel = model.gameObject.AddComponent<CharacterModel>();
+            characterModel.body = null;
+            characterModel.visibility = VisibilityLevel.Visible;
+            characterModel.temporaryOverlays.Clear();
+
+            SkinnedMeshRenderer[] renderers = model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (renderers.Length == 0)
+                return;
+            CharacterModel.RendererInfo[] infos = new CharacterModel.RendererInfo[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                infos[i] = new CharacterModel.RendererInfo
+                {
+                    renderer = renderers[i],
+                    defaultMaterial = renderers[i].sharedMaterial,
+                    ignoreOverlays = false
+                };
+            }
+            characterModel.baseRendererInfos = infos;
+
+            ModelSkinController skinController = model.GetComponent<ModelSkinController>();
+            if (!skinController)
+                skinController = model.gameObject.AddComponent<ModelSkinController>();
+            Sprite defaultIcon = Modules.Skins.CreatePaletteIcon(
+                new Color(0.36f, 0.44f, 0.32f), new Color(0.14f, 0.18f, 0.12f),
+                new Color(0.55f, 0.60f, 0.55f), new Color(0.08f, 0.10f, 0.08f));
+            SkinDef defaultSkin = Modules.Skins.CreateSkinDef("TerminusDisplayDefault", defaultIcon,
+                infos, model.gameObject);
+            defaultSkin.nameToken = TokenPrefix + "SKIN_DEFAULT";
+            defaultSkin.skinDefParams.meshReplacements = CurrentMeshReplacements(renderers);
+
+            System.Collections.Generic.List<SkinDef> skins =
+                new System.Collections.Generic.List<SkinDef> { defaultSkin };
+            SkinDef abominable = BuildAbominableSkin(characterModel);
+            if (abominable)
+                skins.Add(abominable);
+            skinController.skins = skins.ToArray();
+            Log.Debug("Skins", $"Display skins: {skins.Count}");
         }
 
         void InitializeCharacterMaster()

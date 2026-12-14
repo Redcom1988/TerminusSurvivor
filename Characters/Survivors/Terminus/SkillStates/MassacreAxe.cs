@@ -120,6 +120,7 @@ namespace TerminusSurvivor.SkillStates
             }
 
             ApplyFleeting();
+            Log.Debug("Abilities", $"Axe hits={swingHits} chargeHits={chargeHits}");
 
             if (swingHits > 0)                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
 

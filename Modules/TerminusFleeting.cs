@@ -16,7 +16,7 @@ namespace TerminusSurvivor.Modules
             if (!NetworkServer.active || !source)
                 return;
 
-            Collider[] overlaps = Physics.OverlapSphere(source.transform.position, radius,
+            Collider[] overlaps = Physics.OverlapSphere(source.gameObject.transform.position, radius,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             HashSet<CharacterBody> bodies = new HashSet<CharacterBody>();
             for (int i = 0; i < overlaps.Length; i++)

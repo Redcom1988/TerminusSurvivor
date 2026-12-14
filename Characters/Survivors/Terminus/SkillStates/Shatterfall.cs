@@ -47,11 +47,16 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            if (slammed)
+            {
+                // Guarantee the state ends even if the slam threw partway.
+                outer.SetNextStateToMain();
+                return;
+            }
             UpdateLeapAnimation();
             if (!isAuthority)
                 return;
-
-            if (!slammed && fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
+            if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
             {
                 Slam();
                 return;
@@ -159,6 +164,7 @@ namespace TerminusSurvivor.SkillStates
                     healthComponent.AddBarrier(characterBody.maxHealth * barrierFraction);
             }
 
+            Log.Debug("Abilities", $"Shatterfall hitCount={hitCount} stunned={stunned} crush={crush}");
             outer.SetNextStateToMain();
         }
 

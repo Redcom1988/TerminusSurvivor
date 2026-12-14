@@ -30,6 +30,7 @@ namespace TerminusSurvivor
             instance = this;
 
             Log.Init(Logger);
+            Modules.TerminusConfig.Init();
 
             Modules.TerminusBuffs.Init();
             Modules.TerminusHooks.Init();
