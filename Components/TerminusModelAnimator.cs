@@ -25,6 +25,12 @@ namespace TerminusSurvivor.Components
                 {
                     AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
                     inWait = info.IsName("WaitLoop");
+                    string stateName = inWait ? "WaitLoop"
+                        : info.IsName("Shoot") ? "Shoot"
+                        : info.IsName("Return") ? "Return"
+                        : info.IsName("Shoot2") ? "Shoot2"
+                        : info.IsName("Empty") ? "Empty" : "other";
+                    Log.Debug("Anim", $"Combo check: state={stateName} normalizedTime={info.normalizedTime:0.##} inWait={inWait}");
                 }
             }
             return inWait ? "Shoot2" : "Shoot";

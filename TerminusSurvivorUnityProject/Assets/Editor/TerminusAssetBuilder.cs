@@ -312,13 +312,17 @@ public static class TerminusAssetBuilder
 
         // ---- Gesture layer: spliced axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
+        SetLayerMask(controller, "Gesture, Override", UpperBodyMask());
         AnimatorState gestureEmpty = AddState(gesture, "Empty");
         gesture.defaultState = gestureEmpty;
+        // 50% longer swings: play the axe clips at two thirds speed.
         AnimatorState shoot = AddState(gesture, "Shoot",
             FindClip(clips, "fire_01_swing") ?? FindClip(clips, "fire_01") ?? idle);
+        shoot.speed = 2f / 3f;
         AnimatorState waitLoop = AddState(gesture, "WaitLoop", FindClip(clips, "fire_01_waitloop"));
         AnimatorState axeReturn = AddState(gesture, "Return", FindClip(clips, "fire_01_return"));
-        AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
+        AnimatorState shoot2 = AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
+        shoot2.speed = 2f / 3f;
         AddState(gesture, "Blast", FindClip(clips, "ability_rmb") ?? idle);
         AddExitTimeTransition(shoot, waitLoop, 1f);
         AddExitTimeTransition(waitLoop, axeReturn, 1f);
@@ -396,6 +400,16 @@ public static class TerminusAssetBuilder
         return controller.layers[index].stateMachine;
     }
 
+    static void SetLayerMask(AnimatorController controller, string layerName, AvatarMask mask)
+    {
+        int index = System.Array.FindIndex(controller.layers, layer => layer.name == layerName);
+        if (index < 0)
+            return;
+        AnimatorControllerLayer[] layers = controller.layers;
+        layers[index].avatarMask = mask;
+        controller.layers = layers;
+    }
+
     static AnimatorState AddState(AnimatorStateMachine machine, string stateName, AnimationClip clip = null)
     {
         AnimatorState state = machine.AddState(stateName);
@@ -429,7 +443,7 @@ public static class TerminusAssetBuilder
         AnimatorControllerLayer[] layers = controller.layers;
         layers[index].defaultWeight = 0f;
         layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
-        layers[index].avatarMask = CreateUpperBodyMask();
+        layers[index].avatarMask = UpperBodyMask();
         controller.layers = layers;
 
         AddFloat(controller, "AimX");
@@ -470,6 +484,15 @@ public static class TerminusAssetBuilder
         AddBlendMotion(siphonTree, clips, "ability_q_aim_com_rd", 1f, -1f);
         AddTransition(state, siphonAim, AnimatorConditionMode.If, 0f, "Siphoning");
         AddTransition(siphonAim, state, AnimatorConditionMode.IfNot, 0f, "Siphoning");
+    }
+
+    static AvatarMask upperBodyMask;
+
+    static AvatarMask UpperBodyMask()
+    {
+        if (upperBodyMask == null)
+            upperBodyMask = CreateUpperBodyMask();
+        return upperBodyMask;
     }
 
     static AvatarMask CreateUpperBodyMask()

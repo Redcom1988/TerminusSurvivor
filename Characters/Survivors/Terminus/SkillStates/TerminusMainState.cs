@@ -174,10 +174,14 @@ namespace TerminusSurvivor.SkillStates
 
             if (aimLayerIndex >= 0)
             {
-                // Do not let the aim pose override an axe swing or blast.
+                // Do not let the aim pose override an axe swing, blast, or any
+                // full-body action such as Shatterfall.
                 float layerWeight = aimWeight;
                 int gestureLayer = animator.GetLayerIndex("Gesture, Override");
+                int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
                 if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
+                    layerWeight = 0f;
+                if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
                     layerWeight = 0f;
                 animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }
