@@ -120,10 +120,10 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: each enemy hit by the axe heals " +
-                $"Each enemy hit by the axe heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingHealPerHit)} health</style> " +
-                $"(max {Percent(TerminusTuning.UndyingHealPerHit * TerminusTuning.UndyingHealHitsPerSwingCap)} per swing).");
+                $"Below <style=cIsHealth>{Percent(TerminusTuning.UndyingHealthThreshold)} health</style>: " +
+                $"each <style=cIsUtility>Calamity Charge</style> grants " +
+                $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> " +
+                $"instead of {Number(TerminusTuning.ArmorPerCharge)}.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall pulls enemies inward and <style=cIsUtility>stuns</style> for " +

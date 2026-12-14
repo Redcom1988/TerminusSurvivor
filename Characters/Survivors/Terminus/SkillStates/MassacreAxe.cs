@@ -77,7 +77,6 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.velocity += forward * 3f;
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
-            TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
 
             float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
             Collider[] overlaps = Physics.OverlapSphere(origin, TerminusTuning.AxeRadius * seethingScale,
@@ -144,13 +143,10 @@ namespace TerminusSurvivor.SkillStates
             {
                 healthComponent.AddBarrier(characterBody.maxHealth * TerminusTuning.AxeBarrierFraction);
 
-                if (talent == TerminusTalent.Talent.Undying &&
-                    healthComponent.health < healthComponent.fullHealth * TerminusTuning.UndyingHealthThreshold)
-                {
-                    int healHits = Mathf.Min(swingHits, TerminusTuning.UndyingHealHitsPerSwingCap);
-                    healthComponent.Heal(healthComponent.fullHealth *
-                        TerminusTuning.UndyingHealPerHit * healHits, default);
-                }
+                // Swing healing is part of the base kit now, hit-capped.
+                int healHits = Mathf.Min(swingHits, TerminusTuning.AxeHealHitsPerSwingCap);
+                healthComponent.Heal(healthComponent.fullHealth *
+                    TerminusTuning.AxeHealPerHit * healHits, default);
             }
         }
 

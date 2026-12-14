@@ -105,7 +105,7 @@ namespace TerminusSurvivor.Modules
 
         // Undying talent.
         public static float UndyingHealthThreshold = 0.5f;
-        public static float UndyingHealPerHit = 0.015f;
-        public static int UndyingHealHitsPerSwingCap = 3;
+        public static float AxeHealPerHit = 0.015f;
+        public static int AxeHealHitsPerSwingCap = 3;
     }
 }
