@@ -56,6 +56,24 @@ namespace TerminusSurvivor.Components
             return holder ? holder.animator : null;
         }
 
+        public static Transform FindBone(CharacterBody body, string boneName)
+        {
+            if (!body || !body.modelLocator || !body.modelLocator.modelTransform)
+                return null;
+            SkinnedMeshRenderer[] renderers =
+                body.modelLocator.modelTransform.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Transform[] bones = renderers[i].bones;
+                for (int j = 0; j < bones.Length; j++)
+                {
+                    if (bones[j] && bones[j].name == boneName)
+                        return bones[j];
+                }
+            }
+            return null;
+        }
+
         // Slightly longer fades smooth the transitions between states.
         public const float FadeMultiplier = 1.5f;
 

@@ -64,6 +64,9 @@ namespace TerminusSurvivor.SkillStates
         void FireOne()
         {
             Ray aimRay = GetAimRay();
+            // The blast comes out of his left hand.
+            Transform leftHand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
+            Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
             Quaternion rotation = Util.QuaternionSafeLookRotation(aimRay.direction) *
                 Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
                 Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
@@ -75,10 +78,10 @@ namespace TerminusSurvivor.SkillStates
             if (!prefab)
                 return;
 
-            TerminusSounds.PlayCalamityFire(aimRay.origin);
+            TerminusSounds.PlayCalamityFire(origin);
             ProjectileManager.instance.FireProjectile(
                 prefab,
-                aimRay.origin,
+                origin,
                 rotation,
                 gameObject,
                 damageStat * TerminusTuning.BlastDamageCoefficient,

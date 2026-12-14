@@ -96,7 +96,7 @@ namespace TerminusSurvivor.SkillStates
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##}");
             TerminusSounds.PlayShatterfallImpact(position);
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position, Quaternion.identity);
-            TerminusEffects.SpawnShake(position, 0.3f + 0.6f * airBonus, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
+            TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);

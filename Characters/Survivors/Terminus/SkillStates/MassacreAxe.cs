@@ -33,6 +33,8 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.NextAxe(characterBody), 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             TerminusEffects.SpawnAtBody(TerminusEffects.AxeSwing, characterBody);
+            TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
+                0.2f, 0.1f, 12f);
         }
 
         public override void FixedUpdate()
@@ -122,7 +124,7 @@ namespace TerminusSurvivor.SkillStates
                 GlobalEventManager.instance.OnHitAll(damageInfo, health.gameObject);
                 TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
-                TerminusEffects.SpawnShake(health.body.corePosition, 0.12f, 0.12f, 12f);
+                TerminusEffects.SpawnShake(health.body.corePosition, 0.45f, 0.15f, 20f);
 
                 if (charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)
                 {
