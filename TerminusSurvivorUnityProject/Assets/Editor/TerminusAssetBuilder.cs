@@ -177,8 +177,63 @@ public static class TerminusAssetBuilder
         // Full body layer: Shatterfall leap, played by PlayCrossfade("FullBody, Override", "Roll").
         AddOverrideLayer(controller, "FullBody, Override", "Roll", FindClip(clips, "ability_f_upstate") ?? idle);
 
+        // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. The runtime
+        // TerminusMainState sets the layer weight from AimWeight.
+        AddAimLayer(controller, clips);
+
         AssetDatabase.SaveAssets();
         return controller;
+    }
+
+    static void AddAimLayer(AnimatorController controller, AnimationClip[] clips)
+    {
+        controller.AddLayer("Aim");
+        int index = controller.layers.Length - 1;
+        AnimatorControllerLayer[] layers = controller.layers;
+        layers[index].defaultWeight = 0f;
+        layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
+        controller.layers = layers;
+
+        AddFloat(controller, "AimX");
+        AddFloat(controller, "AimY");
+        AddFloat(controller, "AimWeight");
+
+        AnimatorState state = controller.CreateBlendTreeInController("AimBlend", out BlendTree tree, index);
+        tree.blendType = BlendTreeType.FreeformCartesian2D;
+        tree.blendParameter = "AimX";
+        tree.blendParameterY = "AimY";
+        tree.useAutomaticThresholds = false;
+        AddBlendMotion(tree, clips, "aim_com_cc", 0f, 0f);
+        AddBlendMotion(tree, clips, "aim_com_cu", 0f, 1f);
+        AddBlendMotion(tree, clips, "aim_com_cd", 0f, -1f);
+        AddBlendMotion(tree, clips, "aim_com_lc", -1f, 0f);
+        AddBlendMotion(tree, clips, "aim_com_rc", 1f, 0f);
+        AddBlendMotion(tree, clips, "aim_com_lu", -1f, 1f);
+        AddBlendMotion(tree, clips, "aim_com_ru", 1f, 1f);
+        AddBlendMotion(tree, clips, "aim_com_ld", -1f, -1f);
+        AddBlendMotion(tree, clips, "aim_com_rd", 1f, -1f);
+        controller.layers[index].stateMachine.defaultState = state;
+    }
+
+    static void AddBlendMotion(BlendTree tree, AnimationClip[] clips, string clipName, float x, float y)
+    {
+        AnimationClip clip = FindClip(clips, clipName);
+        if (clip == null)
+        {
+            Debug.LogWarning("Aim clip missing: " + clipName);
+            return;
+        }
+        tree.AddChild(clip, new Vector2(x, y));
+    }
+
+    static void AddFloat(AnimatorController controller, string name, float defaultValue = 0f)
+    {
+        if (controller.parameters.Any(parameter => parameter.name == name))
+            return;
+        controller.AddParameter(name, AnimatorControllerParameterType.Float);
+        AnimatorControllerParameter[] parameters = controller.parameters;
+        parameters[parameters.Length - 1].defaultFloat = defaultValue;
+        controller.parameters = parameters;
     }
 
     static void AddOverrideLayer(AnimatorController controller, string layerName, string stateName, AnimationClip clip)

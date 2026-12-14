@@ -6,12 +6,52 @@ namespace TerminusSurvivor.SkillStates
 {
     public class TerminusMainState : GenericCharacterMain
     {
+        // Same approach as DrogozSurvivor's DrogozMainState: the model always
+        // faces the player's look direction, and the aim layer follows the pitch.
+        const float AimPitchDeadZone = 6f;
+        const float AimPitchRange = 70f;
+        const float AimYawRange = 55f;
+
         Animator animator;
+        int aimLayerIndex = -1;
+        Vector2 smoothedAim;
+        float aimWeight;
+        bool initialized;
 
         public override void OnEnter()
         {
             base.OnEnter();
             animator = TerminusModelAnimator.Get(characterBody);
+            aimLayerIndex = -1;
+            initialized = false;
+            if (animator)
+            {
+                animator.enabled = true;
+                animator.speed = 1f;
+                for (int i = 0; i < animator.layerCount; i++)
+                {
+                    if (animator.GetLayerName(i) == "Aim")
+                    {
+                        aimLayerIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        public override void HandleMovements()
+        {
+            base.HandleMovements();
+            if (!characterDirection || !inputBank)
+                return;
+
+            // Face the aim direction at all times, not the movement direction.
+            Vector3 modelFacing = inputBank.aimDirection;
+            modelFacing.y = 0f;
+            if (modelFacing.sqrMagnitude < 0.0001f)
+                return;
+            modelFacing.Normalize();
+            characterDirection.moveVector = modelFacing;
         }
 
         public override void Update()
@@ -19,10 +59,59 @@ namespace TerminusSurvivor.SkillStates
             base.Update();
             if (!animator || !characterMotor || !characterBody)
                 return;
+
             Vector3 velocity = characterMotor.velocity;
             float speed = new Vector2(velocity.x, velocity.z).magnitude;
             float normalized = characterBody.moveSpeed > 0.05f ? speed / characterBody.moveSpeed : 0f;
             animator.SetFloat("moveSpeed", Mathf.Clamp01(normalized));
+
+            UpdateAim();
+        }
+
+        void UpdateAim()
+        {
+            if (!inputBank)
+                return;
+
+            Vector3 aimDirection = inputBank.aimDirection;
+            float aimLength = aimDirection.magnitude;
+            Vector2 targetAim = Vector2.zero;
+            if (aimLength > 0.001f)
+            {
+                float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
+                float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
+                    (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
+
+                Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
+                float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
+                float blendYaw = Mathf.Clamp(yaw / AimYawRange, -1f, 1f);
+
+                targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
+            }
+
+            if (!initialized)
+            {
+                smoothedAim = targetAim;
+                initialized = true;
+            }
+
+            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 4f);
+            float targetWeight = aimLength > 0.001f ? 1f : 0f;
+            aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
+
+            animator.SetFloat("AimX", smoothedAim.x);
+            animator.SetFloat("AimY", smoothedAim.y);
+            animator.SetFloat("AimWeight", aimWeight);
+
+            if (aimLayerIndex >= 0)
+                animator.SetLayerWeight(aimLayerIndex, aimWeight);
+        }
+
+        Transform GetFacingTransform()
+        {
+            if (characterBody && characterBody.modelLocator && characterBody.modelLocator.modelBaseTransform)
+                return characterBody.modelLocator.modelBaseTransform;
+            return characterBody ? characterBody.gameObject.transform : transform;
         }
     }
 }
