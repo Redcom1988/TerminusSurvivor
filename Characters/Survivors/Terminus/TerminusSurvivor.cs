@@ -330,9 +330,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 string objectName = renderer.gameObject.name.ToLowerInvariant();
 
                 SkinnedMeshRenderer target;
-                if (materialName.Contains("_wep_") || objectName.Contains("axe"))
+                if (materialName.Contains("_wep_") || materialName.Contains("weapon") || objectName.Contains("axe"))
                     target = abomAxe;
-                else if (materialName.Contains("_acc_") || objectName.Contains("head"))
+                else if (materialName.Contains("_acc_") || materialName.Contains("head") || objectName.Contains("head"))
                     target = abomHead;
                 else if (materialName.Contains("crystal"))
                 {

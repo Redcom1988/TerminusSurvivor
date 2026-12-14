@@ -158,8 +158,11 @@ public static class TerminusAssetBuilder
 
     static bool IsLoopingClip(string clipName)
     {
-        return clipName.StartsWith("idle_") || clipName.StartsWith("run_") ||
-               clipName == "ability_q_idle" || clipName.EndsWith("_waitloop");
+        // Unity names clips "<armature>|clip", so match on the simple name.
+        int separator = clipName.LastIndexOf('|');
+        string simpleName = separator >= 0 ? clipName.Substring(separator + 1) : clipName;
+        return simpleName.StartsWith("idle_") || simpleName.StartsWith("run_") ||
+               simpleName == "ability_q_idle" || simpleName.EndsWith("_waitloop");
     }
 
     // fire_01 swings until frame 20, holds until frame 55, then returns to idle.
@@ -284,6 +287,8 @@ public static class TerminusAssetBuilder
 
         AnimatorStateMachine baseMachine = controller.layers[0].stateMachine;
         baseMachine.defaultState = locomotion;
+        // Named state for display previews that play "Idle" directly.
+        AddState(baseMachine, "Idle", idle);
         AnimatorState jump = AddState(baseMachine, "Jump", FindClip(clips, "jump_com_upstate"));
         AnimatorState fall = AddState(baseMachine, "Fall", FindClip(clips, "jump_com_downstate"));
         AnimatorState land = AddState(baseMachine, "Land", FindClip(clips, "jump_com_land"));
@@ -326,11 +331,14 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "Roll", FindClip(clips, "ability_f_upstate") ?? idle);
         AddState(fullBody, "Apex", FindClip(clips, "ability_f_apex"));
         AddState(fullBody, "Slam", FindClip(clips, "ability_f_downstate"));
-        AddState(fullBody, "FallLand", FindClip(clips, "ability_f_land"));
+        AnimatorState fallLand = AddState(fullBody, "FallLand", FindClip(clips, "ability_f_land"));
         AddState(fullBody, "UltAssemble", FindClip(clips, "ability_ult_assemble"));
         AddState(fullBody, "UltCharge", FindClip(clips, "ability_ult_charge"));
-        AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
+        AnimatorState ultExplode = AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
         AddState(fullBody, "Death", FindClip(clips, "death"));
+        // One-shot states must hand control back, or the layer holds their last frame.
+        AddExitTimeTransition(fallLand, fullBodyEmpty, 1f);
+        AddExitTimeTransition(ultExplode, fullBodyEmpty, 1f);
 
         // ---- Special layer: Power Siphon, with its own run and jump set ----
         AnimatorStateMachine special = AddLayer(controller, "Special", 1f);
@@ -366,6 +374,7 @@ public static class TerminusAssetBuilder
         AddTransition(qJump, qLand, AnimatorConditionMode.If, 0f, "Grounded");
         AddTransition(qFall, qLand, AnimatorConditionMode.If, 0f, "Grounded");
         AddExitTimeTransition(qLand, qIdle, 0.8f);
+        AddExitTimeTransition(qOutro, specialEmpty, 1f);
 
         // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. The runtime
         // TerminusMainState sets the layer weight from AimWeight.

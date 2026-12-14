@@ -128,8 +128,8 @@ namespace TerminusSurvivor.SkillStates
                 return;
             lastModelLog = Time.time;
             ModelLocator locator = characterBody ? characterBody.modelLocator : null;            Transform model = locator ? locator.modelTransform : null;
-            Transform cameraPivot = characterBody && characterBody.transform
-                ? characterBody.transform.Find("CameraPivot") : null;
+            Transform cameraPivot = characterBody
+                ? characterBody.gameObject.transform.Find("CameraPivot") : null;
             Log.Debug("Model",
                 $"core={characterBody.corePosition} modelPos={(model ? model.position.ToString() : "none")} " +
                 $"modelScale={(model ? model.lossyScale.y : 0f):0.###} " +
