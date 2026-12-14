@@ -122,7 +122,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
                 "draining <style=cIsUtility>Abyssal Energy</style>. " +
                 $"Needs <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}</style> to raise. " +
-                $"Absorbing damage builds charges and <style=cIsHealing>barrier</style>.");
+                $"Absorbing damage builds <style=cIsUtility>Calamity Charges</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");

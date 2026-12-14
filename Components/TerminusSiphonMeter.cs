@@ -181,13 +181,12 @@ namespace TerminusSurvivor.Components
             if (charges)
                 charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainScale);
 
-            // Barrier and its sound stay rate-limited.
+            // Charge sound stays rate-limited. No barrier: sustain comes from the
+            // axe swing and Calamity Blast.
             if (grantTimer > 0f)
                 return;
             grantTimer = TerminusTuning.SiphonGrantInterval;
             TerminusSounds.PlaySiphonCharge(transform.position);
-            if (healthComponent && body)
-                healthComponent.AddBarrier(body.maxHealth * TerminusTuning.SiphonBarrierFraction);
         }
 
         /// <summary>
