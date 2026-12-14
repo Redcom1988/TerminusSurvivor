@@ -13,7 +13,7 @@ namespace TerminusSurvivor.SkillStates
     /// </summary>
     public class CalamityBlast : BaseSkillState
     {
-        const float ShotInterval = 0.25f;
+        const float ShotInterval = 0.2f;
         const float FirstShotDelay = 0.05f;
         const float RecoverDuration = 0.1f;
 
@@ -45,7 +45,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
                 int spent = charges ? charges.SpendAll() : 0;
                 bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-                shotsRemaining = (decimation ? TerminusTuning.BlastBaseOrbs + 1 : TerminusTuning.BlastBaseOrbs) + spent;
+                shotsRemaining = TerminusTuning.BlastBaseOrbs + spent;
                 Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent} decimation={decimation}");
             }
 
@@ -78,19 +78,30 @@ namespace TerminusSurvivor.SkillStates
             if (!prefab)
                 return;
 
+            int orbsPerShot = decimation ? TerminusTuning.DecimationOrbsPerShot : 1;
+            float coefficient = decimation
+                ? TerminusTuning.DecimationBlastDamageCoefficient
+                : TerminusTuning.BlastDamageCoefficient;
+
             TerminusSounds.PlayCalamityFire(origin);
-            ProjectileManager.instance.FireProjectile(
-                prefab,
-                origin,
-                rotation,
-                gameObject,
-                damageStat * TerminusTuning.BlastDamageCoefficient,
-                0f,
-                RollCrit(),
-                DamageColorIndex.Default,
-                null,
-                -1f,
-                new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary));
+            for (int i = 0; i < orbsPerShot; i++)
+            {
+                Quaternion orbRotation = rotation *
+                    Quaternion.AngleAxis(UnityEngine.Random.Range(-3f, 3f), Vector3.up) *
+                    Quaternion.AngleAxis(UnityEngine.Random.Range(-2f, 2f), Vector3.right);
+                ProjectileManager.instance.FireProjectile(
+                    prefab,
+                    origin,
+                    orbRotation,
+                    gameObject,
+                    damageStat * coefficient,
+                    0f,
+                    RollCrit(),
+                    DamageColorIndex.Default,
+                    null,
+                    -1f,
+                    new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary));
+            }
         }
 
         public override void OnExit()

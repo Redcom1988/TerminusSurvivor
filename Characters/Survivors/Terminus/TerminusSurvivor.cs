@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 {
     public class TerminusSurvivor
     {
-        public const float ModelScale = 2.1f;
+        public const float ModelScale = 1.95f;
         public const string BodyName = "TerminusBody";
         public const string DisplayName = "TerminusDisplay";
         public const string TokenPrefix = TerminusSurvivorPlugin.DEVELOPER_PREFIX + "_TERMINUS_";
@@ -110,8 +110,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Stunned enemies take <style=cIsDamage>25% more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                "<style=cIsUtility>Maximum charges rise to 5</style>. Blast fires an extra base orb and its orbs home " +
-                "slightly and explode in <style=cIsDamage>4 m</style>.");
+                "<style=cIsUtility>Maximum charges rise to 5</style>. Blast fires 2 orbs per shot at " +
+                "<style=cIsDamage>150% damage</style> each. Its orbs home slightly and explode in " +
+                "<style=cIsDamage>4 m</style>.");
         }
 
         void RegisterStates()
