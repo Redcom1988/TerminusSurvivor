@@ -41,14 +41,17 @@ namespace TerminusSurvivor.Modules
                 controller.procCoefficient = TerminusTuning.BlastProcCoefficient;
                 controller.startSound = string.Empty;
 
-                // Purple void orb look.
+                // Purple void orb look, 25% smaller than the vanilla ghost.
                 GameObject voidGhost = Addressables.LoadAssetAsync<GameObject>(
                     "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
                 if (voidGhost)
                 {
+                    GameObject scaledGhost = PrefabAPI.InstantiateClone(voidGhost,
+                        voidGhost.name + "TerminusOrb", false);
+                    scaledGhost.transform.localScale *= 0.75f;
                     controller.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
 #pragma warning disable CS0618 // Runtime-created ghosts cannot use an addressable asset reference.
-                    controller.ghostPrefab = voidGhost;
+                    controller.ghostPrefab = scaledGhost;
 #pragma warning restore CS0618
                 }
             }
@@ -65,6 +68,10 @@ namespace TerminusSurvivor.Modules
                 simple.lifetime = 8f;
                 simple.updateAfterFiring = false;
             }
+
+            Rigidbody rigidbody = orb.GetComponent<Rigidbody>();
+            if (rigidbody)
+                rigidbody.useGravity = false;
 
             ProjectileImpactExplosion explosion = orb.GetComponent<ProjectileImpactExplosion>();
             if (explosion)

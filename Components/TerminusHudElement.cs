@@ -20,15 +20,15 @@ namespace TerminusSurvivor.Components
         const float ArcTexWidth = 512f;
         const float ArcTexHeight = 1024f;
         const float ArcRadius = 900f;
-        const float ArcCenterX = 1028f;
+        const float ArcCenterX = -516f;
         const float ArcCenterY = 512f;
         const int MaxBlips = 16;
         const int PipsPerColumn = 8;
 
         Image siphonFill;
         Image[] blips;
+        Image[] blipFills;
         TMP_Text percentText;
-        TMP_Text necrosisText;
         RectTransform barRect;
         bool fontCopied;
 
@@ -37,10 +37,14 @@ namespace TerminusSurvivor.Components
             barRect = transform as RectTransform;
             siphonFill = FindChildComponent<Image>("SiphonFill");
             percentText = FindChildComponent<TMP_Text>("PercentText");
-            necrosisText = FindChildComponent<TMP_Text>("NecrosisText");
             blips = new Image[MaxBlips];
+            blipFills = new Image[MaxBlips];
             for (int i = 0; i < blips.Length; i++)
+            {
                 blips[i] = FindChildComponent<Image>("Blip" + i);
+                Transform fill = blips[i] ? blips[i].transform.Find("Fill") : null;
+                blipFills[i] = fill ? fill.GetComponent<Image>() : null;
+            }
         }
 
         T FindChildComponent<T>(string childName) where T : Component
@@ -57,7 +61,7 @@ namespace TerminusSurvivor.Components
         /// <summary>Fraction along the arc, 0 at the bottom and 1 at the top.</summary>
         static Vector2 ArcPoint(float fraction)
         {
-            float angle = Mathf.Deg2Rad * Mathf.Lerp(210f, 150f, Mathf.Clamp01(fraction));
+            float angle = Mathf.Deg2Rad * Mathf.Lerp(-30f, 30f, Mathf.Clamp01(fraction));
             float x = ArcCenterX + ArcRadius * Mathf.Cos(angle);
             float y = ArcCenterY + ArcRadius * Mathf.Sin(angle);
             return new Vector2(x / ArcTexWidth - 0.5f, y / ArcTexHeight - 0.5f);
@@ -76,11 +80,6 @@ namespace TerminusSurvivor.Components
                 percentText.font = source.font;
                 percentText.fontSharedMaterial = source.fontSharedMaterial;
             }
-            if (necrosisText)
-            {
-                necrosisText.font = source.font;
-                necrosisText.fontSharedMaterial = source.fontSharedMaterial;
-            }
         }
 
         void Update()
@@ -91,7 +90,6 @@ namespace TerminusSurvivor.Components
             CharacterBody body = localUser != null ? localUser.cachedBody : null;
             TerminusSiphonMeter meter = body ? body.GetComponent<TerminusSiphonMeter>() : null;
             TerminusCalamityCharge charges = body ? body.GetComponent<TerminusCalamityCharge>() : null;
-            TerminusNecrosis necrosis = body ? body.GetComponent<TerminusNecrosis>() : null;
 
             bool visible = meter || charges;
             for (int i = 0; i < transform.childCount; i++)
@@ -120,32 +118,29 @@ namespace TerminusSurvivor.Components
                 Image blip = blips[i];
                 if (!blip)
                     continue;
-                bool active = i < max;
+                bool charged = i < count;
+                bool charging = i == count && partial > 0.01f;
+                bool active = i < max && (charged || charging);
                 blip.gameObject.SetActive(active);
                 if (!active)
                     continue;
 
+                // Lower pips first: the arc runs from the bottom up.
                 int column = i / perColumn;
                 int indexInColumn = i % perColumn;
                 Vector2 point = ArcPoint((indexInColumn + 1f) / perColumn);
                 blip.rectTransform.anchoredPosition = new Vector2(
-                    point.x * barWidth - column * columnStep, point.y * barHeight);
+                    point.x * barWidth + column * columnStep, point.y * barHeight);
                 blip.rectTransform.sizeDelta = new Vector2(20f, 20f) * pipScale;
-                blip.color = i < count
-                    ? Color.white
-                    : (i == count ? new Color(1f, 1f, 1f, 0.4f + 0.6f * partial) : new Color(1f, 1f, 1f, 0.25f));
+
+                // Full pips are fully lit; the next one fills with the partial charge.
+                Image fill = blipFills[i];
+                if (fill)
+                    fill.fillAmount = charged ? 1f : partial;
             }
 
             if (percentText)
                 percentText.text = Mathf.RoundToInt(partial * 100f) + "%";
-
-            if (necrosisText)
-            {
-                bool showNecrosis = TerminusConfig.ShowNecrosisOnHud == null || TerminusConfig.ShowNecrosisOnHud.Value;
-                necrosisText.text = showNecrosis && necrosis
-                    ? "UD " + Mathf.FloorToInt(necrosis.necrosis) + "%"
-                    : string.Empty;
-            }
         }
     }
 }

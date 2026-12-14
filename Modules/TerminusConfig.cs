@@ -22,7 +22,6 @@ namespace TerminusSurvivor.Modules
         static ConfigEntry<bool> debugEnabled;
 
         internal static ConfigEntry<bool> UseHudElement;
-        internal static ConfigEntry<bool> ShowNecrosisOnHud;
 
         internal static void Init()
         {
@@ -38,8 +37,6 @@ namespace TerminusSurvivor.Modules
             BindTuning();
             UseHudElement = File.Bind("UI", "UseHudElement", true,
                 "Show the custom Siphon and charge HUD. When false, the indicators use buff icons only.");
-            ShowNecrosisOnHud = File.Bind("UI", "ShowNecrosisOnHud", true,
-                "Also show the Unfinished Death percentage on the custom HUD.");
             if (DevBuild)
                 Log.Message("Terminus dev build: debug logging defaults to on.");
         }

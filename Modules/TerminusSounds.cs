@@ -119,7 +119,7 @@ namespace TerminusSurvivor.Modules
             return true;
         }
 
-        static void Play(string[] events, Vector3 position, float closeRangeDistance = 0f)
+        static void Play(string[] events, Vector3 position, float closeRangeDistance = 0f, float volumeMultiplier = 1f)
         {
             if (!UseWwise || events == null || events.Length == 0)
                 return;
@@ -132,7 +132,7 @@ namespace TerminusSurvivor.Modules
             GameObject sourceObject = new GameObject("TerminusOneShotSound");
             sourceObject.transform.position = position;
             sourceObject.AddComponent<AkGameObj>();
-            ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance);
+            ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance, volumeMultiplier);
             uint playingId = Util.PlaySound(eventName, sourceObject);
             if (playingId != 0)
             {
@@ -143,7 +143,8 @@ namespace TerminusSurvivor.Modules
             UnityEngine.Object.Destroy(sourceObject);
         }
 
-        static void ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance)
+        static void ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance,
+            float volumeMultiplier = 1f)
         {
             const float maxVolume = 0.5f;
             const float closeMinVolume = 0.12f;
@@ -166,7 +167,8 @@ namespace TerminusSurvivor.Modules
                 float fade = Mathf.Clamp01(listenerDistance / distance);
                 scale = Mathf.Lerp(closeMinVolume, maxVolume, fade);
             }
-            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject, scale);
+            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject,
+                scale * Mathf.Clamp01(volumeMultiplier));
         }
 
         internal static void PlayAxeSwing(Vector3 position) => Play(AxeSwingEvents, position);
@@ -179,7 +181,7 @@ namespace TerminusSurvivor.Modules
         internal static void PlaySiphonImpact(Vector3 position) => Play(SiphonImpactEvents, position, 6f);
         internal static void PlaySiphonCharge(Vector3 position) => Play(SiphonChargeEvents, position);
         internal static void PlayShatterfallLeap(Vector3 position) => Play(ShatterfallLeapEvents, position);
-        internal static void PlayShatterfallImpact(Vector3 position) => Play(ShatterfallImpactEvents, position, 8f);
+        internal static void PlayShatterfallImpact(Vector3 position) => Play(ShatterfallImpactEvents, position, 8f, 0.75f);
         internal static void PlayUltimateActivation(Vector3 position) => Play(UltimateActivationEvents, position);
         internal static void PlayUltimateForming(Vector3 position) => Play(UltimateFormingEvents, position);
         internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position, 10f);

@@ -167,6 +167,7 @@ public static class TerminusAssetBuilder
         int separator = clipName.LastIndexOf('|');
         string simpleName = separator >= 0 ? clipName.Substring(separator + 1) : clipName;
         return simpleName.StartsWith("idle_") || simpleName.StartsWith("run_") ||
+               simpleName.StartsWith("ability_q_run_") ||
                simpleName == "ability_q_idle" || simpleName.EndsWith("_waitloop");
     }
 
@@ -639,15 +640,15 @@ public static class TerminusAssetBuilder
     const int ArcTexWidth = 512;
     const int ArcTexHeight = 1024;
     const float ArcRadius = 900f;
-    const float ArcCenterX = 1028f;
+    const float ArcCenterX = -516f;
     const float ArcCenterY = 512f;
     const float ArcHalfAngle = 30f;
     const float ArcThickness = 30f;
 
     static GameObject CreateHudPrefab()
     {
-        Sprite arc = LoadOrCreateSprite(TextureFolder + "/texSiphonArc.png", GenerateArcTexture);
-        Sprite pip = LoadOrCreateSprite(TextureFolder + "/texChargePip.png", GeneratePipTexture);
+        Sprite arc = LoadOrCreateSprite(TextureFolder + "/texSiphonArcV2.png", GenerateArcTexture);
+        Sprite pip = LoadOrCreateSprite(TextureFolder + "/texChargePipSquare.png", GeneratePipTexture);
 
         GameObject root = new GameObject("TerminusHud", typeof(RectTransform));
         RectTransform rect = root.GetComponent<RectTransform>();
@@ -664,17 +665,29 @@ public static class TerminusAssetBuilder
         fill.fillAmount = 0f;
         fill.color = new Color(0.6f, 0.9f, 0.85f, 0.9f);
 
-        // Two columns of pips so a high charge cap stays readable.
+        // Two columns of pips so a high charge cap stays readable. Each pip is a
+        // dark base with a vertical-fill overlay for partial charges.
         for (int i = 0; i < 16; i++)
         {
             Image blip = CreateImageChild(rect, "Blip" + i, pip, Vector2.zero, new Vector2(20f, 20f));
+            blip.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
+            blip.color = new Color(0.10f, 0.10f, 0.12f, 0.85f);
+
+            Image fillImage = CreateImageChild(blip.rectTransform, "Fill", pip, Vector2.zero, Vector2.zero);
+            RectTransform fillRect = fillImage.rectTransform;
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = Vector2.one;
+            fillRect.sizeDelta = Vector2.zero;
+            fillImage.type = Image.Type.Filled;
+            fillImage.fillMethod = Image.FillMethod.Vertical;
+            fillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
+            fillImage.fillAmount = 0f;
+            fillImage.color = Color.white;
             blip.gameObject.SetActive(false);
         }
 
         CreateTextChild(rect, "PercentText", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
             new Vector2(0f, -8f), new Vector2(140f, 30f), TextAlignmentOptions.Top);
-        CreateTextChild(rect, "NecrosisText", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-            new Vector2(0f, 8f), new Vector2(140f, 30f), TextAlignmentOptions.Bottom);
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, HudPrefabPath);
         UnityEngine.Object.DestroyImmediate(root);
@@ -747,10 +760,10 @@ public static class TerminusAssetBuilder
                 float dy = y + 0.5f - ArcCenterY;
                 float distance = Mathf.Sqrt(dx * dx + dy * dy);
                 float angle = Mathf.Atan2(dy, dx) * Mathf.Rad2Deg;
-                float fromLeft = Mathf.Abs(Mathf.DeltaAngle(180f, angle));
+                float fromAim = Mathf.Abs(Mathf.DeltaAngle(0f, angle));
                 float band = Mathf.Abs(distance - ArcRadius);
-                float alpha = fromLeft <= ArcHalfAngle && band <= halfThickness
-                    ? Mathf.Clamp01(halfThickness - band) * Mathf.Clamp01(ArcHalfAngle - fromLeft + 1f)
+                float alpha = fromAim <= ArcHalfAngle && band <= halfThickness
+                    ? Mathf.Clamp01(halfThickness - band) * Mathf.Clamp01(ArcHalfAngle - fromAim + 1f)
                     : 0f;
                 pixels[y * ArcTexWidth + x] = new Color(1f, 1f, 1f, alpha);
             }
@@ -760,18 +773,16 @@ public static class TerminusAssetBuilder
         return texture;
     }
 
-    // Paladins-style gem pip: an elongated hexagon, not a plain diamond.
+    // Paladins-style pip: a square rotated 45 degrees at runtime.
     static Texture2D GeneratePipTexture()
     {
         const int size = 64;
         Vector2[] polygon =
         {
-            new Vector2(0f, 1f),
-            new Vector2(0.5f, 0.45f),
-            new Vector2(0.5f, -0.45f),
-            new Vector2(0f, -1f),
-            new Vector2(-0.5f, -0.45f),
-            new Vector2(-0.5f, 0.45f)
+            new Vector2(-0.7f, -0.7f),
+            new Vector2(0.7f, -0.7f),
+            new Vector2(0.7f, 0.7f),
+            new Vector2(-0.7f, 0.7f)
         };
         const int samples = 3;
         Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
