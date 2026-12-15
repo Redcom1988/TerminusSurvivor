@@ -75,6 +75,16 @@ namespace TerminusSurvivor.Components
             return holder ? holder.animator : null;
         }
 
+        public static Transform FindChild(CharacterBody body, string childName)
+        {
+            if (!body || !body.modelLocator || !body.modelLocator.modelTransform)
+                return null;
+            ChildLocator locator = body.modelLocator.modelTransform.GetComponent<ChildLocator>();
+            if (!locator)
+                locator = body.modelLocator.modelTransform.GetComponentInChildren<ChildLocator>(true);
+            return locator ? locator.FindChild(childName) : null;
+        }
+
         public static Transform FindBone(CharacterBody body, string boneName)
         {
             if (!body || !body.modelLocator || !body.modelLocator.modelTransform)

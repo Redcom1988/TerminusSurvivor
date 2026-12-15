@@ -298,6 +298,23 @@ namespace TerminusSurvivor.Survivors.Terminus
                     locator.AddChild(renderers[i].gameObject.name, renderers[i].transform);
             }
 
+            // Paladin-style swing bones: the melee effect rides these, and they
+            // alternate per combo step.
+            Transform leftHand = TerminusModelAnimator.FindBone(prefabCharacterBody, "l_hand");
+            Transform rightHand = TerminusModelAnimator.FindBone(prefabCharacterBody, "r_hand");
+            if (leftHand && !locator.FindChild("SwingLeft"))
+            {
+                Transform swingLeft = new GameObject("SwingLeft").transform;
+                swingLeft.SetParent(leftHand, false);
+                locator.AddChild("SwingLeft", swingLeft);
+            }
+            if (rightHand && !locator.FindChild("SwingRight"))
+            {
+                Transform swingRight = new GameObject("SwingRight").transform;
+                swingRight.SetParent(rightHand, false);
+                locator.AddChild("SwingRight", swingRight);
+            }
+
             CharacterModel characterModel = commandoModel.GetComponent<CharacterModel>();
             SkinnedMeshRenderer[] skinnedRenderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             CharacterModel.RendererInfo[] rendererInfos = new CharacterModel.RendererInfo[skinnedRenderers.Length];
@@ -315,19 +332,6 @@ namespace TerminusSurvivor.Survivors.Terminus
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             SetupItemDisplays(characterModel);
             GroundModel(instance, modelBase, skinnedRenderers);
-
-            // Scale pivot at the feet: Seething Rage scales this, so he grows
-            // upward from the ground instead of being shifted down each frame.
-            Transform scalePivot = commandoModel.Find("TerminusScalePivot");
-            if (!scalePivot)
-            {
-                scalePivot = new GameObject("TerminusScalePivot").transform;
-                scalePivot.SetParent(commandoModel, false);
-                scalePivot.position = new Vector3(instance.transform.position.x,
-                    modelBase.position.y, instance.transform.position.z);
-                scalePivot.rotation = Quaternion.identity;
-                instance.transform.SetParent(scalePivot, true);
-            }
 
             FitHurtboxToModel(skinnedRenderers);
             DumpModelDebug(instance, modelBase, skinnedRenderers);

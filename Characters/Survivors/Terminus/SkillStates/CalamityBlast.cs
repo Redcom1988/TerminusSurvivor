@@ -91,6 +91,10 @@ namespace TerminusSurvivor.SkillStates
                 : TerminusTuning.BlastRadius;
 
             TerminusSounds.SetRTPC("ConsecutiveShot", TerminusModelAnimator.NextConsecutiveShot(characterBody));
+            // Muzzle flash at the hand; the bullet itself is aimed from the camera ray.
+            if (leftHand && TerminusEffects.MuzzleFlash)
+                TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, leftHand,
+                    Vector3.zero, Quaternion.identity);
             TerminusSounds.PlayCalamityFire(origin);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
@@ -109,7 +113,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 owner = gameObject,
                 weapon = gameObject,
-                origin = origin,
+                origin = aimRay.origin,
                 aimVector = aimRay.direction,
                 maxDistance = 200f,
                 radius = 0.35f,

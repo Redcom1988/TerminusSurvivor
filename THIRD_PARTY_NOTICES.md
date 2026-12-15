@@ -8,6 +8,12 @@
 
 This project reimplements the mechanic in its own code. It does not ship the other mod's files.
 
+## ZetSizeController
+
+- Author: TPDespair
+- Used for: the character sizing approach. It drives `CharacterBody.currentScale` and hooks the camera, interaction range and animation playback, rather than scaling transforms by hand.
+- In TerminusSurvivor: `Components/TerminusSeethingRage.cs`
+
 ## Camera Orbit Adjuster
 
 - Author: Turtle

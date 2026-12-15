@@ -17,6 +17,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject BlastExplosion;
         internal static GameObject BlastTracer;
         internal static GameObject FootstepDust;
+        internal static GameObject MuzzleFlash;
         internal static GameObject SiphonRaise;
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject FaultLine;
@@ -42,6 +43,7 @@ namespace TerminusSurvivor.Modules
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
             FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
+            MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");

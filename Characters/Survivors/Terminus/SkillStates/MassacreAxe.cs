@@ -35,18 +35,26 @@ namespace TerminusSurvivor.SkillStates
             comboFinisher = axeClip == "Shoot2";
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
-            // In front of him, mirrored: fire_01 sweeps left, fire_02 sweeps right.
-            Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
-            float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
-            Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
-            Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
-                forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
-            // The disc lies perpendicular to the effect's local Z, so point Z up
-            // to make it horizontal (rolling about Z would not change its plane).
-            Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
-                Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
-            TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
-                swingRotation, Vector3.Scale(mirror, Vector3.one * vfxScale));
+            // Paladin-style: ride the swing bone, alternating per combo step.
+            Transform swingBone = TerminusModelAnimator.FindChild(characterBody,
+                comboFinisher ? "SwingLeft" : "SwingRight");
+            if (swingBone)
+            {
+                TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing, swingBone,
+                    Vector3.zero, Quaternion.identity);
+            }
+            else
+            {
+                Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
+                float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
+                Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+                Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
+                    forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
+                Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
+                    Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
+                TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
+                    swingRotation, Vector3.Scale(mirror, Vector3.one * vfxScale));
+            }
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.6f, 0.15f, 40f);
         }
