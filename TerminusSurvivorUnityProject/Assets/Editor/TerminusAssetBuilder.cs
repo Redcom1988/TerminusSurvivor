@@ -327,7 +327,6 @@ public static class TerminusAssetBuilder
 
         // ---- Gesture layer: spliced axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
-        SetLayerMask(controller, "Gesture, Override", UpperBodyMask());
         AnimatorState gestureEmpty = AddState(gesture, "Empty");
         gesture.defaultState = gestureEmpty;
         // 50% longer swings: play the axe clips at two thirds speed.

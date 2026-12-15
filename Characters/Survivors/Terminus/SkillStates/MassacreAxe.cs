@@ -39,8 +39,17 @@ namespace TerminusSurvivor.SkillStates
                 comboFinisher ? "SwingLeft" : "SwingRight");
             if (swingBone)
             {
-                TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing, swingBone,
-                    Vector3.zero, Quaternion.identity);
+                GameObject swingInstance = TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing,
+                    swingBone, Vector3.zero, Quaternion.identity);
+                if (swingInstance)
+                {
+                    // Follow the bone for position, but force a horizontal disc:
+                    // the hand bone's own orientation is arbitrary.
+                    Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
+                    swingInstance.transform.rotation =
+                        Quaternion.LookRotation(Vector3.up, forward) *
+                        Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
+                }
             }
             else
             {
