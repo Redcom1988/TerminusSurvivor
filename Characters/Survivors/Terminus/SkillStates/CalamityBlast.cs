@@ -98,23 +98,16 @@ namespace TerminusSurvivor.SkillStates
         {
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
-            string originBone = TerminusConfig.BlastOriginBone != null
-                ? TerminusConfig.BlastOriginBone.Value : "l_finger1";
-            // Older configs pinned l_hand; treat it as the registered hand entry.
-            if (originBone == "l_hand")
-                originBone = "SwingLeft";
+            string originBone = "l_finger1";
             Transform leftHand = TerminusModelAnimator.FindChild(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindBone(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
-            // Push the muzzle out along the aim so the tracer does not start
-            // inside the body when the hand is close to the chest.
-            origin += aimRay.direction * TerminusTuning.BlastMuzzleForwardOffset;
-            // BulletAttack resolves the muzzle through the ChildLocator, so use
-            // the registered hand entry rather than a raw bone name.
-            muzzleName = "SwingLeft";
+            // BulletAttack resolves the tracer start from the ChildLocator entry
+            // of this name, registered on the Commando model root in prefab setup.
+            muzzleName = "TerminusBlastMuzzle";
             Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
                 $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")} muzzle={muzzleName}");
 
@@ -135,6 +128,8 @@ namespace TerminusSurvivor.SkillStates
             if (leftHand && TerminusEffects.MuzzleFlash)
                 TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, leftHand,
                     Vector3.zero, Quaternion.identity);
+            Networking.NetVfxSpawn.Send(characterBody, 1, 0,
+                Vector3.zero, Quaternion.identity, Vector3.one);
             TerminusSounds.PlayCalamityFire(origin);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
@@ -155,6 +150,14 @@ namespace TerminusSurvivor.SkillStates
                 ? toTarget.normalized
                 : aimRay.direction;
             bool crit = RollCrit();
+            bool raging = GetComponent<TerminusSeethingRage>() is TerminusSeethingRage rage &&
+                rage.RageBonus > 0f;
+            GameObject tracerPrefab = TerminusEffects.BlastTracerFor(characterBody, raging);
+            GameObject impactPrefab = TerminusEffects.BlastExplosionFor(characterBody, raging);
+            float sizeScale = characterBody ? Mathf.Max(1f, characterBody.currentScale) : 1f;
+            Log.Debug("Abilities", $"Blast tracer={(tracerPrefab ? tracerPrefab.name : "none")} " +
+                $"skin={(characterBody ? characterBody.skinIndex.ToString() : "none")} rage={raging} " +
+                $"sizeScale={sizeScale:0.##}");
             BulletAttack bullet = new BulletAttack
             {
                 owner = gameObject,
@@ -171,15 +174,29 @@ namespace TerminusSurvivor.SkillStates
                 force = 0f,
                 falloffModel = BulletAttack.FalloffModel.None,
                 isCrit = crit,
-                hitMask = LayerIndex.entityPrecise.mask,
+                hitMask = LayerIndex.entityPrecise.mask | LayerIndex.world.mask,
                 stopperMask = LayerIndex.world.mask,
-                tracerEffectPrefab = null,
+                tracerEffectPrefab = tracerPrefab,
                 muzzleName = muzzleName,
-                hitEffectPrefab = TerminusEffects.BlastExplosion
+                hitEffectPrefab = null
             };
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
             {
                 Vector3 hitPoint = hitInfo.point;
+                // Spawn the impact ourselves so its visual scale follows
+                // Seething Rage size, unlike BulletAttack's fixed-scale effect.
+                if (impactPrefab)
+                {
+                    Quaternion impactRotation = hitInfo.surfaceNormal.sqrMagnitude > 0.0001f
+                        ? Quaternion.LookRotation(hitInfo.surfaceNormal)
+                        : Quaternion.identity;
+                    TerminusEffects.Spawn(impactPrefab, hitPoint, impactRotation, sizeScale);
+                }
+                // World hits spawn the impact effect, but they are not enemy
+                // hits: do not grant AoE, healing, Apoptosis or meter.
+                bool hitEnemy = hitInfo.hitHurtBox && hitInfo.hitHurtBox.healthComponent;
+                if (!hitEnemy)
+                    return true;
                 // Only Decimation deals AoE damage; the default hits one target.
                 if (decimation)
                 {
@@ -212,17 +229,6 @@ namespace TerminusSurvivor.SkillStates
                     siphon.AddMeter(TerminusTuning.BlastMeterRefund);
                 return true;
             };
-            // Our own tracer from the hand to the target, since the pooled
-            // BulletAttack tracer does not start at the muzzle.
-            Color tracerColor = characterBody && characterBody.skinIndex >= 1
-                ? new Color(0.95f, 0.95f, 0.95f)
-                : new Color(0.62f, 0.25f, 1f);
-            Vector3 tracerEnd = origin + direction * 100f;
-            RaycastHit tracerHit;
-            if (Physics.Raycast(origin, direction, out tracerHit, 100f,
-                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-                tracerEnd = tracerHit.point;
-            TerminusEffects.SpawnTracer(origin, tracerEnd, tracerColor);
             bullet.Fire();
         }
 

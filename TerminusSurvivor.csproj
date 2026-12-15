@@ -40,6 +40,7 @@
     <PackageReference Include="R2API.RecalculateStats" Version="1.7.0" />
     <PackageReference Include="R2API.Language" Version="1.1.0" />
     <PackageReference Include="R2API.Sound" Version="1.0.3" />
+    <PackageReference Include="R2API.Networking" Version="1.0.4" />
   </ItemGroup>
 
   <!-- Release builds automatically produce a Thunderstore zip in dist/.

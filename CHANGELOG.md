@@ -1,17 +1,118 @@
 # Changelog
 
+## 0.4.2 - Networked VFX and reliability pass
+
+- Added `R2API.Networking` (`NetVfxSpawn`) to replicate axe swing VFX, Calamity Blast muzzle flash and Power Siphon VFX layers to other clients.
+- Fixed direct VFX / audio loss on Primary: removed `CharacterBody.transform` shadow-field accesses.
+- Fixed always-face-aim: pelvis correction now uses the real Terminus Animator, not the disabled Commando placeholder Animator.
+- Crush follow-up shockwave uses `LoaderGroundSlam` at 2x scale; Titan clap prefab needed a missing `EffectComponent`.
+- Restored `IgnoresAccessChecksToAttribute` while keeping the build at 0 warnings.
+- Manifest and plugin version updated to 0.4.2 with the R2API Networking dependency.
+
+## 0.4.1 - Crush, Siphon and blast VFX polish
+
+- Crush applies vanilla Weaken for 6s to stun-immune enemies and adds the `KEYWORD_WEAK` keyword.
+- Crush knocks enemies upward, reduces Shatterfall cooldown by 0.25s per hit and 1s per kill, and has updated descriptions.
+- Power Siphon absorb radius changed to 6m and cone half-angle to 50°.
+- Power Siphon spawns layered VFX every 0.25s, anchors to the absorb origin with forward/left/down visual offsets, and pushes nearby enemies back once on activation.
+- Added a solid yellow Siphon debug orb overlay in `[Debug]` (on by default only in dev builds).
+- Blast tracer set to Bandit pistol base, width 2.4, length 9, speed 1600, with width/length scaling from Seething Rage size.
+- Blast impact VFX scales near-linearly with Seething Rage size and uses matching skin/Rage colours.
+- Reanimate eruption uses tinted default/Abominable and Rage variants.
+- Camera pivot now lifts `pivotVerticalOffset` correctly; movement no longer faces sideways input.
+
+## 0.4.0 - Combat, VFX, camera and stability pass
+
+- Added always-face-aim component (`TerminusCameraFacing`) with `alwaysAim` and pelvis yaw correction.
+- Reworked Calamity Blast tracer: unique `TerminusBlastMuzzle` ChildLocator entry on `l_finger1`, bullet prefab tracer starting at the finger, bullet ground/collider hits, and impact VFX.
+- Blast ground hits no longer grant heal, Apoptosis or Siphon meter.
+- Added tinted colour variants for axe swing, blast tracer, blast impact and Siphon: purple default, white/light-blue Abominable, purplish red default + Rage, light red Abominable + Rage.
+- Added runtime tint handling for Cloud Remap prefabs, preserving alpha and keeping axe swing shader transparency intact.
+- Fixed Shatterfall fault line: denser segments, size and momentum scaling, one damage instance per enemy, larger slow area, stronger visuals, and size-scaled Grounding.
+- Fixed camera pivot lift for Terminus's larger model; raised reticle above his body.
+- Fixed all compiler warnings.
+
+## 0.3.8 - Tooling, packaging and docs
+
+- Thunderstore zip built automatically on Release (`dist/`), a `-dev` variant with all debug tags on, and `tools/build_all.sh` for both.
+- Full BepInEx config for tuning, debug tags, UI and scaling.
+- Documentation: README, CHANGELOG, `docs/plan.md`, `docs/PORTING_STATUS.md`, `docs/ANIMATION_BINDINGS.md`.
+- Credits for SizeScaler, ZetSizeController and Camera Orbit Adjuster.
+
+## 0.3.7 - VFX and visual polish
+
+- Swing VFX on registered swing bones, plus skin colours: purple default, white Abominable, purplish red and light red with Rage.
+- Hand muzzle flash and hand-anchored LineRenderer tracer for the blast, purple or white by skin.
+- Shatterfall fault line, Crush slam, Siphon funnel (purple or icy blue), red overcharge aura, footstep dust on contact only, and the landing burst.
+
+## 0.3.6 - Audio
+
+- Wwise project `TerminusSurvivorWWISE`, rendered Paladins clips, and `TerminusSoundbank.bnk` (BKHD v150).
+- Sound wiring for axe swings and impacts, blast fire and impact, Siphon raise and loop, Shatterfall, ultimate, jump, land and footsteps.
+- Three RTPCs driven from code: `TerminusScale` (pitch by size), `VerticalMomentum` (land and impact volume), `ConsecutiveShot` (blast fire, impact and tail).
+- Heavy armor footsteps layered over the walk at larger sizes.
+
+## 0.3.5 - Scaling, camera and hurtboxes
+
+- Seething Rage size through `CharacterBody.desiredScale`/`currentScale`, up to 3.2x at 100% Apoptosis. Overcharge does not grow him.
+- Camera via IL patches on `CameraModePlayerBasic` (distance and pivot height), so other camera mods keep working.
+- Size-driven `TerminusScale` RTPC (100-400) for Wwise.
+- Hurtbox capsules and the main hurtbox follow his size.
+- Full item display rule set remapped from Commando's rules.
+
+## 0.3.4 - HUD
+
+- Custom HUD element: curved vertical Siphon bar with a dark background, filling diamond pips drawn bottom to top, a second pip column for high charge caps, and pips that shrink at very high counts.
+- Percentage text removed; the pips are the display.
+- `UI -> UseHudElement` switches back to buff indicators, and Apoptosis stays a buff either way.
+- Config offsets for the whole element, the pips and the text.
+
+## 0.3.3 - Apoptosis and Reanimate
+
+- One buff stack per percent, displayed as a percentage like Hex of Leaping.
+- Kill values 3/10/35 (normal/elite/boss), and hits also charge it with Seething Rage.
+- Repeatable per stage: each revival divides later gains by `1 + triggers`.
+- Level-based falloff and a global gain multiplier (0.5 by default).
+- Overcharge up to 150%: eruption damage and radius, Rage damage from sacrificed health, 2.6%/s decay after 4 s without damage.
+- Reanimate: 2.5 s death animation, bury, then assemble and charge matched to the clip lengths, then the eruption. It refills Abyssal Energy, ignores its own damage, and blocks movement and abilities while it runs.
+
+## 0.3.2 - Abilities and timing
+
+- Cooldowns: Calamity Blast 2 s, Siphon 1 s after it drops, Shatterfall 12 s.
+- Only Shatterfall keeps the Agile keyword; the others cancel sprinting. Sprinting also cancels the Siphon channel (like Drogoz's Salvo).
+- One exclusive action at a time: Primary, Secondary and Special block each other. Shatterfall interrupts everything, except the revival. Primary can be cancelled into Secondary or Special after 0.35 s.
+- Primary: 1.1 s cadence (the wiki value), 4-hit caps (80% charge, 8% heal, 12% on the finisher), barrier removed, heal in the base kit.
+- Secondary: true hitscan from the hand, no inaccuracy, 0.075 s grace, one base shot plus one per charge, 0.125 s between charges, 0.04 s Decimation stagger, 1.5% heal per hit (0.75% with Decimation), 4 m Decimation splash.
+- Siphon: 22.5/s drain, 6.25/s refill with no delay, 20% minimum to raise, 0.5 s minimum hold, proportional charge from absorbed damage, absorbs hitscan and explosions from the front, no barrier.
+- Shatterfall: fault line by default, big AoE plus two Stone Golem shockwaves with Crush, 3 s slow (Crush adds a stun), fall damage and knockback cancelled, 15% knockback taken normally, 25% momentum carry, sprint bonus, height and AoE scaling with size and vertical momentum.
+
+## 0.3.1 - Animator and combat feel
+
+- Locomotion blend: idle plus all eight run directions, jump/fall/land states with grounded and vertical-speed transitions, turn-in-place states driven by yaw speed.
+- Aim layer: nine one-frame aim poses on a torso-only mask (`spine`, `spine1`, `spine2`, `neck`), driven by `AimX`/`AimY`.
+- Gesture layer: `fire_01` split at import into `fire_01_swing`, `fire_01_waitloop` and `fire_01_return`; `ability_rmb` split into `ability_rmb_fire` (looping shoot pose) and `ability_rmb_return`, played backwards as the enter.
+- Axe combo: `fire_01` → `fire_02` → `fire_01`, with a 2.4 s combo window and a faster, harder-hitting finisher.
+- Full-body layer: Shatterfall prejump, leap, apex, slam and land, ultimate assemble/charge/explode, and death.
+- Special layer: Siphon intro, idle loop, outro, plus the run and jump set.
+- Longer crossfades (`FadeMultiplier` 1.5, 0.1 s controller transitions).
+- Footsteps triggered by foot-bone ground contact instead of guessed clip phases.
+
 ## 0.3.0
 
 - Custom Siphon and charge HUD (curved bar with filling pips), with a config switch back to buff icons.
 - Abominable skin selectable next to the default, with its own model, materials and loadout preview.
-- Seething Rage talent: grows with Apoptosis, trading speed for armor, damage and size; overcharge to 150%.
-- Every tuning value is now a BepInEx config entry.
+- Seething Rage talent: grows with Apoptosis up to 3.2x, trading speed for armor and damage. Stats buffed now that overcharge grants none: +120% damage, -20% move speed, -30% attack speed at 100%.
+- Overcharge (up to 150%) only boosts the eruption and fuels Rage: overcharged abilities pay 1-5% max health, converted into a temporary damage bonus.
+- Every tuning value is a BepInEx config entry.
 - `-p:Dev=true` builds turn all debug logging tags on by default and package as `-dev.zip`.
-- Reanimate now waits 1 second before collapsing, and can trigger multiple times per stage with slower charging each time.
-- Siphon absorbs hitscan and explosions from the front, not only projectiles, and refills without delay.
-- Shatterfall: fault line by default, big AoE with Crush, 3 second slow, fall damage cancel, 0.25 second recovery.
-- Calamity Blast: no inaccuracy, slight homing, 0.1 second cadence, one base orb.
-- Grounding keyword replaces Fleeting.
+- Reanimate: 2.5 s delay playing the death animation, then a bury, assemble, charge and explode sequence. Repeatable per stage with slower charging each time, and no abilities while it runs.
+- Siphon (Abyssal Energy) absorbs hitscan and explosions from the front, not only projectiles, grants charges but no barrier, and refills without delay. Capacity and recharge scale with Special stock.
+- Shatterfall: fault line by default, big AoE with Crush plus two Stone Golem shockwaves, 3 s slow, fall damage cancel, 0.25 s recovery, size-scaled leap height, momentum carry and sprint bonus.
+- Calamity Blast: true hitscan, one shot plus one per charge, 0.075 s cadence, no inaccuracy, hand-anchored tracer, 1.5% heal per hit (0.75% with Decimation).
+- Grounding keyword replaces Fleeting, and Calamity Charge, Abyssal Energy, Apoptosis, Overcharge and Rage keywords added.
+- Credits for SizeScaler, ZetSizeController and Camera Orbit Adjuster.
+
+Known issues: the visible blast tracer may still not start exactly at the muzzle. The bullet origin is logged at the hand, and the tracer is now drawn by us, so this is under investigation.
 
 ## 0.2.0
 

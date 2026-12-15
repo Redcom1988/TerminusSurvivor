@@ -50,35 +50,26 @@ namespace TerminusSurvivor.SkillStates
             // Visual only: a red slash while the Rage damage boost is active.
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
             GameObject swingEffect = TerminusEffects.AxeSwingFor(characterBody, rage && rage.RageBonus > 0f);
-            // Paladin-style: ride the swing bone, alternating per combo step.
-            Transform swingBone = TerminusModelAnimator.FindChild(characterBody,
-                comboFinisher ? "SwingLeft" : "SwingRight");
-            if (swingBone)
-            {
-                GameObject swingInstance = TerminusEffects.SpawnAttached(TerminusEffects.AxeSwing,
-                    swingBone, Vector3.zero, Quaternion.identity);
-                if (swingInstance)
-                {
-                    // Follow the bone for position, but force a horizontal disc:
-                    // the hand bone's own orientation is arbitrary.
-                    Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
-                    swingInstance.transform.rotation =
-                        Quaternion.LookRotation(Vector3.up, forward) *
-                        Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
-                }
-            }
-            else
-            {
-                Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
-                float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
-                Vector3 mirror = comboFinisher ? Vector3.one : new Vector3(-1f, 1f, 1f);
-                Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
-                    forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
-                Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
-                    Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
-                TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
-                    swingRotation, Vector3.Scale(mirror, Vector3.one * vfxScale));
-            }
+            // Spawn the disc in front of the body. Attaching it to the animated
+            // hand bone made it scale with the rig and drift with the swing.
+            Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
+            float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            Vector3 mirror = comboFinisher ? Vector3.one : new Vector3(-1f, 1f, 1f);
+            Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
+                forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
+            Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
+                Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
+            Transform root = characterBody && characterBody.modelLocator &&
+                characterBody.modelLocator.modelBaseTransform
+                ? characterBody.modelLocator.modelBaseTransform
+                : transform;
+            bool raging = rage && rage.RageBonus > 0f;
+            Vector3 finalScale = Vector3.Scale(mirror, Vector3.one * vfxScale);
+            TerminusEffects.SpawnFollowing(swingEffect ?? TerminusEffects.AxeSwing, root,
+                swingPosition, swingRotation, finalScale);
+            Networking.NetVfxSpawn.Send(characterBody, 0,
+                TerminusEffects.VariantIndex(characterBody, raging),
+                swingPosition, swingRotation, finalScale);
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.6f, 0.15f, 40f);
         }

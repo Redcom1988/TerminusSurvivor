@@ -13,21 +13,22 @@ Third-party asset notices are in `THIRD_PARTY_NOTICES.md`.
 - R2API Language
 - R2API RecalculateStats
 - R2API Sound
+- R2API Networking
 
 All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.1.0.**
+- **Version 0.4.2.**
 - Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
 - **Calamity Charges.** Up to 4 charges (more with item stock bonuses), 6 armor each (8 with Undying), plus move speed and attack speed per charge with Undying. Diminishing returns past the cap. The armor lingers for 4 seconds after the charges are spent.
 - **Reanimate.** Kills build up Apoptosis, and hits do too with Seething Rage. At full, lethal damage is delayed by 1 second, then he collapses for 1.5 seconds, erupts for 1500% damage in 15m, and rises at 50% health with 2 seconds of invulnerability. Each revival in a stage makes the next charge slower. It carries between stages.
 - **Massacre Axe (Primary).** 320% damage in a wide arc, healing 2% health per enemy hit (3% on the combo finisher, capped at 3 hits per swing). Builds Calamity Charges and grounds flyers.
 - **Grounding.** Every swing forces flying enemies within 12m toward the ground. Method inspired by HIFUComms-EscanorPaladinSkills.
-- **Calamity Blast (Secondary).** Fires one 200% orb, plus one per stored charge, one at a time every 0.1s, with no inaccuracy, slight homing and a forgiving hitbox. 2 second cooldown, 2m splash. Charges show as Secondary stacks. Spends all charges.
-- **Shatterfall (Utility).** A high leap toward the aim point, ending in a slam: a small body AoE plus a forward fault line. Slows for 3 seconds, cancels fall damage and knockback, and has a 0.25 second recovery lock. Damage, AoE and the line scale with vertical momentum. 12 second cooldown.
-- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles, hitscan shots and explosions from the front, as long as they are not melee range. The meter holds 100, drains 22.5 per second (about 5s), and refills at 6.25 per second as soon as it drops, faster with extra Special stock. At least 20 is needed to raise it, and the funnel is locked in for 0.5s. Absorbed damage builds Calamity Charges. Reviving refills it.
-- **Talents.** Undying (8 armor per charge, plus move and attack speed per charge), Crush (Shatterfall becomes one big AoE that pulls enemies in, stuns 1.5 seconds and slows, then fires two Stone Golem shockwaves), Decimation (blast fires 2 weaker homing orbs per shot that explode in 4m and heal on hit, and charge pips fill faster), Seething Rage (grows bulky with Apoptosis: armor and damage up, speed down, overcharge to 150%).
+- **Calamity Blast (Secondary).** True hitscan blast from his left finger: one base shot plus one per stored Calamity Charge, fired in sequence every 0.075s. Tracer, muzzle flash and impact VFX use purple/white/red colour variants and scale with Seething Rage size. Direct enemy hits heal, restore Abyssal Energy and charge Apoptosis with Seething Rage; ground hits only spawn impact VFX. 2 second cooldown.
+- **Shatterfall (Utility).** Leap toward aim and slam: a body AoE scaled by vertical momentum and size, plus a forward fault line that slows and damages. The fault line gets more segments, wider radius, longer reach and scaling visuals with vertical momentum and Seething Rage. 12 second cooldown; Grounding radius is 12m and scales with size.
+- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles, hitscan shots and explosions from a 50° frontal cone (6m projectile radius, scaled by size). Melee attacks are not absorbed. Pushes nearby enemies back once on activation and layers its VFX every 0.25s. The meter holds 100, drains 22.5 per second, refills at 6.25 per second, needs 20 to raise and is locked for 0.5s. Absorbed damage builds Calamity Charges. Reviving refills it.
+- **Talents.** Undying (8 armor per charge, plus move and attack speed per charge), Crush (Shatterfall pulls enemies in, launches them up and stuns for 1s; stun-immune enemies are Weakened for 6s instead; hits reduce cooldown by 0.25s and kills by 1s; two Loader ground-slam shockwaves follow), Decimation (blast fires 2 weaker hits per shot that explode in 4m and heal on hit), Seething Rage (grows with Apoptosis up to 3.2x, adding armor, damage and ability size at the cost of speed; overcharge to 150% fuels Rage).
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
 - Skills, movement, and impacts use a Wwise soundbank built from the Paladins banks.
@@ -46,13 +47,13 @@ None yet.
 
 ## Known issues
 
-- Calamity Blast tracer still appears to come from his body center rather than his left hand. The `l_hand` bone is found, but it sits close to the aim origin at idle. Investigating.
+- Swing and blast gesture animations still use fixed upper-body clips; aim pitch/yaw correction is not yet applied to every gesture.
+- `TerminusTorsoAim` exists for pitch correction during swings but is not yet wired into the body prefab.
 
 ## Work in progress
 
-- Custom HUD for charges, the Siphon meter, and the Apoptosis bar.
-- Multiplayer authority test.
-- Abominable skin.
+- Better aim-aligned swing/blast animation blending.
+- Multiplayer testing across host and client authority.
 - Unlock challenges.
 - Alternate skills (Cleaver Combo, Calamity Lance, Grave March, Grave Ward).
 

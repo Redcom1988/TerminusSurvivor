@@ -1,8 +1,10 @@
 using EntityStates;
 using RoR2;
+using System.Collections.Generic;
 using TerminusSurvivor.Components;
 using TerminusSurvivor.Modules;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace TerminusSurvivor.SkillStates
 {
@@ -15,13 +17,12 @@ namespace TerminusSurvivor.SkillStates
         TerminusSiphonMeter meter;
         bool raised;
         GameObject siphonLoop;
-        GameObject siphonVfx;
+        TerminusSiphonDebugOverlay debugOverlay;
+        const float SiphonVfxLifetime = 2.2f;
+        readonly List<GameObject> siphonVfxLayers = new List<GameObject>();
 
         void SpawnSiphonVfx(float scale)
         {
-            // Only one funnel instance at a time.
-            if (siphonVfx)
-                Destroy(siphonVfx);
             TerminusSiphonAnchor siphonAnchor = GetComponent<TerminusSiphonAnchor>();
             Transform parent = siphonAnchor ? siphonAnchor.Anchor : null;
             if (!parent)
@@ -33,14 +34,60 @@ namespace TerminusSurvivor.SkillStates
                 parent = characterBody.modelLocator.modelTransform;
             if (!parent)
                 return;
-            // The effect does not scale with the model, so scale it by his size,
-            // normalized against a reference size, then by the tuning multiplier.
-            float sizeMultiplier = TerminusSeethingRage.ScaleFactor(characterBody) /
+            // Match the absorb radius scale: absorb uses max(1, body.currentScale).
+            float sizeScale = characterBody ? Mathf.Max(1f, characterBody.currentScale) : 1f;
+            float sizeMultiplier = sizeScale /
                 TerminusTuning.SiphonVfxReferenceScale *
                 TerminusTuning.SiphonVfxScaleMultiplier;
-            // Held in his left hand, so it follows the hand and stays small.
-            TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
+            GameObject instance = TerminusEffects.SpawnAttached(
+                TerminusEffects.SiphonEffectFor(characterBody),
                 parent, Vector3.zero, Quaternion.identity, scale * sizeMultiplier);
+            if (!instance)
+                return;
+            siphonVfxLayers.Add(instance);
+            UnityEngine.Object.Destroy(instance, SiphonVfxLifetime);
+            float layeredScale = scale * sizeMultiplier;
+            Networking.NetVfxSpawn.Send(characterBody, 2,
+                TerminusEffects.VariantIndex(characterBody, false),
+                Vector3.zero, Quaternion.identity, Vector3.one * layeredScale);
+        }
+
+        void PushNearbyEnemies()
+        {
+            if (!NetworkServer.active || !characterBody)
+                return;
+            float sizeScale = Mathf.Max(1f, characterBody.currentScale);
+            float radius = TerminusTuning.SiphonActivationPushRadius * sizeScale;
+            Vector3 origin = transform.position + Vector3.up * (1f * sizeScale);
+            Collider[] overlaps = Physics.OverlapSphere(origin, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            HashSet<HealthComponent> pushed = new HashSet<HealthComponent>();
+            TeamIndex team = characterBody.teamComponent ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
+            int count = 0;
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == characterBody.healthComponent ||
+                    pushed.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                pushed.Add(health);
+                CharacterMotor motor = health.body.characterMotor;
+                if (!motor)
+                    continue;
+                Vector3 away = health.body.corePosition - transform.position;
+                away.y = 0f;
+                if (away.sqrMagnitude < 0.0001f)
+                    away = -transform.forward;
+                away.Normalize();
+                motor.ApplyForce((away + Vector3.up * 0.25f) *
+                    (TerminusTuning.SiphonActivationPushForce * sizeScale), true, false);
+                count++;
+            }
+            if (count > 0)
+                Log.Debug("Abilities", $"Siphon activation push={count} radius={radius:0.##}");
         }
 
         public override void OnEnter()
@@ -58,6 +105,7 @@ namespace TerminusSurvivor.SkillStates
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
             if (meter)
                 meter.SetActive(true);
+            PushNearbyEnemies();
             GenericSkill specialSkill = characterBody && characterBody.skillLocator ? characterBody.skillLocator.special : null;
             Log.Debug("Abilities", $"Siphon raised, meter={meter.meter:0.#} max={meter.MaxMeter:0.#} recharge={meter.RechargeMultiplier:0.##}x " +
                 $"specialStock={(specialSkill ? specialSkill.stock : 0)}/{ (specialSkill ? specialSkill.maxStock : 0)} " +
@@ -68,6 +116,13 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
             SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
+            if (TerminusConfig.SiphonDebugOverlay != null && TerminusConfig.SiphonDebugOverlay.Value)
+            {
+                debugOverlay = TerminusSiphonDebugOverlay.Create(characterBody);
+                float sizeScale = characterBody ? Mathf.Max(1f, characterBody.currentScale) : 1f;
+                Vector3 center = transform.position + Vector3.up * (1.5f * sizeScale);
+                Log.Message($"Siphon debug: center={center} radius={TerminusTuning.SiphonAbsorbRadius * sizeScale:0.##} halfAngle={TerminusTuning.SiphonConeHalfAngle:0.##} sizeScale={sizeScale:0.##}");
+            }
         }
 
         bool idleStarted;
@@ -111,6 +166,15 @@ namespace TerminusSurvivor.SkillStates
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
+            if (debugOverlay)
+                Destroy(debugOverlay.gameObject);
+            debugOverlay = null;
+            for (int i = 0; i < siphonVfxLayers.Count; i++)
+            {
+                if (siphonVfxLayers[i])
+                    Destroy(siphonVfxLayers[i]);
+            }
+            siphonVfxLayers.Clear();
             if (raised)
             {
                 if (meter)

@@ -266,7 +266,10 @@ namespace TerminusSurvivor.Components
             Vector3 position = body ? body.corePosition : transform.position;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
             TerminusSounds.PlayUltimateExplosion(position);
-            TerminusEffects.Spawn(TerminusEffects.ApoptosisEruption, position, Quaternion.identity, 1.5f);
+            TerminusSeethingRage rage = body ? body.GetComponent<TerminusSeethingRage>() : null;
+            GameObject eruptionEffect = TerminusEffects.ApoptosisEruptionFor(body,
+                rage && rage.RageBonus > 0f);
+            TerminusEffects.Spawn(eruptionEffect, position, Quaternion.identity, 1.5f);
 
             // Overcharge above 100% adds eruption damage and radius.
             float overcharge = Mathf.Clamp01((eruptionPower - 100f) / 50f);

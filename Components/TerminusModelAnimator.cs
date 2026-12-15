@@ -89,8 +89,17 @@ namespace TerminusSurvivor.Components
         {
             if (!body || !body.modelLocator || !body.modelLocator.modelTransform)
                 return null;
+            return FindBone(body.modelLocator.modelTransform, boneName);
+        }
+
+        // Works on uninstantiated prefabs too, where CharacterBody.modelLocator
+        // is still null because Awake has not run.
+        public static Transform FindBone(Transform modelRoot, string boneName)
+        {
+            if (!modelRoot)
+                return null;
             SkinnedMeshRenderer[] renderers =
-                body.modelLocator.modelTransform.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+                modelRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             for (int i = 0; i < renderers.Length; i++)
             {
                 Transform[] bones = renderers[i].bones;

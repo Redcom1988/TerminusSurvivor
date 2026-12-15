@@ -50,6 +50,9 @@ namespace TerminusSurvivor.Modules
         public static float AxeRadius = 8f;
         public static float FleetingRadius = 12f;
 
+        // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
+        public static float CameraPivotLift = 0.9f;
+
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
@@ -60,6 +63,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
         public static float BlastMuzzleForwardOffset = 0.6f;
+        public static float BlastTracerSpeed = 2000f;
         public static float BlastShotInterval = 0.075f;
         public static float DecimationStagger = 0.04f;
         public static int BlastBaseTracers = 1;
@@ -80,6 +84,9 @@ namespace TerminusSurvivor.Modules
         public static float CrushRadius = 14f;
         public static float CrushShockwaveProcCoefficient = 0.7f;
         public static float CrushCooldownPerKill = 1f;
+        public static float CrushCooldownPerHit = 0.25f;
+        public static float CrushLaunchForce = 900f;
+        public static float CrushWeakenDuration = 6f;
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallForwardFactor = 0.65f;
         public static float ShatterfallSprintMultiplier = 1.6f;
@@ -100,12 +107,18 @@ namespace TerminusSurvivor.Modules
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
         public static float SiphonRefillPerStock = 0.25f;
         public static float SiphonVfxScaleMultiplier = 2.25f;
+        // Visual-only offsets from the absorb origin, in metres at scale 1.
+        public static float SiphonVfxForwardOffset = 2f;
+        public static float SiphonVfxSideOffset = 0.8f;
+        public static float SiphonVfxVerticalOffset = -0.9f;
         // Size at which the Siphon VFX is considered 1:1.
         public static float SiphonVfxReferenceScale = 3.2f;
         public static float SiphonRefillDelay = 0f;
         public static float SiphonMinToRaise = 20f;
-        public static float SiphonAbsorbRadius = 8f;
-        public static float SiphonConeHalfAngle = 60f;
+        public static float SiphonAbsorbRadius = 6f;
+        public static float SiphonConeHalfAngle = 50f;
+        public static float SiphonActivationPushRadius = 3.5f;
+        public static float SiphonActivationPushForce = 900f;
         public static float SiphonChargeThresholdFraction = 0.2f;
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainScale = 0.25f;

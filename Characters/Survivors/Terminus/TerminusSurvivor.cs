@@ -120,13 +120,15 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 $"<style=cIsDamage>Grounding</style>. Leap toward where you're facing and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
-                $"in {Number(TerminusTuning.ShatterfallRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
-                $"Hits harder and wider the faster you fall.");
+                $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
+                $"A fault line extends forward, damaging and slowing enemies. " +
+                $"Hits harder, wider, and sends more fault-line segments the faster you fall.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
                 "draining <style=cIsUtility>Abyssal Energy</style>. " +
+                $"Pushes nearby enemies back once on activation. Melee attacks are not absorbed. " +
                 $"Requires a minimum of <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}%</style> Abyssal Energy charge to raise. " +
                 $"Absorbing damage builds <style=cIsUtility>Calamity Charges</style>.");
 
@@ -140,10 +142,14 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                $"Shatterfall pulls enemies inward and <style=cIsDamage>Stunning</style> for " +
+                $"Shatterfall pulls enemies inward, launches them upward, and <style=cIsDamage>Stuns</style> them for " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
+                $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.CrushWeakenDuration)} seconds</style> instead. " +
                 $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
-                $"Stunned enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
+                $"Hits reduce Shatterfall's cooldown by <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerHit)}s</style> " +
+                $"and kills by an additional <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerKill)}s</style>. " +
+                $"<style=cIsDamage>Crushed</style> enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +
@@ -159,6 +165,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent / 100f)}</style>, " +
                 $"and reduces <style=cIsUtility>move speed by {Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)}</style>, " +
                 $"<style=cIsUtility>attack speed by {Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)}</style>. " +
+                "Your increased size also scales your ability areas, fault line, and Siphon range. " +
                 "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");
         }
 
@@ -225,6 +232,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusActionLock>();
             if (!bodyPrefab.GetComponent<TerminusSeethingRage>())
                 bodyPrefab.AddComponent<TerminusSeethingRage>();
+            if (!bodyPrefab.GetComponent<TerminusCameraFacing>())
+                bodyPrefab.AddComponent<TerminusCameraFacing>();
 
             Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
             Log.Message("Created the Terminus placeholder body from Commando.");
@@ -304,8 +313,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             // Paladin-style swing bones: the melee effect rides these, and they
             // alternate per combo step.
-            Transform leftHand = TerminusModelAnimator.FindBone(prefabCharacterBody, "l_hand");
-            Transform rightHand = TerminusModelAnimator.FindBone(prefabCharacterBody, "r_hand");
+            Transform leftHand = TerminusModelAnimator.FindBone(commandoModel, "l_hand");
+            Transform rightHand = TerminusModelAnimator.FindBone(commandoModel, "r_hand");
             if (leftHand && !locator.FindChild("SwingLeft"))
             {
                 Transform swingLeft = new GameObject("SwingLeft").transform;
@@ -319,11 +328,19 @@ namespace TerminusSurvivor.Survivors.Terminus
                 locator.AddChild("SwingRight", swingRight);
             }
 
-            // The game resolves muzzle names on the CharacterModel's ChildLocator,
-            // which is the Commando model's, so register the swing bones there too.
+            // Dedicated blast muzzle on the left finger bone. Use a unique name:
+            // the Commando locator already has SwingLeft/SwingRight entries, and
+            // AddChild silently skips a name that already exists.
+            Transform blastMuzzle = TerminusModelAnimator.FindBone(commandoModel, "l_finger1");
+            if (blastMuzzle && !locator.FindChild("TerminusBlastMuzzle"))
+                locator.AddChild("TerminusBlastMuzzle", blastMuzzle);
+
+            // BulletAttack resolves muzzle names on modelLocator.modelTransform's
+            // ChildLocator (the Commando model root), so register it there too.
             ChildLocator commandoLocator = commandoModel.GetComponent<ChildLocator>();
             if (commandoLocator)
             {
+                RegisterChild(commandoLocator, locator, "TerminusBlastMuzzle");
                 RegisterChild(commandoLocator, locator, "SwingLeft");
                 RegisterChild(commandoLocator, locator, "SwingRight");
             }
@@ -617,13 +634,17 @@ namespace TerminusSurvivor.Survivors.Terminus
             Vector3 baseCameraPos = parameters.data.idealLocalCameraPos.value;
             parameters.data.idealLocalCameraPos.value =
                 new Vector3(baseCameraPos.x, baseCameraPos.y * 1.05f, baseCameraPos.z * 1.05f);
-            parameters.data.pivotVerticalOffset.value *= 1.05f;
+            // CommandoBody's CameraTargetParams.cameraPivotTransform is empty, so
+            // the game uses pivotVerticalOffset from the body root. Lift THAT,
+            // not the unused CameraPivot child transform.
+            parameters.data.pivotVerticalOffset.value =
+                parameters.data.pivotVerticalOffset.value * 1.05f + TerminusTuning.CameraPivotLift;
             cameraTarget.cameraParams = parameters;
 
             Transform pivot = bodyPrefab.transform.Find("CameraPivot");
             if (pivot)
                 pivot.localPosition *= 1.05f;
-            Log.Message("Terminus camera offset by 5%.");
+            Log.Message($"Terminus camera offset by 5% and pivot lifted by {TerminusTuning.CameraPivotLift:0.##}.");
         }
 
         // Same handling as Drogoz: fit the main hurtbox to the model bounds and
@@ -819,7 +840,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
-            CrushDef.keywordTokens = new[] { "KEYWORD_STUNNING" };
+            CrushDef.keywordTokens = new[] { "KEYWORD_STUNNING", "KEYWORD_WEAK" };
             SeethingRageDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OVERCHARGE", TokenPrefix + "KEYWORD_RAGE" };
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");

@@ -107,7 +107,7 @@ namespace TerminusSurvivor.SkillStates
             UpdateJumpAndLand();
         }
 
-        bool wasGrounded = true;
+        bool wasGroundedForFx = true;
         float lastFallSpeed;
 
         void UpdateJumpAndLand()
@@ -118,9 +118,9 @@ namespace TerminusSurvivor.SkillStates
             float verticalSpeed = characterMotor.velocity.y;
             Vector3 position = characterBody ? characterBody.corePosition : transform.position;
 
-            if (wasGrounded && !grounded && verticalSpeed > 0.5f)
+            if (wasGroundedForFx && !grounded && verticalSpeed > 0.5f)
                 TerminusSounds.PlayJump(position);
-            else if (!wasGrounded && grounded)
+            else if (!wasGroundedForFx && grounded)
             {
                 // Landing volume follows how fast he was falling (0-100).
                 TerminusSounds.SetRTPC("VerticalMomentum",
@@ -138,7 +138,7 @@ namespace TerminusSurvivor.SkillStates
 
             if (!grounded && verticalSpeed < 0f)
                 lastFallSpeed = Mathf.Max(lastFallSpeed, -verticalSpeed);
-            wasGrounded = grounded;
+            wasGroundedForFx = grounded;
         }
 
         bool leftContact;

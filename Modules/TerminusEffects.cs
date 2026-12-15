@@ -19,10 +19,15 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AxeSwingAbominableRage;
         internal static GameObject BlastTracerDefault;
         internal static GameObject BlastTracerAbominable;
+        internal static GameObject BlastTracerDefaultRage;
+        internal static GameObject BlastTracerAbominableRage;
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
+        internal static GameObject BlastExplosionDefault;
+        internal static GameObject BlastExplosionAbominable;
+        internal static GameObject BlastExplosionDefaultRage;
+        internal static GameObject BlastExplosionAbominableRage;
         internal static GameObject BlastTracer;
-        internal static Material BlastBeamMaterial;
         internal static GameObject FootstepDust;
         internal static GameObject MuzzleFlash;
         internal static GameObject SiphonRaise;
@@ -31,6 +36,31 @@ namespace TerminusSurvivor.Modules
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
+
+        internal static int VariantIndex(CharacterBody body, bool rage)
+        {
+            int index = body && body.skinIndex >= 1 ? 1 : 0;
+            if (rage)
+                index += 2;
+            return index;
+        }
+
+        internal static GameObject AxeSwingVariant(int variant)
+        {
+            switch (variant)
+            {
+                case 1: return AxeSwingAbominable ?? AxeSwing;
+                case 2: return AxeSwingDefaultRage ?? AxeSwing;
+                case 3: return AxeSwingAbominableRage ?? AxeSwing;
+                default: return AxeSwingDefault ?? AxeSwing;
+            }
+        }
+
+        internal static GameObject SiphonVariant(int variant)
+        {
+            return variant == 1 && SiphonRaiseAbominable
+                ? SiphonRaiseAbominable : SiphonRaise;
+        }
 
         /// <summary>Abominable uses an icy blue funnel; the default is purple.</summary>
         internal static GameObject SiphonEffectFor(CharacterBody body)
@@ -50,14 +80,42 @@ namespace TerminusSurvivor.Modules
             return (abominable ? AxeSwingAbominable : AxeSwingDefault) ?? AxeSwing;
         }
 
-        /// <summary>Blast tracer colour by skin.</summary>
-        internal static GameObject BlastTracerFor(CharacterBody body)
+        /// <summary>Reanimate eruption colour: skin first, then Rage layered on top.</summary>
+        internal static GameObject ApoptosisEruptionFor(CharacterBody body, bool rage)
         {
-            return body && body.skinIndex >= 1
-                ? (BlastTracerAbominable ?? BlastTracer)
-                : (BlastTracerDefault ?? BlastTracer);
+            bool abominable = body && body.skinIndex >= 1;
+            if (rage)
+                return (abominable ? ApoptosisEruptionAbominableRage : ApoptosisEruptionDefaultRage) ??
+                       (abominable ? ApoptosisEruptionAbominable : ApoptosisEruptionDefault) ??
+                       ApoptosisEruption;
+            return (abominable ? ApoptosisEruptionAbominable : ApoptosisEruptionDefault) ??
+                   ApoptosisEruption;
+        }
+
+        /// <summary>Blast impact colour: skin first, then Rage layered on top.</summary>
+        internal static GameObject BlastExplosionFor(CharacterBody body, bool rage)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            if (rage)
+                return (abominable ? BlastExplosionAbominableRage : BlastExplosionDefaultRage) ??
+                       (abominable ? BlastExplosionAbominable : BlastExplosionDefault) ?? BlastExplosion;
+            return (abominable ? BlastExplosionAbominable : BlastExplosionDefault) ?? BlastExplosion;
+        }
+
+        /// <summary>Blast tracer colour: skin first, then Rage layered on top.</summary>
+        internal static GameObject BlastTracerFor(CharacterBody body, bool rage)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            if (rage)
+                return (abominable ? BlastTracerAbominableRage : BlastTracerDefaultRage) ??
+                       (abominable ? BlastTracerAbominable : BlastTracerDefault) ?? BlastTracer;
+            return (abominable ? BlastTracerAbominable : BlastTracerDefault) ?? BlastTracer;
         }
         internal static GameObject ApoptosisEruption;
+        internal static GameObject ApoptosisEruptionDefault;
+        internal static GameObject ApoptosisEruptionAbominable;
+        internal static GameObject ApoptosisEruptionDefaultRage;
+        internal static GameObject ApoptosisEruptionAbominableRage;
 
         internal static void Init()
         {
@@ -67,32 +125,57 @@ namespace TerminusSurvivor.Modules
             AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
             // Skin and Rage colour variants of one base effect (layered tint).
             Color purple = new Color(0.62f, 0.25f, 1f);
-            Color white = new Color(0.95f, 0.95f, 0.95f);
+            Color whiteLightBlue = new Color(0.82f, 0.93f, 1f);
             Color purplishRed = new Color(0.9f, 0.15f, 0.45f);
             Color lightRed = new Color(1f, 0.45f, 0.45f);
             AxeSwingDefault = CreateTintedVisual(AxeSwing, "fxTerminusSwingDefault", purple);
-            AxeSwingAbominable = CreateTintedVisual(AxeSwing, "fxTerminusSwingAbominable", white);
+            AxeSwingAbominable = CreateTintedVisual(AxeSwing, "fxTerminusSwingAbominable", whiteLightBlue);
             AxeSwingDefaultRage = CreateTintedVisual(AxeSwing, "fxTerminusSwingDefaultRage", purplishRed);
             AxeSwingAbominableRage = CreateTintedVisual(AxeSwing, "fxTerminusSwingAbominableRage", lightRed);
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
-            BlastTracer = Load("RoR2/Base/Commando/TracerCommandoDefault.prefab");
-            // Beam material for our own hand-anchored tracer (EnforcerAlts' trick).
-            GameObject tracerBase = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
-            LineRenderer tracerSource = tracerBase ? tracerBase.GetComponentInChildren<LineRenderer>(true) : null;
-            if (tracerSource)
-                BlastBeamMaterial = tracerSource.sharedMaterial;
-            BlastTracerDefault = CreateTintedVisual(BlastTracer, "fxTerminusTracerDefault", purple);
-            BlastTracerAbominable = CreateTintedVisual(BlastTracer, "fxTerminusTracerAbominable", white);
+            if (BlastExplosion)
+            {
+                BlastExplosionDefault = ScaleEffect(CreateTintedEffect(BlastExplosion,
+                    "fxTerminusBlastImpactDefault", purple, true), 3f);
+                BlastExplosionAbominable = ScaleEffect(CreateTintedEffect(BlastExplosion,
+                    "fxTerminusBlastImpactAbominable", whiteLightBlue, true), 3f);
+                BlastExplosionDefaultRage = ScaleEffect(CreateTintedEffect(BlastExplosion,
+                    "fxTerminusBlastImpactDefaultRage", purplishRed, true), 3f);
+                BlastExplosionAbominableRage = ScaleEffect(CreateTintedEffect(BlastExplosion,
+                    "fxTerminusBlastImpactAbominableRage", lightRed, true), 3f);
+            }
+            // Bandit pistol tracer: short streak, widened and lengthened 2x.
+            BlastTracer = Load("RoR2/Base/Bandit2/TracerBanditPistol.prefab");
+            BlastTracerDefault = CreateTintedVisual(BlastTracer, "fxTerminusTracerDefault", purple, true);
+            ConfigureTracer(BlastTracerDefault);
+            RegisterTracerEffect(BlastTracerDefault);
+            BlastTracerAbominable = CreateTintedVisual(BlastTracer, "fxTerminusTracerAbominable", whiteLightBlue, true);
+            ConfigureTracer(BlastTracerAbominable);
+            RegisterTracerEffect(BlastTracerAbominable);
+            BlastTracerDefaultRage = CreateTintedVisual(BlastTracer, "fxTerminusTracerDefaultRage", purplishRed, true);
+            ConfigureTracer(BlastTracerDefaultRage);
+            RegisterTracerEffect(BlastTracerDefaultRage);
+            BlastTracerAbominableRage = CreateTintedVisual(BlastTracer, "fxTerminusTracerAbominableRage", lightRed, true);
+            ConfigureTracer(BlastTracerAbominableRage);
+            RegisterTracerEffect(BlastTracerAbominableRage);
             FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
             MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
+            if (FaultLine)
+                FaultLine = CreateScaledEffect(FaultLine, "fxTerminusFaultLine",
+                    new Vector3(1.8f, 1.8f, 1.8f));
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
             if (CrushSlam)
                 CrushSlam = CreateScaledEffect(CrushSlam, "fxTerminusCrushSlam",
                     new Vector3(1f, 0.5f, 1f));
-            GolemShockwave = Load("RoR2/Base/Golem/ExplosionGolem.prefab");
+            // Crush follow-up waves: LoaderGroundSlam has a clear bright ring
+            // and flash. ExplosionGolemClap was unreliable/invisible in game.
+            GolemShockwave = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
+            if (GolemShockwave)
+                GolemShockwave = CreateScaledEffect(GolemShockwave, "fxTerminusCrushWave",
+                    new Vector3(2f, 2f, 2f));
             if (SiphonRaise)
             {
                 SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",
@@ -104,6 +187,17 @@ namespace TerminusSurvivor.Modules
             if (RageAura)
                 RageAura = CreateTintedEffect(RageAura, "fxTerminusRage", new Color(1f, 0.15f, 0.1f));
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
+            if (ApoptosisEruption)
+            {
+                ApoptosisEruptionDefault = CreateTintedEffect(ApoptosisEruption,
+                    "fxTerminusEruptionDefault", purple, true);
+                ApoptosisEruptionAbominable = CreateTintedEffect(ApoptosisEruption,
+                    "fxTerminusEruptionAbominable", whiteLightBlue, true);
+                ApoptosisEruptionDefaultRage = CreateTintedEffect(ApoptosisEruption,
+                    "fxTerminusEruptionDefaultRage", purplishRed, true);
+                ApoptosisEruptionAbominableRage = CreateTintedEffect(ApoptosisEruption,
+                    "fxTerminusEruptionAbominableRage", lightRed, true);
+            }
         }
 
         static GameObject Load(string path)
@@ -152,6 +246,15 @@ namespace TerminusSurvivor.Modules
             return instance;
         }
 
+        internal static GameObject SpawnFollowing(GameObject prefab, Transform parent,
+            Vector3 position, Quaternion rotation, Vector3 scale)
+        {
+            GameObject instance = SpawnAt(prefab, position, rotation, scale);
+            if (instance && parent)
+                instance.transform.SetParent(parent, true);
+            return instance;
+        }
+
         // Directly instantiated effects never get EffectData, so components that
         // read it throw in Start.
         static void PrepareDirectInstance(GameObject instance)
@@ -191,34 +294,6 @@ namespace TerminusSurvivor.Modules
             }
         }
 
-        /// <summary>
-        /// Hand-anchored tracer: a short-lived LineRenderer from the muzzle to the
-        /// target, because BulletAttack's pooled tracer does not start there.
-        /// </summary>
-        internal static void SpawnTracer(Vector3 start, Vector3 end, Color color,
-            float width = 0.08f, float lifetime = 0.1f)
-        {
-            if (!BlastBeamMaterial)
-                return;
-            GameObject tracerObject = new GameObject("TerminusTracer");
-            LineRenderer line = tracerObject.AddComponent<LineRenderer>();
-            Material material = new Material(BlastBeamMaterial);
-            if (material.HasProperty("_Color"))
-                material.SetColor("_Color", color);
-            if (material.HasProperty("_TintColor"))
-                material.SetColor("_TintColor", color);
-            line.material = material;
-            line.useWorldSpace = true;
-            line.positionCount = 2;
-            line.SetPosition(0, start);
-            line.SetPosition(1, end);
-            line.startWidth = width;
-            line.endWidth = width * 0.5f;
-            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            line.receiveShadows = false;
-            Object.Destroy(tracerObject, lifetime);
-        }
-
         internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
         {
             ShakeEmitter emitter = ShakeEmitter.CreateSimpleShakeEmitter(position,
@@ -232,51 +307,145 @@ namespace TerminusSurvivor.Modules
             }
         }
 
+        static void ConfigureTracer(GameObject prefab)
+        {
+            if (!prefab)
+                return;
+            Tracer tracer = prefab.GetComponent<Tracer>();
+            if (tracer)
+            {
+                tracer.speed = TerminusTuning.BlastTracerSpeed * 0.8f;
+                tracer.length = 9f;
+            }
+            LineRenderer[] lines = prefab.GetComponentsInChildren<LineRenderer>(true);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                lines[i].startWidth = 2.4f;
+                lines[i].endWidth = 2.4f;
+            }
+            Components.TerminusTracerScale scale =
+                prefab.GetComponent<Components.TerminusTracerScale>();
+            if (!scale)
+                scale = prefab.AddComponent<Components.TerminusTracerScale>();
+            scale.baseWidth = 2.4f;
+            scale.baseLength = 9f;
+        }
+
+        static GameObject ScaleEffect(GameObject effect, float scale)
+        {
+            if (effect)
+                effect.transform.localScale *= scale;
+            return effect;
+        }
+
+        // Tracers pool themselves on arrival, so the EffectDef must allow pooling.
+        static void RegisterTracerEffect(GameObject prefab)
+        {
+            if (!prefab)
+                return;
+            EffectDef effectDef = new EffectDef(prefab);
+            effectDef.shouldPool = true;
+            Content.AddEffectDef(effectDef);
+        }
+
         // Clones a vanilla effect with a non-uniform scale (e.g. flatter slam VFX).
         static GameObject CreateScaledEffect(GameObject source, string name, Vector3 scale)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
-            if (effectComponent)
-                effectComponent.applyScale = true;
+            if (!effectComponent)
+                effectComponent = clone.AddComponent<EffectComponent>();
+            effectComponent.applyScale = true;
             clone.transform.localScale = Vector3.Scale(clone.transform.localScale, scale);
             Content.AddEffectDef(new EffectDef(clone));
             return clone;
         }
 
         // Clones a vanilla effect, tints it, and registers it as modded content.
-        static GameObject CreateTintedEffect(GameObject source, string name, Color tint)
+        static GameObject CreateTintedEffect(GameObject source, string name, Color tint,
+            bool replaceCloudRemap = false)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
             if (effectComponent)
                 effectComponent.applyScale = true;
-            TintParticles(clone, tint);
+            TintParticles(clone, tint, replaceCloudRemap);
+            AddRuntimeTint(clone, tint, replaceCloudRemap);
             Content.AddEffectDef(new EffectDef(clone));
             return clone;
         }
 
         // Tinted clone for direct instantiation (no EffectDef registration).
-        static GameObject CreateTintedVisual(GameObject source, string name, Color tint)
+        static GameObject CreateTintedVisual(GameObject source, string name, Color tint,
+            bool replaceCloudRemap = false)
         {
             if (!source)
                 return null;
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
-            TintParticles(clone, tint);
+            TintParticles(clone, tint, replaceCloudRemap);
+            AddRuntimeTint(clone, tint, replaceCloudRemap);
             return clone;
         }
 
-        static void TintParticles(GameObject clone, Color tint)
+        static void AddRuntimeTint(GameObject clone, Color tint, bool replaceCloudRemap)
+        {
+            Components.TerminusTintOnEnable runtimeTint =
+                clone.GetComponent<Components.TerminusTintOnEnable>();
+            if (!runtimeTint)
+                runtimeTint = clone.AddComponent<Components.TerminusTintOnEnable>();
+            runtimeTint.tint = tint;
+            runtimeTint.replaceCloudRemap = replaceCloudRemap;
+        }
+
+        internal static void ApplyTintToInstance(GameObject root, Color tint,
+            bool replaceCloudRemap)
+        {
+            if (!root)
+                return;
+            Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Material[] materials = renderers[i].sharedMaterials;
+                for (int j = 0; j < materials.Length; j++)
+                {
+                    if (materials[j])
+                        ApplyTintToMaterial(materials[j], tint, replaceCloudRemap);
+                }
+            }
+            LineRenderer[] lines = root.GetComponentsInChildren<LineRenderer>(true);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                SetLineColors(lines[i], tint);
+            }
+            TrailRenderer[] trails = root.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trails.Length; i++)
+            {
+                trails[i].colorGradient = RecoloredGradient(trails[i].colorGradient, tint);
+                Color start = TintKeepingAlpha(tint, trails[i].startColor.a);
+                Color end = TintKeepingAlpha(tint, trails[i].endColor.a);
+                trails[i].startColor = start;
+                trails[i].endColor = end;
+            }
+        }
+
+        static void TintParticles(GameObject clone, Color tint, bool replaceCloudRemap)
         {
             ParticleSystem[] systems = clone.GetComponentsInChildren<ParticleSystem>(true);
             for (int i = 0; i < systems.Length; i++)
             {
                 ParticleSystem.MainModule main = systems[i].main;
                 // Solid colours are replaced so white can actually be white;
-                // gradients are multiplied to keep their shape.
-                main.startColor = main.startColor.mode == ParticleSystemGradientMode.Color
-                    ? new ParticleSystem.MinMaxGradient(tint)
-                    : TintGradient(main.startColor, tint);
+                // keep the original alpha so fades stay fades.
+                ParticleSystem.MinMaxGradient start = main.startColor;
+                if (start.mode == ParticleSystemGradientMode.Color)
+                {
+                    Color color = TintKeepingAlpha(tint, start.color.a);
+                    main.startColor = new ParticleSystem.MinMaxGradient(color);
+                }
+                else
+                {
+                    main.startColor = TintGradient(start, tint);
+                }
                 ParticleSystem.ColorOverLifetimeModule colorOverLifetime = systems[i].colorOverLifetime;
                 if (colorOverLifetime.enabled)
                     colorOverLifetime.color = TintGradient(colorOverLifetime.color, tint);
@@ -285,31 +454,108 @@ namespace TerminusSurvivor.Modules
                     colorBySpeed.color = TintGradient(colorBySpeed.color, tint);
             }
 
-            // Tracers are lines and trails, not particles.
+            // Tint every renderer material, including mesh pieces and particle
+            // materials that carry their own base colour.
+            Renderer[] renderers = clone.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Material[] materials = renderers[i].sharedMaterials;
+                for (int j = 0; j < materials.Length; j++)
+                {
+                    if (materials[j])
+                        materials[j] = TintedMaterial(materials[j], tint, replaceCloudRemap);
+                }
+                renderers[i].sharedMaterials = materials;
+            }
+
+            // Tracers are lines and trails, not particles. Their vertex gradient
+            // has a hard-coded end colour, so replace its hue with the tint.
             LineRenderer[] lines = clone.GetComponentsInChildren<LineRenderer>(true);
             for (int i = 0; i < lines.Length; i++)
             {
-                if (lines[i].material)
-                    lines[i].material = TintedMaterial(lines[i].material, tint);
+                SetLineColors(lines[i], tint);
             }
             TrailRenderer[] trails = clone.GetComponentsInChildren<TrailRenderer>(true);
             for (int i = 0; i < trails.Length; i++)
             {
-                if (trails[i].material)
-                    trails[i].material = TintedMaterial(trails[i].material, tint);
+                trails[i].colorGradient = RecoloredGradient(trails[i].colorGradient, tint);
+                Color start = TintKeepingAlpha(tint, trails[i].startColor.a);
+                Color end = TintKeepingAlpha(tint, trails[i].endColor.a);
+                trails[i].startColor = start;
+                trails[i].endColor = end;
             }
         }
 
-        static Material TintedMaterial(Material source, Color tint)
+        static void SetLineColors(LineRenderer line, Color tint)
+        {
+            line.colorGradient = RecoloredGradient(line.colorGradient, tint);
+            Color start = TintKeepingAlpha(tint, line.startColor.a);
+            Color end = TintKeepingAlpha(tint, line.endColor.a);
+            line.startColor = start;
+            line.endColor = end;
+        }
+
+        static Color TintKeepingAlpha(Color tint, float alpha)
+        {
+            tint.a *= alpha;
+            return tint;
+        }
+
+        static Gradient RecoloredGradient(Gradient source, Color tint)
+        {
+            Gradient gradient = new Gradient();
+            GradientAlphaKey[] alphaKeys = source != null && source.alphaKeys.Length > 0
+                ? source.alphaKeys
+                : new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) };
+            GradientColorKey[] sourceKeys = source != null && source.colorKeys.Length > 0
+                ? source.colorKeys
+                : new[] { new GradientColorKey(tint, 0f), new GradientColorKey(tint, 1f) };
+            GradientColorKey[] colorKeys = new GradientColorKey[sourceKeys.Length];
+            for (int i = 0; i < sourceKeys.Length; i++)
+                colorKeys[i] = new GradientColorKey(tint, sourceKeys[i].time);
+            gradient.SetKeys(colorKeys, alphaKeys);
+            return gradient;
+        }
+
+        static Material TintedMaterial(Material source, Color tint, bool replaceCloudRemap)
         {
             Material material = new Material(source);
+            ApplyTintToMaterial(material, tint, replaceCloudRemap);
+            return material;
+        }
+
+        static void ApplyTintToMaterial(Material material, Color tint, bool replaceCloudRemap)
+        {
+            // Cloud Remap shaders ignore runtime colour changes. Only the tracer
+            // and blast impact opt into a plain unlit shader; axe swings keep
+            // their original shader so alpha/additive fade stays intact.
+            if (replaceCloudRemap && material.shader &&
+                material.shader.name.Contains("Cloud Remap"))
+            {
+                Shader simple = Shader.Find("Sprites/Default") ??
+                    Shader.Find("Legacy Shaders/Particles/Additive");
+                if (simple)
+                {
+                    Texture mainTexture = material.mainTexture;
+                    material.shader = simple;
+                    if (mainTexture)
+                        material.mainTexture = mainTexture;
+                    material.SetColor("_Color", tint);
+                    return;
+                }
+            }
             if (material.HasProperty("_Color"))
-                material.SetColor("_Color", tint);
+                material.SetColor("_Color", TintKeepingAlpha(tint, material.GetColor("_Color").a));
             if (material.HasProperty("_TintColor"))
-                material.SetColor("_TintColor", tint);
+                material.SetColor("_TintColor", TintKeepingAlpha(tint, material.GetColor("_TintColor").a));
+            if (material.HasProperty("_BaseColor"))
+                material.SetColor("_BaseColor", TintKeepingAlpha(tint, material.GetColor("_BaseColor").a));
             if (material.HasProperty("_EmissionColor"))
                 material.SetColor("_EmissionColor", tint);
-            return material;
+            if (material.HasProperty("_DisableRemapOn"))
+                material.SetFloat("_DisableRemapOn", 1f);
+            if (material.HasProperty("_VertexColorOn"))
+                material.SetFloat("_VertexColorOn", 1f);
         }
 
         static ParticleSystem.MinMaxGradient TintGradient(ParticleSystem.MinMaxGradient gradient, Color tint)

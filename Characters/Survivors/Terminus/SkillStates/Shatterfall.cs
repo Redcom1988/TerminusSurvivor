@@ -114,15 +114,16 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
         }
 
-        void ReduceCooldown(int kills)
+        void ReduceCooldown(int hits, int kills)
         {
-            if (kills <= 0 || !skillLocator || !skillLocator.utility)
+            if (hits <= 0 || !skillLocator || !skillLocator.utility)
                 return;
             GenericSkill utility = skillLocator.utility;
-            float reduction = TerminusTuning.CrushCooldownPerKill * kills;
+            float reduction = TerminusTuning.CrushCooldownPerHit * hits +
+                TerminusTuning.CrushCooldownPerKill * kills;
             utility.rechargeStopwatch = Mathf.Min(utility.GetFinalRechargeInterval(),
                 utility.rechargeStopwatch + reduction);
-            Log.Debug("Abilities", $"Crush kills={kills} cooldown reduction={reduction:0.##}");
+            Log.Debug("Abilities", $"Crush hits={hits} kills={kills} cooldown reduction={reduction:0.##}");
         }
 
         void Slam()
@@ -146,7 +147,8 @@ namespace TerminusSurvivor.SkillStates
                 ? TerminusTuning.CrushRadius
                 : TerminusTuning.ShatterfallImpactRadius * (1f + 0.5f * airBonus);
             float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
-            radius *= TerminusSeethingRage.ScaleFactor(characterBody);
+            float sizeScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            radius *= sizeScale;
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             // Landing/impact volume follows the fall speed (0-100).
             TerminusSounds.SetRTPC("VerticalMomentum", Mathf.Clamp01(impactSpeed / 30f) * 100f);
@@ -154,7 +156,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
-            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
+            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius * sizeScale);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             recoveryTimer = TerminusTuning.ShatterfallRecovery;
             if (crush && NetworkServer.active)
@@ -197,8 +199,16 @@ namespace TerminusSurvivor.SkillStates
                 if (crush)
                 {
                     SetStateOnHurt setStateOnHurt = health.body.GetComponent<SetStateOnHurt>();
-                    if (setStateOnHurt)
+                    if (setStateOnHurt && setStateOnHurt.canBeStunned)
+                    {
                         setStateOnHurt.SetStun(stunDuration);
+                    }
+                    else
+                    {
+                        // Bosses and other stun-immune enemies get Weaken instead.
+                        health.body.AddTimedBuff(RoR2Content.Buffs.Weak,
+                            TerminusTuning.CrushWeakenDuration);
+                    }
 
                     if (TerminusBuffs.Crushed)
                         health.body.AddTimedBuff(TerminusBuffs.Crushed, stunDuration);
@@ -211,7 +221,9 @@ namespace TerminusSurvivor.SkillStates
                         if (pull.sqrMagnitude < 0.01f)
                             pull = Vector3.up;
                         pull = (pull.normalized + Vector3.up * 0.35f).normalized;
-                        motor.ApplyForce(pull * 900f, true, false);
+                        // Pull toward the slam and pop upward like Breaching Fin.
+                        motor.ApplyForce(pull * 900f + Vector3.up * TerminusTuning.CrushLaunchForce,
+                            true, false);
                     }
 
                     health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
@@ -226,26 +238,7 @@ namespace TerminusSurvivor.SkillStates
             }
 
             if (crush)
-                ReduceCooldown(crushKills);
-
-            void ApplySlow(Vector3 center, float slowRadius, float slowDuration)
-            {
-                Collider[] slowOverlaps = Physics.OverlapSphere(center, slowRadius,
-                    LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
-                System.Collections.Generic.HashSet<HealthComponent> hit =
-                    new System.Collections.Generic.HashSet<HealthComponent>();
-                for (int i = 0; i < slowOverlaps.Length; i++)
-                {
-                    HurtBox hurtBox = slowOverlaps[i] ? slowOverlaps[i].GetComponent<HurtBox>() : null;
-                    HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
-                    if (!health || !health.body || health == healthComponent || hit.Contains(health))
-                        continue;
-                    if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
-                        continue;
-                    hit.Add(health);
-                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, slowDuration);
-                }
-            }
+                ReduceCooldown(stunned, crushKills);
 
             if (!crush && NetworkServer.active)
             {
@@ -257,28 +250,55 @@ namespace TerminusSurvivor.SkillStates
                     forward = transform.forward;
                 forward.y = 0f;
                 forward.Normalize();
-                int segments = 3 + Mathf.RoundToInt(airBonus * 2f);
-                float lineRadius = 3f + airBonus * 2f;
+                int segments = 5 + Mathf.RoundToInt(airBonus * 3f);
+                float lineRadius = (4.5f + airBonus * 2f) * sizeScale;
+                float lineSpacing = 3.5f * sizeScale;
                 for (int i = 1; i <= segments; i++)
                 {
-                    Vector3 linePosition = position + forward * (i * 6f);
+                    Vector3 linePosition = position + forward * (i * lineSpacing);
                     TerminusEffects.Spawn(TerminusEffects.FaultLine, linePosition,
-                        Quaternion.LookRotation(forward));
-                    new BlastAttack
+                        Quaternion.LookRotation(forward), sizeScale);
+                }
+
+                // Visual segments overlap, so deal one damage instance per enemy
+                // across the whole fault line instead of one per segment.
+                Vector3 lineEnd = position + forward * (segments * lineSpacing);
+                Collider[] lineHits = Physics.OverlapCapsule(position, lineEnd, lineRadius,
+                    LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+                System.Collections.Generic.HashSet<HealthComponent> lineDamaged =
+                    new System.Collections.Generic.HashSet<HealthComponent>();
+                float lineDamage = damageStat * damageCoefficient * 0.5f;
+                bool lineCrit = RollCrit();
+                for (int i = 0; i < lineHits.Length; i++)
+                {
+                    HurtBox hurtBox = lineHits[i] ? lineHits[i].GetComponent<HurtBox>() : null;
+                    HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                    if (!health || !health.body || health == healthComponent ||
+                        lineDamaged.Contains(health))
+                        continue;
+                    if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                        continue;
+                    lineDamaged.Add(health);
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+
+                    DamageInfo damageInfo = new DamageInfo
                     {
                         attacker = gameObject,
                         inflictor = gameObject,
-                        baseDamage = damageStat * damageCoefficient * 0.5f,
-                        baseForce = 0f,
-                        radius = lineRadius,
-                        position = linePosition,
+                        damage = lineDamage,
+                        crit = lineCrit,
+                        position = health.body.corePosition,
+                        force = Vector3.zero,
                         procCoefficient = 0.5f,
-                        teamIndex = GetTeam(),
-                        falloffModel = BlastAttack.FalloffModel.None,
-                        damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
-                        crit = RollCrit()
-                    }.Fire();
-                    ApplySlow(linePosition, lineRadius + 1f, 3f);
+                        damageType = new DamageTypeCombo(DamageType.Generic,
+                            DamageTypeExtended.Generic, DamageSource.Utility)
+                    };
+                    health.TakeDamage(damageInfo);
+                    if (GlobalEventManager.instance)
+                    {
+                        GlobalEventManager.instance.OnHitEnemy(damageInfo, health.gameObject);
+                        GlobalEventManager.instance.OnHitAll(damageInfo, health.gameObject);
+                    }
                 }
             }
 
