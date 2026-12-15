@@ -83,9 +83,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Each revival in a stage makes the next one charge slower.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OVERCHARGE",
                 $"<style=cKeywordName>Overcharge</style><style=cSub>Apoptosis can overcharge, up to " +
-                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts eruption damage and radius, " +
-                "and additionally boosts all ability damage, at the cost of your own health. " +
+                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts eruption damage and radius. " +
                 "It slowly decays over time.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
+                $"<style=cKeywordName>Rage</style><style=cSub>Every 100% Apoptosis grants " +
+                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent)} damage</style> " +
+                $"(up to +{Percent(TerminusTuning.SeethingRageDamagePerPercent * TerminusTuning.SeethingRageOverchargeMax / 100f)} at max overcharge) " +
+                $"and <style=cIsHealing>+{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>. " +
+                $"Overcharged actions cost health: {Percent(TerminusTuning.OverchargeSelfDamageFraction)} of max health at 100%, " +
+                $"up to {Percent(TerminusTuning.OverchargeSelfDamageFraction + TerminusTuning.OverchargeSelfDamageExtraFraction)} at max overcharge.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
@@ -755,6 +761,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
                 typeof(PowerSiphon), "Special", 1, 1f, 0, 0, true, specialIcon);
             PowerSiphonDef.cancelSprintingOnActivation = true;
+            // Like Drogoz's Salvo: starting a sprint cancels the channel.
+            PowerSiphonDef.canceledFromSprinting = true;
             PowerSiphonDef.dontAllowPastMaxStocks = true;
             PowerSiphonDef.beginSkillCooldownOnSkillEnd = true;
             // Holding the key must not re-trigger the state (sound and VFX spam).
@@ -787,7 +795,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
             CrushDef.keywordTokens = new[] { "KEYWORD_STUNNING" };
-            SeethingRageDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OVERCHARGE" };
+            SeethingRageDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OVERCHARGE", TokenPrefix + "KEYWORD_RAGE" };
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
             DecimationDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png");

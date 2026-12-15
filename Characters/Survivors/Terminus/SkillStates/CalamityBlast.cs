@@ -112,9 +112,11 @@ namespace TerminusSurvivor.SkillStates
             // Push the muzzle out along the aim so the tracer does not start
             // inside the body when the hand is close to the chest.
             origin += aimRay.direction * TerminusTuning.BlastMuzzleForwardOffset;
-            muzzleName = leftHand ? leftHand.name : string.Empty;
+            // BulletAttack resolves the muzzle through the ChildLocator, so use
+            // the registered hand entry rather than a raw bone name.
+            muzzleName = "SwingLeft";
             Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
-                $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")}");
+                $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")} muzzle={muzzleName}");
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             float coefficient = decimation

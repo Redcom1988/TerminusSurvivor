@@ -94,6 +94,8 @@ namespace TerminusSurvivor.SkillStates
             }
 
             bool held = inputBank && inputBank.skill4.down;
+            if (characterBody && characterBody.isSprinting)
+                held = false;
             // Cannot drop the funnel during the first half second.
             if (fixedAge < MinHoldDuration)
                 held = true;

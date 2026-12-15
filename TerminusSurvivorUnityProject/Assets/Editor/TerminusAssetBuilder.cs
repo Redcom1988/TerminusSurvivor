@@ -535,7 +535,8 @@ public static class TerminusAssetBuilder
         if (source == null)
             throw new InvalidOperationException("Could not load the Terminus FBX for the torso mask.");
 
-        string[] torsoBones = { "spine", "spine1", "spine2", "neck", "head" };
+        // Head is left to the base animation so aiming cannot twist it while walking.
+        string[] torsoBones = { "spine", "spine1", "spine2", "neck" };
         Transform[] bones = source.GetComponentsInChildren<Transform>(true)
             .Where(bone => torsoBones.Contains(bone.name.ToLowerInvariant()))
             .ToArray();
