@@ -173,7 +173,7 @@ namespace TerminusSurvivor.SkillStates
                 isCrit = crit,
                 hitMask = LayerIndex.entityPrecise.mask,
                 stopperMask = LayerIndex.world.mask,
-                tracerEffectPrefab = TerminusEffects.BlastTracer,
+                tracerEffectPrefab = TerminusEffects.BlastTracerFor(characterBody),
                 muzzleName = muzzleName,
                 hitEffectPrefab = TerminusEffects.BlastExplosion
             };

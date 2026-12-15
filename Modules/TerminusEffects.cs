@@ -13,7 +13,12 @@ namespace TerminusSurvivor.Modules
     {
         internal static GameObject AxeImpact;
         internal static GameObject AxeSwing;
-        internal static GameObject AxeSwingRage;
+        internal static GameObject AxeSwingDefault;
+        internal static GameObject AxeSwingAbominable;
+        internal static GameObject AxeSwingDefaultRage;
+        internal static GameObject AxeSwingAbominableRage;
+        internal static GameObject BlastTracerDefault;
+        internal static GameObject BlastTracerAbominable;
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
         internal static GameObject BlastTracer;
@@ -33,6 +38,24 @@ namespace TerminusSurvivor.Modules
                 return SiphonRaiseAbominable;
             return SiphonRaise;
         }
+
+        /// <summary>Axe slash colour: skin first, then Rage layered on top.</summary>
+        internal static GameObject AxeSwingFor(CharacterBody body, bool rage)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            if (rage)
+                return (abominable ? AxeSwingAbominableRage : AxeSwingDefaultRage) ??
+                       (abominable ? AxeSwingAbominable : AxeSwingDefault) ?? AxeSwing;
+            return (abominable ? AxeSwingAbominable : AxeSwingDefault) ?? AxeSwing;
+        }
+
+        /// <summary>Blast tracer colour by skin.</summary>
+        internal static GameObject BlastTracerFor(CharacterBody body)
+        {
+            return body && body.skinIndex >= 1
+                ? (BlastTracerAbominable ?? BlastTracer)
+                : (BlastTracerDefault ?? BlastTracer);
+        }
         internal static GameObject ApoptosisEruption;
 
         internal static void Init()
@@ -41,10 +64,20 @@ namespace TerminusSurvivor.Modules
                 return;
             AxeImpact = Load("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab");
             AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
-            AxeSwingRage = CreateTintedVisual(AxeSwing, "fxTerminusAxeSwingRage", new Color(1f, 0.2f, 0.15f));
+            // Skin and Rage colour variants of one base effect (layered tint).
+            Color purple = new Color(0.62f, 0.25f, 1f);
+            Color white = new Color(0.95f, 0.95f, 0.95f);
+            Color purplishRed = new Color(0.9f, 0.15f, 0.45f);
+            Color lightRed = new Color(1f, 0.45f, 0.45f);
+            AxeSwingDefault = CreateTintedVisual(AxeSwing, "fxTerminusSwingDefault", purple);
+            AxeSwingAbominable = CreateTintedVisual(AxeSwing, "fxTerminusSwingAbominable", white);
+            AxeSwingDefaultRage = CreateTintedVisual(AxeSwing, "fxTerminusSwingDefaultRage", purplishRed);
+            AxeSwingAbominableRage = CreateTintedVisual(AxeSwing, "fxTerminusSwingAbominableRage", lightRed);
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/Base/Commando/TracerCommandoDefault.prefab");
+            BlastTracerDefault = CreateTintedVisual(BlastTracer, "fxTerminusTracerDefault", purple);
+            BlastTracerAbominable = CreateTintedVisual(BlastTracer, "fxTerminusTracerAbominable", white);
             FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
             MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
@@ -205,7 +238,11 @@ namespace TerminusSurvivor.Modules
             for (int i = 0; i < systems.Length; i++)
             {
                 ParticleSystem.MainModule main = systems[i].main;
-                main.startColor = TintGradient(main.startColor, tint);
+                // Solid colours are replaced so white can actually be white;
+                // gradients are multiplied to keep their shape.
+                main.startColor = main.startColor.mode == ParticleSystemGradientMode.Color
+                    ? new ParticleSystem.MinMaxGradient(tint)
+                    : TintGradient(main.startColor, tint);
                 ParticleSystem.ColorOverLifetimeModule colorOverLifetime = systems[i].colorOverLifetime;
                 if (colorOverLifetime.enabled)
                     colorOverLifetime.color = TintGradient(colorOverLifetime.color, tint);
@@ -213,6 +250,32 @@ namespace TerminusSurvivor.Modules
                 if (colorBySpeed.enabled)
                     colorBySpeed.color = TintGradient(colorBySpeed.color, tint);
             }
+
+            // Tracers are lines and trails, not particles.
+            LineRenderer[] lines = clone.GetComponentsInChildren<LineRenderer>(true);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].material)
+                    lines[i].material = TintedMaterial(lines[i].material, tint);
+            }
+            TrailRenderer[] trails = clone.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trails.Length; i++)
+            {
+                if (trails[i].material)
+                    trails[i].material = TintedMaterial(trails[i].material, tint);
+            }
+        }
+
+        static Material TintedMaterial(Material source, Color tint)
+        {
+            Material material = new Material(source);
+            if (material.HasProperty("_Color"))
+                material.SetColor("_Color", tint);
+            if (material.HasProperty("_TintColor"))
+                material.SetColor("_TintColor", tint);
+            if (material.HasProperty("_EmissionColor"))
+                material.SetColor("_EmissionColor", tint);
+            return material;
         }
 
         static ParticleSystem.MinMaxGradient TintGradient(ParticleSystem.MinMaxGradient gradient, Color tint)
