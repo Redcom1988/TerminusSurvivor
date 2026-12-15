@@ -51,6 +51,51 @@ namespace TerminusSurvivor.Components
                 : 1f;
         }
 
+        TemporaryOverlayInstance shieldOverlay;
+
+        /// <summary>Red shield-material overlay, intensity 0-1. False if unavailable.</summary>
+        bool ApplyShieldOverlay(float intensity)
+        {
+            CharacterModel model = body && body.modelLocator && body.modelLocator.modelTransform
+                ? body.modelLocator.modelTransform.GetComponent<CharacterModel>() : null;
+            Material source = CharacterModel.energyShieldMaterial;
+            if (!model || !source)
+                return false;
+            if (shieldOverlay == null)
+            {
+                shieldOverlay = new TemporaryOverlayInstance(gameObject)
+                {
+                    materialInstance = new Material(source),
+                    duration = float.MaxValue,
+                    destroyComponentOnEnd = false,
+                    destroyObjectOnEnd = false,
+                    animateShaderAlpha = false,
+                    assignedCharacterModel = model
+                };
+                model.AddTempOverlay(shieldOverlay);
+                Log.Debug("Model", "Overcharge shield overlay added.");
+            }
+            Material material = shieldOverlay.materialInstance;
+            if (material)
+            {
+                if (material.HasProperty("_Color"))
+                    material.SetColor("_Color", new Color(1f, 0.1f, 0.1f, 0.25f + 0.5f * intensity));
+                if (material.HasProperty("_EmPower"))
+                    material.SetFloat("_EmPower", 1f + 3f * intensity);
+            }
+            return true;
+        }
+
+        void ClearShieldOverlay()
+        {
+            if (shieldOverlay == null)
+                return;
+            CharacterModel model = shieldOverlay.assignedCharacterModel;
+            if (model)
+                model.RemoveTempOverlay(shieldOverlay);
+            shieldOverlay = null;
+        }
+
         /// <summary>Overcharged actions cost health that grows with the overcharge.</summary>
         public static void ApplyOverchargeCost(CharacterBody body)
         {
@@ -224,19 +269,27 @@ namespace TerminusSurvivor.Components
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
 
-            // Overcharge indicator: a red aura that grows with the overcharge.
+            // Overcharge indicator: the shield overlay material, tinted red, with
+            // intensity from the overcharge. Falls back to the particle aura.
             if (apoptosis.apoptosis > 100f)
             {
-                rageVfxTimer -= Time.fixedDeltaTime;
-                if (rageVfxTimer <= 0f)
+                float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
+                if (!ApplyShieldOverlay(over))
                 {
-                    rageVfxTimer = 0.3f;
-                    float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
-                    Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
-                    if (model && TerminusEffects.RageAura)
-                        TerminusEffects.SpawnAttached(TerminusEffects.RageAura, model,
-                            Vector3.up * 1.2f, Quaternion.identity, 0.4f + 0.5f * over);
+                    rageVfxTimer -= Time.fixedDeltaTime;
+                    if (rageVfxTimer <= 0f)
+                    {
+                        rageVfxTimer = 0.3f;
+                        Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
+                        if (model && TerminusEffects.RageAura)
+                            TerminusEffects.SpawnAttached(TerminusEffects.RageAura, model,
+                                Vector3.up * 1.2f, Quaternion.identity, 0.4f + 0.5f * over);
+                    }
                 }
+            }
+            else
+            {
+                ClearShieldOverlay();
             }
 
             // Feed the Wwise TerminusScale game parameter (100 default to 400 max).
