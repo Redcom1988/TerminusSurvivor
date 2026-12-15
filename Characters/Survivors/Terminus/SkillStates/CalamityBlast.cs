@@ -130,22 +130,28 @@ namespace TerminusSurvivor.SkillStates
                 pendingSecondShot = fixedAge + TerminusTuning.DecimationStagger;
         }
 
-        // True hitscan: a bullet with a small splash at the hit point.
+        // True hitscan: a bullet, with splash only for Decimation.
         void FireHitscan(Vector3 origin, Ray aimRay, float coefficient, float proc,
             float blastRadius, bool decimation)
         {
-            // The bullet leaves the (scaled) left hand, aimed along the camera ray.
+            // Aim at what the camera ray hits, then fire from the hand toward it,
+            // so the hand offset does not cause parallax misses.
+            Vector3 aimPoint = AimPoint(aimRay);
+            Vector3 toTarget = aimPoint - origin;
+            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
+                ? toTarget.normalized
+                : aimRay.direction;
             bool crit = RollCrit();
             BulletAttack bullet = new BulletAttack
             {
                 owner = gameObject,
                 weapon = gameObject,
                 origin = origin,
-                aimVector = aimRay.direction,
+                aimVector = direction,
                 maxDistance = 200f,
                 radius = 0.35f,
-                // The hit callback applies all damage once, as a blast.
-                damage = 0f,
+                // Decimation applies its damage as a blast; the default is single target.
+                damage = decimation ? 0f : damageStat * coefficient,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                 damageColorIndex = DamageColorIndex.Default,
                 procCoefficient = proc,
@@ -160,21 +166,24 @@ namespace TerminusSurvivor.SkillStates
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
             {
                 Vector3 hitPoint = hitInfo.point;
-                // The hit effect prefab already covers the impact VFX, on ground too.
-                new BlastAttack
+                // Only Decimation deals AoE damage; the default hits one target.
+                if (decimation)
                 {
-                    attacker = gameObject,
-                    inflictor = gameObject,
-                    baseDamage = damageStat * coefficient,
-                    baseForce = 0f,
-                    radius = blastRadius,
-                    position = hitPoint,
-                    procCoefficient = proc,
-                    teamIndex = GetTeam(),
-                    falloffModel = BlastAttack.FalloffModel.None,
-                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
-                    crit = crit
-                }.Fire();
+                    new BlastAttack
+                    {
+                        attacker = gameObject,
+                        inflictor = gameObject,
+                        baseDamage = damageStat * coefficient,
+                        baseForce = 0f,
+                        radius = blastRadius,
+                        position = hitPoint,
+                        procCoefficient = proc,
+                        teamIndex = GetTeam(),
+                        falloffModel = BlastAttack.FalloffModel.None,
+                        damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
+                        crit = crit
+                    }.Fire();
+                }
 
                 TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain);
                 if (healthComponent && characterBody)
@@ -190,6 +199,27 @@ namespace TerminusSurvivor.SkillStates
                 return true;
             };
             bullet.Fire();
+        }
+
+        /// <summary>First point the camera ray hits, ignoring Terminus himself.</summary>
+        Vector3 AimPoint(Ray aimRay)
+        {
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, 200f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            Vector3 point = aimRay.origin + aimRay.direction * 200f;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].distance >= bestDistance)
+                    continue;
+                HurtBox hurtBox = hits[i].collider
+                    ? hits[i].collider.GetComponentInParent<HurtBox>() : null;
+                if (hurtBox && hurtBox.healthComponent == healthComponent)
+                    continue;
+                bestDistance = hits[i].distance;
+                point = hits[i].point;
+            }
+            return point;
         }
 
         public override void OnExit()

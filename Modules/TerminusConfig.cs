@@ -44,7 +44,7 @@ namespace TerminusSurvivor.Modules
             BindTuning();
             UseHudElement = File.Bind("UI", "UseHudElement", true,
                 "Show the custom Siphon and charge HUD. When false, the indicators use buff icons only.");
-            BlastOriginBone = File.Bind("Visual", "BlastOriginBone", "l_hand",
+            BlastOriginBone = File.Bind("Visual", "BlastOriginBone", "l_finger1",
                 "Bone used as the Calamity Blast origin. Try l_finger0 or skin03a_blades_base if l_hand looks wrong. Falls back to Muzzle, then the aim origin.");
             HudOffsetX = File.Bind("UI", "HudOffsetX", 0f, "Root HUD offset from its default position.");
             HudOffsetY = File.Bind("UI", "HudOffsetY", 0f, "Root HUD offset from its default position.");
