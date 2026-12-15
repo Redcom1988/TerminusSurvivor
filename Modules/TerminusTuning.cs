@@ -98,7 +98,9 @@ namespace TerminusSurvivor.Modules
         public static float SiphonRefillPerSecond = 6.25f;
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
         public static float SiphonRefillPerStock = 0.25f;
-        public static float SiphonVfxScaleMultiplier = 1f;
+        public static float SiphonVfxScaleMultiplier = 1.5f;
+        // Size at which the Siphon VFX is considered 1:1.
+        public static float SiphonVfxReferenceScale = 3.2f;
         public static float SiphonRefillDelay = 0f;
         public static float SiphonMinToRaise = 20f;
         public static float SiphonAbsorbRadius = 8f;

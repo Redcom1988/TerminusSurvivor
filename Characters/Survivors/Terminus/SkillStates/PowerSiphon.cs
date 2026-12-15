@@ -30,9 +30,9 @@ namespace TerminusSurvivor.SkillStates
             if (!parent)
                 return;
             // The effect does not scale with the model, so scale it by his size,
-            // normalized so the max-size look stays the same.
+            // normalized against a reference size, then by the tuning multiplier.
             float sizeMultiplier = TerminusSeethingRage.ScaleFactor(characterBody) /
-                (1f + TerminusTuning.SeethingRageScalePerPercent) *
+                TerminusTuning.SiphonVfxReferenceScale *
                 TerminusTuning.SiphonVfxScaleMultiplier;
             // Held in his left hand, so it follows the hand and stays small.
             TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
