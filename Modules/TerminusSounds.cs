@@ -161,12 +161,13 @@ namespace TerminusSurvivor.Modules
             }
             if (!listener)
                 return;
-            if (distance > 0f)
-            {
-                float listenerDistance = Vector3.Distance(position, listener.transform.position);
-                float fade = Mathf.Clamp01(listenerDistance / distance);
-                scale = Mathf.Lerp(closeMinVolume, maxVolume, fade);
-            }
+            float listenerDistance = Vector3.Distance(position, listener.transform.position);
+            float range = distance > 0f ? distance : 40f;
+            float fade = Mathf.Clamp01(listenerDistance / Mathf.Max(1f, range));
+            if (fade >= 1f)
+                scale = 0f;
+            else
+                scale = Mathf.Lerp(maxVolume, closeMinVolume * 0.5f, fade);
             AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject,
                 scale * Mathf.Clamp01(volumeMultiplier));
         }

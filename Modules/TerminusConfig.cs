@@ -14,7 +14,7 @@ namespace TerminusSurvivor.Modules
 
         internal static readonly string[] DebugTags =
         {
-            "Abilities", "Passive", "Talents", "Anim", "Audio", "Buffs", "Skins", "Model", "General"
+            "Abilities", "Passive", "Talents", "Anim", "Audio", "Buffs", "Skins", "Model", "General", "Networking"
         };
 
         static readonly Dictionary<string, ConfigEntry<bool>> toggles =

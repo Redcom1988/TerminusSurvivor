@@ -1,6 +1,7 @@
 using RoR2;
 using TerminusSurvivor.Modules;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace TerminusSurvivor.Components
 {
@@ -240,8 +241,9 @@ namespace TerminusSurvivor.Components
             if (!captured)
                 CaptureBase();
 
-            // Overcharge slowly falls off without damage.
-            if (apoptosis.apoptosis > 100f &&
+            // Overcharge slowly falls off without damage. Only the server
+            // changes the value; clients mirror it from the buff stack.
+            if (NetworkServer.active && apoptosis.apoptosis > 100f &&
                 Time.time - lastDamageTime > TerminusTuning.SeethingRageOverchargeDelay)
                 apoptosis.DecayOvercharge(TerminusTuning.SeethingRageOverchargeDecay * Time.fixedDeltaTime);
 

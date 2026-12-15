@@ -299,6 +299,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             Animator commandoAnimator = commandoModel.GetComponent<Animator>();
             if (commandoAnimator)
                 commandoAnimator.enabled = false;
+            AimAnimator[] commandoAimAnimators = commandoModel.GetComponentsInChildren<AimAnimator>(true);
+            for (int i = 0; i < commandoAimAnimators.Length; i++)
+                commandoAimAnimators[i].enabled = false;
 
             // ChildLocator only accepts its own children, so register the
             // Terminus renderers on a locator that lives on the Terminus model.

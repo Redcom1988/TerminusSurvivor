@@ -154,7 +154,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.SetRTPC("VerticalMomentum", Mathf.Clamp01(impactSpeed / 30f) * 100f);
             TerminusSounds.PlayShatterfallImpact(position);
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
-                position, Quaternion.identity);
+                position, Quaternion.identity, sizeScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius * sizeScale);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
@@ -240,7 +240,10 @@ namespace TerminusSurvivor.SkillStates
             if (crush)
                 ReduceCooldown(stunned, crushKills);
 
-            if (!crush && NetworkServer.active)
+            Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
+                stunned, crushKills, crush, false);
+
+            if (!crush)
             {
                 // Fault line: the slam's damage extends forward along a crack,
                 // also slowing what it hits.
@@ -279,31 +282,24 @@ namespace TerminusSurvivor.SkillStates
                     if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
                         continue;
                     lineDamaged.Add(health);
-                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
-
-                    DamageInfo damageInfo = new DamageInfo
+                    new BlastAttack
                     {
                         attacker = gameObject,
                         inflictor = gameObject,
-                        damage = lineDamage,
-                        crit = lineCrit,
+                        baseDamage = lineDamage,
+                        radius = 0.1f,
                         position = health.body.corePosition,
-                        force = Vector3.zero,
                         procCoefficient = 0.5f,
+                        teamIndex = GetTeam(),
+                        falloffModel = BlastAttack.FalloffModel.None,
+                        crit = lineCrit,
                         damageType = new DamageTypeCombo(DamageType.Generic,
-                            DamageTypeExtended.Generic, DamageSource.Utility)
-                    };
-                    health.TakeDamage(damageInfo);
-                    if (GlobalEventManager.instance)
-                    {
-                        GlobalEventManager.instance.OnHitEnemy(damageInfo, health.gameObject);
-                        GlobalEventManager.instance.OnHitAll(damageInfo, health.gameObject);
-                    }
+                            DamageTypeExtended.Generic, DamageSource.Utility),
+                        attackerFiltering = AttackerFiltering.NeverHitSelf
+                    }.Fire();
                 }
+                Networking.NetServerActions.SendFaultLine(characterBody, position, lineEnd, lineRadius);
             }
-
-            TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain * stunned);
-
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
@@ -332,6 +328,9 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            // Remote clients do not run Slam(); always clear the full-body
+            // layer so the leap/slam pose cannot stay stuck.
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Utility);
             base.OnExit();
         }

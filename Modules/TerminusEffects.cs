@@ -297,7 +297,7 @@ namespace TerminusSurvivor.Modules
         internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
         {
             ShakeEmitter emitter = ShakeEmitter.CreateSimpleShakeEmitter(position,
-                new Wave { amplitude = amplitude, frequency = 20f, cycleOffset = 0f },
+                new Wave { amplitude = amplitude * 0.4f, frequency = 20f, cycleOffset = 0f },
                 duration, radius, true);
             if (emitter)
             {

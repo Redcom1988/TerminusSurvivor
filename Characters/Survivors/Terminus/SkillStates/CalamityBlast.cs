@@ -216,17 +216,11 @@ namespace TerminusSurvivor.SkillStates
                     }.Fire();
                 }
 
-                TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain);
-                if (healthComponent && characterBody)
-                {
-                    float heal = decimation
-                        ? TerminusTuning.DecimationBlastHealFraction
-                        : TerminusTuning.BlastHealFraction;
-                    healthComponent.Heal(characterBody.maxHealth * heal, default);
-                }
-                TerminusSiphonMeter siphon = GetComponent<TerminusSiphonMeter>();
-                if (siphon && !siphon.active)
-                    siphon.AddMeter(TerminusTuning.BlastMeterRefund);
+                // Server applies heal, meter refund and Apoptosis for both host
+                // and client-owned shots.
+                Networking.NetServerActions.SendBlastHit(characterBody);
+                Log.Debug("Abilities", $"Blast hit enemy={hitInfo.hitHurtBox.healthComponent.name} " +
+                    $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
                 return true;
             };
             bullet.Fire();

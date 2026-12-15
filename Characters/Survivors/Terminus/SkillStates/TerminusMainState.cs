@@ -277,6 +277,8 @@ namespace TerminusSurvivor.SkillStates
                 $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##} " +
                 $"dirMove={(characterDirection ? characterDirection.moveVector.ToString() : "none")} " +
                 $"aim={(inputBank ? inputBank.aimDirection.ToString() : "none")} " +
+                $"server={UnityEngine.Networking.NetworkServer.active} client={UnityEngine.Networking.NetworkClient.active} " +
+                $"auth={isAuthority} scale={characterBody.currentScale:0.##} apop={characterBody.GetComponent<TerminusApoptosis>()?.apoptosis ?? 0f:0.#} " +
                 AnimatorDiagnostics());
 
             string AnimatorDiagnostics()

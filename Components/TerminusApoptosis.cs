@@ -98,6 +98,17 @@ namespace TerminusSurvivor.Components
             teamComponent = GetComponent<TeamComponent>();
         }
 
+        void Update()
+        {
+            // Clients mirror Apoptosis from the networked buff stack so size,
+            // ability areas and VFX scaling stay in sync on every machine.
+            if (NetworkServer.active || !body || TerminusBuffs.Apoptosis == null)
+                return;
+            int stacks = body.GetBuffCount(TerminusBuffs.Apoptosis.buffIndex);
+            if (stacks >= 0)
+                apoptosis = stacks;
+        }
+
         public void ResetForStage()
         {
             triggersThisStage = 0;

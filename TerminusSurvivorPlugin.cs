@@ -39,6 +39,7 @@ namespace TerminusSurvivor
             Modules.TerminusSounds.Init();
             Modules.Projectiles.Init();
             R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.NetVfxSpawn>();
+            R2API.Networking.NetworkingAPI.RegisterMessageType<Networking.NetServerActions>();
 
             // used when you want to properly set up language folders
             Modules.Language.Init();

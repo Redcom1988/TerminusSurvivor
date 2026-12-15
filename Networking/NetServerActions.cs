@@ -1,0 +1,238 @@
+using R2API.Networking;
+using R2API.Networking.Interfaces;
+using RoR2;
+using TerminusSurvivor.Modules;
+using TerminusSurvivor.Components;
+using TerminusSurvivor;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace TerminusSurvivor.Networking
+{
+    /// <summary>Client -> server authoritative side effects (heals, charges,
+    /// Apoptosis, debuffs, knockback, slows) that are not carried by damage messages.</summary>
+    public class NetServerActions : INetMessage
+    {
+        byte kind;
+        NetworkInstanceId bodyNetId;
+        Vector3 position;
+        Vector3 forward;
+        float f1;
+        float f2;
+        int i1;
+        int i2;
+        bool b1;
+
+        public NetServerActions()
+        {
+        }
+
+        static NetServerActions Make(byte kind, CharacterBody body)
+        {
+            NetworkIdentity identity = body ? body.GetComponent<NetworkIdentity>() : null;
+            if (!identity)
+                return null;
+            return new NetServerActions { kind = kind, bodyNetId = identity.netId };
+        }
+
+        public void Serialize(NetworkWriter w)
+        {
+            w.Write(kind);
+            w.Write(bodyNetId);
+            w.Write(position);
+            w.Write(forward);
+            w.Write(f1);
+            w.Write(f2);
+            w.Write(i1);
+            w.Write(i2);
+            w.Write(b1);
+        }
+
+        public void Deserialize(NetworkReader r)
+        {
+            kind = r.ReadByte();
+            bodyNetId = r.ReadNetworkId();
+            position = r.ReadVector3();
+            forward = r.ReadVector3();
+            f1 = r.ReadSingle();
+            f2 = r.ReadSingle();
+            i1 = r.ReadInt32();
+            i2 = r.ReadInt32();
+            b1 = r.ReadBoolean();
+        }
+
+        public static void SendAxeHit(CharacterBody body, int hits, bool combo, Vector3 position)
+        {
+            NetServerActions msg = Make(0, body);
+            if (msg == null) return;
+            msg.i1 = hits;
+            msg.b1 = combo;
+            msg.position = position;
+            msg.SendOrApply();
+        }
+
+        public static void SendBlastHit(CharacterBody body)
+        {
+            NetServerActions msg = Make(1, body);
+            if (msg != null) msg.SendOrApply();
+        }
+
+        public static void SendSlam(CharacterBody body, Vector3 position, float radius,
+            float stunDuration, int hits, int kills, bool crush, bool isFaultLine)
+        {
+            NetServerActions msg = Make((byte)(isFaultLine ? 3 : 2), body);
+            if (msg == null) return;
+            msg.position = position;
+            msg.f1 = radius;
+            msg.f2 = stunDuration;
+            msg.i1 = hits;
+            msg.i2 = kills;
+            msg.b1 = crush;
+            msg.SendOrApply();
+        }
+
+        public static void SendFaultLine(CharacterBody body, Vector3 start, Vector3 end, float radius)
+        {
+            NetServerActions msg = Make(3, body);
+            if (msg == null) return;
+            msg.position = start;
+            msg.forward = end;
+            msg.f1 = radius;
+            msg.SendOrApply();
+        }
+
+        void SendOrApply()
+        {
+            Log.Debug("Networking", $"Send kind={kind} server={NetworkServer.active} client={NetworkClient.active} bodyNetId={bodyNetId}");
+            if (NetworkServer.active)
+                Apply();
+            else
+                this.Send(NetworkDestination.Server);
+        }
+
+        public void OnReceived()
+        {
+            Log.Debug("Networking", $"Receive kind={kind} server={NetworkServer.active} client={NetworkClient.active}");
+            if (!NetworkServer.active)
+                return;
+            Apply();
+        }
+
+        void Apply()
+        {
+            GameObject obj = Util.FindNetworkObject(bodyNetId);
+            CharacterBody body = obj ? obj.GetComponent<CharacterBody>() : null;
+            if (!body)
+                return;
+            switch (kind)
+            {
+                case 0:
+                {
+                    int hits = Mathf.Max(0, i1);
+                    TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
+                    if (charges && hits > 0)
+                    {
+                        int chargeHits = Mathf.Min(hits, TerminusTuning.AxeChargeHitsPerSwingCap);
+                        for (int i = 0; i < chargeHits; i++)
+                            charges.AddCharge(TerminusTuning.AxeChargePerHit);
+                    }
+                    if (body.healthComponent && hits > 0)
+                    {
+                        int healHits = Mathf.Min(hits, TerminusTuning.AxeHealHitsPerSwingCap);
+                        float per = b1 ? TerminusTuning.ComboHealPerHit : TerminusTuning.AxeHealPerHit;
+                        body.healthComponent.Heal(body.healthComponent.fullHealth * per * healHits, default);
+                    }
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
+                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius);
+                    break;
+                }
+                case 1:
+                {
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain);
+                    if (body.healthComponent)
+                        body.healthComponent.Heal(body.maxHealth * TerminusTuning.BlastHealFraction, default);
+                    TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+                    if (siphon && !siphon.active)
+                        siphon.AddMeter(TerminusTuning.BlastMeterRefund);
+                    break;
+                }
+                case 2:
+                {
+                    float radius = f1;
+                    float stunDuration = f2;
+                    bool crush = b1;
+                    float sizeScale = TerminusSeethingRage.ScaleFactor(body);
+                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale);
+                    Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                        LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+                    System.Collections.Generic.HashSet<HealthComponent> seen =
+                        new System.Collections.Generic.HashSet<HealthComponent>();
+                    for (int i = 0; i < overlaps.Length; i++)
+                    {
+                        HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                        HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                        if (!health || !health.body || health == body.healthComponent || seen.Contains(health))
+                            continue;
+                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player))
+                            continue;
+                        seen.Add(health);
+                        if (crush)
+                        {
+                            SetStateOnHurt hurt = health.body.GetComponent<SetStateOnHurt>();
+                            if (hurt && hurt.canBeStunned)
+                                hurt.SetStun(stunDuration);
+                            else
+                                health.body.AddTimedBuff(RoR2Content.Buffs.Weak, TerminusTuning.CrushWeakenDuration);
+                            if (TerminusBuffs.Crushed)
+                                health.body.AddTimedBuff(TerminusBuffs.Crushed, stunDuration);
+                            CharacterMotor motor = health.body.characterMotor;
+                            if (motor)
+                            {
+                                Vector3 pull = position - health.body.corePosition;
+                                pull.y = 0f;
+                                if (pull.sqrMagnitude < 0.01f) pull = Vector3.up;
+                                pull = (pull.normalized + Vector3.up * 0.35f).normalized;
+                                motor.ApplyForce(pull * 900f + Vector3.up * TerminusTuning.CrushLaunchForce, true, false);
+                            }
+                            health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+                        }
+                        else
+                        {
+                            health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+                        }
+                    }
+                    if (crush && body.skillLocator && body.skillLocator.utility && i1 > 0)
+                    {
+                        float reduction = TerminusTuning.CrushCooldownPerHit * i1 +
+                            TerminusTuning.CrushCooldownPerKill * i2;
+                        GenericSkill utility = body.skillLocator.utility;
+                        utility.rechargeStopwatch = Mathf.Min(utility.GetFinalRechargeInterval(),
+                            utility.rechargeStopwatch + reduction);
+                    }
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * i1);
+                    break;
+                }
+                case 3:
+                {
+                    Vector3 end = forward;
+                    Collider[] hits = Physics.OverlapCapsule(position, end, f1,
+                        LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+                    System.Collections.Generic.HashSet<HealthComponent> seen =
+                        new System.Collections.Generic.HashSet<HealthComponent>();
+                    for (int i = 0; i < hits.Length; i++)
+                    {
+                        HurtBox hurtBox = hits[i] ? hits[i].GetComponent<HurtBox>() : null;
+                        HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                        if (!health || !health.body || health == body.healthComponent || seen.Contains(health))
+                            continue;
+                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player))
+                            continue;
+                        seen.Add(health);
+                        health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}

@@ -153,52 +153,43 @@ namespace TerminusSurvivor.SkillStates
                 damaged.Add(health);
                 swingHits++;
 
-                DamageInfo damageInfo = new DamageInfo
+                // BlastAttack reports client damage to the server automatically.
+                new BlastAttack
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
-                    damage = damageStat * TerminusTuning.AxeDamageCoefficient,
+                    baseDamage = damageStat * TerminusTuning.AxeDamageCoefficient,
+                    radius = 0.1f,
                     position = health.body.corePosition,
-                    force = Vector3.up * 20f,
-                    crit = RollCrit(),
-                    damageColorIndex = DamageColorIndex.Default,
                     procCoefficient = TerminusTuning.AxeProcCoefficient,
-                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Primary)
-                };
-                health.TakeDamage(damageInfo);
-                GlobalEventManager.instance.OnHitEnemy(damageInfo, health.gameObject);
-                GlobalEventManager.instance.OnHitAll(damageInfo, health.gameObject);
+                    teamIndex = GetTeam(),
+                    falloffModel = BlastAttack.FalloffModel.None,
+                    crit = RollCrit(),
+                    bonusForce = Vector3.up * 20f,
+                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Primary),
+                    attackerFiltering = AttackerFiltering.NeverHitSelf
+                }.Fire();
                 TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
                 TerminusEffects.SpawnShake(health.body.corePosition, 1.2f, 0.25f, 60f);
 
-                if (charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)
+                // Optimistic local charges keep the owner's HUD responsive;
+                // the server applies the authoritative copy from NetServerActions.
+                if (!NetworkServer.active && charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)
                 {
                     chargeHits++;
                     charges.AddCharge(TerminusTuning.AxeChargePerHit);
                 }
             }
 
-            ApplyFleeting();
-            Log.Debug("Abilities", $"Axe hits={swingHits} chargeHits={chargeHits} scale={seethingScale:0.##}");
-            TerminusApoptosis.AddFromHit(characterBody, TerminusTuning.SeethingRageHitGain * swingHits);
-
-            if (swingHits > 0)                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
-
-            if (swingHits > 0 && NetworkServer.active && healthComponent && characterBody)
+            Log.Debug("Abilities", $"Axe hits={swingHits} chargeHits={chargeHits} scale={seethingScale:0.##} " +
+                $"server={NetworkServer.active} authority={isAuthority}");
+            if (swingHits > 0)
             {
-                // Swing healing is part of the base kit now, hit-capped.
-                int healHits = Mathf.Min(swingHits, TerminusTuning.AxeHealHitsPerSwingCap);
-                float healPerHit = comboFinisher
-                    ? TerminusTuning.ComboHealPerHit
-                    : TerminusTuning.AxeHealPerHit;
-                healthComponent.Heal(healthComponent.fullHealth * healPerHit * healHits, default);
+                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
+                Networking.NetServerActions.SendAxeHit(characterBody, swingHits, comboFinisher,
+                    characterBody ? characterBody.corePosition : transform.position);
             }
-        }
-
-        void ApplyFleeting()
-        {
-            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius);
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
