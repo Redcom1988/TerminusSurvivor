@@ -32,6 +32,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeDamageCoefficient = 3.2f;
         public static float AxeDuration = 1.1f; // wiki swing interval
         public static float AxeGrace = 0.1f;     // small pause between swings
+        // Rolls the swing VFX about its forward axis (90 makes the disc horizontal).
+        public static float SwingVfxRoll = 90f;
         // Torso pitch during swings (1 = the pitch split across spine, neck, head).
         public static float TorsoAimMultiplier = 1f;
         // Primary can be cancelled into Secondary or Special after this time.

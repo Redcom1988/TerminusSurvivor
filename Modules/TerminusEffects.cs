@@ -101,7 +101,18 @@ namespace TerminusSurvivor.Modules
                 return null;
             GameObject instance = Object.Instantiate(prefab, position, rotation);
             instance.transform.localScale = Vector3.Scale(instance.transform.localScale, scale);
+            PrepareDirectInstance(instance);
             return instance;
+        }
+
+        // Directly instantiated effects never get EffectData, so components that
+        // read it throw in Start.
+        static void PrepareDirectInstance(GameObject instance)
+        {
+            ParticleSystemColorFromEffectData[] colorFromData =
+                instance.GetComponentsInChildren<ParticleSystemColorFromEffectData>(true);
+            for (int i = 0; i < colorFromData.Length; i++)
+                Object.Destroy(colorFromData[i]);
         }
 
         internal static GameObject SpawnAttached(GameObject prefab, Transform parent,
@@ -113,6 +124,7 @@ namespace TerminusSurvivor.Modules
             instance.transform.localPosition = localPosition;
             instance.transform.localRotation = localRotation;
             instance.transform.localScale *= scale;
+            PrepareDirectInstance(instance);
             return instance;
         }
 

@@ -106,7 +106,11 @@ namespace TerminusSurvivor.SkillStates
             // Aim at what the camera ray actually hits, then fire from the hand
             // toward that point, so the hand offset does not cause parallax misses.
             Vector3 aimPoint = AimPoint(aimRay);
-            Vector3 direction = (aimPoint - origin).normalized;
+            Vector3 toTarget = aimPoint - origin;
+            // A very close target can be behind the hand; never shoot backwards.
+            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
+                ? toTarget.normalized
+                : aimRay.direction;
             bool crit = RollCrit();
             BulletAttack bullet = new BulletAttack
             {

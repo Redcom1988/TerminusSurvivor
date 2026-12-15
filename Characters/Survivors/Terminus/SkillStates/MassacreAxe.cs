@@ -41,9 +41,11 @@ namespace TerminusSurvivor.SkillStates
                 forward * 1.2f + Vector3.up * 0.6f;
             float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
             Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+            // Roll the effect so its disc lies horizontally.
+            Quaternion swingRotation = Quaternion.LookRotation(forward, Vector3.up) *
+                Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.forward);
             TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
-                Quaternion.LookRotation(forward, Vector3.up),
-                Vector3.Scale(mirror, Vector3.one * vfxScale));
+                swingRotation, Vector3.Scale(mirror, Vector3.one * vfxScale));
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.35f, 0.12f, 14f);
         }
