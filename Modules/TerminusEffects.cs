@@ -127,7 +127,6 @@ namespace TerminusSurvivor.Modules
             instance.transform.localRotation = localRotation;
             instance.transform.localScale *= scale;
             ScaleLocalParticleSystems(instance, scale);
-            ScaleParticleValues(instance, scale);
             PrepareDirectInstance(instance);
             return instance;
         }
