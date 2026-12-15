@@ -3,15 +3,12 @@
 ## 0.4.4
 
 - Version 0.4.4.
-- Reverted procedural torso aim during axe swings and Calamity Blast; gesture animations use the original clips again.
 - Kept the 0.4.3 NetVfxSpawn relay-loop fix.
 - Updated README version and known issues.
 
-## 0.4.3 - Networking fix and procedural aim
+## 0.4.3 - Networking fix
 
 - Fixed `NetVfxSpawn` infinite relay loop on the host that caused lag on swing/blast/Siphon and crashes on blast.
-- Added procedural torso aim during axe swings and Calamity Blast gestures (`TerminusTorsoAim`), keeping gesture clips intact.
-- Wired `TerminusTorsoAim` into the body prefab.
 - Updated README and removed the stale fixed issues from Known Issues.
 
 ## 0.4.2 - Networked VFX and reliability pass
