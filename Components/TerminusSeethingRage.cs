@@ -79,6 +79,24 @@ namespace TerminusSurvivor.Components
             typeof(CharacterBody).GetProperty("desiredScale",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
                 System.Reflection.BindingFlags.NonPublic);
+        static readonly System.Reflection.PropertyInfo CurrentScaleProperty =
+            typeof(CharacterBody).GetProperty("currentScale",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+
+        static void SetCurrentScale(CharacterBody body, float value)
+        {
+            if (!body || CurrentScaleProperty == null)
+                return;
+            try
+            {
+                CurrentScaleProperty.SetValue(body, value);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("currentScale write failed: " + exception.Message);
+            }
+        }
 
         static float GetDesiredScale(CharacterBody body)
         {
@@ -160,7 +178,10 @@ namespace TerminusSurvivor.Components
         {
             if (!body || !captured || !TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
                 return;
-            SetDesiredScale(body, baseDesiredScale * ScaleFactor(body));
+            float target = baseDesiredScale * ScaleFactor(body);
+            SetDesiredScale(body, target);
+            // The game also writes currentScale directly during recalculation.
+            SetCurrentScale(body, target);
         }
 
         void FixedUpdate()
