@@ -30,7 +30,16 @@ namespace TerminusSurvivor.Components
             if (apoptosis && apoptosis.IsReanimating)
                 return false;
             if (slot == SkillSlot.Utility)
-                return active != SkillSlot.Utility;
+            {
+                // Chaining is allowed only with an extra Utility stock.
+                if (active == SkillSlot.Utility)
+                {
+                    SkillLocator locator = GetComponent<SkillLocator>();
+                    GenericSkill utility = locator ? locator.utility : null;
+                    return utility && utility.stock > 0;
+                }
+                return true;
+            }
             if (active == null || active == slot)
                 return true;
             // Keep the axe snappy: Secondary or Special may cancel it early.
