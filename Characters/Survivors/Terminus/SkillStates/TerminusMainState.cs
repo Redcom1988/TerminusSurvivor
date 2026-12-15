@@ -165,15 +165,19 @@ namespace TerminusSurvivor.SkillStates
             Transform foot = TerminusModelAnimator.FindBone(characterBody, boneName);
             if (!foot)
                 return false;
-            const float probeUp = 0.2f;
-            float reach = probeUp + TerminusTuning.FootstepContactHeight;
+            // Start a metre above the foot and treat anything within half a
+            // metre of ground as planted.
+            const float probeUp = 1f;
+            const float contactRange = 0.5f;
             return Physics.Raycast(foot.position + Vector3.up * probeUp, Vector3.down,
-                reach, LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+                probeUp + contactRange + TerminusTuning.FootstepContactHeight,
+                LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
         }
 
         void PlayStep(string boneName)
         {
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+            Log.Debug("Model", $"Footstep {boneName} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);

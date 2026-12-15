@@ -174,12 +174,12 @@ namespace TerminusSurvivor.Components
 
             float scale = ScaleFactor(body);
             float targetScale = baseDesiredScale * scale;
-            if (!Mathf.Approximately(scale, appliedScale) ||
-                Mathf.Abs(GetDesiredScale(body) - targetScale) > 0.001f)
+            // Re-apply every tick: the game recomputes desiredScale from items,
+            // and fighting it every other frame made him visibly shrink and grow.
+            SetDesiredScale(body, targetScale);
+            if (!Mathf.Approximately(scale, appliedScale))
             {
                 appliedScale = scale;
-                // RoR2 runs the transition from desiredScale for the model and hitbox.
-                SetDesiredScale(body, targetScale);
                 ApplyCamera(scale);
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
