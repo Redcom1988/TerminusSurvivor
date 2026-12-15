@@ -48,7 +48,7 @@ namespace TerminusSurvivor.Components
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
             // Overcharge never grows him past the 100% size.
             return apoptosis
-                ? 1f + Mathf.Clamp01(apoptosis.apoptosis / 100f) * TerminusTuning.SeethingRageScalePerPercent
+                ? 1f + Mathf.Clamp(apoptosis.apoptosis, 0f, 100f) * TerminusTuning.SeethingRageScalePerPercent
                 : 1f;
         }
 

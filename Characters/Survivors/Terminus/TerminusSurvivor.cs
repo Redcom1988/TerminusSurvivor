@@ -161,12 +161,16 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Axe and ability hits build up <style=cIsUtility>Apoptosis</style>. " +
                 "Whilst Apoptosis is uncharged, you are <style=cIsUtility>nimble</style>. " +
                 "As Apoptosis charges up, you get <style=cIsHealth>larger and bulkier</style>. " +
-                $"Each Apoptosis percent grants <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style> " +
-                $"and increases <style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent)}</style>, " +
-                $"up to <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent * 100f)} armor</style> " +
-                $"and <style=cIsDamage>{Percent(TerminusTuning.SeethingRageDamagePerPercent * 100f)} damage</style> at full charge. " +
-                $"It also reduces <style=cIsUtility>move speed by {Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)}</style> " +
-                $"and <style=cIsUtility>attack speed by {Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)}</style>. " +
+                $"Each Apoptosis percent grants <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>, " +
+                $"increases <style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent)}</style>, " +
+                $"changes <style=cIsUtility>move speed by {Percent(TerminusTuning.SeethingRageMoveSpeedPerPercent)}</style> and " +
+                $"<style=cIsUtility>attack speed by {Percent(TerminusTuning.SeethingRageAttackSpeedPerPercent)}</style>, " +
+                $"and grows you by <style=cIsHealth>{Number(TerminusTuning.SeethingRageScalePerPercent)} scale</style>. " +
+                $"At full charge this is <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent * 100f)} armor</style>, " +
+                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent * 100f)} damage</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowMoveSpeedBonus + TerminusTuning.SeethingRageMoveSpeedPerPercent * 100f)} move speed</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowAttackSpeedBonus + TerminusTuning.SeethingRageAttackSpeedPerPercent * 100f)} attack speed</style>, " +
+                $"and <style=cIsHealth>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * 100f)}x size</style>. " +
                 "Your increased size also scales your ability areas, fault line, and Siphon range. " +
                 "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");
         }

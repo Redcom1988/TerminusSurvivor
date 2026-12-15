@@ -242,14 +242,14 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | EruptionInvulnerability | 2s |
 | EruptionOverchargeDamageBonus | 0.5 |
 | EruptionOverchargeRadiusBonus | 0.5 |
-| SeethingRageScalePerPercent | 2.2 |
+| SeethingRageScalePerPercent | 0.022 (+2.2 scale, 3.2x at 100%) |
 | SeethingRageOverchargeMax | 150 |
 | SeethingRageOverchargeDelay | 4s |
 | SeethingRageOverchargeDecay | 2.6/s |
 | SeethingRageLowMoveSpeedBonus | 0.15 (15%) |
 | SeethingRageLowAttackSpeedBonus | 0.10 (10%) |
-| SeethingRageHighMoveSpeedPenalty | -0.25 (-25%) |
-| SeethingRageHighAttackSpeedPenalty | -0.35 (-35%) |
+| SeethingRageMoveSpeedPerPercent | -0.004 (-0.4% per percent; -25% at 100% with low bonus) |
+| SeethingRageAttackSpeedPerPercent | -0.0045 (-0.45% per percent; -35% at 100% with low bonus) |
 | SeethingRageArmorPerPercent | 0.25 (+25 armor at 100% Apoptosis) |
 | SeethingRageDamagePerPercent | 0.005 (+0.5% damage per percent, +50% at 100%) |
 | SeethingRageHitGain | 1.5 |

@@ -136,17 +136,21 @@ namespace TerminusSurvivor.Modules
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;
-        public static float SeethingRageScalePerPercent = 2.2f;
+        // Per Apoptosis percent (0-100). At 100% this is +2.2 scale, 3.2x total.
+        public static float SeethingRageScalePerPercent = 0.022f;
         // Wwise TerminusScale game parameter range (default 100, max 400).
         public static float TerminusScaleRtpcMin = 100f;
         public static float TerminusScaleRtpcMax = 400f;
         public static float SeethingRageOverchargeMax = 150f;
         public static float SeethingRageOverchargeDelay = 4f;
         public static float SeethingRageOverchargeDecay = 2.6f;
+        // Start bonuses at 0% Apoptosis.
         public static float SeethingRageLowMoveSpeedBonus = 0.15f;
         public static float SeethingRageLowAttackSpeedBonus = 0.10f;
-        public static float SeethingRageHighMoveSpeedPenalty = -0.25f;
-        public static float SeethingRageHighAttackSpeedPenalty = -0.35f;
+        // Per Apoptosis percent (0-100), added to the start bonus.
+        // At 100%: move speed +15% - 40% = -25%, attack speed +10% - 45% = -35%.
+        public static float SeethingRageMoveSpeedPerPercent = -0.004f;
+        public static float SeethingRageAttackSpeedPerPercent = -0.0045f;
         // Per Apoptosis percent (0-100). At 100% this is 25 armor and +50% damage.
         public static float SeethingRageArmorPerPercent = 0.25f;
         public static float SeethingRageDamagePerPercent = 0.005f;

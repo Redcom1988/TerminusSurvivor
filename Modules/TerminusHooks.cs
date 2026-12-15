@@ -163,12 +163,12 @@ namespace TerminusSurvivor.Modules
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
                 // Swift while uncharged, a bulky mountain as Apoptosis rises.
-                float fill = Mathf.Clamp01(apoptosis.apoptosis / 100f);
-                float percent = fill * 100f;
-                args.moveSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowMoveSpeedBonus,
-                    TerminusTuning.SeethingRageHighMoveSpeedPenalty, fill);
-                args.attackSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowAttackSpeedBonus,
-                    TerminusTuning.SeethingRageHighAttackSpeedPenalty, fill);
+                // Overcharge (above 100%) adds no stats.
+                float percent = Mathf.Clamp(apoptosis.apoptosis, 0f, 100f);
+                args.moveSpeedMultAdd += TerminusTuning.SeethingRageLowMoveSpeedBonus +
+                    percent * TerminusTuning.SeethingRageMoveSpeedPerPercent;
+                args.attackSpeedMultAdd += TerminusTuning.SeethingRageLowAttackSpeedBonus +
+                    percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
                 args.armorAdd += percent * TerminusTuning.SeethingRageArmorPerPercent;
                 args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
                 // Overcharge adds no stats: it only fuels the Rage sacrifice.
