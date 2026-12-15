@@ -25,6 +25,9 @@ namespace TerminusSurvivor.Modules
         public static float MoveSpeedPerCharge = 0.07f;
         public static float AttackSpeedPerCharge = 0.04f;
 
+        // Nudges the model up (+) or down (-) after grounding.
+        public static float ModelGroundOffset = 0f;
+
         // Massacre Axe.
         public static float AxeDamageCoefficient = 3.2f;
         public static float AxeDuration = 1.1f; // wiki swing interval

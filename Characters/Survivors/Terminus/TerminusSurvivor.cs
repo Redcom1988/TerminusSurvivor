@@ -653,27 +653,36 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (renderers.Length == 0)
                 return;
             Physics.SyncTransforms();
-            // Ground the body skin mesh only: the axe, crystal or cloth may hang
-            // below the feet and would lift him off the floor.
-            SkinnedMeshRenderer bodyRenderer = null;
-            for (int i = 0; i < renderers.Length && !bodyRenderer; i++)
+            // Ground on everything except the axe: it hangs below the feet, and
+            // the body mesh alone does not reach them.
+            Bounds bounds = new Bounds();
+            bool hasBounds = false;
+            for (int i = 0; i < renderers.Length; i++)
             {
                 string name = renderers[i].gameObject.name.ToLowerInvariant();
                 string material = renderers[i].sharedMaterial ?
                     renderers[i].sharedMaterial.name.ToLowerInvariant() : string.Empty;
-                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_") ||
-                    material.Contains("crystal") || material.Contains("_acc_"))
+                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_"))
                     continue;
-                bodyRenderer = renderers[i];
+                if (!hasBounds)
+                {
+                    bounds = renderers[i].bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
             }
-            if (!bodyRenderer)
+            if (!hasBounds)
                 return;
-            Bounds bounds = bodyRenderer.bounds;
 
             Vector3 position = instance.transform.localPosition;
             position.y += (modelBase.position.y - bounds.min.y) /
-                Mathf.Max(0.01f, modelBase.lossyScale.y);
+                Mathf.Max(0.01f, modelBase.lossyScale.y) + TerminusTuning.ModelGroundOffset;
             instance.transform.localPosition = position;
+            Log.Debug("Model", $"Grounded: boundsMinY={bounds.min.y:0.##} baseY={modelBase.position.y:0.##} " +
+                $"offset={TerminusTuning.ModelGroundOffset:0.##} localPos={position}");
             Physics.SyncTransforms();
         }
 
