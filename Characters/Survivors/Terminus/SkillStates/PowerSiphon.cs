@@ -36,7 +36,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusTuning.SiphonVfxScaleMultiplier;
             // Held in his left hand, so it follows the hand and stays small.
             TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
-                parent, Vector3.zero, Quaternion.identity, scale * sizeMultiplier);
+                parent, Vector3.zero, Quaternion.identity, scale, sizeMultiplier);
         }
 
         public override void OnEnter()
