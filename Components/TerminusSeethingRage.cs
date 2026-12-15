@@ -108,7 +108,8 @@ namespace TerminusSurvivor.Components
                 return;
             float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
             float fraction = (TerminusTuning.OverchargeSelfDamageFraction +
-                over * TerminusTuning.OverchargeSelfDamageExtraFraction) * costMultiplier;
+                over * TerminusTuning.OverchargeSelfDamageExtraFraction) * costMultiplier *
+                TerminusTuning.OverchargeSelfDamageMultiplier;
             health.TakeDamage(new DamageInfo
             {
                 attacker = body.gameObject,

@@ -255,6 +255,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | SeethingRageHitGain | 1.5 |
 | OverchargeSelfDamageFraction | 0.01 (1%) |
 | OverchargeSelfDamageExtraFraction | 0.04 (4%) |
+| OverchargeSelfDamageMultiplier | 2.0 (2x all abilities) |
 | RageCostPrimary | 1 |
 | RageCostSecondary | 0.6 |
 | RageCostUtility | 1.2 |

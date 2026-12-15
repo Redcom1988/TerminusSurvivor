@@ -150,9 +150,10 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageArmorPerPercent = 45f;
         public static float SeethingRageDamagePerPercent = 0.8f;
         public static float SeethingRageHitGain = 1.5f;
-        // Overcharged attacks cost a little health. At 150% overcharge the
-        // primary cost is 8% max health instead of the old 5% (x1.6).
-        public static float OverchargeSelfDamageFraction = 0.016f;
+        // Overcharged attacks cost a little health. The multiplier applies to
+        // every ability's overcharge cost.
+        public static float OverchargeSelfDamageFraction = 0.01f;
+        public static float OverchargeSelfDamageMultiplier = 2f;
         // Rage: sacrificed health becomes a temporary damage boost.
         public static float RageDamagePerHealth = 12f;
         public static float RageDuration = 2f;
@@ -162,7 +163,7 @@ namespace TerminusSurvivor.Modules
         public static float RageCostSecondary = 0.6f;
         public static float RageCostUtility = 1.2f;
         // Extra self-damage at full overcharge (150%).
-        public static float OverchargeSelfDamageExtraFraction = 0.064f;
+        public static float OverchargeSelfDamageExtraFraction = 0.04f;
         public static float ApoptosisLevelGainFalloff = 0.05f;
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
