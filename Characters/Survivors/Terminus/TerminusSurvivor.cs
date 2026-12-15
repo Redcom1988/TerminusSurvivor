@@ -279,6 +279,12 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (commandoFootsteps)
                 commandoFootsteps.enabled = false;
 
+            // The hidden Commando animator still fired its animation events
+            // (jump/land sounds, footsteps). Its bones stay for the hurtbox.
+            Animator commandoAnimator = commandoModel.GetComponent<Animator>();
+            if (commandoAnimator)
+                commandoAnimator.enabled = false;
+
             // ChildLocator only accepts its own children, so register the
             // Terminus renderers on a locator that lives on the Terminus model.
             ChildLocator locator = instance.GetComponent<ChildLocator>();
