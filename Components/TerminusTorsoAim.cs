@@ -5,19 +5,16 @@ using UnityEngine;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Procedurally aims the torso during gesture animations (axe swings and
-    /// Calamity Blast), where the Gesture layer owns the upper body and the Aim
-    /// layer is disabled. Runs in LateUpdate after the Animator has written the
-    /// pose, rotating about the body's right axis so it works whatever the bone
-    /// orientation is.
+    /// Adds camera pitch to the torso bones during axe swings, where the gesture
+    /// layer overrides the animated Aim layer. Runs in LateUpdate, after the
+    /// animator has written the pose, and rotates about the body's right axis so
+    /// it works whatever the bone orientation is.
     /// </summary>
-    [DefaultExecutionOrder(110)]
     public class TerminusTorsoAim : MonoBehaviour
     {
         CharacterBody body;
         InputBankTest inputBank;
         Animator animator;
-        Transform spine1;
         Transform spine2;
         Transform neck;
         Transform head;
@@ -31,7 +28,6 @@ namespace TerminusSurvivor.Components
         void CacheBones()
         {
             animator = TerminusModelAnimator.Get(body);
-            spine1 = TerminusModelAnimator.FindBone(body, "spine1");
             spine2 = TerminusModelAnimator.FindBone(body, "spine2");
             neck = TerminusModelAnimator.FindBone(body, "neck");
             head = TerminusModelAnimator.FindBone(body, "head");
@@ -41,33 +37,28 @@ namespace TerminusSurvivor.Components
         {
             if (!body || !inputBank)
                 return;
-            if (!animator || !spine2)
+            if (!spine2)
             {
                 CacheBones();
-                if (!animator || !spine2)
+                if (!spine2)
                     return;
             }
-            if (!animator.enabled)
+            if (!animator)
                 return;
 
             int layer = animator.GetLayerIndex("Gesture, Override");
             if (layer < 0)
                 return;
             AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layer);
-            if (!info.IsName("Shoot") && !info.IsName("Shoot2") &&
-                !info.IsName("Blast") && !info.IsName("BlastEnter"))
+            if (!info.IsName("Shoot") && !info.IsName("Shoot2"))
                 return;
 
-            Vector3 aim = inputBank.aimDirection;
-            if (aim.sqrMagnitude < 0.0001f)
-                return;
-            float pitch = Mathf.Asin(Mathf.Clamp(aim.y / aim.magnitude, -1f, 1f)) * Mathf.Rad2Deg;
+            float pitch = Mathf.Asin(Mathf.Clamp(inputBank.aimDirection.y, -1f, 1f)) * Mathf.Rad2Deg;
             pitch = Mathf.Clamp(pitch, -60f, 60f) * TerminusTuning.TorsoAimMultiplier;
             Vector3 axis = body.gameObject.transform.right;
-            Pitch(spine1, pitch * 0.15f, axis);
-            Pitch(spine2, pitch * 0.35f, axis);
-            Pitch(neck, pitch * 0.25f, axis);
-            Pitch(head, pitch * 0.25f, axis);
+            Pitch(spine2, pitch * 0.4f, axis);
+            Pitch(neck, pitch * 0.3f, axis);
+            Pitch(head, pitch * 0.3f, axis);
         }
 
         static void Pitch(Transform bone, float degrees, Vector3 worldAxis)

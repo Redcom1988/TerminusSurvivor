@@ -234,8 +234,6 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusSeethingRage>();
             if (!bodyPrefab.GetComponent<TerminusCameraFacing>())
                 bodyPrefab.AddComponent<TerminusCameraFacing>();
-            if (!bodyPrefab.GetComponent<TerminusTorsoAim>())
-                bodyPrefab.AddComponent<TerminusTorsoAim>();
 
             Modules.Content.AddCharacterBodyPrefab(bodyPrefab);
             Log.Message("Created the Terminus placeholder body from Commando.");
