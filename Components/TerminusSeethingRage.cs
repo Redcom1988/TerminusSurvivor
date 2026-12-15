@@ -97,7 +97,7 @@ namespace TerminusSurvivor.Components
         }
 
         /// <summary>Overcharged actions cost health that grows with the overcharge.</summary>
-        public static void ApplyOverchargeCost(CharacterBody body)
+        public static void ApplyOverchargeCost(CharacterBody body, float costMultiplier = 1f)
         {
             if (!body)
                 return;
@@ -106,8 +106,8 @@ namespace TerminusSurvivor.Components
             if (!apoptosis || apoptosis.apoptosis <= 100f || !health)
                 return;
             float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
-            float fraction = TerminusTuning.OverchargeSelfDamageFraction +
-                over * TerminusTuning.OverchargeSelfDamageExtraFraction;
+            float fraction = (TerminusTuning.OverchargeSelfDamageFraction +
+                over * TerminusTuning.OverchargeSelfDamageExtraFraction) * costMultiplier;
             health.TakeDamage(new DamageInfo
             {
                 attacker = body.gameObject,

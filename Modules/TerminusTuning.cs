@@ -143,6 +143,10 @@ namespace TerminusSurvivor.Modules
         public static float RageDamagePerHealth = 20f;
         public static float RageDuration = 2f;
         public static float RageMaxBonus = 2f;
+        // Health cost of an overcharged action, by ability type.
+        public static float RageCostPrimary = 1f;
+        public static float RageCostSecondary = 0.6f;
+        public static float RageCostUtility = 1.2f;
         // Extra self-damage at full overcharge (150%).
         public static float OverchargeSelfDamageExtraFraction = 0.04f;
         public static float ApoptosisLevelGainFalloff = 0.05f;

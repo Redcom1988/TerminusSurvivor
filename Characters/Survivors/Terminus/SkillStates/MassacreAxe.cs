@@ -47,6 +47,11 @@ namespace TerminusSurvivor.SkillStates
         void PlaySwingFeedback()
         {
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
+            // Visual only: a red slash while the Rage damage boost is active.
+            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
+            GameObject swingEffect = rage && rage.RageBonus > 0f && TerminusEffects.AxeSwingRage
+                ? TerminusEffects.AxeSwingRage
+                : TerminusEffects.AxeSwing;
             // Paladin-style: ride the swing bone, alternating per combo step.
             Transform swingBone = TerminusModelAnimator.FindChild(characterBody,
                 comboFinisher ? "SwingLeft" : "SwingRight");
@@ -110,7 +115,7 @@ namespace TerminusSurvivor.SkillStates
 
         void ApplyOverchargeCost()
         {
-            TerminusSeethingRage.ApplyOverchargeCost(characterBody);
+            TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostPrimary);
         }
 
         void DoHit()

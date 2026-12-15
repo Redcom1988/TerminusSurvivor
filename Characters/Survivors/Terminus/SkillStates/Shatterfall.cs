@@ -21,7 +21,7 @@ namespace TerminusSurvivor.SkillStates
         {
             base.OnEnter();
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Utility);
-            TerminusSeethingRage.ApplyOverchargeCost(characterBody);
+            TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostUtility);
             InterruptOtherActions();
             duration = TerminusTuning.ShatterfallLeapDuration;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);

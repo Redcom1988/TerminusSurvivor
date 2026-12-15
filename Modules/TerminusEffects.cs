@@ -13,6 +13,7 @@ namespace TerminusSurvivor.Modules
     {
         internal static GameObject AxeImpact;
         internal static GameObject AxeSwing;
+        internal static GameObject AxeSwingRage;
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
         internal static GameObject BlastTracer;
@@ -40,6 +41,7 @@ namespace TerminusSurvivor.Modules
                 return;
             AxeImpact = Load("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab");
             AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
+            AxeSwingRage = CreateTintedVisual(AxeSwing, "fxTerminusAxeSwingRage", new Color(1f, 0.2f, 0.15f));
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/Base/Commando/TracerCommandoDefault.prefab");
@@ -182,6 +184,23 @@ namespace TerminusSurvivor.Modules
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
             if (effectComponent)
                 effectComponent.applyScale = true;
+            TintParticles(clone, tint);
+            Content.AddEffectDef(new EffectDef(clone));
+            return clone;
+        }
+
+        // Tinted clone for direct instantiation (no EffectDef registration).
+        static GameObject CreateTintedVisual(GameObject source, string name, Color tint)
+        {
+            if (!source)
+                return null;
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            TintParticles(clone, tint);
+            return clone;
+        }
+
+        static void TintParticles(GameObject clone, Color tint)
+        {
             ParticleSystem[] systems = clone.GetComponentsInChildren<ParticleSystem>(true);
             for (int i = 0; i < systems.Length; i++)
             {
@@ -194,8 +213,6 @@ namespace TerminusSurvivor.Modules
                 if (colorBySpeed.enabled)
                     colorBySpeed.color = TintGradient(colorBySpeed.color, tint);
             }
-            Content.AddEffectDef(new EffectDef(clone));
-            return clone;
         }
 
         static ParticleSystem.MinMaxGradient TintGradient(ParticleSystem.MinMaxGradient gradient, Color tint)
