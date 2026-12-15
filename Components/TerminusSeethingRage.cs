@@ -25,7 +25,14 @@ namespace TerminusSurvivor.Components
         Vector3 baseCameraPosition;
         float basePivotOffset;
         bool captured;
+        bool useNative;
+        float baseCurrentScale = 1f;
         float lastRtpc = -1f;
+        CapsuleCollider movementCapsule;
+        float baseMovementHeight;
+        float baseMovementRadius;
+        Vector3 baseScalePivotPosition;
+        Vector3 baseHurtboxPosition;
 
         void Awake()
         {
@@ -89,6 +96,7 @@ namespace TerminusSurvivor.Components
         void CaptureBase()
         {
             captured = true;
+            baseCurrentScale = body && body._currentScale > 0f ? body._currentScale : 1f;
             Transform model = ScaleTarget();
             if (model)
                 baseModelScale = model.localScale;
@@ -116,6 +124,20 @@ namespace TerminusSurvivor.Components
                 baseCapsuleHeights[i] = hurtboxCapsules[i].height;
                 baseCapsuleRadii[i] = hurtboxCapsules[i].radius;
             }
+
+            // Movement capsule and hurtbox center must grow too, or he still
+            // fits through small gaps and effects appear at the old spot.
+            movementCapsule = body ? body.GetComponent<CapsuleCollider>() : null;
+            if (movementCapsule)
+            {
+                baseMovementHeight = movementCapsule.height;
+                baseMovementRadius = movementCapsule.radius;
+            }
+            Transform scalePivot = ScaleTarget();
+            if (scalePivot)
+                baseScalePivotPosition = scalePivot.position;
+            if (body && body.mainHurtBox)
+                baseHurtboxPosition = body.mainHurtBox.transform.position;
 
             cameraTarget = body ? body.GetComponent<CameraTargetParams>() : null;
             if (cameraTarget && cameraTarget.cameraParams)
@@ -152,6 +174,18 @@ namespace TerminusSurvivor.Components
                 cameraTarget.cameraParams.data.idealLocalCameraPos.value = baseCameraPosition;
                 cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset;
             }
+            if (movementCapsule)
+            {
+                movementCapsule.height = baseMovementHeight;
+                movementCapsule.radius = baseMovementRadius;
+            }
+            if (body && body.mainHurtBox)
+                body.mainHurtBox.transform.position = baseHurtboxPosition;
+            if (body)
+            {
+                body._currentScale = baseCurrentScale;
+                body.MarkAllStatsDirty();
+            }
             captured = false;
         }
 
@@ -175,6 +209,14 @@ namespace TerminusSurvivor.Components
             float percent = Mathf.Clamp01(apoptosis.apoptosis / 100f);
             float scale = 1f + percent * TerminusTuning.SeethingRageScalePerPercent;
             Transform modelTransform = ScaleTarget();
+            useNative = TerminusConfig.UseNativeScale != null && TerminusConfig.UseNativeScale.Value;
+            if (useNative)
+            {
+                // The game applies currentScale to the model and hurtbox itself.
+                body._currentScale = baseCurrentScale * scale;
+                body.MarkAllStatsDirty();
+                modelTransform = null;
+            }
             if (modelTransform)
             {
                 // Scaling the feet pivot grows him upward from the ground.
@@ -191,7 +233,7 @@ namespace TerminusSurvivor.Components
                 AkSoundEngine.SetRTPCValue("TerminusScale", rtpc);
             }
 
-            if (hurtboxCapsules != null)
+            if (!useNative && hurtboxCapsules != null)
             {
                 for (int i = 0; i < hurtboxCapsules.Length; i++)
                 {
@@ -200,11 +242,22 @@ namespace TerminusSurvivor.Components
                 }
             }
 
+            // Collision capsule and hurtbox center grow with the model.
+            if (!useNative && movementCapsule)
+            {
+                movementCapsule.height = baseMovementHeight * scale;
+                movementCapsule.radius = baseMovementRadius * scale;
+            }
+            Transform pivot = ScaleTarget();
+            if (!useNative && pivot && body.mainHurtBox)
+                body.mainHurtBox.transform.position =
+                    baseScalePivotPosition + (baseHurtboxPosition - baseScalePivotPosition) * scale;
+
             // Camera follows the growth: higher pivot, further back.
             float cameraFactor = scale - 1f;
-            if (cameraPivot)
+            if (!useNative && cameraPivot)
                 cameraPivot.localPosition = basePivotPosition + Vector3.up * (cameraFactor * 2f);
-            if (cameraTarget && cameraTarget.cameraParams)
+            if (!useNative && cameraTarget && cameraTarget.cameraParams)
             {
                 cameraTarget.cameraParams.data.idealLocalCameraPos.value =
                     baseCameraPosition + new Vector3(0f, 0f, -6f) * cameraFactor;

@@ -103,14 +103,13 @@ namespace TerminusSurvivor.SkillStates
         void FireHitscan(Vector3 origin, Ray aimRay, float coefficient, float proc,
             float blastRadius, bool decimation)
         {
-            // The bullet travels along the camera ray so it always matches the
-            // crosshair; only the muzzle VFX and sound sit on the hand.
+            // The bullet leaves the (scaled) left hand, aimed along the camera ray.
             bool crit = RollCrit();
             BulletAttack bullet = new BulletAttack
             {
                 owner = gameObject,
                 weapon = gameObject,
-                origin = aimRay.origin,
+                origin = origin,
                 aimVector = aimRay.direction,
                 maxDistance = 200f,
                 radius = 0.35f,
