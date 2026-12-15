@@ -33,7 +33,8 @@ namespace TerminusSurvivor.SkillStates
             shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);
             nextShotTime = FirstShotDelay / Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
+            // The shoot pose is only 2 frames, so it needs a slower fade to read.
+            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.2f);
         }
 
         public override void FixedUpdate()
