@@ -128,8 +128,10 @@ namespace TerminusSurvivor.SkillStates
                 TerminusSounds.PlayLand(position);
                 float scale = TerminusSeethingRage.ScaleFactor(characterBody);
                 Vector3 groundPosition = characterBody ? characterBody.footPosition : position;
-                TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, groundPosition,
-                    Quaternion.identity, Vector3.one * (0.6f * scale));
+                // Vanilla effects must be spawned through EffectManager, or their
+                // particle systems never start.
+                EffectManager.SpawnEffect(TerminusEffects.FootstepDust,
+                    new EffectData { origin = groundPosition, scale = 0.6f * scale }, true);
                 TerminusEffects.SpawnShake(position, 0.3f * scale, 0.15f, 40f);
                 lastFallSpeed = 0f;
             }
@@ -224,8 +226,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
             Transform foot = FootBone(side);
             if (foot)
-                TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, foot.position,
-                    Quaternion.identity, Vector3.one * (0.4f * scale));
+                EffectManager.SpawnEffect(TerminusEffects.FootstepDust,
+                    new EffectData { origin = foot.position, scale = 0.4f * scale }, true);
         }
 
         const float TurnSpeedThreshold = 120f;

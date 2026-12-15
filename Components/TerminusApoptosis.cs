@@ -23,6 +23,7 @@ namespace TerminusSurvivor.Components
         bool pendingReanimate;
         float pendingTimer;
         float eruptionPower;
+        float ignoreGainUntil;
         float collapseTimer;
         float invulnerabilityTimer;
         int displayed = -1;
@@ -52,7 +53,7 @@ namespace TerminusSurvivor.Components
 
         public void AddHit(float amount)
         {
-            if (!NetworkServer.active || amount <= 0f)
+            if (!NetworkServer.active || amount <= 0f || Time.time < ignoreGainUntil)
                 return;
             // Same level falloff as kills, so late-game hits do not snowball.
             amount /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
@@ -84,7 +85,7 @@ namespace TerminusSurvivor.Components
 
         public void AddFromKill(CharacterBody victim)
         {
-            if (!NetworkServer.active || !victim)
+            if (!NetworkServer.active || !victim || Time.time < ignoreGainUntil)
                 return;
             float baseGain = victim.isBoss ? TerminusTuning.ApoptosisPerBossKill
                 : (victim.isElite ? TerminusTuning.ApoptosisPerEliteKill : TerminusTuning.ApoptosisPerNormalKill);
@@ -118,7 +119,7 @@ namespace TerminusSurvivor.Components
 
             eruptionPower = apoptosis;
             triggersThisStage++;
-            apoptosis = 0f;
+            eruptionPower = apoptosis;
             SyncBuff();
             damageInfo.damage = 0f;
             // Short delay before the collapse, so it does not snap on instantly.
@@ -217,6 +218,11 @@ namespace TerminusSurvivor.Components
             }
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
+            // Reset the bar only now, so he keeps his size through the collapse.
+            apoptosis = 0f;
+            SyncBuff();
+            // The eruption's own damage must not recharge the passive.
+            ignoreGainUntil = Time.time + TerminusTuning.PostEruptionGainIgnore;
             GetComponent<TerminusSiphonMeter>()?.RefillFull();
             Log.Message("Reanimate: eruption.");
         }
