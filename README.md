@@ -1,8 +1,14 @@
 # Terminus Survivor
 
-A work-in-progress fan port of Terminus from Paladins to Risk of Rain 2. He is a heavy undead bruiser: a wide axe, a charge-fed blast, a leaping slam, and a projectile-absorbing funnel. The kit follows `docs/plan.md`.
+A work-in-progress fan port of Terminus from Paladins to Risk of Rain 2. It adds Massacre Axe, Calamity Blast, Shatterfall, Power Siphon, Calamity Charges, Reanimate, four talents, the Abominable skin, and Paladins audio.
 
-Third-party asset notices are in `THIRD_PARTY_NOTICES.md`.
+Terminus is a heavy undead bruiser. His axe builds charges, Calamity Blast spends them, Shatterfall controls space with a fault line, and Power Siphon absorbs ranged damage. Reanimate turns lethal damage into a collapse and eruption when Apoptosis is full.
+
+Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md`.
+
+## Preview
+
+![Terminus icon](icon.png)
 
 ## Requirements
 
@@ -12,27 +18,34 @@ Third-party asset notices are in `THIRD_PARTY_NOTICES.md`.
 - R2API Prefab
 - R2API Language
 - R2API RecalculateStats
-- R2API Sound
 - R2API Networking
+- R2API Sound
 
 All players in a network session must use the same mod version.
 
 ## Current content
 
 - **Version 0.4.4.**
-- Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
-- **Calamity Charges.** Up to 4 charges (more with item stock bonuses), 6 armor each (8 with Undying), plus move speed and attack speed per charge with Undying. Diminishing returns past the cap. The armor lingers for 4 seconds after the charges are spent.
-- **Reanimate.** Kills build up Apoptosis, and hits do too with Seething Rage. At full, lethal damage is delayed by 1 second, then he collapses for 1.5 seconds, erupts for 1500% damage in 15m, and rises at 50% health with 2 seconds of invulnerability. Each revival in a stage makes the next charge slower. It carries between stages.
-- **Massacre Axe (Primary).** 320% damage in a wide arc, healing 2% health per enemy hit (3% on the combo finisher, capped at 3 hits per swing). Builds Calamity Charges and grounds flyers.
-- **Grounding.** Every swing forces flying enemies within 12m toward the ground. Method inspired by HIFUComms-EscanorPaladinSkills.
-- **Calamity Blast (Secondary).** True hitscan blast from his left finger: one base shot plus one per stored Calamity Charge, fired in sequence every 0.075s. Tracer, muzzle flash and impact VFX use purple/white/red colour variants and scale with Seething Rage size. Direct enemy hits heal, restore Abyssal Energy and charge Apoptosis with Seething Rage; ground hits only spawn impact VFX. 2 second cooldown.
-- **Shatterfall (Utility).** Leap toward aim and slam: a body AoE scaled by vertical momentum and size, plus a forward fault line that slows and damages. The fault line gets more segments, wider radius, longer reach and scaling visuals with vertical momentum and Seething Rage. 12 second cooldown; Grounding radius is 12m and scales with size.
-- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles, hitscan shots and explosions from a 50° frontal cone (6m projectile radius, scaled by size). Melee attacks are not absorbed. Pushes nearby enemies back once on activation and layers its VFX every 0.25s. The meter holds 100, drains 22.5 per second, refills at 6.25 per second, needs 20 to raise and is locked for 0.5s. Absorbed damage builds Calamity Charges. Reviving refills it.
-- **Talents.** Undying (8 armor per charge, plus move and attack speed per charge), Crush (Shatterfall pulls enemies in, launches them up and stuns for 1s; stun-immune enemies are Weakened for 6s instead; hits reduce cooldown by 0.25s and kills by 1s; two Loader ground-slam shockwaves follow), Decimation (blast fires 2 weaker hits per shot that explode in 4m and heal on hit), Seething Rage (grows with Apoptosis up to 3.2x, adding armor, damage and ability size at the cost of speed; overcharge to 150% fuels Rage).
+- **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
+- **Base kit.** 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
+- **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge grants 6 armor (8 with Undying) and lingers for 4 seconds after spending. Charges past the cap have diminishing returns. Undying also gives 7% move speed and 4% attack speed per charge.
+- **Reanimate.** Kills build 3 Apoptosis for normal enemies, 10 for elites, and 35 for bosses. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2.5 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower. It carries between stages.
+- **Massacre Axe (Primary).** 320% damage in an 8m wide arc every 1.1 seconds. The combo finisher is faster. Each swing heals 2% max health per unique enemy hit (3% on the finisher, capped per swing), builds Calamity Charges, and applies Grounding. 0.1 second feedback delay on the first swing only.
+- **Grounding.** Every swing forces flying enemies within 12m toward the ground. Normal enemies get 1600 downward force; bosses get 800. Shatterfall also applies Grounding, with a 12m radius that scales with size. Method inspired by HIFUComms-EscanorPaladinSkills.
+- **Calamity Blast (Secondary).** True hitscan blast from his left finger. Fires one base shot plus one per stored Calamity Charge, one at a time every 0.075 seconds. 200% damage and 0.7 proc coefficient per shot; Decimation fires 2 weaker 150% blasts with 0.5 proc and 4m splash. 2 second cooldown. Direct enemy hits heal 1.5% max health (0.75% with Decimation), restore 8 Abyssal Energy, and charge Apoptosis with Seething Rage. Ground hits only spawn impact VFX. Tracer, muzzle flash, and impact use skin and Rage colour variants and scale with Seething Rage size.
+- **Shatterfall (Utility).** Leap toward aim and slam. Base damage is 500% times (1 + vertical momentum bonus up to 100%), with a body radius of 4m to 6m times size. It slows for 3 seconds, cancels fall damage, has 0.25 seconds of recovery, and has a 12 second cooldown. A fault line extends forward with 5 to 8 segments at 3.5m times size spacing. Fault line radius is (4.5m + up to 2m momentum) times size. Fault line damage is 250% to 500% per enemy, applied once per enemy across the whole line, with 3 seconds of slow. Visual segments are `ClayShockwaveEffect` scaled 1.8x times size.
+- **Power Siphon (Special).** A meter-driven funnel that absorbs enemy projectiles, hitscan shots, and explosions from a frontal cone. Absorb radius is 6m times size, cone half-angle is 50 degrees, and hitscan has a 3m times size minimum range. Melee attacks are not absorbed. On activation it pushes nearby enemies within 3.5m times size away with 900 times size force. VFX layers spawn every 0.25 seconds and last 2.2 seconds. The meter holds 100, drains 22.5 per second, refills at 6.25 per second, needs 20 to raise, and is locked in for 0.5 seconds. Extra Special stock adds 25 max meter and 25% refill speed per stock. Absorbed damage builds Calamity Charges. Reviving refills it.
+- **Talents.** All four options are in one Talent row: Undying, Crush, Decimation, Seething Rage.
+- **Undying.** Calamity Charges grant 8 armor each instead of 6. Each charge also grants 7% move speed and 4% attack speed.
+- **Crush.** Shatterfall pulls enemies inward, launches them upward with 900 force, and stuns for 1.5 seconds. Stun-immune enemies get vanilla Weaken for 6 seconds instead. Each hit reduces Shatterfall cooldown by 0.25 seconds; each kill adds another 1 second. Two `LoaderGroundSlam` shockwaves follow at 0.8x and 0.55x radius. Crushed enemies take 25% more damage.
+- **Decimation.** Calamity Blast fires 2 weaker blasts per shot, staggered by 0.04 seconds, with 4m splash and charge gain multiplied by 1.5.
+- **Seething Rage.** Apoptosis grows Terminus up to 3.2x at 100%. Armor and damage increase with Apoptosis while move and attack speed decrease. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size. Overcharge goes up to 150%; overcharged abilities pay health to gain Rage damage.
+- **Rage.** The health sacrificed by overcharged abilities adds temporary bonus damage for 2 seconds. Costs are 1% on Primary, 0.6% on Secondary, and 1.2% on Utility, plus extra self-damage up to 5% at 150% overcharge.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
-- Skills, movement, and impacts use a Wwise soundbank built from the Paladins banks.
-- The Siphon meter and Calamity charges have a custom HUD (curved bar with filling pips); `UI -> UseHudElement` switches back to buff icons. Apoptosis is shown as a percentage buff.
+- All Terminus effects use a Wwise soundbank built from the Paladins banks.
+- The Siphon meter and Calamity Charges have a custom HUD with a curved bar and filling pips; `UI -> UseHudElement` switches back to buff icons. Apoptosis is shown as a percentage buff.
+- Always-face-aim movement with pelvis correction, camera pivot lift for his size, and networked attached VFX through R2API Networking.
 
 ## Controls
 
@@ -45,17 +58,224 @@ All players in a network session must use the same mod version.
 
 None yet.
 
+## Test commands
+
+No Terminus test commands yet.
+
+## Config defaults
+
+### UI
+
+| Setting | Default |
+| --- | --- |
+| UseHudElement | true |
+| HudOffsetX | 0 |
+| HudOffsetY | 0 |
+| HudPipOffsetX | 0 |
+| HudPipOffsetY | 0 |
+| HudTextOffsetX | 0 |
+| HudTextOffsetY | 0 |
+
+### Debug
+
+`Debug -> Enabled` is the master switch. Each tag can be turned on separately. In dev builds (`-p:Dev=true`), the master switch and all tags default to true. In normal builds they default to false.
+
+| Setting | Default |
+| --- | --- |
+| Enabled | false |
+| Abilities | false |
+| Passive | false |
+| Talents | false |
+| Anim | false |
+| Audio | false |
+| Buffs | false |
+| Skins | false |
+| Model | false |
+| General | false |
+| SiphonDebugOverlay | false |
+
+`SiphonDebugOverlay` is true by default in dev builds. It draws a solid yellow sphere for the real Siphon absorb area and cone lines for direction.
+
+All tuning values below are in the `[Tuning]` config section. Changes apply on restart.
+
+### Body and movement
+
+| Setting | Default |
+| --- | --- |
+| BaseHealth | 180 |
+| HealthPerLevel | 54 |
+| BaseRegen | 2.5 |
+| RegenPerLevel | 0.5 |
+| BaseArmor | 20 |
+| BaseDamage | 12 |
+| DamagePerLevel | 2.4 |
+| BaseMoveSpeed | 7 |
+| ModelGroundOffset | -0.2 |
+| FootstepContactHeight | 0.15 |
+| FootstepDustForwardOffset | 0.3 |
+| CameraPivotLift | 0.9 |
+
+### Calamity Charges and Massacre Axe
+
+| Setting | Default |
+| --- | --- |
+| MaxCharges | 4 |
+| ArmorPerCharge | 6 |
+| UndyingArmorPerCharge | 8 |
+| ChargeLingerDuration | 4s |
+| ChargeBeyondCapFactor | 0.4 |
+| MoveSpeedPerCharge | 0.07 (7%) |
+| AttackSpeedPerCharge | 0.04 (4%) |
+| AxeDamageCoefficient | 3.2 (320%) |
+| AxeDuration | 1.1s |
+| AxeGrace | 0.1s |
+| AxeFeedbackDelay | 0.1s |
+| ComboFinisherDurationMult | 0.8 |
+| ComboFinisherGraceMult | 0.5 |
+| SwingVfxRoll | 0 |
+| TorsoAimMultiplier | 1 |
+| AxeCancelWindow | 0.35s |
+| AxeSwingFraction | 0.6 |
+| AxeProcCoefficient | 1 |
+| AxeRadius | 8m |
+| FleetingRadius | 12m |
+| AxeChargePerHit | 0.2 |
+| AxeChargeHitsPerSwingCap | 4 |
+| AxeHealPerHit | 0.02 (2%) |
+| ComboHealPerHit | 0.03 (3%) |
+| AxeHealHitsPerSwingCap | 4 |
+
+### Calamity Blast
+
+| Setting | Default |
+| --- | --- |
+| BlastDamageCoefficient | 2.0 (200%) |
+| BlastProcCoefficient | 0.7 |
+| BlastCooldown | 2s |
+| BlastSpeed | 400 |
+| BlastShakeAmplitude | 0.25 |
+| BlastMuzzleForwardOffset | 0.6 |
+| BlastTracerSpeed | 2000 |
+| BlastShotInterval | 0.075s |
+| BlastBaseTracers | 1 |
+| BlastHealFraction | 0.015 (1.5%) |
+| BlastMeterRefund | 8 |
+| BlastRadius | 2m |
+| DecimationTracersPerShot | 2 |
+| DecimationTracerProcCoefficient | 0.5 |
+| DecimationBlastDamageCoefficient | 1.5 (150%) |
+| DecimationBlastHealFraction | 0.0075 (0.75%) |
+| DecimationBlastRadius | 4m |
+| DecimationStagger | 0.04s |
+| DecimationChargeGainMultiplier | 1.5 |
+
+### Shatterfall and Crush
+
+| Setting | Default |
+| --- | --- |
+| ShatterfallDamageCoefficient | 5 (500%) |
+| ShatterfallRadius | 10m |
+| ShatterfallImpactRadius | 4m |
+| ShatterfallRecovery | 0.25s |
+| ShatterfallForwardFactor | 0.65 |
+| ShatterfallSprintMultiplier | 1.6 |
+| ShatterfallMomentumCarry | 0.25 |
+| ShatterfallMaxHorizontalSpeed | 40 |
+| ShatterfallCooldown | 12s |
+| ShatterfallLeapDuration | 0.45s |
+| ShatterfallStun | 1s |
+| ShatterfallBarrierPerEnemy | 0.05 |
+| ShatterfallBarrierCap | 0.25 |
+| CrushRadius | 14m |
+| CrushStun | 1.5s |
+| CrushShockwaveProcCoefficient | 0.7 |
+| CrushCooldownPerKill | 1s |
+| CrushCooldownPerHit | 0.25s |
+| CrushLaunchForce | 900 |
+| CrushWeakenDuration | 6s |
+| CrushDamageBonus | 0.25 (25%) |
+
+### Power Siphon
+
+| Setting | Default |
+| --- | --- |
+| SiphonMax | 100 |
+| SiphonDrainPerSecond | 22.5/s |
+| SiphonRefillPerSecond | 6.25/s |
+| SiphonRefillPerStock | 0.25 (25%) |
+| SiphonRefillDelay | 0s |
+| SiphonMinToRaise | 20 |
+| SiphonAbsorbRadius | 6m |
+| SiphonConeHalfAngle | 50 degrees |
+| SiphonActivationPushRadius | 3.5m |
+| SiphonActivationPushForce | 900 |
+| SiphonChargeThresholdFraction | 0.2 |
+| SiphonChargeGainScale | 0.25 |
+| SiphonBarrierFraction | 0.05 |
+| SiphonGrantInterval | 0.5s |
+| SiphonVfxScaleMultiplier | 2.25 |
+| SiphonVfxReferenceScale | 3.2 |
+| SiphonVfxForwardOffset | 2m |
+| SiphonVfxSideOffset | 0.8m |
+| SiphonVfxVerticalOffset | -0.9m |
+
+### Reanimate, Apoptosis, Seething Rage and Rage
+
+| Setting | Default |
+| --- | --- |
+| ApoptosisPerNormalKill | 3 |
+| ApoptosisPerEliteKill | 10 |
+| ApoptosisPerBossKill | 35 |
+| ApoptosisLevelGainFalloff | 0.05 |
+| ApoptosisGainMultiplier | 0.5 |
+| PostEruptionGainIgnore | 2s |
+| ReanimateDelay | 2.5s |
+| ReanimateAssembleDuration | 1.8s |
+| ReanimateChargeDuration | 0.7s |
+| ReanimateFadeDuration | 0.3s |
+| ReanimateBuryDepth | 2m |
+| CollapseDuration | 1.5s |
+| EruptionDamageCoefficient | 15 (1500%) |
+| EruptionRadius | 15m |
+| EruptionHealFraction | 0.5 (50%) |
+| EruptionInvulnerability | 2s |
+| EruptionOverchargeDamageBonus | 0.5 |
+| EruptionOverchargeRadiusBonus | 0.5 |
+| SeethingRageScalePerPercent | 2.2 |
+| SeethingRageOverchargeMax | 150 |
+| SeethingRageOverchargeDelay | 4s |
+| SeethingRageOverchargeDecay | 2.6/s |
+| SeethingRageLowMoveSpeedBonus | 0.15 (15%) |
+| SeethingRageLowAttackSpeedBonus | 0.10 (10%) |
+| SeethingRageHighMoveSpeedPenalty | -0.2 (-20%) |
+| SeethingRageHighAttackSpeedPenalty | -0.3 (-30%) |
+| SeethingRageArmorPerPercent | 45 |
+| SeethingRageDamagePerPercent | 1.2 (120% at 100%) |
+| SeethingRageHitGain | 1.5 |
+| OverchargeSelfDamageFraction | 0.01 (1%) |
+| OverchargeSelfDamageExtraFraction | 0.04 (4%) |
+| RageCostPrimary | 1 |
+| RageCostSecondary | 0.6 |
+| RageCostUtility | 1.2 |
+| RageDamagePerHealth | 20 |
+| RageDuration | 2s |
+| RageMaxBonus | 2 |
+| TerminusScaleRtpcMin | 100 |
+| TerminusScaleRtpcMax | 400 |
+
+## Work in progress
+
+- Full multiplayer and AI tests.
+- Better aim-aligned swing and blast gesture animations.
+- Final balance pass.
+- Unlock challenges.
+- Alternate skills (Cleaver Combo, Calamity Lance, Grave March, Grave Ward).
+- More Paladins value verification.
+
 ## Known issues
 
 - Swing and blast gesture animations use fixed upper-body clips; aim pitch/yaw correction is not applied.
 - Multiplayer networking of attached VFX has not been tested across a real host/client session yet.
-
-## Work in progress
-
-- Better aim-aligned swing/blast animation blending.
-- Multiplayer testing across host and client authority.
-- Unlock challenges.
-- Alternate skills (Cleaver Combo, Calamity Lance, Grave March, Grave Ward).
 
 ## Asset folders
 
@@ -70,6 +290,8 @@ None yet.
 ## License
 
 Paladins and all related game assets belong to Hi-Rez Studios. They are used here for personal development only. See `THIRD_PARTY_NOTICES.md`.
+
+The source code in this repository does not yet have a separate source-code license file.
 
 ## Credits
 
