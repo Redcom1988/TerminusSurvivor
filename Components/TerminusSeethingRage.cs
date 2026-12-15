@@ -186,6 +186,9 @@ namespace TerminusSurvivor.Components
             // Re-apply every tick: the game recomputes desiredScale from items,
             // and fighting it every other frame made him visibly shrink and grow.
             SetDesiredScale(body, targetScale);
+            // Re-apply every tick: sprinting and other states can reset the
+            // camera params, which reads as a size change.
+            ApplyCamera(scale);
             if (Time.time - lastScaleDebug >= 1f)
             {
                 lastScaleDebug = Time.time;
@@ -194,7 +197,6 @@ namespace TerminusSurvivor.Components
             if (!Mathf.Approximately(scale, appliedScale))
             {
                 appliedScale = scale;
-                ApplyCamera(scale);
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
 
