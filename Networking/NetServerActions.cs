@@ -134,12 +134,12 @@ namespace TerminusSurvivor.Networking
                     {
                         int chargeHits = Mathf.Min(hits, TerminusTuning.AxeChargeHitsPerSwingCap);
                         for (int i = 0; i < chargeHits; i++)
-                            charges.AddCharge(TerminusTuning.AxeChargePerHit);
+                            charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
                     }
                     if (body.healthComponent && hits > 0)
                     {
                         int healHits = Mathf.Min(hits, TerminusTuning.AxeHealHitsPerSwingCap);
-                        float per = b1 ? TerminusTuning.ComboHealPerHit : TerminusTuning.AxeHealPerHit;
+                        float per = b1 ? TerminusTuning.ComboHealFractionPerHit : TerminusTuning.AxeHealFractionPerHit;
                         body.healthComponent.Heal(body.healthComponent.fullHealth * per * healHits, default);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
@@ -153,7 +153,7 @@ namespace TerminusSurvivor.Networking
                         body.healthComponent.Heal(body.maxHealth * TerminusTuning.BlastHealFraction, default);
                     TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
                     if (siphon && !siphon.active)
-                        siphon.AddMeter(TerminusTuning.BlastMeterRefund);
+                        siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
                     break;
                 }
                 case 2:

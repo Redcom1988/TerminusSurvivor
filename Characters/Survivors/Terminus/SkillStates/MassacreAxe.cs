@@ -30,9 +30,9 @@ namespace TerminusSurvivor.SkillStates
             // The combo finisher is faster, with a shorter grace, but the grace
             // after it is the normal one.
             duration = TerminusTuning.AxeDuration *
-                (comboFinisher ? TerminusTuning.ComboFinisherDurationMult : 1f) +
+                (comboFinisher ? TerminusTuning.ComboFinisherDurationMultiplier : 1f) +
                 TerminusTuning.AxeGrace *
-                (comboFinisher ? TerminusTuning.ComboFinisherGraceMult : 1f);
+                (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f);
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
@@ -178,7 +178,7 @@ namespace TerminusSurvivor.SkillStates
                 if (!NetworkServer.active && charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)
                 {
                     chargeHits++;
-                    charges.AddCharge(TerminusTuning.AxeChargePerHit);
+                    charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
                 }
             }
 

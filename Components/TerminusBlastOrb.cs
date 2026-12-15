@@ -58,7 +58,7 @@ namespace TerminusSurvivor.Components
                 TerminusSounds.PlayCalamityImpact(transform.position);
                 TerminusSiphonMeter siphon = controller.owner.GetComponent<TerminusSiphonMeter>();
                 if (siphon && !siphon.active)
-                    siphon.AddMeter(TerminusTuning.BlastMeterRefund);
+                    siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
                 return;
             }
         }

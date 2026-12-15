@@ -18,7 +18,7 @@ namespace TerminusSurvivor.Modules
         public static float ArmorPerCharge = 6f;
         public static float UndyingArmorPerCharge = 8f;
         public static float ChargeLingerDuration = 4f;
-        public static float AxeChargePerHit = 0.2f;
+        public static float AxeChargeFractionPerHit = 0.2f;
         public static int AxeChargeHitsPerSwingCap = 4;
         // Charges past the base cap are worth less armor (diminishing returns).
         public static float ChargeBeyondCapFactor = 0.4f;
@@ -28,7 +28,6 @@ namespace TerminusSurvivor.Modules
         // Nudges the model up (+) or down (-) after grounding.
         public static float ModelGroundOffset = -0.2f;
         public static float FootstepContactHeight = 0.15f;
-        public static float FootstepDustForwardOffset = 0.3f;
 
         // Massacre Axe.
         public static float AxeDamageCoefficient = 3.2f;
@@ -36,8 +35,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeGrace = 0.1f;     // small pause between swings
         public static float AxeFeedbackDelay = 0.1f; // fire_01 startup lag
         // The second combo swing is quicker.
-        public static float ComboFinisherDurationMult = 0.8f;
-        public static float ComboFinisherGraceMult = 0.5f;
+        public static float ComboFinisherDurationMultiplier = 0.8f;
+        public static float ComboFinisherGraceMultiplier = 0.5f;
         // Rolls the swing VFX about its forward axis (90 makes the disc horizontal).
         public static float SwingVfxRoll = 0f;
         // Torso pitch during swings (1 = the pitch split across spine, neck, head).
@@ -62,7 +61,6 @@ namespace TerminusSurvivor.Modules
         public static float BlastCooldown = 2f;
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
-        public static float BlastMuzzleForwardOffset = 0.6f;
         public static float BlastTracerSpeed = 2000f;
         public static float BlastShotInterval = 0.075f;
         public static float DecimationStagger = 0.04f;
@@ -70,14 +68,13 @@ namespace TerminusSurvivor.Modules
         // Decimation: two orbs per shot, each weaker.
         public static int DecimationTracersPerShot = 2;
         public static float DecimationBlastDamageCoefficient = 1.5f;
-        public static int BlastMaxTracers = 6;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
-        public static float BlastMeterRefund = 8f;
+        // Abyssal Energy meter points refunded on a blast hit.
+        public static float BlastMeterRefundPoints = 8f;
 
         // Shatterfall.
         public static float ShatterfallDamageCoefficient = 5f;
-        public static float ShatterfallRadius = 10f;
         // Default slam: small body AoE plus a forward fault line.
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
@@ -96,16 +93,14 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallLeapDuration = 0.45f;
         public static float ShatterfallStun = 1f;
         public static float CrushStun = 1.5f;
-        public static float ShatterfallBarrierPerEnemy = 0.05f;
-        public static float ShatterfallBarrierCap = 0.25f;
-        public static float CrushDamageBonus = 0.25f;
+        public static float CrushDamageBonusFraction = 0.25f;
 
-        // Power Siphon.
-        public static float SiphonMax = 100f;
+        // Power Siphon. Abyssal Energy is stored in meter points (0-100).
+        public static float SiphonMaxPoints = 100f;
         public static float SiphonDrainPerSecond = 22.5f;
         public static float SiphonRefillPerSecond = 6.25f;
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
-        public static float SiphonRefillPerStock = 0.25f;
+        public static float SiphonRefillMultiplierPerStock = 0.25f;
         public static float SiphonVfxScaleMultiplier = 2.25f;
         // Visual-only offsets from the absorb origin, in metres at scale 1.
         public static float SiphonVfxForwardOffset = 2f;
@@ -114,25 +109,24 @@ namespace TerminusSurvivor.Modules
         // Size at which the Siphon VFX is considered 1:1.
         public static float SiphonVfxReferenceScale = 3.2f;
         public static float SiphonRefillDelay = 0f;
-        public static float SiphonMinToRaise = 20f;
+        public static float SiphonMinToRaisePoints = 20f;
         public static float SiphonAbsorbRadius = 6f;
         public static float SiphonConeHalfAngle = 50f;
         public static float SiphonActivationPushRadius = 3.5f;
         public static float SiphonActivationPushForce = 900f;
         public static float SiphonChargeThresholdFraction = 0.2f;
         // Absorbed damage converts to pips at this rate (1 = full conversion).
-        public static float SiphonChargeGainScale = 0.25f;
-        public static float SiphonBarrierFraction = 0.05f;
+        public static float SiphonChargeGainMultiplier = 0.25f;
         public static float SiphonGrantInterval = 0.5f;
 
         // Reanimate.
         public static float ApoptosisPerNormalKill = 3f;
         public static float ApoptosisPerEliteKill = 10f;
         public static float ApoptosisPerBossKill = 35f;
-        public static float CollapseDuration = 1.5f;
         // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
         public static float ReanimateAssembleDuration = 1.8f;
-        public static float ReanimateChargeDuration = 0.7f;        public static float ReanimateDelay = 2.5f;
+        public static float ReanimateChargeDuration = 0.7f;
+        public static float ReanimateDelay = 2.5f;
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;
@@ -145,8 +139,8 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageOverchargeDelay = 4f;
         public static float SeethingRageOverchargeDecay = 2.6f;
         // Start bonuses at 0% Apoptosis.
-        public static float SeethingRageLowMoveSpeedBonus = 0.15f;
-        public static float SeethingRageLowAttackSpeedBonus = 0.10f;
+        public static float SeethingRageLowMoveSpeedBonusFraction = 0.15f;
+        public static float SeethingRageLowAttackSpeedBonusFraction = 0.10f;
         // Per Apoptosis percent (0-100), added to the start bonus.
         // At 100%: move speed +15% - 40% = -25%, attack speed +10% - 45% = -35%.
         public static float SeethingRageMoveSpeedPerPercent = -0.004f;
@@ -159,10 +153,11 @@ namespace TerminusSurvivor.Modules
         // every ability's overcharge cost.
         public static float OverchargeSelfDamageFraction = 0.01f;
         public static float OverchargeSelfDamageMultiplier = 3f;
-        // Rage: sacrificed health becomes a temporary damage boost.
-        public static float RageDamagePerHealth = 12f;
+        // Rage: each full-health fraction sacrificed adds this damage bonus
+        // fraction, capped at RageMaxDamageBonusFraction (2 = +200%).
+        public static float RageDamageBonusPerFullHealthFraction = 12f;
         public static float RageDuration = 2f;
-        public static float RageMaxBonus = 2f;
+        public static float RageMaxDamageBonusFraction = 2f;
         // Health cost of an overcharged action, by ability type.
         public static float RageCostPrimary = 1f;
         public static float RageCostSecondary = 0.6f;
@@ -173,16 +168,16 @@ namespace TerminusSurvivor.Modules
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
         public static float DecimationChargeGainMultiplier = 1.5f;
-        public static float EruptionOverchargeDamageBonus = 0.5f;
-        public static float EruptionOverchargeRadiusBonus = 0.5f;
+        public static float EruptionOverchargeDamageBonusFraction = 0.5f;
+        public static float EruptionOverchargeRadiusBonusFraction = 0.5f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         public static float EruptionHealFraction = 0.5f;
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
-        public static float AxeHealPerHit = 0.02f;
-        public static float ComboHealPerHit = 0.03f;
+        public static float AxeHealFractionPerHit = 0.02f;
+        public static float ComboHealFractionPerHit = 0.03f;
         public static int AxeHealHitsPerSwingCap = 4;
     }
 }

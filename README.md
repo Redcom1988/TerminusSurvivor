@@ -113,7 +113,6 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | BaseMoveSpeed | 7 |
 | ModelGroundOffset | -0.2 |
 | FootstepContactHeight | 0.15 |
-| FootstepDustForwardOffset | 0.3 |
 | CameraPivotLift | 0.9 |
 
 ### Calamity Charges and Massacre Axe
@@ -131,8 +130,8 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | AxeDuration | 1.1s |
 | AxeGrace | 0.1s |
 | AxeFeedbackDelay | 0.1s |
-| ComboFinisherDurationMult | 0.8 |
-| ComboFinisherGraceMult | 0.5 |
+| ComboFinisherDurationMultiplier | 0.8 |
+| ComboFinisherGraceMultiplier | 0.5 |
 | SwingVfxRoll | 0 |
 | TorsoAimMultiplier | 1 |
 | AxeCancelWindow | 0.35s |
@@ -140,10 +139,10 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | AxeProcCoefficient | 1 |
 | AxeRadius | 8m |
 | FleetingRadius | 12m |
-| AxeChargePerHit | 0.2 |
+| AxeChargeFractionPerHit | 0.2 (20% of a charge) |
 | AxeChargeHitsPerSwingCap | 4 |
-| AxeHealPerHit | 0.02 (2%) |
-| ComboHealPerHit | 0.03 (3%) |
+| AxeHealFractionPerHit | 0.02 (2%) |
+| ComboHealFractionPerHit | 0.03 (3%) |
 | AxeHealHitsPerSwingCap | 4 |
 
 ### Calamity Blast
@@ -155,12 +154,11 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | BlastCooldown | 2s |
 | BlastSpeed | 400 |
 | BlastShakeAmplitude | 0.25 |
-| BlastMuzzleForwardOffset | 0.6 |
 | BlastTracerSpeed | 2000 |
 | BlastShotInterval | 0.075s |
 | BlastBaseTracers | 1 |
 | BlastHealFraction | 0.015 (1.5%) |
-| BlastMeterRefund | 8 |
+| BlastMeterRefundPoints | 8 (meter points) |
 | BlastRadius | 2m |
 | DecimationTracersPerShot | 2 |
 | DecimationTracerProcCoefficient | 0.5 |
@@ -175,7 +173,6 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | Setting | Default |
 | --- | --- |
 | ShatterfallDamageCoefficient | 5 (500%) |
-| ShatterfallRadius | 10m |
 | ShatterfallImpactRadius | 4m |
 | ShatterfallRecovery | 0.25s |
 | ShatterfallForwardFactor | 0.65 |
@@ -185,8 +182,6 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | ShatterfallCooldown | 12s |
 | ShatterfallLeapDuration | 0.45s |
 | ShatterfallStun | 1s |
-| ShatterfallBarrierPerEnemy | 0.05 |
-| ShatterfallBarrierCap | 0.25 |
 | CrushRadius | 14m |
 | CrushStun | 1.5s |
 | CrushShockwaveProcCoefficient | 0.7 |
@@ -194,25 +189,24 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | CrushCooldownPerHit | 0.25s |
 | CrushLaunchForce | 900 |
 | CrushWeakenDuration | 6s |
-| CrushDamageBonus | 0.25 (25%) |
+| CrushDamageBonusFraction | 0.25 (25%) |
 
 ### Power Siphon
 
 | Setting | Default |
 | --- | --- |
-| SiphonMax | 100 |
+| SiphonMaxPoints | 100 |
 | SiphonDrainPerSecond | 22.5/s |
 | SiphonRefillPerSecond | 6.25/s |
-| SiphonRefillPerStock | 0.25 (25%) |
+| SiphonRefillMultiplierPerStock | 0.25 (+25% of base refill per extra stock) |
 | SiphonRefillDelay | 0s |
-| SiphonMinToRaise | 20 |
+| SiphonMinToRaisePoints | 20 (20% of max) |
 | SiphonAbsorbRadius | 6m |
 | SiphonConeHalfAngle | 50 degrees |
 | SiphonActivationPushRadius | 3.5m |
 | SiphonActivationPushForce | 900 |
 | SiphonChargeThresholdFraction | 0.2 |
-| SiphonChargeGainScale | 0.25 |
-| SiphonBarrierFraction | 0.05 |
+| SiphonChargeGainMultiplier | 0.25 (0.25 charge per threshold) |
 | SiphonGrantInterval | 0.5s |
 | SiphonVfxScaleMultiplier | 2.25 |
 | SiphonVfxReferenceScale | 3.2 |
@@ -235,19 +229,18 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | ReanimateChargeDuration | 0.7s |
 | ReanimateFadeDuration | 0.3s |
 | ReanimateBuryDepth | 2m |
-| CollapseDuration | 1.5s |
 | EruptionDamageCoefficient | 15 (1500%) |
 | EruptionRadius | 15m |
 | EruptionHealFraction | 0.5 (50%) |
 | EruptionInvulnerability | 2s |
-| EruptionOverchargeDamageBonus | 0.5 |
-| EruptionOverchargeRadiusBonus | 0.5 |
+| EruptionOverchargeDamageBonusFraction | 0.5 (+50% at full overcharge) |
+| EruptionOverchargeRadiusBonusFraction | 0.5 (+50% radius at full overcharge) |
 | SeethingRageScalePerPercent | 0.022 (+2.2 scale, 3.2x at 100%) |
 | SeethingRageOverchargeMax | 150 |
 | SeethingRageOverchargeDelay | 4s |
 | SeethingRageOverchargeDecay | 2.6/s |
-| SeethingRageLowMoveSpeedBonus | 0.15 (15%) |
-| SeethingRageLowAttackSpeedBonus | 0.10 (10%) |
+| SeethingRageLowMoveSpeedBonusFraction | 0.15 (+15% at 0% Apoptosis) |
+| SeethingRageLowAttackSpeedBonusFraction | 0.10 (+10% at 0% Apoptosis) |
 | SeethingRageMoveSpeedPerPercent | -0.004 (-0.4% per percent; -25% at 100% with low bonus) |
 | SeethingRageAttackSpeedPerPercent | -0.0045 (-0.45% per percent; -35% at 100% with low bonus) |
 | SeethingRageArmorPerPercent | 0.25 (+25 armor at 100% Apoptosis) |
@@ -259,9 +252,9 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | RageCostPrimary | 1 |
 | RageCostSecondary | 0.6 |
 | RageCostUtility | 1.2 |
-| RageDamagePerHealth | 12 |
+| RageDamageBonusPerFullHealthFraction | 12 (bonus fraction per full-health fraction sacrificed) |
 | RageDuration | 2s |
-| RageMaxBonus | 2 |
+| RageMaxDamageBonusFraction | 2 (+200% cap) |
 | TerminusScaleRtpcMin | 100 |
 | TerminusScaleRtpcMax | 400 |
 

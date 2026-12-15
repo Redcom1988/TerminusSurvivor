@@ -94,9 +94,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>Grounding</style>. Swing the axe for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
                 $"every {Number(TerminusTuning.AxeDuration)}s. " +
-                $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
-                $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
-                $"({Percent(TerminusTuning.ComboHealPerHit)} on the combo finisher). " +
+                $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit)} of a Calamity Charge</style> " +
+                $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} health</style> per hit " +
+                $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the combo finisher). " +
                 $"Builds <style=cIsUtility>Calamity Charges</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +
@@ -129,7 +129,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
                 "draining <style=cIsUtility>Abyssal Energy</style>. " +
                 $"Pushes nearby enemies back once on activation. Melee attacks are not absorbed. " +
-                $"Requires a minimum of <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}%</style> Abyssal Energy charge to raise. " +
+                $"Requires a minimum of <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}%</style> Abyssal Energy charge to raise. " +
                 $"Absorbing damage builds <style=cIsUtility>Calamity Charges</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
@@ -149,7 +149,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
                 $"Hits reduce Shatterfall's cooldown by <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerHit)}s</style> " +
                 $"and kills by an additional <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerKill)}s</style>. " +
-                $"<style=cIsDamage>Crushed</style> enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonus)} more damage</style> from you.");
+                $"<style=cIsDamage>Crushed</style> enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonusFraction)} more damage</style> from you.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +
@@ -168,8 +168,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"and grows you by <style=cIsHealth>{Number(TerminusTuning.SeethingRageScalePerPercent)} scale</style>. " +
                 $"At full charge this is <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent * 100f)} armor</style>, " +
                 $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent * 100f)} damage</style>, " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowMoveSpeedBonus + TerminusTuning.SeethingRageMoveSpeedPerPercent * 100f)} move speed</style>, " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowAttackSpeedBonus + TerminusTuning.SeethingRageAttackSpeedPerPercent * 100f)} attack speed</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowMoveSpeedBonusFraction + TerminusTuning.SeethingRageMoveSpeedPerPercent * 100f)} move speed</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowAttackSpeedBonusFraction + TerminusTuning.SeethingRageAttackSpeedPerPercent * 100f)} attack speed</style>, " +
                 $"and <style=cIsHealth>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * 100f)}x size</style>. " +
                 "Your increased size also scales your ability areas, fault line, and Siphon range. " +
                 "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");

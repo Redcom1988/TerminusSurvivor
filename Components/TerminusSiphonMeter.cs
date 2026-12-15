@@ -13,7 +13,7 @@ namespace TerminusSurvivor.Components
     /// </summary>
     public class TerminusSiphonMeter : MonoBehaviour
     {
-        public float meter = TerminusTuning.SiphonMax;
+        public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
 
         CharacterBody body;
@@ -42,7 +42,7 @@ namespace TerminusSurvivor.Components
         {
             get
             {
-                float max = TerminusTuning.SiphonMax;
+                float max = TerminusTuning.SiphonMaxPoints;
                 // Extra Special stocks (Lysate Cell and anything else that adds
                 // them) each add 25. This reads the final stock count, so no
                 // specific item is named.
@@ -81,7 +81,7 @@ namespace TerminusSurvivor.Components
 
         public bool CanActivate
         {
-            get { return meter >= TerminusTuning.SiphonMinToRaise; }
+            get { return meter >= TerminusTuning.SiphonMinToRaisePoints; }
         }
 
         /// <summary>Refill speed multiplier from extra Special stock.</summary>
@@ -90,7 +90,7 @@ namespace TerminusSurvivor.Components
             get
             {
                 GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
-                return 1f + ExtraSpecialStocks() * TerminusTuning.SiphonRefillPerStock;
+                return 1f + ExtraSpecialStocks() * TerminusTuning.SiphonRefillMultiplierPerStock;
             }
         }
 
@@ -196,7 +196,7 @@ namespace TerminusSurvivor.Components
 
             // Proportional to absorbed damage, not whole charges per threshold.
             if (charges)
-                charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainScale);
+                charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier);
 
             // Charge sound stays rate-limited. No barrier: sustain comes from the
             // axe swing and Calamity Blast.

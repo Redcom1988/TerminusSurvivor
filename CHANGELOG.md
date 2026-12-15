@@ -11,6 +11,7 @@
 - Reduced all screen-shake amplitudes to 40%.
 - Disabled hidden Commando `AimAnimator` components to remove unwanted bobbing.
 - Seething Rage tuning is now fully per Apoptosis percent: `SeethingRageArmorPerPercent = 0.25`, `SeethingRageDamagePerPercent = 0.005`, `SeethingRageMoveSpeedPerPercent = -0.004`, `SeethingRageAttackSpeedPerPercent = -0.0045`, `SeethingRageScalePerPercent = 0.022`. At 100% this is +25 armor, +50% damage, -25% move speed, -35% attack speed, and 3.2x size.
+- Normalized tuning key names: `...Fraction` for 0-1 values, `...Multiplier` for multiplicative factors, `...PerPercent` for Apoptosis scaling, and `...Points` for Abyssal Energy meter values. Removed eight unused legacy keys. Custom values for renamed keys must be re-entered under the new names.
 - Overcharge self-damage now uses a global `OverchargeSelfDamageMultiplier` (default `3x`) for every ability; base fractions remain `0.01` + `0.04`. Rage damage per health is `12`.
 - Added `Networking` debug tag and host/client/authority networking logs.
 - Updated README config defaults.

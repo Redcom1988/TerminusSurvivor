@@ -286,10 +286,10 @@ namespace TerminusSurvivor.Components
             float overcharge = Mathf.Clamp01((eruptionPower - 100f) / 50f);
             float damage = body
                 ? body.damage * TerminusTuning.EruptionDamageCoefficient *
-                  (1f + overcharge * TerminusTuning.EruptionOverchargeDamageBonus)
+                  (1f + overcharge * TerminusTuning.EruptionOverchargeDamageBonusFraction)
                 : 100f;
             float radius = TerminusTuning.EruptionRadius *
-                (1f + overcharge * TerminusTuning.EruptionOverchargeRadiusBonus);
+                (1f + overcharge * TerminusTuning.EruptionOverchargeRadiusBonusFraction);
             Log.Debug("Passive", $"Eruption overcharge={overcharge:0.##} damage={damage:0.#} radius={radius:0.##}");
 
             new BlastAttack

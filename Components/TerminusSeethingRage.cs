@@ -126,8 +126,8 @@ namespace TerminusSurvivor.Components
             if (component)
             {
                 float current = Time.time < component.rageUntil ? component.rageBonus : 0f;
-                component.rageBonus = Mathf.Min(TerminusTuning.RageMaxBonus,
-                    current + fraction * TerminusTuning.RageDamagePerHealth);
+                component.rageBonus = Mathf.Min(TerminusTuning.RageMaxDamageBonusFraction,
+                    current + fraction * TerminusTuning.RageDamageBonusPerFullHealthFraction);
                 component.rageUntil = Time.time + TerminusTuning.RageDuration;
             }
         }

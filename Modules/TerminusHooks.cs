@@ -68,7 +68,7 @@ namespace TerminusSurvivor.Modules
                         TerminusTalent.Has(attackerBody, TerminusTalent.Talent.Crush) &&
                         TerminusBuffs.Crushed && victimBody.HasBuff(TerminusBuffs.Crushed))
                     {
-                        damageInfo.damage *= 1f + TerminusTuning.CrushDamageBonus;
+                        damageInfo.damage *= 1f + TerminusTuning.CrushDamageBonusFraction;
                     }
                 }
             }
@@ -165,9 +165,9 @@ namespace TerminusSurvivor.Modules
                 // Swift while uncharged, a bulky mountain as Apoptosis rises.
                 // Overcharge (above 100%) adds no stats.
                 float percent = Mathf.Clamp(apoptosis.apoptosis, 0f, 100f);
-                args.moveSpeedMultAdd += TerminusTuning.SeethingRageLowMoveSpeedBonus +
+                args.moveSpeedMultAdd += TerminusTuning.SeethingRageLowMoveSpeedBonusFraction +
                     percent * TerminusTuning.SeethingRageMoveSpeedPerPercent;
-                args.attackSpeedMultAdd += TerminusTuning.SeethingRageLowAttackSpeedBonus +
+                args.attackSpeedMultAdd += TerminusTuning.SeethingRageLowAttackSpeedBonusFraction +
                     percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
                 args.armorAdd += percent * TerminusTuning.SeethingRageArmorPerPercent;
                 args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
