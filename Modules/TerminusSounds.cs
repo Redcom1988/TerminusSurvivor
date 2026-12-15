@@ -196,7 +196,7 @@ namespace TerminusSurvivor.Modules
         internal static void PlayJump(Vector3 position) => Play(JumpEvents, position);
         internal static void PlayLand(Vector3 position) => Play(LandEvents, position);
         internal static void PlayArmorHeavy(Vector3 position, float volumeMultiplier = 1f) =>
-            Play(ArmorHeavyEvents, position, 0f, volumeMultiplier);
+            Play(ArmorHeavyEvents, position, 0f, volumeMultiplier * 0.25f);
 
         internal static GameObject StartSiphonLoop(GameObject owner)
         {
