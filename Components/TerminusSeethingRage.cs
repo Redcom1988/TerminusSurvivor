@@ -207,6 +207,9 @@ namespace TerminusSurvivor.Components
             // Re-apply every tick: the game recomputes desiredScale from items,
             // and fighting it every other frame made him visibly shrink and grow.
             SetDesiredScale(body, targetScale);
+            // Pin the visible scale too, in case the transition manager rewrites it.
+            if (Mathf.Abs(body.currentScale - targetScale) > 0.01f)
+                SetCurrentScale(body, targetScale);
             // Re-apply every tick: sprinting and other states can reset the
             // camera params, which reads as a size change.
             ApplyCamera(scale);
