@@ -20,10 +20,7 @@ namespace TerminusSurvivor.SkillStates
         float aimWeight;
         bool initialized;
         Vector2 smoothedMove;
-        int lastFootstepStep = -1;
         float lastMomentumRtpc = -1f;
-        // The left foot's dust was 0.1s late; shift its window earlier.
-        const float LeftFootPhaseShift = 0.1f / 0.867f;
 
         public override void OnEnter()
         {
@@ -141,38 +138,48 @@ namespace TerminusSurvivor.SkillStates
             wasGrounded = grounded;
         }
 
+        bool leftContact;
+        bool rightContact;
+
+        // Foot contact from the bone itself, instead of guessing from the clip phase.
         void UpdateFootsteps(float moveAmount)
         {
-            if (!animator || !characterMotor || !characterMotor.isGrounded || moveAmount <= 0.05f)
+            if (!characterMotor || !characterMotor.isGrounded || moveAmount <= 0.05f)
             {
-                lastFootstepStep = -1;
+                leftContact = false;
+                rightContact = false;
                 return;
             }
-            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-            if (!info.IsName("Locomotion"))
-                return;
+            bool left = FootContact("l_foot");
+            bool right = FootContact("r_foot");
+            if (left && !leftContact)
+                PlayStep("l_foot");
+            if (right && !rightContact)
+                PlayStep("r_foot");
+            leftContact = left;
+            rightContact = right;
+        }
 
-            float normalizedTime = info.normalizedTime;
-            int cycle = Mathf.FloorToInt(normalizedTime);
-            float phase = normalizedTime - cycle;
-            bool firstStep = Mathf.Repeat(phase - LeftFootPhaseShift, 1f) < 0.12f;
-            bool secondStep = phase >= 0.42f && phase < 0.58f;
-            if (!firstStep && !secondStep)
-                return;
-            int step = cycle * 2 + (secondStep ? 1 : 0);
-            if (step == lastFootstepStep)
-                return;
-            lastFootstepStep = step;
+        bool FootContact(string boneName)
+        {
+            Transform foot = TerminusModelAnimator.FindBone(characterBody, boneName);
+            if (!foot)
+                return false;
+            const float probeUp = 0.2f;
+            float reach = probeUp + TerminusTuning.FootstepContactHeight;
+            return Physics.Raycast(foot.position + Vector3.up * probeUp, Vector3.down,
+                reach, LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+        }
+
+        void PlayStep(string boneName)
+        {
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
-            // Heavy layer always plays, just louder as he grows (no threshold).
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);
             TerminusSounds.PlayArmorHeavy(soundPosition, heavyVolume);
-            // Vanilla slam shake uses radius 60; small radii are imperceptible.
             TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
-            // Dust burst on the foot that stepped.
-            Transform foot = TerminusModelAnimator.FindBone(characterBody, step % 2 == 0 ? "l_foot" : "r_foot");
+            Transform foot = TerminusModelAnimator.FindBone(characterBody, boneName);
             if (foot)
                 TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, foot.position,
                     Quaternion.identity, Vector3.one * (0.4f * scale));
@@ -285,10 +292,14 @@ namespace TerminusSurvivor.SkillStates
 
             if (aimLayerIndex >= 0)
             {
-                // Torso-only aim, but never over a full-body action.
+                // Never blend aim with a swing or blast: those layers own the
+                // upper body while they play.
                 float layerWeight = aimWeight;
                 int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
+                int gestureLayer = animator.GetLayerIndex("Gesture, Override");
                 if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
+                    layerWeight = 0f;
+                if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
                     layerWeight = 0f;
                 animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }

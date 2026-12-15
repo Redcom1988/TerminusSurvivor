@@ -55,7 +55,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
                 float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
-                Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+                Vector3 mirror = comboFinisher ? Vector3.one : new Vector3(-1f, 1f, 1f);
                 Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
                     forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
                 Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
