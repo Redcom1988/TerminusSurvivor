@@ -82,6 +82,8 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallForwardFactor = 0.65f;
         public static float ShatterfallSprintMultiplier = 1.6f;
+        public static float ShatterfallMomentumCarry = 0.75f;
+        public static float ShatterfallMaxHorizontalSpeed = 40f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;
         public static float ShatterfallStun = 1f;

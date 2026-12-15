@@ -52,6 +52,7 @@ namespace TerminusSurvivor.SkillStates
             GenericSkill specialSkill = characterBody && characterBody.skillLocator ? characterBody.skillLocator.special : null;
             Log.Debug("Abilities", $"Siphon raised, meter={meter.meter:0.#} max={meter.MaxMeter:0.#} recharge={meter.RechargeMultiplier:0.##}x " +
                 $"specialStock={(specialSkill ? specialSkill.stock : 0)}/{ (specialSkill ? specialSkill.maxStock : 0)} " +
+                $"bonusStock={(specialSkill ? specialSkill.bonusStockFromBody : 0)} " +
                 $"baseMaxStock={(specialSkill && specialSkill.skillDef ? specialSkill.skillDef.baseMaxStock : 0)}");
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);

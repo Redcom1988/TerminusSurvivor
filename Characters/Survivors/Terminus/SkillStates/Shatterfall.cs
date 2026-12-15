@@ -43,7 +43,14 @@ namespace TerminusSurvivor.SkillStates
                 float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
                 float forwardFactor = TerminusTuning.ShatterfallForwardFactor *
                     (characterBody && characterBody.isSprinting ? TerminusTuning.ShatterfallSprintMultiplier : 1f);
-                characterMotor.velocity = flat / t * forwardFactor + Vector3.up * vertical * seethingScale;
+                // Keep existing horizontal momentum (Wax Quail, slides) and cap it.
+                Vector3 existing = characterMotor.velocity;
+                existing.y = 0f;
+                Vector3 horizontal = flat / t * forwardFactor + existing * TerminusTuning.ShatterfallMomentumCarry;
+                float maxHorizontal = TerminusTuning.ShatterfallMaxHorizontalSpeed;
+                if (horizontal.sqrMagnitude > maxHorizontal * maxHorizontal)
+                    horizontal = horizontal.normalized * maxHorizontal;
+                characterMotor.velocity = horizontal + Vector3.up * vertical * seethingScale;
                 characterMotor.Motor?.ForceUnground();
             }
         }
