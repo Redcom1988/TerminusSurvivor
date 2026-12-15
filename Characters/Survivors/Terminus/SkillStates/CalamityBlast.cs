@@ -117,7 +117,8 @@ namespace TerminusSurvivor.SkillStates
                 aimVector = aimRay.direction,
                 maxDistance = 200f,
                 radius = 0.35f,
-                damage = damageStat * coefficient,
+                // The hit callback applies all damage once, as a blast.
+                damage = 0f,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                 damageColorIndex = DamageColorIndex.Default,
                 procCoefficient = proc,
@@ -137,11 +138,11 @@ namespace TerminusSurvivor.SkillStates
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
-                    baseDamage = damageStat * coefficient * 0.5f,
+                    baseDamage = damageStat * coefficient,
                     baseForce = 0f,
                     radius = blastRadius,
                     position = hitPoint,
-                    procCoefficient = proc * 0.5f,
+                    procCoefficient = proc,
                     teamIndex = GetTeam(),
                     falloffModel = BlastAttack.FalloffModel.None,
                     damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),

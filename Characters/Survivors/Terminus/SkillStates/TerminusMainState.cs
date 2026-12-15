@@ -22,6 +22,8 @@ namespace TerminusSurvivor.SkillStates
         Vector2 smoothedMove;
         int lastFootstepStep = -1;
         float lastMomentumRtpc = -1f;
+        // The left foot's dust was 0.1s late; shift its window earlier.
+        const float LeftFootPhaseShift = 0.1f / 0.867f;
 
         public override void OnEnter()
         {
@@ -149,7 +151,7 @@ namespace TerminusSurvivor.SkillStates
             float normalizedTime = info.normalizedTime;
             int cycle = Mathf.FloorToInt(normalizedTime);
             float phase = normalizedTime - cycle;
-            bool firstStep = phase < 0.12f;
+            bool firstStep = Mathf.Repeat(phase - LeftFootPhaseShift, 1f) < 0.12f;
             bool secondStep = phase >= 0.42f && phase < 0.58f;
             if (!firstStep && !secondStep)
                 return;
@@ -164,12 +166,12 @@ namespace TerminusSurvivor.SkillStates
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);
             TerminusSounds.PlayArmorHeavy(soundPosition, heavyVolume);
             // Vanilla slam shake uses radius 60; small radii are imperceptible.
-            TerminusEffects.SpawnShake(soundPosition, 0.3f * scale, 0.12f, 40f);
+            TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
             // Dust burst on the foot that stepped.
             Transform foot = TerminusModelAnimator.FindBone(characterBody, step % 2 == 0 ? "l_foot" : "r_foot");
             if (foot)
                 TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, foot.position,
-                    Quaternion.identity, Vector3.one * (0.8f * scale));
+                    Quaternion.identity, Vector3.one * (0.4f * scale));
         }
 
         const float TurnSpeedThreshold = 120f;
