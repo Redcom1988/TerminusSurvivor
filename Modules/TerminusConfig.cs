@@ -51,6 +51,17 @@ namespace TerminusSurvivor.Modules
             HudTextOffsetY = File.Bind("UI", "HudTextOffsetY", 0f, "Percentage text offset.");
             if (DevBuild)
                 Log.Message("Terminus dev build: debug logging defaults to on.");
+
+            System.Text.StringBuilder enabled = new System.Text.StringBuilder();
+            if (debugEnabled != null && debugEnabled.Value)
+            {
+                foreach (string tag in DebugTags)
+                {
+                    if (toggles[tag].Value)
+                        enabled.Append(tag).Append(' ');
+                }
+            }
+            Log.Message("Debug tags enabled: " + (enabled.Length > 0 ? enabled.ToString() : "none"));
         }
 
         /// <summary>

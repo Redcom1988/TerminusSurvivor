@@ -113,7 +113,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 owner = gameObject,
                 weapon = gameObject,
-                origin = aimRay.origin,
+                origin = origin,
                 aimVector = aimRay.direction,
                 maxDistance = 200f,
                 radius = 0.35f,
