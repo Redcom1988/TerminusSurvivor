@@ -248,10 +248,10 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | SeethingRageOverchargeDecay | 2.6/s |
 | SeethingRageLowMoveSpeedBonus | 0.15 (15%) |
 | SeethingRageLowAttackSpeedBonus | 0.10 (10%) |
-| SeethingRageHighMoveSpeedPenalty | -0.2 (-20%) |
-| SeethingRageHighAttackSpeedPenalty | -0.3 (-30%) |
-| SeethingRageArmorPerPercent | 25 |
-| SeethingRageDamagePerPercent | 0.5 (50% at 100%) |
+| SeethingRageHighMoveSpeedPenalty | -0.25 (-25%) |
+| SeethingRageHighAttackSpeedPenalty | -0.35 (-35%) |
+| SeethingRageArmorAtMax | 25 (+25 armor at 100% Apoptosis) |
+| SeethingRageDamagePerPercent | 0.5 (+50% at 100%) |
 | SeethingRageHitGain | 1.5 |
 | OverchargeSelfDamageFraction | 0.01 (1%) |
 | OverchargeSelfDamageExtraFraction | 0.04 (4%) |
@@ -259,7 +259,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | RageCostPrimary | 1 |
 | RageCostSecondary | 0.6 |
 | RageCostUtility | 1.2 |
-| RageDamagePerHealth | 20 |
+| RageDamagePerHealth | 12 |
 | RageDuration | 2s |
 | RageMaxBonus | 2 |
 | TerminusScaleRtpcMin | 100 |

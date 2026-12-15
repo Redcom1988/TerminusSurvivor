@@ -161,10 +161,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Axe and ability hits build up <style=cIsUtility>Apoptosis</style>. " +
                 "Whilst Apoptosis is uncharged, you are <style=cIsUtility>nimble</style>. " +
                 "As Apoptosis charges up, you get <style=cIsHealth>larger and bulkier</style>. " +
-                $"Each Apoptosis percent charge increases <style=cIsHealing>armor by {Number(TerminusTuning.SeethingRageArmorPerPercent / 100f)}</style>, " +
-                $"<style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent / 100f)}</style>, " +
-                $"and reduces <style=cIsUtility>move speed by {Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)}</style>, " +
-                $"<style=cIsUtility>attack speed by {Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)}</style>. " +
+                $"At full charge, you gain <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorAtMax)} armor</style>, " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SeethingRageDamagePerPercent)} attack damage</style>, " +
+                $"and lose <style=cIsUtility>{Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)} move speed</style> " +
+                $"and <style=cIsUtility>{Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)} attack speed</style>. " +
                 "Your increased size also scales your ability areas, fault line, and Siphon range. " +
                 "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");
         }
