@@ -92,6 +92,7 @@ namespace TerminusSurvivor.SkillStates
         }
 
         float pendingSecondShot = -1f;
+        string muzzleName = string.Empty;
 
         void FireOne(bool staggered)
         {
@@ -105,7 +106,9 @@ namespace TerminusSurvivor.SkillStates
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
-            Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin}");
+            muzzleName = leftHand ? leftHand.name : string.Empty;
+            Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
+                $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")}");
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             float coefficient = decimation
@@ -163,6 +166,7 @@ namespace TerminusSurvivor.SkillStates
                 hitMask = LayerIndex.entityPrecise.mask,
                 stopperMask = LayerIndex.world.mask,
                 tracerEffectPrefab = TerminusEffects.BlastTracer,
+                muzzleName = muzzleName,
                 hitEffectPrefab = TerminusEffects.BlastExplosion
             };
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
