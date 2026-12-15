@@ -18,6 +18,11 @@ namespace TerminusSurvivor.Components
         float baseDesiredScale = 1f;
         float appliedScale = -1f;
         bool captured;
+        CameraTargetParams cameraTarget;
+        Transform cameraPivot;
+        Vector3 basePivotPosition;
+        Vector3 baseCameraPosition;
+        float basePivotOffset;
 
         void Awake()
         {
@@ -107,7 +112,30 @@ namespace TerminusSurvivor.Components
         {
             captured = true;
             baseDesiredScale = Mathf.Max(0.1f, GetDesiredScale(body));
+            cameraTarget = body ? body.GetComponent<CameraTargetParams>() : null;
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                baseCameraPosition = cameraTarget.cameraParams.data.idealLocalCameraPos.value;
+                basePivotOffset = cameraTarget.cameraParams.data.pivotVerticalOffset.value;
+            }
+            cameraPivot = body ? body.gameObject.transform.Find("CameraPivot") : null;
+            if (cameraPivot)
+                basePivotPosition = cameraPivot.localPosition;
             Log.Debug("Model", $"Seething Rage base desiredScale {baseDesiredScale:0.###}");
+        }
+
+        void ApplyCamera(float scale)
+        {
+            // Vanilla does not scale the camera with body size (Zet hooks this).
+            float factor = scale - 1f;
+            if (cameraPivot)
+                cameraPivot.localPosition = basePivotPosition + Vector3.up * (factor * 2f);
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                cameraTarget.cameraParams.data.idealLocalCameraPos.value =
+                    baseCameraPosition + new Vector3(0f, 0f, -6f) * factor;
+                cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset + factor * 2f;
+            }
         }
 
         void RestoreBase()
@@ -115,6 +143,13 @@ namespace TerminusSurvivor.Components
             if (!captured)
                 return;
             SetDesiredScale(body, baseDesiredScale);
+            if (cameraPivot)
+                cameraPivot.localPosition = basePivotPosition;
+            if (cameraTarget && cameraTarget.cameraParams)
+            {
+                cameraTarget.cameraParams.data.idealLocalCameraPos.value = baseCameraPosition;
+                cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset;
+            }
             appliedScale = -1f;
             captured = false;
         }
@@ -145,6 +180,7 @@ namespace TerminusSurvivor.Components
                 appliedScale = scale;
                 // RoR2 runs the transition from desiredScale for the model and hitbox.
                 SetDesiredScale(body, targetScale);
+                ApplyCamera(scale);
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
 
