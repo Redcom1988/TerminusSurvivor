@@ -127,7 +127,8 @@ namespace TerminusSurvivor.SkillStates
                     Mathf.Clamp01(lastFallSpeed / 30f) * 100f);
                 TerminusSounds.PlayLand(position);
                 float scale = TerminusSeethingRage.ScaleFactor(characterBody);
-                TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, position,
+                Vector3 groundPosition = characterBody ? characterBody.footPosition : position;
+                TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, groundPosition,
                     Quaternion.identity, Vector3.one * (0.6f * scale));
                 TerminusEffects.SpawnShake(position, 0.3f * scale, 0.15f, 40f);
                 lastFallSpeed = 0f;
