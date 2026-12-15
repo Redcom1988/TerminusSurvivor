@@ -143,56 +143,11 @@ namespace TerminusSurvivor.Components
             Log.Debug("Model", $"Seething Rage base desiredScale {baseDesiredScale:0.###}");
         }
 
-        Vector3 lastWrittenCameraPos;
-        float lastWrittenPivotOffset;
-        bool cameraWritten;
-        bool cameraYielded;
-
-        void ApplyCamera(float scale)
-        {
-            if (cameraYielded || !cameraTarget || !cameraTarget.cameraParams)
-                return;
-
-            // If another camera mod changed the values since our last write,
-            // leave the camera to it.
-            if (cameraWritten)
-            {
-                Vector3 currentPos = cameraTarget.cameraParams.data.idealLocalCameraPos.value;
-                float currentPivot = cameraTarget.cameraParams.data.pivotVerticalOffset.value;
-                if (Vector3.Distance(currentPos, lastWrittenCameraPos) > 0.01f ||
-                    Mathf.Abs(currentPivot - lastWrittenPivotOffset) > 0.01f)
-                {
-                    cameraYielded = true;
-                    Log.Message("Camera params changed by another mod; yielding camera control.");
-                    return;
-                }
-            }
-
-            // Vanilla does not scale the camera with body size (Zet hooks this).
-            float factor = scale - 1f;
-            if (cameraPivot)
-                cameraPivot.localPosition = basePivotPosition + Vector3.up * (factor * 2f);
-            cameraTarget.cameraParams.data.idealLocalCameraPos.value =
-                baseCameraPosition + new Vector3(0f, 0f, -6f) * factor;
-            cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset + factor * 2f;
-
-            lastWrittenCameraPos = cameraTarget.cameraParams.data.idealLocalCameraPos.value;
-            lastWrittenPivotOffset = cameraTarget.cameraParams.data.pivotVerticalOffset.value;
-            cameraWritten = true;
-        }
-
         void RestoreBase()
         {
             if (!captured)
                 return;
             SetDesiredScale(body, baseDesiredScale);
-            if (cameraPivot)
-                cameraPivot.localPosition = basePivotPosition;
-            if (cameraTarget && cameraTarget.cameraParams)
-            {
-                cameraTarget.cameraParams.data.idealLocalCameraPos.value = baseCameraPosition;
-                cameraTarget.cameraParams.data.pivotVerticalOffset.value = basePivotOffset;
-            }
             appliedScale = -1f;
             captured = false;
         }
@@ -243,7 +198,6 @@ namespace TerminusSurvivor.Components
                 SetCurrentScale(body, targetScale);
             // Re-apply every tick: sprinting and other states can reset the
             // camera params, which reads as a size change.
-            ApplyCamera(scale);
             if (Time.time - lastScaleDebug >= 1f)
             {
                 lastScaleDebug = Time.time;

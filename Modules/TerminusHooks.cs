@@ -26,6 +26,7 @@ namespace TerminusSurvivor.Modules
             // desiredScale-from-items computation cannot override our size.
             On.RoR2.CharacterBody.RecalculateStats += OnRecalculateStats;
             On.RoR2.UI.HUD.Awake += OnHudAwake;
+            TerminusCamera.Init();
 
             hooked = true;
         }
