@@ -10,9 +10,9 @@ namespace TerminusSurvivor.SkillStates
     {
         // Same approach as DrogozSurvivor's DrogozMainState: the model always
         // faces the player's look direction, and the aim layer follows the pitch.
-        const float AimPitchDeadZone = 6f;
+        const float AimPitchDeadZone = 3f;
         const float AimPitchRange = 70f;
-        const float AimYawRange = 55f;
+        const float AimYawRange = 80f;
 
         Animator animator;
         int aimLayerIndex = -1;
