@@ -19,7 +19,7 @@ namespace TerminusSurvivor
     {
         public const string MODUID = "com.Personal.TerminusSurvivor";
         public const string MODNAME = "TerminusSurvivor";
-        public const string MODVERSION = "0.4.2";
+        public const string MODVERSION = "0.4.3";
 
         // A prefix for name tokens to prevent conflicts.
         public const string DEVELOPER_PREFIX = "TERMINUS";

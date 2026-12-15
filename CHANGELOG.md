@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3 - Networking fix and procedural aim
+
+- Fixed `NetVfxSpawn` infinite relay loop on the host that caused lag on swing/blast/Siphon and crashes on blast.
+- Added procedural torso aim during axe swings and Calamity Blast gestures (`TerminusTorsoAim`), keeping gesture clips intact.
+- Wired `TerminusTorsoAim` into the body prefab.
+- Updated README and removed the stale fixed issues from Known Issues.
+
 ## 0.4.2 - Networked VFX and reliability pass
 
 - Added `R2API.Networking` (`NetVfxSpawn`) to replicate axe swing VFX, Calamity Blast muzzle flash and Power Siphon VFX layers to other clients.
