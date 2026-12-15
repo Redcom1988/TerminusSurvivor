@@ -22,6 +22,9 @@ namespace TerminusSurvivor.Modules
 #pragma warning restore CS0618
             Stage.onStageStartGlobal += OnStageStart;
             RecalculateStatsAPI.GetStatCoefficients += GetStatCoefficients;
+            // Postfix: runs after the game's own recalculation, so its
+            // desiredScale-from-items computation cannot override our size.
+            On.RoR2.CharacterBody.RecalculateStats += OnRecalculateStats;
             On.RoR2.UI.HUD.Awake += OnHudAwake;
 
             hooked = true;
@@ -122,8 +125,15 @@ namespace TerminusSurvivor.Modules
                 all[i].ResetForStage();
         }
 
-        static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)
+        static void OnRecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
         {
+            orig(self);
+            TerminusSeethingRage seethingRage = self ? self.GetComponent<TerminusSeethingRage>() : null;
+            if (seethingRage)
+                seethingRage.ApplyScaleDuringRecalc();
+        }
+
+        static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)        {
             if (!self)
                 return;
 
@@ -143,9 +153,6 @@ namespace TerminusSurvivor.Modules
 
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
             TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
-            TerminusSeethingRage seethingRage = self.GetComponent<TerminusSeethingRage>();
-            if (seethingRage)
-                seethingRage.ApplyScaleDuringRecalc();
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
                 // Swift while uncharged, a bulky mountain as Apoptosis rises.
