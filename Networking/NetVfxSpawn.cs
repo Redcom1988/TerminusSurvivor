@@ -20,13 +20,14 @@ namespace TerminusSurvivor.Networking
         Vector3 position;
         Quaternion rotation;
         Vector3 scale;
+        bool fromServer;
 
         public NetVfxSpawn()
         {
         }
 
         public NetVfxSpawn(byte kind, byte variant, NetworkInstanceId bodyNetId,
-            Vector3 position, Quaternion rotation, Vector3 scale)
+            Vector3 position, Quaternion rotation, Vector3 scale, bool fromServer)
         {
             this.kind = kind;
             this.variant = variant;
@@ -34,6 +35,7 @@ namespace TerminusSurvivor.Networking
             this.position = position;
             this.rotation = rotation;
             this.scale = scale;
+            this.fromServer = fromServer;
         }
 
         public void Serialize(NetworkWriter writer)
@@ -44,6 +46,7 @@ namespace TerminusSurvivor.Networking
             writer.Write(position);
             writer.Write(rotation);
             writer.Write(scale);
+            writer.Write(fromServer);
         }
 
         public void Deserialize(NetworkReader reader)
@@ -54,19 +57,20 @@ namespace TerminusSurvivor.Networking
             position = reader.ReadVector3();
             rotation = reader.ReadQuaternion();
             scale = reader.ReadVector3();
+            fromServer = reader.ReadBoolean();
         }
 
         public void OnReceived()
         {
-            bool server = NetworkServer.active;
-            if (server)
+            // R2API invokes OnReceived locally on the sender when Send() runs.
+            // Only relay messages that came from a client to the server.
+            if (NetworkServer.active && !fromServer)
             {
-                // Server relays client-originated effects to all clients. The
-                // originating client ignores it by comparing its local body netId.
-                new NetVfxSpawn(kind, variant, bodyNetId, position, rotation, scale)
+                new NetVfxSpawn(kind, variant, bodyNetId, position, rotation, scale, true)
                     .Send(NetworkDestination.Clients);
+                return;
             }
-            else
+            if (!NetworkServer.active)
             {
                 LocalUser localUser = LocalUserManager.GetFirstLocalUser();
                 CharacterBody localBody = localUser != null ? localUser.cachedBody : null;
@@ -132,12 +136,14 @@ namespace TerminusSurvivor.Networking
                 return;
             if (NetworkServer.active)
             {
-                new NetVfxSpawn(kind, (byte)variant, identity.netId, position, rotation, scale)
+                // Send(Clients) runs OnReceived once locally on the host and sends
+                // to remote clients; do not relay this message again in OnReceived.
+                new NetVfxSpawn(kind, (byte)variant, identity.netId, position, rotation, scale, true)
                     .Send(NetworkDestination.Clients);
             }
             else if (body.hasAuthority)
             {
-                new NetVfxSpawn(kind, (byte)variant, identity.netId, position, rotation, scale)
+                new NetVfxSpawn(kind, (byte)variant, identity.netId, position, rotation, scale, false)
                     .Send(NetworkDestination.Server);
             }
         }
