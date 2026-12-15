@@ -105,6 +105,34 @@ namespace TerminusSurvivor.SkillStates
             }
             UpdateTurnAnimation(amount);
             UpdateFootsteps(amount);
+            UpdateJumpAndLand();
+        }
+
+        bool wasGrounded = true;
+        float lastFallSpeed;
+
+        void UpdateJumpAndLand()
+        {
+            if (!characterMotor)
+                return;
+            bool grounded = characterMotor.isGrounded;
+            float verticalSpeed = characterMotor.velocity.y;
+            Vector3 position = characterBody ? characterBody.corePosition : transform.position;
+
+            if (wasGrounded && !grounded && verticalSpeed > 0.5f)
+                TerminusSounds.PlayJump(position);
+            else if (!wasGrounded && grounded)
+            {
+                // Landing volume follows how fast he was falling (0-100).
+                TerminusSounds.SetRTPC("VerticalMomentum",
+                    Mathf.Clamp01(lastFallSpeed / 30f) * 100f);
+                TerminusSounds.PlayLand(position);
+                lastFallSpeed = 0f;
+            }
+
+            if (!grounded && verticalSpeed < 0f)
+                lastFallSpeed = Mathf.Max(lastFallSpeed, -verticalSpeed);
+            wasGrounded = grounded;
         }
 
         void UpdateFootsteps(float moveAmount)
