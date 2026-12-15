@@ -127,8 +127,44 @@ namespace TerminusSurvivor.Modules
             instance.transform.localRotation = localRotation;
             instance.transform.localScale *= scale;
             ScaleLocalParticleSystems(instance, scale);
+            ScaleParticleValues(instance, scale);
             PrepareDirectInstance(instance);
             return instance;
+        }
+
+        // Belt and braces: also scale the authored particle values, and log what
+        // the systems report so we can see which lever actually matters.
+        static void ScaleParticleValues(GameObject instance, float scale)
+        {
+            ParticleSystem[] systems = instance.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < systems.Length; i++)
+            {
+                ParticleSystem.MainModule main = systems[i].main;
+                float beforeSize = main.startSize.constant;
+                main.startSize = ScaleCurve(main.startSize, scale);
+                main.startSpeed = ScaleCurve(main.startSpeed, scale);
+                ParticleSystem.ShapeModule shape = systems[i].shape;
+                shape.radius *= scale;
+                Log.Debug("Model", $"Siphon PS {i}: mode={main.scalingMode} localScale={systems[i].transform.localScale.y:0.###} " +
+                    $"startSize {beforeSize:0.###} -> {main.startSize.constant:0.###} (x{scale:0.###})");
+            }
+        }
+
+        static ParticleSystem.MinMaxCurve ScaleCurve(ParticleSystem.MinMaxCurve curve, float scale)
+        {
+            switch (curve.mode)
+            {
+                case ParticleSystemCurveMode.Constant:
+                    return new ParticleSystem.MinMaxCurve(curve.constant * scale);
+                case ParticleSystemCurveMode.TwoConstants:
+                    return new ParticleSystem.MinMaxCurve(curve.constantMin * scale, curve.constantMax * scale);
+                case ParticleSystemCurveMode.Curve:
+                    return new ParticleSystem.MinMaxCurve(scale, curve.curve);
+                case ParticleSystemCurveMode.TwoCurves:
+                    return new ParticleSystem.MinMaxCurve(scale, curve.curveMin, curve.curveMax);
+                default:
+                    return curve;
+            }
         }
 
         // scalingMode = Local means a particle system only reads its own
