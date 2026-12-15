@@ -35,6 +35,7 @@ namespace TerminusSurvivor.Modules
         public static float AxeGrace = 0.1f;     // small pause between swings
         // The second combo swing is quicker.
         public static float ComboFinisherDurationMult = 0.8f;
+        public static float ComboFinisherGraceMult = 0.5f;
         // Rolls the swing VFX about its forward axis (90 makes the disc horizontal).
         public static float SwingVfxRoll = 0f;
         // Torso pitch during swings (1 = the pitch split across spine, neck, head).

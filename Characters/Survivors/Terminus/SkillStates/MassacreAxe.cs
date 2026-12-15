@@ -27,9 +27,12 @@ namespace TerminusSurvivor.SkillStates
             ApplyOverchargeCost();
             string axeClip = TerminusModelAnimator.NextAxe(characterBody);
             comboFinisher = axeClip == "Shoot2";
-            // The combo finisher is faster, to reward chaining swings.
-            duration = (TerminusTuning.AxeDuration + TerminusTuning.AxeGrace) *
-                (comboFinisher ? TerminusTuning.ComboFinisherDurationMult : 1f);
+            // The combo finisher is faster, with a shorter grace, but the grace
+            // after it is the normal one.
+            duration = TerminusTuning.AxeDuration *
+                (comboFinisher ? TerminusTuning.ComboFinisherDurationMult : 1f) +
+                TerminusTuning.AxeGrace *
+                (comboFinisher ? TerminusTuning.ComboFinisherGraceMult : 1f);
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);

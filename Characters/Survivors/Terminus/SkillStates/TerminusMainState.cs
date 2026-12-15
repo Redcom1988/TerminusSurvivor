@@ -141,29 +141,55 @@ namespace TerminusSurvivor.SkillStates
 
         bool leftContact;
         bool rightContact;
+        bool moving;
+        float lastStepTime;
+        const float MinStepInterval = 0.15f;
+
+        Transform FootBone(string side)
+        {
+            Transform toe = TerminusModelAnimator.FindBone(characterBody, side + "_toe0");
+            return toe ? toe : TerminusModelAnimator.FindBone(characterBody, side + "_foot");
+        }
 
         // Foot contact from the bone itself, instead of guessing from the clip phase.
         void UpdateFootsteps(float moveAmount)
         {
             if (!characterMotor || !characterMotor.isGrounded || moveAmount <= 0.05f)
             {
+                moving = false;
                 leftContact = false;
                 rightContact = false;
                 return;
             }
-            bool left = FootContact("l_foot");
-            bool right = FootContact("r_foot");
-            if (left && !leftContact)
-                PlayStep("l_foot");
-            if (right && !rightContact)
-                PlayStep("r_foot");
+
+            bool left = FootContact(FootBone("l"));
+            bool right = FootContact(FootBone("r"));
+            if (!moving)
+            {
+                // Seed the contacts so feet already on the ground do not fire.
+                moving = true;
+                leftContact = left;
+                rightContact = right;
+                return;
+            }
+
+            bool canFire = Time.time - lastStepTime >= MinStepInterval;
+            if (canFire && left && !leftContact)
+            {
+                lastStepTime = Time.time;
+                PlayStep("l");
+            }
+            else if (canFire && right && !rightContact)
+            {
+                lastStepTime = Time.time;
+                PlayStep("r");
+            }
             leftContact = left;
             rightContact = right;
         }
 
-        bool FootContact(string boneName)
+        bool FootContact(Transform foot)
         {
-            Transform foot = TerminusModelAnimator.FindBone(characterBody, boneName);
             if (!foot)
                 return false;
             // Start a metre above the foot and treat anything within half a
@@ -175,16 +201,16 @@ namespace TerminusSurvivor.SkillStates
                 LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
         }
 
-        void PlayStep(string boneName)
+        void PlayStep(string side)
         {
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
-            Log.Debug("Model", $"Footstep {boneName} scale={scale:0.##}");
+            Log.Debug("Model", $"Footstep {side} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);
             TerminusSounds.PlayArmorHeavy(soundPosition, heavyVolume);
             TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
-            Transform foot = TerminusModelAnimator.FindBone(characterBody, boneName);
+            Transform foot = FootBone(side);
             if (foot)
                 TerminusEffects.SpawnAt(TerminusEffects.FootstepDust, foot.position,
                     Quaternion.identity, Vector3.one * (0.4f * scale));
