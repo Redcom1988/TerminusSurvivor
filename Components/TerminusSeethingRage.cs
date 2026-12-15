@@ -155,6 +155,14 @@ namespace TerminusSurvivor.Components
             captured = false;
         }
 
+        /// <summary>Re-applies the size during a stat recalculation, after the game rewrites desiredScale.</summary>
+        public void ApplyScaleDuringRecalc()
+        {
+            if (!body || !captured || !TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
+                return;
+            SetDesiredScale(body, baseDesiredScale * ScaleFactor(body));
+        }
+
         void FixedUpdate()
         {
             if (!body || !apoptosis)

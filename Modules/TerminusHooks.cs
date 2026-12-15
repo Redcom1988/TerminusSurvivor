@@ -143,6 +143,9 @@ namespace TerminusSurvivor.Modules
 
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
             TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
+            TerminusSeethingRage seethingRage = self.GetComponent<TerminusSeethingRage>();
+            if (seethingRage)
+                seethingRage.ApplyScaleDuringRecalc();
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
                 // Swift while uncharged, a bulky mountain as Apoptosis rises.
