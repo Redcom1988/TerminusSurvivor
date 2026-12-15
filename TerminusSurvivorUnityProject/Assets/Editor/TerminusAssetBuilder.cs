@@ -184,6 +184,14 @@ public static class TerminusAssetBuilder
         int spliced = 0;
         foreach (ModelImporterClipAnimation clip in defaults)
         {
+            if (clip.name.EndsWith("ability_rmb"))
+            {
+                // Frames 0-2 are the shoot pose (held while firing); the rest
+                // is the transition back to idle.
+                result.Add(CreateRange(clip, "ability_rmb_fire", 0, 2, true));
+                result.Add(CreateRange(clip, "ability_rmb_return", 2, 13, false));
+                continue;
+            }
             if (!clip.name.EndsWith("fire_01"))
             {
                 clip.loopTime = IsLoopingClip(clip.name);
@@ -339,14 +347,10 @@ public static class TerminusAssetBuilder
         AnimatorState axeReturn = AddState(gesture, "Return", FindClip(clips, "fire_01_return"));
         AnimatorState shoot2 = AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
         shoot2.speed = 1f;
-        AddState(gesture, "Blast", FindClip(clips, "ability_rmb") ?? idle);
-        // The blast sequence can outlast the clip, so the throw loops until
-        // another gesture takes over.
-        AnimatorState blastState = gesture.states[gesture.states.Length - 1].state;
-        AnimatorStateTransition blastLoop = blastState.AddTransition(blastState);
-        blastLoop.hasExitTime = true;
-        blastLoop.exitTime = 1f;
-        blastLoop.duration = 0f;
+        AnimatorState blastState = AddState(gesture, "Blast", FindClip(clips, "ability_rmb_fire") ?? idle);
+        // The shoot pose loops while the volley fires; C# plays the return.
+        AnimatorState blastReturn = AddState(gesture, "BlastReturn", FindClip(clips, "ability_rmb_return"));
+        AddExitTimeTransition(blastReturn, gestureEmpty, 1f);
         AddExitTimeTransition(shoot, waitLoop, 1f);
         AddExitTimeTransition(waitLoop, axeReturn, 1f);
         AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);

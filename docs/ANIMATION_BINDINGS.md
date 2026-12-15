@@ -41,7 +41,7 @@ Swing1 uses fire_01 then swing2 uses fire_02, like a combo if kept spammed/press
 
 | Clip | Frames | Duration | Used | Notes |
 | --- | --- | --- | --- | --- |
-| `ability_rmb` | 13 | 0.433 s | **yes** | recommended for the blast |
+| `ability_rmb` | 13 | 0.433 s | **yes** | split at import into `ability_rmb_fire` (frames 0-2, shoot pose, loops while the volley fires) and `ability_rmb_return` (2-13, back to idle) |
 
 ## Utility: Shatterfall
 

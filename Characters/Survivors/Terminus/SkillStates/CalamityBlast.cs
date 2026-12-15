@@ -22,6 +22,7 @@ namespace TerminusSurvivor.SkillStates
         int shotsRemaining;
         int shotsFired;
         bool spentCharges;
+        bool returningBlast;
 
         public override void OnEnter()
         {
@@ -73,7 +74,11 @@ namespace TerminusSurvivor.SkillStates
             }
 
             if (shotsRemaining <= 0 && fixedAge >= nextShotTime + RecoverDuration)
+            {
+                returningBlast = true;
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", "BlastReturn", 0.1f);
                 outer.SetNextStateToMain();
+            }
         }
 
         float pendingSecondShot = -1f;
@@ -179,6 +184,9 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            // The return clip keeps playing after the state ends.
+            if (!returningBlast)
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Empty", 0.1f);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Secondary);
             base.OnExit();
         }
