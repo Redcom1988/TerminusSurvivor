@@ -139,6 +139,10 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health.
         public static float OverchargeSelfDamageFraction = 0.01f;
+        // Rage: sacrificed health becomes a temporary damage boost.
+        public static float RageDamagePerHealth = 20f;
+        public static float RageDuration = 2f;
+        public static float RageMaxBonus = 2f;
         // Extra self-damage at full overcharge (150%).
         public static float OverchargeSelfDamageExtraFraction = 0.04f;
         public static float ApoptosisLevelGainFalloff = 0.05f;

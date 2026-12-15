@@ -84,14 +84,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_OVERCHARGE",
                 $"<style=cKeywordName>Overcharge</style><style=cSub>Apoptosis can overcharge, up to " +
                 $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts eruption damage and radius. " +
-                "It slowly decays over time.</style>");
+                "Slowly decays over time.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
-                $"<style=cKeywordName>Rage</style><style=cSub>Every 100% Apoptosis grants " +
-                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent)} damage</style> " +
-                $"(up to +{Percent(TerminusTuning.SeethingRageDamagePerPercent * TerminusTuning.SeethingRageOverchargeMax / 100f)} at max overcharge) " +
-                $"and <style=cIsHealing>+{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>. " +
-                $"Overcharged actions cost health: {Percent(TerminusTuning.OverchargeSelfDamageFraction)} of max health at 100%, " +
-                $"up to {Percent(TerminusTuning.OverchargeSelfDamageFraction + TerminusTuning.OverchargeSelfDamageExtraFraction)} at max overcharge.</style>");
+                "<style=cKeywordName>Rage</style><style=cSub>Each overcharge percentage makes your abilities sacrifice " +
+                $"{Percent(TerminusTuning.OverchargeSelfDamageExtraFraction / (TerminusTuning.SeethingRageOverchargeMax - 100f))} hp " +
+                "to deal additional damage based on health sacrificed. (Health sacrificed max depends on ability type)</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
@@ -154,14 +151,14 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                $"While uncharged you are <style=cIsUtility>swift</style>. Axe and ability hits also build up " +
-                $"<style=cIsUtility>Apoptosis</style>. The higher it gets, the <style=cIsHealth>larger and bulkier</style> " +
-                $"you become: up to <style=cIsDamage>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * TerminusTuning.SeethingRageOverchargeMax / 100f)}x size</style> at max overcharge, with " +
-                $"<style=cIsHealing>+{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style> and " +
-                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent)} damage</style> per 100%, " +
-                $"but slower: <style=cIsUtility>{Percent(TerminusTuning.SeethingRageHighMoveSpeedPenalty)} move speed</style> " +
-                $"and <style=cIsUtility>{Percent(TerminusTuning.SeethingRageHighAttackSpeedPenalty)} attack speed</style> at 100%. " +
-                $"<style=cIsUtility>Overcharge</style>.");
+                "Axe and ability hits build up <style=cIsUtility>Apoptosis</style>. " +
+                "Whilst Apoptosis is uncharged, you are <style=cIsUtility>nimble</style>. " +
+                "As Apoptosis charges up, you get <style=cIsHealth>larger and bulkier</style>. " +
+                $"Each Apoptosis percent charge increases <style=cIsHealing>armor by {Number(TerminusTuning.SeethingRageArmorPerPercent / 100f)}</style>, " +
+                $"<style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent / 100f)}</style>, " +
+                $"and reduces <style=cIsUtility>move speed by {Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)}</style>, " +
+                $"<style=cIsUtility>attack speed by {Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)}</style>. " +
+                "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");
         }
 
         static string Percent(float value)

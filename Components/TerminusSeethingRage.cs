@@ -73,6 +73,23 @@ namespace TerminusSurvivor.Components
                 damageType = new DamageTypeCombo(DamageType.NonLethal, DamageTypeExtended.Generic, DamageSource.Primary)
             });
             Log.Debug("Passive", $"Overcharge cost {fraction:0.###} of max health.");
+            // The sacrificed health becomes a short damage boost.
+            TerminusSeethingRage component = body.GetComponent<TerminusSeethingRage>();
+            if (component)
+            {
+                float current = Time.time < component.rageUntil ? component.rageBonus : 0f;
+                component.rageBonus = Mathf.Min(TerminusTuning.RageMaxBonus,
+                    current + fraction * TerminusTuning.RageDamagePerHealth);
+                component.rageUntil = Time.time + TerminusTuning.RageDuration;
+            }
+        }
+
+        float rageBonus;
+        float rageUntil;
+
+        public float RageBonus
+        {
+            get { return Time.time < rageUntil ? rageBonus : 0f; }
         }
 
         static readonly System.Reflection.PropertyInfo DesiredScaleProperty =
