@@ -222,7 +222,24 @@ namespace TerminusSurvivor.SkillStates
                 $"pivot={(cameraPivot ? cameraPivot.position.y : 0f):0.##} " +
                 $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##} " +
                 $"dirMove={(characterDirection ? characterDirection.moveVector.ToString() : "none")} " +
-                $"aim={(inputBank ? inputBank.aimDirection.ToString() : "none")}");
+                $"aim={(inputBank ? inputBank.aimDirection.ToString() : "none")} " +
+                AnimatorDiagnostics());
+
+            string AnimatorDiagnostics()
+            {
+                if (!animator)
+                    return "animator=none";
+                System.Text.StringBuilder builder = new System.Text.StringBuilder();
+                builder.Append("layers=");
+                for (int i = 0; i < animator.layerCount; i++)
+                {
+                    AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(i);
+                    builder.Append(animator.GetLayerName(i)).Append(':')
+                        .Append(animator.GetLayerWeight(i).ToString("0.##")).Append(':')
+                        .Append(state.normalizedTime.ToString("0.##")).Append(' ');
+                }
+                return builder.ToString();
+            }
         }
 
         void UpdateAim()

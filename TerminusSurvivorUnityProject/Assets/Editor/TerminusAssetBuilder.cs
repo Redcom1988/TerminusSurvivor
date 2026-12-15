@@ -80,6 +80,8 @@ public static class TerminusAssetBuilder
             .Where(clip => !clip.name.StartsWith("__preview__"))
             .ToArray();
         Debug.Log("TERMINUS_CLIPS " + clips.Length);
+        foreach (AnimationClip clip in clips)
+            Debug.Log("TERMINUS_CLIP " + clip.name + " " + clip.length.ToString("0.###"));
         if (clips.Length < 60)
             throw new InvalidOperationException("Terminus FBX animation import is incomplete: " + clips.Length);
         foreach (AnimationClip clip in clips)

@@ -37,13 +37,14 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             // In front of him, mirrored: fire_01 sweeps left, fire_02 sweeps right.
             Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
-            Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
-                forward * 1.2f + Vector3.up * 0.6f;
             float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
             Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
-            // Roll the effect so its disc lies horizontally.
-            Quaternion swingRotation = Quaternion.LookRotation(forward, Vector3.up) *
-                Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.forward);
+            Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
+                forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
+            // The disc lies perpendicular to the effect's local Z, so point Z up
+            // to make it horizontal (rolling about Z would not change its plane).
+            Quaternion swingRotation = Quaternion.LookRotation(Vector3.up, forward) *
+                Quaternion.AngleAxis(TerminusTuning.SwingVfxRoll, Vector3.up);
             TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
                 swingRotation, Vector3.Scale(mirror, Vector3.one * vfxScale));
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
