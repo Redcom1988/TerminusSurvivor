@@ -18,6 +18,7 @@ namespace TerminusSurvivor.Components
         float baseDesiredScale = 1f;
         float appliedScale = -1f;
         bool captured;
+        float lastScaleDebug;
         CameraTargetParams cameraTarget;
         Transform cameraPivot;
         Vector3 basePivotPosition;
@@ -177,6 +178,11 @@ namespace TerminusSurvivor.Components
             // Re-apply every tick: the game recomputes desiredScale from items,
             // and fighting it every other frame made him visibly shrink and grow.
             SetDesiredScale(body, targetScale);
+            if (Time.time - lastScaleDebug >= 1f)
+            {
+                lastScaleDebug = Time.time;
+                Log.Message($"Scale debug: desired={GetDesiredScale(body):0.###} current={body.currentScale:0.###} target={targetScale:0.###}");
+            }
             if (!Mathf.Approximately(scale, appliedScale))
             {
                 appliedScale = scale;

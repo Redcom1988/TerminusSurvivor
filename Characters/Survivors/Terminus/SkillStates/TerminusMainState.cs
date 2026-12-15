@@ -186,7 +186,19 @@ namespace TerminusSurvivor.SkillStates
             }
             leftContact = left;
             rightContact = right;
+
+            if (Time.time - lastFootDebug >= 1f)
+            {
+                lastFootDebug = Time.time;
+                Transform leftBone = FootBone("l");
+                Transform rightBone = FootBone("r");
+                Log.Message($"Foot debug: l={(leftBone ? leftBone.position.y.ToString("0.##") : "none")} " +
+                    $"r={(rightBone ? rightBone.position.y.ToString("0.##") : "none")} " +
+                    $"bodyFoot={characterBody.footPosition.y:0.##} contactL={left} contactR={right}");
+            }
         }
+
+        float lastFootDebug;
 
         bool FootContact(Transform foot)
         {
@@ -198,7 +210,7 @@ namespace TerminusSurvivor.SkillStates
             const float contactRange = 0.5f;
             return Physics.Raycast(foot.position + Vector3.up * probeUp, Vector3.down,
                 probeUp + contactRange + TerminusTuning.FootstepContactHeight,
-                LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+                LayerIndex.world.mask | LayerIndex.defaultLayer.mask, QueryTriggerInteraction.Ignore);
         }
 
         void PlayStep(string side)
