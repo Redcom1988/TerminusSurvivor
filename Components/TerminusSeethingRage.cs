@@ -15,6 +15,7 @@ namespace TerminusSurvivor.Components
         TerminusApoptosis apoptosis;
         float lastDamageTime;
         float lastRtpc = -1f;
+        float rageVfxTimer;
         float baseDesiredScale = 1f;
         float appliedScale = -1f;
         bool captured;
@@ -221,6 +222,21 @@ namespace TerminusSurvivor.Components
             {
                 appliedScale = scale;
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
+            }
+
+            // Overcharge indicator: a red aura that grows with the overcharge.
+            if (apoptosis.apoptosis > 100f)
+            {
+                rageVfxTimer -= Time.fixedDeltaTime;
+                if (rageVfxTimer <= 0f)
+                {
+                    rageVfxTimer = 0.3f;
+                    float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
+                    Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
+                    if (model && TerminusEffects.RageAura)
+                        TerminusEffects.SpawnAttached(TerminusEffects.RageAura, model,
+                            Vector3.up * 1.2f, Quaternion.identity, 0.4f + 0.5f * over);
+                }
             }
 
             // Feed the Wwise TerminusScale game parameter (100 default to 400 max).

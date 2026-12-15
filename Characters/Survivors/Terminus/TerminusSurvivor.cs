@@ -318,6 +318,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 locator.AddChild("SwingRight", swingRight);
             }
 
+            // The game resolves muzzle names on the CharacterModel's ChildLocator,
+            // which is the Commando model's, so register the swing bones there too.
+            ChildLocator commandoLocator = commandoModel.GetComponent<ChildLocator>();
+            if (commandoLocator)
+            {
+                RegisterChild(commandoLocator, locator, "SwingLeft");
+                RegisterChild(commandoLocator, locator, "SwingRight");
+            }
+
             CharacterModel characterModel = commandoModel.GetComponent<CharacterModel>();
             SkinnedMeshRenderer[] skinnedRenderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             CharacterModel.RendererInfo[] rendererInfos = new CharacterModel.RendererInfo[skinnedRenderers.Length];
@@ -532,6 +541,24 @@ namespace TerminusSurvivor.Survivors.Terminus
             }
             ruleSet.keyAssetRuleGroups = groups.ToArray();
             Log.Message($"Terminus item display rules: {groups.Count} items, {rulesCopied} rules.");
+        }
+
+        static void RegisterChild(ChildLocator target, ChildLocator source, string childName)
+        {
+            if (target.FindChild(childName))
+                return;
+            Transform child = source.FindChild(childName);
+            if (!child)
+                return;
+            try
+            {
+                target.AddChild(childName, child);
+                Log.Debug("Model", $"Registered {childName} on the character ChildLocator.");
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning($"Could not register {childName}: {exception.Message}");
+            }
         }
 
         static SkinnedMeshRenderer FindRenderer(Transform root, string name)

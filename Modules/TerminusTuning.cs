@@ -129,7 +129,7 @@ namespace TerminusSurvivor.Modules
         public static float TerminusScaleRtpcMax = 400f;
         public static float SeethingRageOverchargeMax = 150f;
         public static float SeethingRageOverchargeDelay = 4f;
-        public static float SeethingRageOverchargeDecay = 4f;
+        public static float SeethingRageOverchargeDecay = 2.6f;
         public static float SeethingRageLowMoveSpeedBonus = 0.15f;
         public static float SeethingRageLowAttackSpeedBonus = 0.10f;
         public static float SeethingRageHighMoveSpeedPenalty = -0.2f;
