@@ -130,6 +130,8 @@ namespace TerminusSurvivor.Components
             // Short delay before the collapse, so it does not snap on instantly.
             pendingReanimate = true;
             pendingTimer = TerminusTuning.ReanimateDelay;
+            // Play the death animation during the delay, then the reanimate sequence.
+            TerminusModelAnimator.Play(body, "FullBody, Override", "Death", 0.1f);
             Log.Debug("Passive", $"Reanimate armed for {pendingTimer:0.##}s.");
             return true;
         }
