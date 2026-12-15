@@ -745,6 +745,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
             ShatterfallDef.cancelSprintingOnActivation = false;
+            // Using one stock must not wipe the recharge progress of the next.
+            ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
             ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_GROUNDING" };

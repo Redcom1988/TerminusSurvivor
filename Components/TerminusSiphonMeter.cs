@@ -51,8 +51,7 @@ namespace TerminusSurvivor.Components
                     GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
                     if (special)
                     {
-                        int extraStocks = Mathf.Max(0, special.maxStock - 1);
-                        max += Mathf.Min(extraStocks, 5) * 25f;
+                        max += Mathf.Min(ExtraSpecialStocks(), 5) * 25f;
                     }
                 }
                 catch
@@ -60,6 +59,24 @@ namespace TerminusSurvivor.Components
                 }
                 return max;
             }
+        }
+
+        /// <summary>
+        /// Extra Special stock. Lysate Cell (EquipmentMagazineVoid) does not add
+        /// to the Special's maxStock in this game version, so it is read from the
+        /// inventory as a fallback.
+        /// </summary>
+        int ExtraSpecialStocks()
+        {
+            GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
+            int stocks = special ? Mathf.Max(0, special.maxStock - 1) : 0;
+            if (body && body.inventory)
+            {
+                ItemIndex lysate = ItemCatalog.FindItemIndex("EquipmentMagazineVoid");
+                if (lysate != ItemIndex.None)
+                    stocks = Mathf.Max(stocks, body.inventory.GetItemCountEffective(lysate));
+            }
+            return stocks;
         }
 
         public bool CanActivate
@@ -73,8 +90,7 @@ namespace TerminusSurvivor.Components
             get
             {
                 GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
-                int extraStocks = special ? Mathf.Max(0, special.maxStock - 1) : 0;
-                return 1f + extraStocks * TerminusTuning.SiphonRefillPerStock;
+                return 1f + ExtraSpecialStocks() * TerminusTuning.SiphonRefillPerStock;
             }
         }
 
