@@ -1,6 +1,7 @@
 using RoR2;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
 using R2API;
 
 namespace TerminusSurvivor.Modules
@@ -220,12 +221,34 @@ namespace TerminusSurvivor.Modules
         {
             if (!prefab)
                 return;
-            EffectManager.SpawnEffect(prefab, new EffectData
+            SpawnNetworked(prefab, new EffectData
             {
                 origin = position,
                 rotation = rotation,
                 scale = scale
-            }, true);
+            });
+        }
+
+        /// <summary>
+        /// One-shot effect visible on the host and every client exactly once.
+        /// EffectManager.SpawnEffect(transmit: true) does not spawn locally when
+        /// NetworkServer.active, so the server also plays a local copy.
+        /// </summary>
+        internal static void SpawnNetworked(GameObject prefab, EffectData data)
+        {
+            if (!prefab || data == null)
+                return;
+            if (NetworkServer.active)
+            {
+                // Sends to remote clients, then plays only on the host.
+                EffectManager.SpawnEffect(prefab, data, true);
+                EffectManager.SpawnEffect(prefab, data, false);
+            }
+            else
+            {
+                // Plays locally, then relays through the server to other clients.
+                EffectManager.SpawnEffect(prefab, data, true);
+            }
         }
 
         internal static void SpawnAtBody(GameObject prefab, CharacterBody body, float scale = 1f)
