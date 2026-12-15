@@ -133,11 +133,12 @@ namespace TerminusSurvivor.Components
 
         void AbsorbProjectiles()
         {
-            Vector3 origin = transform.position + Vector3.up * 1.5f;
+            float sizeScale = body ? Mathf.Max(1f, body.currentScale) : 1f;
+            Vector3 origin = transform.position + Vector3.up * (1.5f * sizeScale);
             Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
             float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
 
-            int count = Physics.OverlapSphereNonAlloc(origin, TerminusTuning.SiphonAbsorbRadius,
+            int count = Physics.OverlapSphereNonAlloc(origin, TerminusTuning.SiphonAbsorbRadius * sizeScale,
                 buffer, LayerIndex.projectile.mask, QueryTriggerInteraction.Collide);
 
             seen.Clear();
@@ -206,13 +207,14 @@ namespace TerminusSurvivor.Components
             if (damageInfo.attacker == gameObject)
                 return false;
 
-            Vector3 origin = transform.position + Vector3.up * 1.5f;
+            float sizeScale = body ? Mathf.Max(1f, body.currentScale) : 1f;
+            Vector3 origin = transform.position + Vector3.up * (1.5f * sizeScale);
             Vector3 source = damageInfo.attacker
                 ? damageInfo.attacker.transform.position
                 : damageInfo.position;
             Vector3 toSource = source - origin;
             float distance = toSource.magnitude;
-            if (distance < 3f)
+            if (distance < 3f * sizeScale)
                 return false;
             Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
             float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
