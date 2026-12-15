@@ -76,7 +76,9 @@ namespace TerminusSurvivor.SkillStates
         {
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
-            Transform leftHand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
+            string originBone = TerminusConfig.BlastOriginBone != null
+                ? TerminusConfig.BlastOriginBone.Value : "l_hand";
+            Transform leftHand = TerminusModelAnimator.FindBone(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
