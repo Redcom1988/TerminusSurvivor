@@ -250,12 +250,12 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | SeethingRageLowAttackSpeedBonus | 0.10 (10%) |
 | SeethingRageHighMoveSpeedPenalty | -0.2 (-20%) |
 | SeethingRageHighAttackSpeedPenalty | -0.3 (-30%) |
-| SeethingRageArmorPerPercent | 45 |
-| SeethingRageDamagePerPercent | 1.2 (120% at 100%) |
+| SeethingRageArmorPerPercent | 25 |
+| SeethingRageDamagePerPercent | 0.5 (50% at 100%) |
 | SeethingRageHitGain | 1.5 |
 | OverchargeSelfDamageFraction | 0.01 (1%) |
 | OverchargeSelfDamageExtraFraction | 0.04 (4%) |
-| OverchargeSelfDamageMultiplier | 2.0 (2x all abilities) |
+| OverchargeSelfDamageMultiplier | 3.0 (3x all abilities) |
 | RageCostPrimary | 1 |
 | RageCostSecondary | 0.6 |
 | RageCostUtility | 1.2 |
