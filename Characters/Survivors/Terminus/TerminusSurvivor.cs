@@ -162,7 +162,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Whilst Apoptosis is uncharged, you are <style=cIsUtility>nimble</style>. " +
                 "As Apoptosis charges up, you get <style=cIsHealth>larger and bulkier</style>. " +
                 $"At full charge, you gain <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorAtMax)} armor</style>, " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SeethingRageDamagePerPercent)} attack damage</style>, " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SeethingRageDamageAtMax)} attack damage</style>, " +
                 $"and lose <style=cIsUtility>{Percent((TerminusTuning.SeethingRageLowMoveSpeedBonus - TerminusTuning.SeethingRageHighMoveSpeedPenalty) / 100f)} move speed</style> " +
                 $"and <style=cIsUtility>{Percent((TerminusTuning.SeethingRageLowAttackSpeedBonus - TerminusTuning.SeethingRageHighAttackSpeedPenalty) / 100f)} attack speed</style>. " +
                 "Your increased size also scales your ability areas, fault line, and Siphon range. " +

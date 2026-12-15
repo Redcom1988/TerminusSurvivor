@@ -169,7 +169,7 @@ namespace TerminusSurvivor.Modules
                 args.attackSpeedMultAdd += Mathf.Lerp(TerminusTuning.SeethingRageLowAttackSpeedBonus,
                     TerminusTuning.SeethingRageHighAttackSpeedPenalty, percent);
                 args.armorAdd += percent * TerminusTuning.SeethingRageArmorAtMax;
-                args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
+                args.damageMultAdd += percent * TerminusTuning.SeethingRageDamageAtMax;
                 // Overcharge adds no stats: it only fuels the Rage sacrifice.
                 TerminusSeethingRage rage = self.GetComponent<TerminusSeethingRage>();
                 if (rage)

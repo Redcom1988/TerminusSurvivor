@@ -251,7 +251,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | SeethingRageHighMoveSpeedPenalty | -0.25 (-25%) |
 | SeethingRageHighAttackSpeedPenalty | -0.35 (-35%) |
 | SeethingRageArmorAtMax | 25 (+25 armor at 100% Apoptosis) |
-| SeethingRageDamagePerPercent | 0.5 (+50% at 100%) |
+| SeethingRageDamageAtMax | 0.5 (+50% at 100%) |
 | SeethingRageHitGain | 1.5 |
 | OverchargeSelfDamageFraction | 0.01 (1%) |
 | OverchargeSelfDamageExtraFraction | 0.04 (4%) |
