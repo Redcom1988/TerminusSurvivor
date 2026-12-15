@@ -90,6 +90,7 @@ namespace TerminusSurvivor.SkillStates
                 ? TerminusTuning.DecimationBlastRadius
                 : TerminusTuning.BlastRadius;
 
+            TerminusSounds.SetRTPC("ConsecutiveShot", TerminusModelAnimator.NextConsecutiveShot(characterBody));
             TerminusSounds.PlayCalamityFire(origin);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 

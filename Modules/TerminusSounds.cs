@@ -188,6 +188,11 @@ namespace TerminusSurvivor.Modules
         internal static void PlayUltimateForming(Vector3 position) => Play(UltimateFormingEvents, position);
         internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position, 10f);
         internal static void PlayWalk(Vector3 position) => Play(WalkEvents, position);
+        internal static void SetRTPC(string name, float value)
+        {
+            AkSoundEngine.SetRTPCValue(name, value);
+        }
+
         internal static void PlayJump(Vector3 position) => Play(JumpEvents, position);
         internal static void PlayLand(Vector3 position) => Play(LandEvents, position);
         internal static void PlayArmorHeavy(Vector3 position) => Play(ArmorHeavyEvents, position);

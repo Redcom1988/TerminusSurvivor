@@ -7,7 +7,7 @@
 					<ChildrenList>
 						<Folder Name="AxeSwing" ID="{8BD91EE1-15E6-450A-96C7-9C2737860A1A}" ShortID="118441958">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{C03C60B1-34BF-4A3E-91CE-1C7A420066CB}" ShortID="707397576">
+								<ActorMixer Name="TerminusAudioController" ID="{C03C60B1-34BF-4A3E-91CE-1C7A420066CB}" ShortID="707397576">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -126,7 +126,7 @@
 						</Folder>
 						<Folder Name="AxeImpact" ID="{6C7A04E3-EF7B-4DC3-85B5-16E5114437B2}" ShortID="787187145">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{E87B6E8D-1FB4-4894-90E0-CE1D7AFB659F}" ShortID="568034122">
+								<ActorMixer Name="TerminusAudioController" ID="{E87B6E8D-1FB4-4894-90E0-CE1D7AFB659F}" ShortID="568034122">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -241,6 +241,45 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{AAE1787A-2FC5-4F04-9D51-A549BA813D94}" ShortID="766658401">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="ConsecutiveShot" ID="{2D95F051-9E28-4B12-8F57-CABA8F4BA7EC}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{EF275C31-1A29-48B9-B13A-DA56617BCC03}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-400</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_calamity_fire_play" ID="{7E50A523-89E8-48D9-84CC-71D0947C1608}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -277,6 +316,45 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{6F436990-67B0-4BF0-BF77-90B2622B029F}" ShortID="412547434">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="ConsecutiveShot" ID="{2D95F051-9E28-4B12-8F57-CABA8F4BA7EC}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{49D66D6B-C085-4A63-BE5D-80EA622579AA}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-400</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_calamity_impact_play" ID="{0E804F26-EC40-4E2F-90A4-0A56454C527A}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -313,6 +391,45 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{F02BA5DB-E43B-4186-A377-94ACD2C5714C}" ShortID="691894917">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="ConsecutiveShot" ID="{2D95F051-9E28-4B12-8F57-CABA8F4BA7EC}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{D23EE5ED-C45F-47E9-B2C1-2495B3D721D3}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>10</XPos>
+																				<YPos>-400</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_calamity_tail_play" ID="{82407B10-065C-4B65-8FCE-87B9A8500AFD}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -538,7 +655,14 @@
 						</Folder>
 						<Folder Name="ShatterfallImpact" ID="{2BCE7403-4E83-4892-9E8A-6BE3DB3A21B5}" ShortID="143123639">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{4429635F-5AE5-4E0D-953B-F099165D1669}" ShortID="22900914">
+								<Sound Name="lazarus_sp_shatterfall_impact_play" ID="{161D1B9B-03E3-4031-A340-23B4ED530D7C}" ShortID="182205672">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-16.9</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -548,44 +672,54 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<Sound Name="lazarus_sp_shatterfall_impact_play" ID="{161D1B9B-03E3-4031-A340-23B4ED530D7C}" ShortID="182205672">
-											<PropertyList>
-												<Property Name="Volume" Type="Real64">
-													<ValueList>
-														<Value>-16.9</Value>
-													</ValueList>
-												</Property>
-											</PropertyList>
-											<ReferenceList>
-												<Reference Name="Attenuation">
-													<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
-												</Reference>
-												<Reference Name="Conversion">
-													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}">
-													<Language>SFX</Language>
-													<AudioFile>lazarus_sp_shatterfall_impact_play.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="131513827"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
+										<AudioFileSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}">
+											<Language>SFX</Language>
+											<AudioFile>lazarus_sp_shatterfall_impact_play.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="131513827"/>
+											</MediaIDList>
+										</AudioFileSource>
 									</ChildrenList>
 									<ObjectLists>
 										<ObjectList Name="RTPC">
 											<Reference>
 												<Local>
-													<RTPC Name="" ID="{44FCB039-478E-4779-AE9C-1E68829B2BAF}" ShortID="843579886">
+													<RTPC Name="" ID="{9395A4AA-9399-4EB4-B3AA-5A4086946C4B}" ShortID="419525986">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{369510B8-300E-4F54-9FEE-B856DA81B5E0}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>3</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{751417EB-0AAB-459A-8CA5-961656DBC652}" ShortID="918691718">
 														<PropertyList>
 															<Property Name="PropertyName" Type="string" Value="Pitch"/>
 														</PropertyList>
@@ -595,7 +729,7 @@
 															</Reference>
 															<Reference Name="Curve">
 																<Custom>
-																	<Curve Name="" ID="{AB014C36-1677-48E6-A28E-C8E472AD2C3F}">
+																	<Curve Name="" ID="{434CA534-8B24-48C3-83F7-FE875BC6C8FD}">
 																		<PropertyList>
 																			<Property Name="Flags" Type="int32" Value="65537"/>
 																		</PropertyList>
@@ -620,7 +754,10 @@
 											</Reference>
 										</ObjectList>
 									</ObjectLists>
-								</ActorMixer>
+									<ActiveSourceList>
+										<ActiveSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
 							</ChildrenList>
 						</Folder>
 						<Folder Name="UltimateActivation" ID="{202A6AA4-EAB9-4C10-AA38-806529F9A24F}" ShortID="183809231">
@@ -733,7 +870,7 @@
 						</Folder>
 						<Folder Name="Footsteps" ID="{037EA5F4-BA36-4BE1-BB73-068457D91E30}" ShortID="703870991">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{64B89B2C-6392-4FD4-8DA7-68237FA5307A}" ShortID="676468893">
+								<ActorMixer Name="TerminusAudioController" ID="{64B89B2C-6392-4FD4-8DA7-68237FA5307A}" ShortID="676468893">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -1236,7 +1373,7 @@
 						</Folder>
 						<Folder Name="Jump" ID="{67ADAC57-F807-42CE-9B0A-DE1F21C92023}" ShortID="804019835">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{2D913E09-08CD-48E3-9679-7CEF4A284C5A}" ShortID="1023875147">
+								<ActorMixer Name="TerminusAudioController" ID="{2D913E09-08CD-48E3-9679-7CEF4A284C5A}" ShortID="1023875147">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -1355,7 +1492,7 @@
 						</Folder>
 						<Folder Name="Land" ID="{2E59089C-0D71-401D-8860-8779440C0B40}" ShortID="304851522">
 							<ChildrenList>
-								<ActorMixer Name="TerminusScaleController" ID="{3DBFE35A-5E89-4D88-A112-8F96A7DC32D4}" ShortID="207920773">
+								<ActorMixer Name="TerminusAudioController" ID="{3DBFE35A-5E89-4D88-A112-8F96A7DC32D4}" ShortID="207920773">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{A3FDB2A8-3FFF-47A2-B461-14AC84A2D7CA}"/>
@@ -1457,6 +1594,41 @@
 																			<Point>
 																				<XPos>400</XPos>
 																				<YPos>-1058</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{E418087A-6946-466C-B9FF-25E8A26188C7}" ShortID="614801418">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Volume"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{DEB01CFD-EC9C-4DF2-9D35-DA8AFEC32FF2}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="3"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>3</YPos>
 																				<Flags>37</Flags>
 																			</Point>
 																		</PointList>

@@ -44,6 +44,25 @@ namespace TerminusSurvivor.Components
                 holder.ResetCombo();
         }
 
+        int consecutiveShots;
+        float lastShotTime;
+
+        /// <summary>1..10, resets after a short pause. Drives the ConsecutiveShot RTPC.</summary>
+        public int NextConsecutiveShot()
+        {
+            if (Time.time - lastShotTime > 1.5f)
+                consecutiveShots = 0;
+            lastShotTime = Time.time;
+            consecutiveShots = Mathf.Min(10, consecutiveShots + 1);
+            return Mathf.Max(1, consecutiveShots);
+        }
+
+        public static int NextConsecutiveShot(CharacterBody body)
+        {
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            return holder ? holder.NextConsecutiveShot() : 1;
+        }
+
         public static string NextAxe(CharacterBody body)
         {
             TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;

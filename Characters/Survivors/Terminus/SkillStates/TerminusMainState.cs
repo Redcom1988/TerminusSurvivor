@@ -21,6 +21,7 @@ namespace TerminusSurvivor.SkillStates
         bool initialized;
         Vector2 smoothedMove;
         int lastFootstepStep = -1;
+        float lastMomentumRtpc = -1f;
 
         public override void OnEnter()
         {
@@ -93,6 +94,15 @@ namespace TerminusSurvivor.SkillStates
             animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
+            if (!characterMotor.isGrounded)
+            {
+                float momentum = Mathf.Clamp01(Mathf.Abs(characterMotor.velocity.y) / 30f) * 100f;
+                if (!Mathf.Approximately(momentum, lastMomentumRtpc))
+                {
+                    lastMomentumRtpc = momentum;
+                    TerminusSounds.SetRTPC("VerticalMomentum", momentum);
+                }
+            }
             UpdateTurnAnimation(amount);
             UpdateFootsteps(amount);
         }

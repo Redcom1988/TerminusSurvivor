@@ -9,6 +9,17 @@
 						<Property Name="Max" Type="Real64" Value="400"/>
 					</PropertyList>
 				</GameParameter>
+				<GameParameter Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="0"/>
+					</PropertyList>
+				</GameParameter>
+				<GameParameter Name="ConsecutiveShot" ID="{2D95F051-9E28-4B12-8F57-CABA8F4BA7EC}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="1"/>
+						<Property Name="Max" Type="Real64" Value="10"/>
+					</PropertyList>
+				</GameParameter>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>
