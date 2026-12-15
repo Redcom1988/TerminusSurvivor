@@ -91,13 +91,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "to deal additional damage based on health sacrificed. (Health sacrificed max depends on ability type)</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                $"Swing the axe for <style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
+                $"<style=cIsDamage>Grounding</style>. Swing the axe for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
                 $"every {Number(TerminusTuning.AxeDuration)}s. " +
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargePerHit)} of a Calamity Charge</style> " +
-                $"(max {Percent(TerminusTuning.AxeChargePerHit * TerminusTuning.AxeChargeHitsPerSwingCap)} per swing) " +
                 $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealPerHit)} health</style> per hit " +
                 $"({Percent(TerminusTuning.ComboHealPerHit)} on the combo finisher). " +
-                $"<style=cIsDamage>Grounding</style>. Builds <style=cIsUtility>Calamity Charges</style>.");
+                $"Builds <style=cIsUtility>Calamity Charges</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>. " +
@@ -118,7 +118,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"Leap toward your aim and slam for <style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
+                $"<style=cIsDamage>Grounding</style>. Leap toward where you're facing and slam for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
                 $"Hits harder and wider the faster you fall.");
 
@@ -126,7 +127,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
                 "draining <style=cIsUtility>Abyssal Energy</style>. " +
-                $"Needs <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}</style> to raise. " +
+                $"Requires a minimum of <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaise)}%</style> Abyssal Energy charge to raise. " +
                 $"Absorbing damage builds <style=cIsUtility>Calamity Charges</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");

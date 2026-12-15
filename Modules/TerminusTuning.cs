@@ -19,7 +19,7 @@ namespace TerminusSurvivor.Modules
         public static float UndyingArmorPerCharge = 8f;
         public static float ChargeLingerDuration = 4f;
         public static float AxeChargePerHit = 0.2f;
-        public static int AxeChargeHitsPerSwingCap = 3;
+        public static int AxeChargeHitsPerSwingCap = 4;
         // Charges past the base cap are worth less armor (diminishing returns).
         public static float ChargeBeyondCapFactor = 0.4f;
         public static float MoveSpeedPerCharge = 0.07f;
@@ -163,6 +163,6 @@ namespace TerminusSurvivor.Modules
         // Undying talent.
         public static float AxeHealPerHit = 0.02f;
         public static float ComboHealPerHit = 0.03f;
-        public static int AxeHealHitsPerSwingCap = 3;
+        public static int AxeHealHitsPerSwingCap = 4;
     }
 }
