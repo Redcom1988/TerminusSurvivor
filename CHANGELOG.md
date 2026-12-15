@@ -10,7 +10,7 @@
 - Fixed Wwise distance falloff so sounds fade down with listener distance and mute past range.
 - Reduced all screen-shake amplitudes to 40%.
 - Disabled hidden Commando `AimAnimator` components to remove unwanted bobbing.
-- Seething Rage tuning: max armor bonus `45` to `25` (`SeethingRageArmorAtMax`), damage bonus at max `+80%` to `+50%` (`SeethingRageDamageAtMax = 0.5`), move speed penalty `-0.25`, attack speed penalty `-0.35`.
+- Seething Rage tuning: armor is now wired per Apoptosis percent (`SeethingRageArmorPerPercent = 0.25`, +25 armor at 100%) and damage per percent (`SeethingRageDamagePerPercent = 0.005`, +50% at 100%); move speed penalty `-0.25`, attack speed penalty `-0.35`.
 - Overcharge self-damage now uses a global `OverchargeSelfDamageMultiplier` (default `3x`) for every ability; base fractions remain `0.01` + `0.04`. Rage damage per health is `12`.
 - Added `Networking` debug tag and host/client/authority networking logs.
 - Updated README config defaults.

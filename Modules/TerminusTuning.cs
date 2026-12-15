@@ -147,9 +147,9 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageLowAttackSpeedBonus = 0.10f;
         public static float SeethingRageHighMoveSpeedPenalty = -0.25f;
         public static float SeethingRageHighAttackSpeedPenalty = -0.35f;
-        // Bonuses added at 100% Apoptosis (max Seething Rage).
-        public static float SeethingRageArmorAtMax = 25f;
-        public static float SeethingRageDamageAtMax = 0.5f;
+        // Per Apoptosis percent (0-100). At 100% this is 25 armor and +50% damage.
+        public static float SeethingRageArmorPerPercent = 0.25f;
+        public static float SeethingRageDamagePerPercent = 0.005f;
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health. The multiplier applies to
         // every ability's overcharge cost.
