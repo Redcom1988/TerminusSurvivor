@@ -181,8 +181,10 @@ namespace TerminusSurvivor.Components
                 modelTransform.localScale = baseModelScale * scale;
             }
 
-            // Feed the Wwise TerminusScale game parameter: deeper as he grows.
-            float rtpc = Mathf.Clamp01((scale - 1f) / 2.2f) * 100f;
+            // Feed the Wwise TerminusScale game parameter (100 default to 400 max):
+            // deeper as he grows.
+            float rtpc = Mathf.Lerp(TerminusTuning.TerminusScaleRtpcMin, TerminusTuning.TerminusScaleRtpcMax,
+                Mathf.Clamp01((scale - 1f) / 2.2f));
             if (!Mathf.Approximately(rtpc, lastRtpc))
             {
                 lastRtpc = rtpc;
