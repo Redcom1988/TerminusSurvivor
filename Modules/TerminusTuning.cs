@@ -132,9 +132,9 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageOverchargeDecay = 4f;
         public static float SeethingRageLowMoveSpeedBonus = 0.15f;
         public static float SeethingRageLowAttackSpeedBonus = 0.10f;
-        public static float SeethingRageHighMoveSpeedPenalty = -0.25f;
-        public static float SeethingRageHighAttackSpeedPenalty = -0.35f;
-        public static float SeethingRageArmorPerPercent = 30f;
+        public static float SeethingRageHighMoveSpeedPenalty = -0.15f;
+        public static float SeethingRageHighAttackSpeedPenalty = -0.25f;
+        public static float SeethingRageArmorPerPercent = 45f;
         public static float SeethingRageDamagePerPercent = 1f;
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health.
