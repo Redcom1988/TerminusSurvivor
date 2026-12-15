@@ -14,7 +14,8 @@ namespace TerminusSurvivor.SkillStates
     public class CalamityBlast : BaseSkillState
     {
         float ShotInterval => TerminusTuning.BlastShotInterval;
-        const float FirstShotDelay = 0.05f;
+        // Wait for the enter animation to raise the hand before the first shot.
+        const float FirstShotDelay = 0.18f;
         const float RecoverDuration = 0.1f;
 
         float shotInterval;

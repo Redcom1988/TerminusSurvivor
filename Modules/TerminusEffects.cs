@@ -118,7 +118,7 @@ namespace TerminusSurvivor.Modules
         }
 
         internal static GameObject SpawnAttached(GameObject prefab, Transform parent,
-            Vector3 localPosition, Quaternion localRotation, float scale = 1f, float visualScale = 1f)
+            Vector3 localPosition, Quaternion localRotation, float scale = 1f)
         {
             if (!prefab || !parent)
                 return null;
@@ -126,48 +126,23 @@ namespace TerminusSurvivor.Modules
             instance.transform.localPosition = localPosition;
             instance.transform.localRotation = localRotation;
             instance.transform.localScale *= scale;
-            if (!Mathf.Approximately(visualScale, 1f))
-                ScaleParticleSystems(instance, visualScale);
+            ScaleLocalParticleSystems(instance, scale);
             PrepareDirectInstance(instance);
             return instance;
         }
 
-        // Transform scale does nothing for effects whose particle scaling mode
-        // ignores the hierarchy, so scale the systems themselves.
-        static void ScaleParticleSystems(GameObject instance, float scale)
+        // scalingMode = Local means a particle system only reads its own
+        // transform's scale, so the root scale alone does nothing.
+        static void ScaleLocalParticleSystems(GameObject instance, float scale)
         {
+            if (Mathf.Approximately(scale, 1f))
+                return;
             ParticleSystem[] systems = instance.GetComponentsInChildren<ParticleSystem>(true);
             for (int i = 0; i < systems.Length; i++)
             {
                 ParticleSystem.MainModule main = systems[i].main;
-                main.startSize = ScaleCurve(main.startSize, scale);
-                main.startSpeed = ScaleCurve(main.startSpeed, scale);
-                ParticleSystem.ShapeModule shape = systems[i].shape;
-                shape.radius *= scale;
-                ParticleSystem.VelocityOverLifetimeModule velocity = systems[i].velocityOverLifetime;
-                if (velocity.enabled)
-                {
-                    velocity.x = ScaleCurve(velocity.x, scale);
-                    velocity.y = ScaleCurve(velocity.y, scale);
-                    velocity.z = ScaleCurve(velocity.z, scale);
-                }
-            }
-        }
-
-        static ParticleSystem.MinMaxCurve ScaleCurve(ParticleSystem.MinMaxCurve curve, float scale)
-        {
-            switch (curve.mode)
-            {
-                case ParticleSystemCurveMode.Constant:
-                    return new ParticleSystem.MinMaxCurve(curve.constant * scale);
-                case ParticleSystemCurveMode.TwoConstants:
-                    return new ParticleSystem.MinMaxCurve(curve.constantMin * scale, curve.constantMax * scale);
-                case ParticleSystemCurveMode.Curve:
-                    return new ParticleSystem.MinMaxCurve(scale, curve.curve);
-                case ParticleSystemCurveMode.TwoCurves:
-                    return new ParticleSystem.MinMaxCurve(scale, curve.curveMin, curve.curveMax);
-                default:
-                    return curve;
+                if (main.scalingMode == ParticleSystemScalingMode.Local)
+                    systems[i].transform.localScale *= scale;
             }
         }
 

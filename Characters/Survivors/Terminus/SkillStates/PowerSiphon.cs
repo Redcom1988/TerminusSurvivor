@@ -15,13 +15,9 @@ namespace TerminusSurvivor.SkillStates
         TerminusSiphonMeter meter;
         bool raised;
         GameObject siphonLoop;
-        GameObject siphonVfx;
 
         void SpawnSiphonVfx(float scale)
         {
-            // One funnel at a time: overlapping instances read as one huge effect.
-            if (siphonVfx)
-                Destroy(siphonVfx);
             TerminusSiphonAnchor siphonAnchor = GetComponent<TerminusSiphonAnchor>();
             Transform parent = siphonAnchor ? siphonAnchor.Anchor : null;
             if (!parent)
@@ -39,7 +35,7 @@ namespace TerminusSurvivor.SkillStates
                 (1f + TerminusTuning.SeethingRageScalePerPercent) *
                 TerminusTuning.SiphonVfxScaleMultiplier;
             // Held in his left hand, so it follows the hand and stays small.
-            siphonVfx = TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
+            TerminusEffects.SpawnAttached(TerminusEffects.SiphonEffectFor(characterBody),
                 parent, Vector3.zero, Quaternion.identity, scale * sizeMultiplier);
         }
 
@@ -106,11 +102,6 @@ namespace TerminusSurvivor.SkillStates
         public override void OnExit()
         {
             base.OnExit();
-            if (siphonVfx)
-            {
-                Destroy(siphonVfx);
-                siphonVfx = null;
-            }
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
