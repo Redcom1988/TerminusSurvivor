@@ -149,8 +149,8 @@ namespace TerminusSurvivor.SkillStates
             float normalizedTime = info.normalizedTime;
             int cycle = Mathf.FloorToInt(normalizedTime);
             float phase = normalizedTime - cycle;
-            bool firstStep = phase < 0.18f;
-            bool secondStep = phase >= 0.5f && phase < 0.68f;
+            bool firstStep = phase < 0.12f;
+            bool secondStep = phase >= 0.42f && phase < 0.58f;
             if (!firstStep && !secondStep)
                 return;
             int step = cycle * 2 + (secondStep ? 1 : 0);
@@ -160,11 +160,11 @@ namespace TerminusSurvivor.SkillStates
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
-            // Layer the heavy armor step on top once he is big; it may be quiet.
-            if (scale > 1.2f)
-                TerminusSounds.PlayArmorHeavy(soundPosition);
-            TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
-                0.15f * scale, 0.1f, 10f);
+            // Heavy layer always plays, just louder as he grows (no threshold).
+            float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);
+            TerminusSounds.PlayArmorHeavy(soundPosition, heavyVolume);
+            // Vanilla slam shake uses radius 60; small radii are imperceptible.
+            TerminusEffects.SpawnShake(soundPosition, 0.3f * scale, 0.12f, 40f);
             // Dust burst on the foot that stepped.
             Transform foot = TerminusModelAnimator.FindBone(characterBody, step % 2 == 0 ? "l_foot" : "r_foot");
             if (foot)
