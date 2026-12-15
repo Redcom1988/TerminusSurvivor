@@ -42,7 +42,7 @@ namespace TerminusSurvivor.Modules
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
-            FootstepDust = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/GenericFootstepDust");
+            FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
             MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
@@ -132,9 +132,15 @@ namespace TerminusSurvivor.Modules
 
         internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
         {
-            ShakeEmitter.CreateSimpleShakeEmitter(position,
+            ShakeEmitter emitter = ShakeEmitter.CreateSimpleShakeEmitter(position,
                 new Wave { amplitude = amplitude, frequency = 20f, cycleOffset = 0f },
                 duration, radius, true);
+            if (emitter)
+            {
+                // No start delay: the shake must land with the footstep VFX.
+                emitter.startDelay = 0f;
+                emitter.shakeOnStart = true;
+            }
         }
 
         // Clones a vanilla effect with a non-uniform scale (e.g. flatter slam VFX).

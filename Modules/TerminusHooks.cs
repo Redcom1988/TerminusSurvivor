@@ -131,6 +131,9 @@ namespace TerminusSurvivor.Modules
             TerminusSeethingRage seethingRage = self ? self.GetComponent<TerminusSeethingRage>() : null;
             if (seethingRage)
                 seethingRage.ApplyScaleDuringRecalc();
+            TerminusCalamityCharge charges = self ? self.GetComponent<TerminusCalamityCharge>() : null;
+            if (charges)
+                charges.CaptureAfterRecalc();
         }
 
         static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)        {
@@ -147,8 +150,6 @@ namespace TerminusSurvivor.Modules
                     args.moveSpeedMultAdd += charges.MoveSpeedBonus;
                     args.attackSpeedMultAdd += charges.AttackSpeedBonus;
                 }
-                // Let the game's own stock calculation show the charges on the HUD.
-                args.secondarySkill.bonusStockAdd += charges.Charges;
             }
 
             TerminusTalent talent = self.GetComponent<TerminusTalent>();

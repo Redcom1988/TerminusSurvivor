@@ -111,6 +111,17 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
+        public void CaptureAfterRecalc()
+        {
+            GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
+            if (!secondary)
+                return;
+            // The game computed 1 + item stock here; remember the item part.
+            itemStockBonus = Mathf.Max(0, secondary.maxStock - 1);
+            // Only the base charge may recharge.
+            secondary.maxStock = 1 + Charges;
+        }
+
         public int SpendAll()
         {
             int spent = Charges;
@@ -149,7 +160,6 @@ namespace TerminusSurvivor.Components
 
         void FixedUpdate()
         {
-            UpdateItemStockBonus();
             SyncStock();
             if (lingerTimer <= 0f)
                 return;
@@ -163,16 +173,6 @@ namespace TerminusSurvivor.Components
             }
         }
 
-        void UpdateItemStockBonus()
-        {
-            GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
-            if (!secondary || Charges > 0)
-                return;
-            int bonus = Mathf.Max(0, secondary.maxStock - 1);
-            if (bonus != itemStockBonus)
-                itemStockBonus = bonus;
-        }
-
         /// <summary>
         /// Charges reach the HUD through RecalculateStats (secondarySkill.bonusStockAdd),
         /// so this only fills the stock pips when a charge is gained and empties them
@@ -182,13 +182,17 @@ namespace TerminusSurvivor.Components
         {
             if (Time.time < stockSyncSuppressedUntil)
                 return;
-            if (!body || !body.skillLocator || !body.skillLocator.secondary)
+            GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
+            if (!secondary)
                 return;
-            GenericSkill secondary = body.skillLocator.secondary;
+            // One base charge plus one per held charge. Item stock only raises
+            // the charge cap (itemStockBonus); it never recharges.
+            int target = 1 + Charges;
+            secondary.maxStock = target;
             if (afterSpend)
                 secondary.stock = 0;
-            else if (Charges > 0 && secondary.stock < secondary.maxStock)
-                secondary.stock = secondary.maxStock;
+            else if (Charges > 0 && secondary.stock < target)
+                secondary.stock = target;
         }
 
         void SyncBuff()

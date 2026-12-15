@@ -340,6 +340,13 @@ public static class TerminusAssetBuilder
         AnimatorState shoot2 = AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
         shoot2.speed = 1f;
         AddState(gesture, "Blast", FindClip(clips, "ability_rmb") ?? idle);
+        // The blast sequence can outlast the clip, so the throw loops until
+        // another gesture takes over.
+        AnimatorState blastState = gesture.states[gesture.states.Length - 1].state;
+        AnimatorStateTransition blastLoop = blastState.AddTransition(blastState);
+        blastLoop.hasExitTime = true;
+        blastLoop.exitTime = 1f;
+        blastLoop.duration = 0f;
         AddExitTimeTransition(shoot, waitLoop, 1f);
         AddExitTimeTransition(waitLoop, axeReturn, 1f);
         AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);
