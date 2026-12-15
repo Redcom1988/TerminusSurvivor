@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 - Config metadata
+
+- Added config metadata (`[Meta] ConfigVersion` and `[TuningDefaults]`). On upgrade, an untouched tuning key takes a changed default, user-edited keys keep their values, unchanged defaults stay as they are, and removed keys are cleaned from the file.
+- Configs from 0.5.1 and older migrate once. Keys left at a known 0.5.0 default move to the new default; edited keys and existing 0.5.1 values stay as they are.
+
 ## 0.5.1 - Balance and tuning pass
 
 Compared against vanilla survivor kits and RocketSurvivor. Terminus had stacked top-tier health, regen, and armor, an 8m melee hit sphere behind a much smaller swing visual, and talents that paid too much for their cost.

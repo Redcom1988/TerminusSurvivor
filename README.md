@@ -26,7 +26,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.5.1.**
+- **Version 0.5.2.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Base kit.** 160 health (+48 per level), 1 health regen (+0.2), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
 - **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge grants 6 armor (8 with Undying) and lingers for 4 seconds after spending. Charges past the cap have diminishing returns. Undying also gives 7% move speed and 4% attack speed per charge.
@@ -97,7 +97,7 @@ No Terminus test commands yet.
 
 `SiphonDebugOverlay` is true by default in dev builds. It draws a solid yellow sphere for the real Siphon absorb area and cone lines for direction.
 
-All tuning values below are in the `[Tuning]` config section. Changes apply on restart.
+All tuning values below are in the `[Tuning]` config section. Changes apply on restart. The config also stores `[Meta] ConfigVersion` and a `[TuningDefaults]` baseline. On upgrade, an untouched key takes a changed default, an edited key keeps its value, unchanged defaults stay as they are, and removed keys are cleaned from the file.
 
 ### Body and movement
 
