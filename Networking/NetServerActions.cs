@@ -182,7 +182,7 @@ namespace TerminusSurvivor.Networking
                     float stunDuration = f2;
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.ScaleFactor(body);
-                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale);
+                    TerminusFleeting.Apply(body, radius);
                     Collider[] overlaps = Physics.OverlapSphere(position, radius,
                         LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                     System.Collections.Generic.HashSet<HealthComponent> seen =

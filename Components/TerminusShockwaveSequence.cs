@@ -38,12 +38,12 @@ namespace TerminusSurvivor.Components
             if (fired == 0 && age >= 0.8f)
             {
                 fired = 1;
-                Fire(0.8f, 0.5f);
+                Fire(0.8f, 0.35f);
             }
             else if (fired == 1 && age >= 1.6f)
             {
                 fired = 2;
-                Fire(0.55f, 0.35f);
+                Fire(0.55f, 0.2f);
                 Destroy(this);
             }
         }

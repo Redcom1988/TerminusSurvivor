@@ -146,7 +146,8 @@ namespace TerminusSurvivor.SkillStates
             float radius = crush
                 ? TerminusTuning.CrushRadius
                 : TerminusTuning.ShatterfallImpactRadius * (1f + 0.5f * airBonus);
-            float stunDuration = crush ? TerminusTuning.CrushStun : TerminusTuning.ShatterfallStun;
+            // Only the Crush talent stuns. The default slam slows and grounds.
+            float stunDuration = crush ? TerminusTuning.CrushStun : 0f;
             float sizeScale = TerminusSeethingRage.ScaleFactor(characterBody);
             radius *= sizeScale;
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
@@ -157,7 +158,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity, sizeScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
-            TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius * sizeScale);
+            TerminusFleeting.Apply(characterBody, radius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             recoveryTimer = TerminusTuning.ShatterfallRecovery;
             // Crush follow-up shockwaves are spawned by the server in

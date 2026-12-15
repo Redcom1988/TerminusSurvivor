@@ -61,7 +61,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "< ! > Reanimate: kills build up Apoptosis. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
                 "< ! > Massacre Axe swings in a wide arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
                 "< ! > Calamity Blast spends every charge to fire more orbs.\r\n\r\n" +
-                "< ! > Shatterfall leaps toward your aim and slams down, stunning enemies.\r\n\r\n" +
+                "< ! > Shatterfall leaps toward your aim and slams down, slowing enemies.\r\n\r\n" +
                 "< ! > Power Siphon raises a funnel that absorbs enemy projectiles and refills the meter.</style>");
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "Death is only a delay.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The juggernaut falls.");

@@ -122,7 +122,14 @@ namespace TerminusSurvivor.Components
                 position = body.corePosition,
                 force = Vector3.zero,
                 procCoefficient = 0f,
-                damageType = new DamageTypeCombo(DamageType.NonLethal, DamageTypeExtended.Generic, DamageSource.Primary)
+                // True self-damage cost: ignore armor, block, friendly-fire
+                // scaling, damage reduction, and one-shot protection. NonLethal
+                // keeps the cost from killing the owner.
+                damageType = new DamageTypeCombo(
+                    DamageType.NonLethal | DamageType.BypassArmor | DamageType.BypassBlock |
+                    DamageType.BypassOneShotProtection,
+                    DamageTypeExtended.BypassDamageCalculations,
+                    DamageSource.Primary)
             });
             Log.Debug("Passive", $"Overcharge cost {fraction:0.###} of max health.");
             // The sacrificed health becomes a short damage boost.

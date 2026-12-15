@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1 - Balance and tuning pass
+
+Compared against vanilla survivor kits and RocketSurvivor. Terminus had stacked top-tier health, regen, and armor, an 8m melee hit sphere behind a much smaller swing visual, and talents that paid too much for their cost.
+
+- Base stats: health `180/54` to `160/48` (Loader/Acrid health), regen `2.5/0.5` to `1.0/0.2` (standard survivor regen), armor stays `20`.
+- Massacre Axe: hit radius `8m` to `4.5m` to match the swing visual; heal `2%/3%` to `1.5%/2.5%` per hit. Grounding radius for axe hits `12m` to `6.5m`. Shatterfall Grounding now uses the actual slam radius.
+- Calamity Blast: cooldown `2s` to `2.5s`; heal `1.5%` to `1.2%` (`0.75%` to `0.6%` with Decimation); Decimation blast damage `150%` to `130%` per hit.
+- Shatterfall: cooldown `12s` to `10s`. Removed the unused `ShatterfallStun` config key; only Crush stuns.
+- Crush: radius `14m` to `12m`; shockwave damage `50%/35%` to `35%/20%` of slam damage; cooldown refund `0.25s/1s` to `0.2s/0.75s`; damage bonus `25%` to `20%`.
+- Power Siphon: drain `22.5/s` to `20/s`; refill `6.25/s` to `7.5/s`.
+- Apoptosis: kill gain `3/10/35` to `4/12/45` for normal/elite/boss kills. The global `0.5` gain multiplier and level falloff stay.
+- Rage sacrifice is now true self-damage. It bypasses armor, block, friendly-fire scaling, damage reduction, and one-shot protection, and still cannot kill Terminus. The Rage bonus now matches the health actually paid.
+- Updated README base kit, ability text, and config defaults.
+
 ## 0.5.0 - Multiplayer, balance and feel pass
 
 - Multiplayer damage sync: Massacre Axe and Shatterfall fault line now use `BlastAttack`, so client damage reaches the server.

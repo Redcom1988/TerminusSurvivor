@@ -4,10 +4,10 @@ namespace TerminusSurvivor.Modules
     internal static class TerminusTuning
     {
         // Base stats.
-        public static float BaseHealth = 180f;
-        public static float HealthPerLevel = 54f;
-        public static float BaseRegen = 2.5f;
-        public static float RegenPerLevel = 0.5f;
+        public static float BaseHealth = 160f;
+        public static float HealthPerLevel = 48f;
+        public static float BaseRegen = 1f;
+        public static float RegenPerLevel = 0.2f;
         public static float BaseArmor = 20f;
         public static float BaseDamage = 12f;
         public static float DamagePerLevel = 2.4f;
@@ -46,8 +46,8 @@ namespace TerminusSurvivor.Modules
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
-        public static float AxeRadius = 8f;
-        public static float FleetingRadius = 12f;
+        public static float AxeRadius = 4.5f;
+        public static float FleetingRadius = 6.5f;
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
         public static float CameraPivotLift = 0.9f;
@@ -56,9 +56,9 @@ namespace TerminusSurvivor.Modules
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
         public static float DecimationTracerProcCoefficient = 0.5f;
-        public static float DecimationBlastHealFraction = 0.0075f;
-        public static float BlastHealFraction = 0.015f;
-        public static float BlastCooldown = 2f;
+        public static float DecimationBlastHealFraction = 0.006f;
+        public static float BlastHealFraction = 0.012f;
+        public static float BlastCooldown = 2.5f;
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
         public static float BlastTracerSpeed = 2000f;
@@ -67,7 +67,7 @@ namespace TerminusSurvivor.Modules
         public static int BlastBaseTracers = 1;
         // Decimation: two orbs per shot, each weaker.
         public static int DecimationTracersPerShot = 2;
-        public static float DecimationBlastDamageCoefficient = 1.5f;
+        public static float DecimationBlastDamageCoefficient = 1.3f;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
         // Abyssal Energy meter points refunded on a blast hit.
@@ -78,10 +78,10 @@ namespace TerminusSurvivor.Modules
         // Default slam: small body AoE plus a forward fault line.
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
-        public static float CrushRadius = 14f;
+        public static float CrushRadius = 12f;
         public static float CrushShockwaveProcCoefficient = 0.7f;
-        public static float CrushCooldownPerKill = 1f;
-        public static float CrushCooldownPerHit = 0.25f;
+        public static float CrushCooldownPerKill = 0.75f;
+        public static float CrushCooldownPerHit = 0.2f;
         public static float CrushLaunchForce = 900f;
         public static float CrushWeakenDuration = 6f;
         public static float ShatterfallRecovery = 0.25f;
@@ -89,16 +89,15 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallSprintMultiplier = 1.6f;
         public static float ShatterfallMomentumCarry = 0.25f;
         public static float ShatterfallMaxHorizontalSpeed = 40f;
-        public static float ShatterfallCooldown = 12f;
+        public static float ShatterfallCooldown = 10f;
         public static float ShatterfallLeapDuration = 0.45f;
-        public static float ShatterfallStun = 1f;
         public static float CrushStun = 1.5f;
-        public static float CrushDamageBonusFraction = 0.25f;
+        public static float CrushDamageBonusFraction = 0.20f;
 
         // Power Siphon. Abyssal Energy is stored in meter points (0-100).
         public static float SiphonMaxPoints = 100f;
-        public static float SiphonDrainPerSecond = 22.5f;
-        public static float SiphonRefillPerSecond = 6.25f;
+        public static float SiphonDrainPerSecond = 20f;
+        public static float SiphonRefillPerSecond = 7.5f;
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
         public static float SiphonRefillMultiplierPerStock = 0.25f;
         public static float SiphonVfxScaleMultiplier = 2.25f;
@@ -120,9 +119,9 @@ namespace TerminusSurvivor.Modules
         public static float SiphonGrantInterval = 0.5f;
 
         // Reanimate.
-        public static float ApoptosisPerNormalKill = 3f;
-        public static float ApoptosisPerEliteKill = 10f;
-        public static float ApoptosisPerBossKill = 35f;
+        public static float ApoptosisPerNormalKill = 4f;
+        public static float ApoptosisPerEliteKill = 12f;
+        public static float ApoptosisPerBossKill = 45f;
         // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
         public static float ReanimateAssembleDuration = 1.8f;
         public static float ReanimateChargeDuration = 0.7f;
@@ -176,8 +175,8 @@ namespace TerminusSurvivor.Modules
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
-        public static float AxeHealFractionPerHit = 0.02f;
-        public static float ComboHealFractionPerHit = 0.03f;
+        public static float AxeHealFractionPerHit = 0.015f;
+        public static float ComboHealFractionPerHit = 0.025f;
         public static int AxeHealHitsPerSwingCap = 4;
     }
 }
