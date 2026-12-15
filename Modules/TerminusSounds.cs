@@ -181,9 +181,9 @@ namespace TerminusSurvivor.Modules
         internal static void PlaySiphonImpact(Vector3 position) => Play(SiphonImpactEvents, position, 6f);
         internal static void PlaySiphonCharge(Vector3 position) => Play(SiphonChargeEvents, position);
         internal static void PlayShatterfallLeap(Vector3 position) => Play(ShatterfallLeapEvents, position);
-        internal static void PlayShatterfallImpact(Vector3 position, float airBonus = 0f) =>
-            Play(ShatterfallImpactEvents, position, 8f,
-                0.6375f * (1f + 0.6f * Mathf.Clamp01(airBonus)));
+        // Pitch and weight are handled by the TerminusScale RTPC in Wwise.
+        internal static void PlayShatterfallImpact(Vector3 position) =>
+            Play(ShatterfallImpactEvents, position, 8f);
         internal static void PlayUltimateActivation(Vector3 position) => Play(UltimateActivationEvents, position);
         internal static void PlayUltimateForming(Vector3 position) => Play(UltimateFormingEvents, position);
         internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position, 10f);

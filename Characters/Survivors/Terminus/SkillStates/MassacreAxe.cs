@@ -39,9 +39,11 @@ namespace TerminusSurvivor.SkillStates
             Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
             Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
                 forward * 1.2f + Vector3.up * 0.6f;
+            float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            Vector3 mirror = comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one;
             TerminusEffects.SpawnAt(TerminusEffects.AxeSwing, swingPosition,
                 Quaternion.LookRotation(forward, Vector3.up),
-                comboFinisher ? new Vector3(-1f, 1f, 1f) : Vector3.one);
+                Vector3.Scale(mirror, Vector3.one * vfxScale));
             TerminusEffects.SpawnShake(characterBody ? characterBody.corePosition : transform.position,
                 0.35f, 0.12f, 14f);
         }

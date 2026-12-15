@@ -6,60 +6,218 @@ Wwise | v2023.1.8 | Build no.8601 | (C) 2006-2024. Audiokinetic Inc. All rights 
 
 Wwise Authoring API server started.
 Press CTRL-C to quit.
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.getPropertyInfo': 'Property doesn't exist on the object.'		Args:
+{
+    "classId": 65552,
+    "property": "RTPC"
+}
+	Options:
+{}
+	Details:
+{
+    "property": "RTPC",
+    "procedureUri": "ak.wwise.core.object.getPropertyInfo"
+}
 
-*** Importing files ***
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.set': 'Argument objects/0/@Pitch={"type":"RTPC","name":"TerminusScale","Curve":{"type":"Curve","points":[{"x":0,"y":0,"shape":"Linear"},{"x":100,"y":-600,"shape":"Linear"}]},"ControlInput":"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}"} does not match requirements.'		Args:
+{
+    "objects": [
+        {
+            "object": "{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}",
+            "@Pitch": {
+                "type": "RTPC",
+                "name": "TerminusScale",
+                "Curve": {
+                    "type": "Curve",
+                    "points": [
+                        {
+                            "x": 0,
+                            "y": 0,
+                            "shape": "Linear"
+                        },
+                        {
+                            "x": 100,
+                            "y": -600,
+                            "shape": "Linear"
+                        }
+                    ]
+                },
+                "ControlInput": "{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}"
+            }
+        }
+    ]
+}
+	Options:
+{}
+	Details:
+{
+    "schemaDescription": "",
+    "typeUri": "ak.wwise.schema_validation_failed",
+    "argumentName": "objects/0/@Pitch",
+    "schemaPointer": "",
+    "argumentValue": "{\"type\":\"RTPC\",\"name\":\"TerminusScale\",\"Curve\":{\"type\":\"Curve\",\"points\":[{\"x\":0,\"y\":0,\"shape\":\"Linear\"},{\"x\":100,\"y\":-600,\"shape\":\"Linear\"}]},\"ControlInput\":\"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}\"}",
+    "argumentPointer": "/objects/0/@Pitch",
+    "schemaExpect": "",
+    "schemaKeyword": "patternProperties",
+    "procedureUri": "ak.wwise.core.object.set"
+}
 
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.set': 'Argument objects/0/@Pitch={"ControlInput":"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}","Curve":{"points":[{"x":0,"y":0,"shape":"Linear"},{"x":100,"y":-600,"shape":"Linear"}]}} does not match requirements.'		Args:
+{
+    "objects": [
+        {
+            "object": "{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}",
+            "@Pitch": {
+                "ControlInput": "{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}",
+                "Curve": {
+                    "points": [
+                        {
+                            "x": 0,
+                            "y": 0,
+                            "shape": "Linear"
+                        },
+                        {
+                            "x": 100,
+                            "y": -600,
+                            "shape": "Linear"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
+	Options:
+{}
+	Details:
+{
+    "schemaDescription": "",
+    "typeUri": "ak.wwise.schema_validation_failed",
+    "argumentName": "objects/0/@Pitch",
+    "schemaPointer": "",
+    "argumentValue": "{\"ControlInput\":\"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}\",\"Curve\":{\"points\":[{\"x\":0,\"y\":0,\"shape\":\"Linear\"},{\"x\":100,\"y\":-600,\"shape\":\"Linear\"}]}}",
+    "argumentPointer": "/objects/0/@Pitch",
+    "schemaExpect": "",
+    "schemaKeyword": "patternProperties",
+    "procedureUri": "ak.wwise.core.object.set"
+}
 
-*** Importing files ***
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.set': 'Argument objects/0/@Pitch={"type":"RTPC","ControlInput":"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}","points":[{"x":0,"y":0,"shape":"Linear"},{"x":100,"y":-600,"shape":"Linear"}]} does not match requirements.'		Args:
+{
+    "objects": [
+        {
+            "object": "{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}",
+            "@Pitch": {
+                "type": "RTPC",
+                "ControlInput": "{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}",
+                "points": [
+                    {
+                        "x": 0,
+                        "y": 0,
+                        "shape": "Linear"
+                    },
+                    {
+                        "x": 100,
+                        "y": -600,
+                        "shape": "Linear"
+                    }
+                ]
+            }
+        }
+    ]
+}
+	Options:
+{}
+	Details:
+{
+    "schemaDescription": "",
+    "typeUri": "ak.wwise.schema_validation_failed",
+    "argumentName": "objects/0/@Pitch",
+    "schemaPointer": "",
+    "argumentValue": "{\"type\":\"RTPC\",\"ControlInput\":\"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}\",\"points\":[{\"x\":0,\"y\":0,\"shape\":\"Linear\"},{\"x\":100,\"y\":-600,\"shape\":\"Linear\"}]}",
+    "argumentPointer": "/objects/0/@Pitch",
+    "schemaExpect": "",
+    "schemaKeyword": "patternProperties",
+    "procedureUri": "ak.wwise.core.object.set"
+}
 
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.set': 'Argument objects/0/@Pitch={"type":"RTPC","ControlInput":"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}","Curve":{"type":"Curve","points":[{"x":0,"y":0,"shape":"Linear"},{"x":100,"y":-600,"shape":"Linear"}]}} does not match requirements.'		Args:
+{
+    "objects": [
+        {
+            "object": "{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}",
+            "@Pitch": {
+                "type": "RTPC",
+                "ControlInput": "{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}",
+                "Curve": {
+                    "type": "Curve",
+                    "points": [
+                        {
+                            "x": 0,
+                            "y": 0,
+                            "shape": "Linear"
+                        },
+                        {
+                            "x": 100,
+                            "y": -600,
+                            "shape": "Linear"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
+	Options:
+{}
+	Details:
+{
+    "schemaDescription": "",
+    "typeUri": "ak.wwise.schema_validation_failed",
+    "argumentName": "objects/0/@Pitch",
+    "schemaPointer": "",
+    "argumentValue": "{\"type\":\"RTPC\",\"ControlInput\":\"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}\",\"Curve\":{\"type\":\"Curve\",\"points\":[{\"x\":0,\"y\":0,\"shape\":\"Linear\"},{\"x\":100,\"y\":-600,\"shape\":\"Linear\"}]}}",
+    "argumentPointer": "/objects/0/@Pitch",
+    "schemaExpect": "",
+    "schemaKeyword": "patternProperties",
+    "procedureUri": "ak.wwise.core.object.set"
+}
 
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
-
-
-*** Importing files ***
+WAAPI	Error	WampInvokeError	WAMP CALL error 'ak.wwise.invalid_arguments' invoking 'ak.wwise.core.object.set': 'Argument objects/0/@Pitch={"rtpc":"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}","curve":[{"x":0,"y":0,"shape":"Linear"},{"x":100,"y":-600,"shape":"Linear"}]} does not match requirements.'		Args:
+{
+    "objects": [
+        {
+            "object": "{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}",
+            "@Pitch": {
+                "rtpc": "{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}",
+                "curve": [
+                    {
+                        "x": 0,
+                        "y": 0,
+                        "shape": "Linear"
+                    },
+                    {
+                        "x": 100,
+                        "y": -600,
+                        "shape": "Linear"
+                    }
+                ]
+            }
+        }
+    ]
+}
+	Options:
+{}
+	Details:
+{
+    "schemaDescription": "",
+    "typeUri": "ak.wwise.schema_validation_failed",
+    "argumentName": "objects/0/@Pitch",
+    "schemaPointer": "",
+    "argumentValue": "{\"rtpc\":\"{2205C1EA-18B8-48B8-B29C-C5C97ADF299D}\",\"curve\":[{\"x\":0,\"y\":0,\"shape\":\"Linear\"},{\"x\":100,\"y\":-600,\"shape\":\"Linear\"}]}",
+    "argumentPointer": "/objects/0/@Pitch",
+    "schemaExpect": "",
+    "schemaKeyword": "patternProperties",
+    "procedureUri": "ak.wwise.core.object.set"
+}
 

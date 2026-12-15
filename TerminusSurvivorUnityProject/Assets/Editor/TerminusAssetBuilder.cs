@@ -322,7 +322,6 @@ public static class TerminusAssetBuilder
         // Aim layer: 9 one-frame aim poses, driven by AimX/AimY. It sits BELOW
         // the gesture layer, so a swing fully overrides the aim pose instead of
         // blending with it, while the torso still aims when nothing is playing.
-        AddAimLayer(controller, clips);
 
         // ---- Gesture layer: spliced axe combo and blast ----
         AnimatorStateMachine gesture = AddLayer(controller, "Gesture, Override", 1f);
@@ -395,6 +394,9 @@ public static class TerminusAssetBuilder
         AddExitTimeTransition(qLand, qIdle, 0.8f);
         AddExitTimeTransition(qOutro, specialEmpty, 1f);
 
+        // Aim last: with a torso-only mask it pitches the torso over the swing.
+        AddAimLayer(controller, clips);
+
         AssetDatabase.SaveAssets();
         return controller;
     }
@@ -453,7 +455,7 @@ public static class TerminusAssetBuilder
         AnimatorControllerLayer[] layers = controller.layers;
         layers[index].defaultWeight = 0f;
         layers[index].blendingMode = AnimatorLayerBlendingMode.Override;
-        layers[index].avatarMask = UpperBodyMask();
+        layers[index].avatarMask = TorsoMask();
         controller.layers = layers;
 
         AddFloat(controller, "AimX");
@@ -497,6 +499,38 @@ public static class TerminusAssetBuilder
     }
 
     static AvatarMask upperBodyMask;
+
+    static AvatarMask torsoMask;
+
+    static AvatarMask TorsoMask()
+    {
+        if (torsoMask == null)
+            torsoMask = CreateTorsoMask();
+        return torsoMask;
+    }
+
+    static AvatarMask CreateTorsoMask()
+    {
+        string maskPath = AssetsFolder + "/animTerminusTorsoMask.mask";
+        if (AssetDatabase.LoadAssetAtPath<AvatarMask>(maskPath) != null)
+            AssetDatabase.DeleteAsset(maskPath);
+        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(FbxPath);
+        if (source == null)
+            throw new InvalidOperationException("Could not load the Terminus FBX for the torso mask.");
+
+        string[] torsoBones = { "spine", "spine1", "spine2", "neck", "head" };
+        Transform[] bones = source.GetComponentsInChildren<Transform>(true)
+            .Where(bone => torsoBones.Contains(bone.name.ToLowerInvariant()))
+            .ToArray();
+        AvatarMask mask = new AvatarMask();
+        for (int i = 0; i < mask.transformCount; i++)
+            mask.SetTransformActive(i, false);
+        foreach (Transform bone in bones)
+            mask.AddTransformPath(bone, true);
+        AssetDatabase.CreateAsset(mask, maskPath);
+        Debug.Log("TERMINUS_TORSO_BONES " + bones.Length);
+        return mask;
+    }
 
     static AvatarMask UpperBodyMask()
     {

@@ -224,9 +224,12 @@ namespace TerminusSurvivor.SkillStates
 
             if (aimLayerIndex >= 0)
             {
-                // The Aim layer sits below the gesture and full-body layers, so a
-                // swing overrides it without any blending.
-                animator.SetLayerWeight(aimLayerIndex, aimWeight);
+                // Torso-only aim, but never over a full-body action.
+                float layerWeight = aimWeight;
+                int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
+                if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
+                    layerWeight = 0f;
+                animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }
         }
 

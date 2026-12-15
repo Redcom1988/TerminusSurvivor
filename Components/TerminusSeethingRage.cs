@@ -25,6 +25,7 @@ namespace TerminusSurvivor.Components
         Vector3 baseCameraPosition;
         float basePivotOffset;
         bool captured;
+        float lastRtpc = -1f;
 
         void Awake()
         {
@@ -179,6 +180,15 @@ namespace TerminusSurvivor.Components
                 // Scaling the feet pivot grows him upward from the ground.
                 modelTransform.localScale = baseModelScale * scale;
             }
+
+            // Feed the Wwise TerminusScale game parameter: deeper as he grows.
+            float rtpc = Mathf.Clamp01((scale - 1f) / 2.2f) * 100f;
+            if (!Mathf.Approximately(rtpc, lastRtpc))
+            {
+                lastRtpc = rtpc;
+                AkSoundEngine.SetRTPCValue("TerminusScale", rtpc);
+            }
+
             if (hurtboxCapsules != null)
             {
                 for (int i = 0; i < hurtboxCapsules.Length; i++)

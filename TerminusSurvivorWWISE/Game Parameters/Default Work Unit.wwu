@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{84877B46-88FB-4043-A98B-FA57370DC9EC}" SchemaVersion="119">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{84877B46-88FB-4043-A98B-FA57370DC9EC}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{84877B46-88FB-4043-A98B-FA57370DC9EC}" PersistMode="Standalone">
+			<ChildrenList>
+				<GameParameter Name="TerminusScale" ID="{AB18C680-6D71-4061-AC49-39AF4C8E7518}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
+						<Property Name="Max" Type="Real64" Value="400"/>
+					</PropertyList>
+				</GameParameter>
+			</ChildrenList>
+		</WorkUnit>
 	</GameParameters>
 </WwiseDocument>
