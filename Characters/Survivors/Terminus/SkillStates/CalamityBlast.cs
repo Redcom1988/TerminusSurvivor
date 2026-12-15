@@ -173,7 +173,7 @@ namespace TerminusSurvivor.SkillStates
                 isCrit = crit,
                 hitMask = LayerIndex.entityPrecise.mask,
                 stopperMask = LayerIndex.world.mask,
-                tracerEffectPrefab = TerminusEffects.BlastTracerFor(characterBody),
+                tracerEffectPrefab = null,
                 muzzleName = muzzleName,
                 hitEffectPrefab = TerminusEffects.BlastExplosion
             };
@@ -212,6 +212,17 @@ namespace TerminusSurvivor.SkillStates
                     siphon.AddMeter(TerminusTuning.BlastMeterRefund);
                 return true;
             };
+            // Our own tracer from the hand to the target, since the pooled
+            // BulletAttack tracer does not start at the muzzle.
+            Color tracerColor = characterBody && characterBody.skinIndex >= 1
+                ? new Color(0.95f, 0.95f, 0.95f)
+                : new Color(0.62f, 0.25f, 1f);
+            Vector3 tracerEnd = origin + direction * 100f;
+            RaycastHit tracerHit;
+            if (Physics.Raycast(origin, direction, out tracerHit, 100f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
+                tracerEnd = tracerHit.point;
+            TerminusEffects.SpawnTracer(origin, tracerEnd, tracerColor);
             bullet.Fire();
         }
 

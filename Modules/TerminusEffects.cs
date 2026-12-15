@@ -22,6 +22,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject ShatterfallImpact;
         internal static GameObject BlastExplosion;
         internal static GameObject BlastTracer;
+        internal static Material BlastBeamMaterial;
         internal static GameObject FootstepDust;
         internal static GameObject MuzzleFlash;
         internal static GameObject SiphonRaise;
@@ -76,6 +77,11 @@ namespace TerminusSurvivor.Modules
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/Base/Commando/TracerCommandoDefault.prefab");
+            // Beam material for our own hand-anchored tracer (EnforcerAlts' trick).
+            GameObject tracerBase = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
+            LineRenderer tracerSource = tracerBase ? tracerBase.GetComponentInChildren<LineRenderer>(true) : null;
+            if (tracerSource)
+                BlastBeamMaterial = tracerSource.sharedMaterial;
             BlastTracerDefault = CreateTintedVisual(BlastTracer, "fxTerminusTracerDefault", purple);
             BlastTracerAbominable = CreateTintedVisual(BlastTracer, "fxTerminusTracerAbominable", white);
             FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
@@ -183,6 +189,34 @@ namespace TerminusSurvivor.Modules
                 if (main.scalingMode == ParticleSystemScalingMode.Local)
                     systems[i].transform.localScale *= scale;
             }
+        }
+
+        /// <summary>
+        /// Hand-anchored tracer: a short-lived LineRenderer from the muzzle to the
+        /// target, because BulletAttack's pooled tracer does not start there.
+        /// </summary>
+        internal static void SpawnTracer(Vector3 start, Vector3 end, Color color,
+            float width = 0.08f, float lifetime = 0.1f)
+        {
+            if (!BlastBeamMaterial)
+                return;
+            GameObject tracerObject = new GameObject("TerminusTracer");
+            LineRenderer line = tracerObject.AddComponent<LineRenderer>();
+            Material material = new Material(BlastBeamMaterial);
+            if (material.HasProperty("_Color"))
+                material.SetColor("_Color", color);
+            if (material.HasProperty("_TintColor"))
+                material.SetColor("_TintColor", color);
+            line.material = material;
+            line.useWorldSpace = true;
+            line.positionCount = 2;
+            line.SetPosition(0, start);
+            line.SetPosition(1, end);
+            line.startWidth = width;
+            line.endWidth = width * 0.5f;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            Object.Destroy(tracerObject, lifetime);
         }
 
         internal static void SpawnShake(Vector3 position, float amplitude, float duration, float radius)
