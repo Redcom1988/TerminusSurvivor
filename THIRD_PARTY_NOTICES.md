@@ -8,6 +8,12 @@
 
 This project reimplements the mechanic in its own code. It does not ship the other mod's files.
 
+## SizeScaler
+
+- Author: Bloonjitsu7
+- Used for: native character sizing. It sets `CharacterBody.desiredScale` and uses `IgnoresAccessChecksTo` so the game's own scale transition handles the model and hitbox.
+- In TerminusSurvivor: `Components/TerminusSeethingRage.cs`, `AccessChecks.cs`
+
 ## ZetSizeController
 
 - Author: TPDespair
