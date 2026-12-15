@@ -290,9 +290,9 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 
 ## License
 
-Paladins and all related game assets belong to Hi-Rez Studios. They are used here for personal development only. See `THIRD_PARTY_NOTICES.md`.
+The source code in this repository is licensed under the MIT License. See `LICENSE`.
 
-The source code in this repository does not yet have a separate source-code license file.
+The MIT License covers the source code only. Paladins and all related game assets belong to Hi-Rez Studios. They are used here for personal development only. See `THIRD_PARTY_NOTICES.md`.
 
 ## Credits
 
