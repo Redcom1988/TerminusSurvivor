@@ -44,6 +44,10 @@ All players in a network session must use the same mod version.
 
 None yet.
 
+## Known issues
+
+- Calamity Blast tracer still appears to come from his body center rather than his left hand. The `l_hand` bone is found, but it sits close to the aim origin at idle. Investigating.
+
 ## Work in progress
 
 - Custom HUD for charges, the Siphon meter, and the Apoptosis bar.

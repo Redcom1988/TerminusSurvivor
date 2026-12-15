@@ -196,7 +196,7 @@ namespace TerminusSurvivor.Components
         void StartCollapse()
         {
             collapsing = true;
-            collapseTimer = TerminusTuning.CollapseDuration;
+            collapseTimer = TerminusTuning.ReanimateAssembleDuration + TerminusTuning.ReanimateChargeDuration;
             if (motor)
                 motor.velocity = Vector3.zero;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
@@ -248,7 +248,7 @@ namespace TerminusSurvivor.Components
             if (motor)
                 motor.velocity = Vector3.zero;
 
-            if (!chargePlayed && collapseTimer <= TerminusTuning.CollapseDuration * 0.5f)
+            if (!chargePlayed && collapseTimer <= TerminusTuning.ReanimateChargeDuration)
             {
                 chargePlayed = true;
                 TerminusModelAnimator.Play(body, "FullBody, Override", "UltCharge", 0.1f);

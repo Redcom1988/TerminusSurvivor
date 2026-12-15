@@ -98,7 +98,7 @@ namespace TerminusSurvivor.Modules
         public static float SiphonRefillPerSecond = 6.25f;
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
         public static float SiphonRefillPerStock = 0.25f;
-        public static float SiphonVfxScaleMultiplier = 1.5f;
+        public static float SiphonVfxScaleMultiplier = 2.25f;
         // Size at which the Siphon VFX is considered 1:1.
         public static float SiphonVfxReferenceScale = 3.2f;
         public static float SiphonRefillDelay = 0f;
@@ -115,7 +115,10 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisPerNormalKill = 3f;
         public static float ApoptosisPerEliteKill = 10f;
         public static float ApoptosisPerBossKill = 35f;
-        public static float CollapseDuration = 1.5f;        public static float ReanimateDelay = 2.5f;
+        public static float CollapseDuration = 1.5f;
+        // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
+        public static float ReanimateAssembleDuration = 1.8f;
+        public static float ReanimateChargeDuration = 0.7f;        public static float ReanimateDelay = 2.5f;
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;
