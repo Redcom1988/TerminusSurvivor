@@ -22,6 +22,8 @@ namespace TerminusSurvivor.Components
 
         float lingeringCharges;
         float lingerTimer;
+        /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
+        public float stockSyncSuppressedUntil;
 
         void Awake()
         {
@@ -96,6 +98,19 @@ namespace TerminusSurvivor.Components
             SyncStock();
         }
 
+        public void ConsumeOne()
+        {
+            if (Charges <= 0)
+                return;
+            progress = Mathf.Max(0f, progress - 1f);
+            GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
+            if (secondary)
+                secondary.stock = Mathf.Max(0, secondary.stock - 1);
+            if (body)
+                body.MarkAllStatsDirty();
+            SyncBuff();
+        }
+
         public int SpendAll()
         {
             int spent = Charges;
@@ -165,6 +180,8 @@ namespace TerminusSurvivor.Components
         /// </summary>
         void SyncStock(bool afterSpend = false)
         {
+            if (Time.time < stockSyncSuppressedUntil)
+                return;
             if (!body || !body.skillLocator || !body.skillLocator.secondary)
                 return;
             GenericSkill secondary = body.skillLocator.secondary;

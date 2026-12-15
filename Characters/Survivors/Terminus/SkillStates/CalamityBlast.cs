@@ -45,10 +45,13 @@ namespace TerminusSurvivor.SkillStates
             {
                 spentCharges = true;
                 TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
-                int spent = charges ? charges.SpendAll() : 0;
+                int available = charges ? charges.Charges : 0;
                 bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-                shotsRemaining = TerminusTuning.BlastBaseTracers + spent;
-                Log.Debug("Abilities", $"Blast sequence orbs={shotsRemaining} spent={spent} decimation={decimation}");
+                shotsRemaining = TerminusTuning.BlastBaseTracers + available;
+                if (charges)
+                    // The sequence drains one charge per shot; do not refill the pips.
+                    charges.stockSyncSuppressedUntil = Time.time + shotsRemaining * shotInterval + 0.5f;
+                Log.Debug("Abilities", $"Blast sequence shots={shotsRemaining} available={available} decimation={decimation}");
             }
 
             if (pendingSecondShot >= 0f && fixedAge >= pendingSecondShot)
@@ -62,7 +65,10 @@ namespace TerminusSurvivor.SkillStates
                 FireOne(staggered: false);
                 shotsRemaining--;
                 shotsFired++;
-                // Decimation fires its second hit 0.075s later, within the same grace.
+                // One charge per shot, so the pips drain with the volley.
+                TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
+                if (charges)
+                    charges.ConsumeOne();
                 nextShotTime = fixedAge + shotInterval;
             }
 
@@ -96,6 +102,7 @@ namespace TerminusSurvivor.SkillStates
                 : TerminusTuning.BlastRadius;
 
             TerminusSounds.SetRTPC("ConsecutiveShot", TerminusModelAnimator.NextConsecutiveShot(characterBody));
+            TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
             // Muzzle flash at the hand; the bullet itself is aimed from the camera ray.
             if (leftHand && TerminusEffects.MuzzleFlash)
                 TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, leftHand,
