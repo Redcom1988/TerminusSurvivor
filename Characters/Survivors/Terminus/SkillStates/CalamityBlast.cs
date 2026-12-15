@@ -23,6 +23,8 @@ namespace TerminusSurvivor.SkillStates
         int shotsFired;
         bool spentCharges;
         bool returningBlast;
+        bool blastLoopStarted;
+        const float BlastEnterDuration = 0.18f;
 
         public override void OnEnter()
         {
@@ -33,8 +35,8 @@ namespace TerminusSurvivor.SkillStates
             shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);
             nextShotTime = FirstShotDelay / Mathf.Max(0.01f, attackSpeedStat);
             StartAimMode(GetAimRay(), 1f);
-            // The shoot pose is only 2 frames, so it needs a slower fade to read.
-            TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.2f);
+            // Quick reversed return as the enter, then the shoot loop takes over.
+            TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
         }
 
         public override void FixedUpdate()
@@ -42,6 +44,12 @@ namespace TerminusSurvivor.SkillStates
             base.FixedUpdate();
             if (!isAuthority)
                 return;
+
+            if (!blastLoopStarted && fixedAge >= BlastEnterDuration)
+            {
+                blastLoopStarted = true;
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
+            }
 
             if (!spentCharges)
             {

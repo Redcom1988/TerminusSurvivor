@@ -118,6 +118,20 @@ namespace TerminusSurvivor.Components
             target.CrossFadeInFixedTime(state, fade * FadeMultiplier, index);
         }
 
+        public static void PlayAt(CharacterBody body, string layer, string state, float fade,
+            float normalizedTime)
+        {
+            Animator target = Get(body);
+            if (!target)
+                return;
+            int index = target.GetLayerIndex(layer);
+            if (index < 0)
+                return;
+            Log.Debug("Anim", layer + "/" + state + " at " + normalizedTime + " fade=" + fade);
+            // normalizedTime lets a negative-speed state play backwards from the end.
+            target.CrossFadeInFixedTime(state, fade * FadeMultiplier, index, normalizedTime);
+        }
+
         public static void SetBool(CharacterBody body, string parameter, bool value)
         {
             Animator target = Get(body);

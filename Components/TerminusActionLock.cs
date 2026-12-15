@@ -25,6 +25,10 @@ namespace TerminusSurvivor.Components
 
         public bool CanStart(SkillSlot slot)
         {
+            // Nothing may be used while Reanimate is running.
+            TerminusApoptosis apoptosis = GetComponent<TerminusApoptosis>();
+            if (apoptosis && apoptosis.IsReanimating)
+                return false;
             if (slot == SkillSlot.Utility)
                 return active != SkillSlot.Utility;
             if (active == null || active == slot)

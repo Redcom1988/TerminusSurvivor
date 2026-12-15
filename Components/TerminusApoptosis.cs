@@ -28,6 +28,11 @@ namespace TerminusSurvivor.Components
         float invulnerabilityTimer;
         int displayed = -1;
 
+        public bool IsReanimating
+        {
+            get { return pendingReanimate || collapsing; }
+        }
+
         void Awake()
         {
             body = GetComponent<CharacterBody>();

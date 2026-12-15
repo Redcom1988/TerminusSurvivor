@@ -350,6 +350,9 @@ public static class TerminusAssetBuilder
         AnimatorState blastState = AddState(gesture, "Blast", FindClip(clips, "ability_rmb_fire") ?? idle);
         // The shoot pose loops while the volley fires; C# plays the return.
         AnimatorState blastReturn = AddState(gesture, "BlastReturn", FindClip(clips, "ability_rmb_return"));
+        // Plays the return backwards, quickly, as the enter animation.
+        AnimatorState blastEnter = AddState(gesture, "BlastEnter", FindClip(clips, "ability_rmb_return"));
+        blastEnter.speed = -2f;
         AddExitTimeTransition(blastReturn, gestureEmpty, 1f);
         AddExitTimeTransition(shoot, waitLoop, 1f);
         AddExitTimeTransition(waitLoop, axeReturn, 1f);
