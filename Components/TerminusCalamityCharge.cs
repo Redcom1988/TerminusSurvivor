@@ -111,6 +111,26 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
+        static readonly System.Reflection.PropertyInfo MaxStockProperty =
+            typeof(GenericSkill).GetProperty("maxStock",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+
+        // maxStock is publicized-private, so set it by reflection.
+        static void SetMaxStock(GenericSkill skill, int value)
+        {
+            if (!skill || MaxStockProperty == null)
+                return;
+            try
+            {
+                MaxStockProperty.SetValue(skill, value);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("maxStock write failed: " + exception.Message);
+            }
+        }
+
         public void CaptureAfterRecalc()
         {
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
@@ -119,7 +139,7 @@ namespace TerminusSurvivor.Components
             // The game computed 1 + item stock here; remember the item part.
             itemStockBonus = Mathf.Max(0, secondary.maxStock - 1);
             // Only the base charge may recharge.
-            secondary.maxStock = 1 + Charges;
+            SetMaxStock(secondary, 1 + Charges);
         }
 
         public int SpendAll()
@@ -188,7 +208,7 @@ namespace TerminusSurvivor.Components
             // One base charge plus one per held charge. Item stock only raises
             // the charge cap (itemStockBonus); it never recharges.
             int target = 1 + Charges;
-            secondary.maxStock = target;
+            SetMaxStock(secondary, target);
             if (afterSpend)
                 secondary.stock = 0;
             else if (Charges > 0 && secondary.stock < target)
