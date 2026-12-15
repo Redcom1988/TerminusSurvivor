@@ -204,7 +204,7 @@ namespace TerminusSurvivor.SkillStates
         void PlayStep(string side)
         {
             float scale = TerminusSeethingRage.ScaleFactor(characterBody);
-            Log.Debug("Model", $"Footstep {side} scale={scale:0.##}");
+            Log.Message($"Footstep fired: {side} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);

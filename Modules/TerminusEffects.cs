@@ -42,7 +42,7 @@ namespace TerminusSurvivor.Modules
             ShatterfallImpact = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             BlastExplosion = Load("RoR2/Base/Nullifier/NullifierExplosion.prefab");
             BlastTracer = Load("RoR2/DLC1/VoidSurvivor/VoidSurvivorBeamTracer.prefab");
-            FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
+            FootstepDust = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/GenericFootstepDust");
             MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
