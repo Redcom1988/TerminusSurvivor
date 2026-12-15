@@ -59,6 +59,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastCooldown = 2f;
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
+        public static float BlastMuzzleForwardOffset = 0.6f;
         public static float BlastShotInterval = 0.075f;
         public static float DecimationStagger = 0.04f;
         public static int BlastBaseTracers = 1;

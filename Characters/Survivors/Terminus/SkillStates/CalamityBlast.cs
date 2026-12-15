@@ -99,13 +99,19 @@ namespace TerminusSurvivor.SkillStates
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
             string originBone = TerminusConfig.BlastOriginBone != null
-                ? TerminusConfig.BlastOriginBone.Value : "l_hand";
+                ? TerminusConfig.BlastOriginBone.Value : "l_finger1";
+            // Older configs pinned l_hand; treat it as the registered hand entry.
+            if (originBone == "l_hand")
+                originBone = "SwingLeft";
             Transform leftHand = TerminusModelAnimator.FindChild(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindBone(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
+            // Push the muzzle out along the aim so the tracer does not start
+            // inside the body when the hand is close to the chest.
+            origin += aimRay.direction * TerminusTuning.BlastMuzzleForwardOffset;
             muzzleName = leftHand ? leftHand.name : string.Empty;
             Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
                 $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")}");
