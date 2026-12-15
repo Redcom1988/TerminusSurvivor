@@ -69,10 +69,44 @@ namespace TerminusSurvivor.Components
             Log.Debug("Passive", $"Overcharge cost {fraction:0.###} of max health.");
         }
 
+        static readonly System.Reflection.PropertyInfo DesiredScaleProperty =
+            typeof(CharacterBody).GetProperty("desiredScale",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+
+        static float GetDesiredScale(CharacterBody body)
+        {
+            if (!body || DesiredScaleProperty == null)
+                return 1f;
+            try
+            {
+                return (float)DesiredScaleProperty.GetValue(body);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("desiredScale read failed: " + exception.Message);
+                return 1f;
+            }
+        }
+
+        static void SetDesiredScale(CharacterBody body, float value)
+        {
+            if (!body || DesiredScaleProperty == null)
+                return;
+            try
+            {
+                DesiredScaleProperty.SetValue(body, value);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("desiredScale write failed: " + exception.Message);
+            }
+        }
+
         void CaptureBase()
         {
             captured = true;
-            baseDesiredScale = body ? Mathf.Max(0.1f, body.desiredScale) : 1f;
+            baseDesiredScale = Mathf.Max(0.1f, GetDesiredScale(body));
             Log.Debug("Model", $"Seething Rage base desiredScale {baseDesiredScale:0.###}");
         }
 
@@ -80,8 +114,7 @@ namespace TerminusSurvivor.Components
         {
             if (!captured)
                 return;
-            if (body)
-                body.desiredScale = baseDesiredScale;
+            SetDesiredScale(body, baseDesiredScale);
             appliedScale = -1f;
             captured = false;
         }
@@ -105,12 +138,14 @@ namespace TerminusSurvivor.Components
                 apoptosis.DecayOvercharge(TerminusTuning.SeethingRageOverchargeDecay * Time.fixedDeltaTime);
 
             float scale = ScaleFactor(body);
-            if (!Mathf.Approximately(scale, appliedScale))
+            float targetScale = baseDesiredScale * scale;
+            if (!Mathf.Approximately(scale, appliedScale) ||
+                Mathf.Abs(GetDesiredScale(body) - targetScale) > 0.001f)
             {
                 appliedScale = scale;
                 // RoR2 runs the transition from desiredScale for the model and hitbox.
-                body.desiredScale = baseDesiredScale * scale;
-                Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {body.desiredScale:0.###})");
+                SetDesiredScale(body, targetScale);
+                Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
 
             // Feed the Wwise TerminusScale game parameter (100 default to 400 max).
