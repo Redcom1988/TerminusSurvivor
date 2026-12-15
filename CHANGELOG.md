@@ -4,6 +4,10 @@
 
 - Version 0.4.4.
 - Kept the 0.4.3 NetVfxSpawn relay-loop fix.
+- Lowered the heavy armor footstep sound volume in Wwise and rebuilt `TerminusSoundbank.bnk`; removed the temporary code-side volume multiplier.
+- Expanded README to match the Drogoz convention: preview images, full current content, config defaults tables, known issues, license.
+- Added repository URL to `manifest.json`.
+- Added LICENSE and tightened `.gitignore` for general build, Unity, Wwise, and tool outputs.
 - Updated README version and known issues.
 
 ## 0.4.3 - Networking fix

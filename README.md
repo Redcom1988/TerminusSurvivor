@@ -44,7 +44,7 @@ All players in a network session must use the same mod version.
 - **Rage.** The health sacrificed by overcharged abilities adds temporary bonus damage for 2 seconds. Costs are 1% on Primary, 0.6% on Secondary, and 1.2% on Utility, plus extra self-damage up to 5% at 150% overcharge.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
-- All Terminus effects use a Wwise soundbank built from the Paladins banks.
+- All Terminus effects use a Wwise soundbank built from the Paladins banks. Heavy armor footsteps are layered over walking at reduced volume.
 - The Siphon meter and Calamity Charges have a custom HUD with a curved bar and filling pips; `UI -> UseHudElement` switches back to buff icons. Apoptosis is shown as a percentage buff.
 - Always-face-aim movement with pelvis correction, camera pivot lift for his size, and networked attached VFX through R2API Networking.
 
