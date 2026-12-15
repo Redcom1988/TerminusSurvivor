@@ -19,7 +19,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.4.3.**
+- **Version 0.4.4.**
 - Base stats: 180 health (+54 per level), 2.5 health regen (+0.5), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
 - **Calamity Charges.** Up to 4 charges (more with item stock bonuses), 6 armor each (8 with Undying), plus move speed and attack speed per charge with Undying. Diminishing returns past the cap. The armor lingers for 4 seconds after the charges are spent.
 - **Reanimate.** Kills build up Apoptosis, and hits do too with Seething Rage. At full, lethal damage is delayed by 1 second, then he collapses for 1.5 seconds, erupts for 1500% damage in 15m, and rises at 50% health with 2 seconds of invulnerability. Each revival in a stage makes the next charge slower. It carries between stages.
@@ -47,7 +47,7 @@ None yet.
 
 ## Known issues
 
-- Procedural torso aim currently corrects pitch, not full yaw or hand IK.
+- Swing and blast gesture animations use fixed upper-body clips; aim pitch/yaw correction is not applied.
 - Multiplayer networking of attached VFX has not been tested across a real host/client session yet.
 
 ## Work in progress
