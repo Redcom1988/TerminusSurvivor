@@ -15,9 +15,13 @@ namespace TerminusSurvivor.SkillStates
         TerminusSiphonMeter meter;
         bool raised;
         GameObject siphonLoop;
+        GameObject siphonVfx;
 
         void SpawnSiphonVfx(float scale)
         {
+            // Only one funnel instance at a time.
+            if (siphonVfx)
+                Destroy(siphonVfx);
             TerminusSiphonAnchor siphonAnchor = GetComponent<TerminusSiphonAnchor>();
             Transform parent = siphonAnchor ? siphonAnchor.Anchor : null;
             if (!parent)
