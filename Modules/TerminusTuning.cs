@@ -117,6 +117,8 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisPerBossKill = 35f;
         public static float CollapseDuration = 1.5f;        public static float ReanimateDelay = 2.5f;
         public static float PostEruptionGainIgnore = 2f;
+        public static float ReanimateFadeDuration = 0.3f;
+        public static float ReanimateBuryDepth = 2f;
         public static float SeethingRageScalePerPercent = 2.2f;
         // Wwise TerminusScale game parameter range (default 100, max 400).
         public static float TerminusScaleRtpcMin = 100f;

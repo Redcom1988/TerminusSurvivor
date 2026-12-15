@@ -1,6 +1,7 @@
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using RoR2;
+using TerminusSurvivor.Components;
 using UnityEngine;
 
 namespace TerminusSurvivor.Modules
@@ -44,9 +45,20 @@ namespace TerminusSurvivor.Modules
                 CharacterBody body = camRig.targetBody;
                 if (!body || !body.healthComponent || !body.healthComponent.alive)
                     return direction;
-                return direction * body.currentScale;
+                return direction * body.currentScale * (1f + CinematicBoost(body));
             });
             cursor.Emit(OpCodes.Stloc, directionIndex);
+        }
+
+        static float cinematicBoost;
+
+        /// <summary>Smoothed extra distance while Reanimate plays, then back to normal.</summary>
+        static float CinematicBoost(CharacterBody body)
+        {
+            TerminusApoptosis apoptosis = body ? body.GetComponent<TerminusApoptosis>() : null;
+            float target = apoptosis && apoptosis.IsReanimating ? 0.35f : 0f;
+            cinematicBoost = Mathf.MoveTowards(cinematicBoost, target, Time.deltaTime * 0.8f);
+            return cinematicBoost;
         }
 
         static void PatchPivotHeight(ILContext il)

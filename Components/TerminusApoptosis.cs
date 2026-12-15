@@ -30,7 +30,64 @@ namespace TerminusSurvivor.Components
 
         public bool IsReanimating
         {
-            get { return pendingReanimate || collapsing; }
+            get { return pendingReanimate || collapsing || fading; }
+        }
+
+        bool fading;
+        float fadeTimer;
+        Transform buryModel;
+        Vector3 buryStartPosition;
+
+        void StartBury()
+        {
+            buryModel = body && body.modelLocator ? body.modelLocator.modelTransform : null;
+            if (buryModel)
+                buryStartPosition = buryModel.localPosition;
+        }
+
+        void UpdateBury()
+        {
+            if (!buryModel)
+                return;
+            float progress = 1f - Mathf.Clamp01(fadeTimer / Mathf.Max(0.01f, TerminusTuning.ReanimateFadeDuration));
+            buryModel.localPosition = buryStartPosition +
+                Vector3.down * (TerminusTuning.ReanimateBuryDepth * progress);
+        }
+
+        void EndBury()
+        {
+            if (buryModel)
+                buryModel.localPosition = buryStartPosition;
+            buryModel = null;
+        }
+        Renderer[] modelRenderers;
+        bool[] modelRendererStates;
+
+        void SetModelVisible(bool visible)
+        {
+            Transform model = body && body.modelLocator ? body.modelLocator.modelTransform : null;
+            if (!model)
+                return;
+            if (!visible)
+            {
+                modelRenderers = model.GetComponentsInChildren<Renderer>(true);
+                modelRendererStates = new bool[modelRenderers.Length];
+                for (int i = 0; i < modelRenderers.Length; i++)
+                {
+                    modelRendererStates[i] = modelRenderers[i].enabled;
+                    modelRenderers[i].enabled = false;
+                }
+            }
+            else if (modelRenderers != null)
+            {
+                for (int i = 0; i < modelRenderers.Length; i++)
+                {
+                    if (modelRenderers[i])
+                        modelRenderers[i].enabled = modelRendererStates[i];
+                }
+                modelRenderers = null;
+                modelRendererStates = null;
+            }
         }
 
         void Awake()
@@ -155,10 +212,30 @@ namespace TerminusSurvivor.Components
 
             if (pendingReanimate)
             {
+                if (motor)
+                    motor.velocity = Vector3.zero;
                 pendingTimer -= dt;
                 if (pendingTimer <= 0f)
                 {
                     pendingReanimate = false;
+                    // Sink into the ground, then the assemble sequence rises him.
+                    fading = true;
+                    fadeTimer = TerminusTuning.ReanimateFadeDuration;
+                    StartBury();
+                }
+                return;
+            }
+
+            if (fading)
+            {
+                if (motor)
+                    motor.velocity = Vector3.zero;
+                fadeTimer -= dt;
+                UpdateBury();
+                if (fadeTimer <= 0f)
+                {
+                    fading = false;
+                    EndBury();
                     StartCollapse();
                 }
                 return;
