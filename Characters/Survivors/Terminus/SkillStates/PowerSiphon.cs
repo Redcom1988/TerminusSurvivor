@@ -18,8 +18,13 @@ namespace TerminusSurvivor.SkillStates
 
         void SpawnSiphonVfx(float scale)
         {
-            Transform hand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
-            Transform parent = hand;
+            TerminusSiphonAnchor siphonAnchor = GetComponent<TerminusSiphonAnchor>();
+            Transform parent = siphonAnchor ? siphonAnchor.Anchor : null;
+            if (!parent)
+            {
+                Transform hand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
+                parent = hand;
+            }
             if (!parent && characterBody && characterBody.modelLocator)
                 parent = characterBody.modelLocator.modelTransform;
             if (!parent)

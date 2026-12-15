@@ -215,6 +215,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusApoptosis>();
             if (!bodyPrefab.GetComponent<TerminusTalent>())
                 bodyPrefab.AddComponent<TerminusTalent>();
+            if (!bodyPrefab.GetComponent<TerminusSiphonAnchor>())
+                bodyPrefab.AddComponent<TerminusSiphonAnchor>();
             if (!bodyPrefab.GetComponent<TerminusActionLock>())
                 bodyPrefab.AddComponent<TerminusActionLock>();
             if (!bodyPrefab.GetComponent<TerminusSeethingRage>())

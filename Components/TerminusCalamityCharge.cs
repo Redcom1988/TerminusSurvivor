@@ -103,7 +103,8 @@ namespace TerminusSurvivor.Components
                 return 0;
             lingeringCharges = spent;
             lingerTimer = TerminusTuning.ChargeLingerDuration;
-            progress = 0f;
+            // Only fully charged pips are consumed; the partial one carries over.
+            progress -= spent;
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
