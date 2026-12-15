@@ -25,8 +25,13 @@ namespace TerminusSurvivor.SkillStates
             base.OnEnter();
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary);
             ApplyOverchargeCost();
-            string axeClip = TerminusModelAnimator.NextAxe(characterBody);
-            comboFinisher = axeClip == "Shoot2";
+            // Remote copies receive comboFinisher from OnDeserialize and must not
+            // advance their own combo counter.
+            if (string.IsNullOrEmpty(axeClip))
+            {
+                axeClip = TerminusModelAnimator.NextAxe(characterBody);
+                comboFinisher = axeClip == "Shoot2";
+            }
             // The combo finisher is faster, with a shorter grace, but the grace
             // after it is the normal one.
             duration = TerminusTuning.AxeDuration *
@@ -43,10 +48,28 @@ namespace TerminusSurvivor.SkillStates
         }
 
         float feedbackDelay;
+        string axeClip;
+
+        public override void OnSerialize(UnityEngine.Networking.NetworkWriter writer)
+        {
+            base.OnSerialize(writer);
+            writer.Write(comboFinisher);
+        }
+
+        public override void OnDeserialize(UnityEngine.Networking.NetworkReader reader)
+        {
+            base.OnDeserialize(reader);
+            comboFinisher = reader.ReadBoolean();
+            axeClip = comboFinisher ? "Shoot2" : "Shoot";
+        }
 
         void PlaySwingFeedback()
         {
+            // Every machine hears the local swing sound. Only the owner spawns
+            // the VFX and relays it, so the other copies cannot duplicate it.
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
+            if (!isAuthority)
+                return;
             // Visual only: a red slash while the Rage damage boost is active.
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
             GameObject swingEffect = TerminusEffects.AxeSwingFor(characterBody, rage && rage.RageBonus > 0f);
@@ -186,9 +209,12 @@ namespace TerminusSurvivor.SkillStates
                 $"server={NetworkServer.active} authority={isAuthority}");
             if (swingHits > 0)
             {
-                TerminusSounds.PlayAxeImpact(characterBody ? characterBody.corePosition : transform.position);
+                Vector3 impactPosition = characterBody ? characterBody.corePosition : transform.position;
+                TerminusSounds.PlayAxeImpact(impactPosition);
+                Networking.NetVfxSpawn.Send(characterBody, 4, 0, impactPosition,
+                    Quaternion.identity, Vector3.one);
                 Networking.NetServerActions.SendAxeHit(characterBody, swingHits, comboFinisher,
-                    characterBody ? characterBody.corePosition : transform.position);
+                    impactPosition);
             }
         }
 

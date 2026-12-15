@@ -60,8 +60,12 @@ namespace TerminusSurvivor.SkillStates
                 bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
                 shotsRemaining = TerminusTuning.BlastBaseTracers + available;
                 if (charges)
-                    // The sequence drains one charge per shot; do not refill the pips.
+                {
+                    // The sequence drains one charge per shot; do not refill the
+                    // pips or overwrite the optimistic local drain while it runs.
                     charges.stockSyncSuppressedUntil = Time.time + shotsRemaining * shotInterval + 0.5f;
+                    charges.mirrorSuppressedUntil = Time.time + shotsRemaining * shotInterval + 1f;
+                }
                 Log.Debug("Abilities", $"Blast sequence shots={shotsRemaining} available={available} decimation={decimation}");
             }
 
@@ -77,9 +81,14 @@ namespace TerminusSurvivor.SkillStates
                 shotsRemaining--;
                 shotsFired++;
                 // One charge per shot, so the pips drain with the volley.
+                // The owner previews the drain; the server consumes authoritatively.
                 TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
                 if (charges)
-                    charges.ConsumeOne();
+                {
+                    if (!UnityEngine.Networking.NetworkServer.active)
+                        charges.ConsumeOne();
+                    Networking.NetServerActions.SendConsumeCharge(characterBody);
+                }
                 nextShotTime = fixedAge + shotInterval;
             }
 
@@ -216,6 +225,9 @@ namespace TerminusSurvivor.SkillStates
                     }.Fire();
                 }
 
+                TerminusSounds.PlayCalamityImpact(hitPoint);
+                Networking.NetVfxSpawn.Send(characterBody, 7, 0, hitPoint,
+                    Quaternion.identity, Vector3.one);
                 // Server applies heal, meter refund and Apoptosis for both host
                 // and client-owned shots.
                 Networking.NetServerActions.SendBlastHit(characterBody);

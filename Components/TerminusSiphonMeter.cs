@@ -25,6 +25,9 @@ namespace TerminusSurvivor.Components
         float refillDelay;
         float grantTimer;
         int displayedStacks = -1;
+        int lastServerStacks = -1;
+        float localChangeUntil;
+        const float MirrorDelay = 0.75f;
 
         readonly Collider[] buffer = new Collider[64];
         readonly HashSet<ProjectileController> seen = new HashSet<ProjectileController>();
@@ -108,6 +111,8 @@ namespace TerminusSurvivor.Components
             if (amount <= 0f)
                 return;
             meter = Mathf.Min(MaxMeter, meter + amount);
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
             SyncBuff();
         }
 
@@ -116,12 +121,29 @@ namespace TerminusSurvivor.Components
         {
             meter = MaxMeter;
             refillDelay = 0f;
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
             SyncBuff();
+        }
+
+        void MirrorServerMeter()
+        {
+            if (NetworkServer.active || !body || TerminusBuffs.Siphon == null)
+                return;
+            int stacks = body.GetBuffCount(TerminusBuffs.Siphon.buffIndex);
+            lastServerStacks = stacks;
+            // Correct real drift (missed refunds, revives, late join) without
+            // overwriting the smooth local drain/refill every frame. Compare
+            // even when the stack did not change, so a rejected optimistic
+            // update is also corrected once its grace window ends.
+            if (Time.time >= localChangeUntil && Mathf.Abs(meter - stacks) > 1.25f)
+                meter = Mathf.Clamp(stacks, 0f, MaxMeter);
         }
 
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
+            MirrorServerMeter();
 
             if (active)
             {
@@ -203,7 +225,10 @@ namespace TerminusSurvivor.Components
             if (grantTimer > 0f)
                 return;
             grantTimer = TerminusTuning.SiphonGrantInterval;
-            TerminusSounds.PlaySiphonCharge(transform.position);
+            // Server-side event: hosts get the local echo, clients get the relay.
+            if (body)
+                Networking.NetVfxSpawn.Send(body, 6, 0, transform.position,
+                    Quaternion.identity, Vector3.one);
         }
 
         /// <summary>
@@ -255,8 +280,8 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body || TerminusBuffs.Siphon == null)
                 return;
-            // One stack per percent, drawn as a percentage.
-            int stacks = Mathf.Clamp(Mathf.FloorToInt(meter), 0, 100);
+            // One stack per meter point, drawn as a percentage.
+            int stacks = Mathf.Clamp(Mathf.FloorToInt(meter), 0, Mathf.FloorToInt(MaxMeter));
             if (stacks == displayedStacks)
                 return;
             displayedStacks = stacks;

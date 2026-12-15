@@ -19,6 +19,7 @@ namespace TerminusSurvivor.Networking
         Vector3 forward;
         float f1;
         float f2;
+        float f3;
         int i1;
         int i2;
         bool b1;
@@ -43,6 +44,7 @@ namespace TerminusSurvivor.Networking
             w.Write(forward);
             w.Write(f1);
             w.Write(f2);
+            w.Write(f3);
             w.Write(i1);
             w.Write(i2);
             w.Write(b1);
@@ -56,6 +58,7 @@ namespace TerminusSurvivor.Networking
             forward = r.ReadVector3();
             f1 = r.ReadSingle();
             f2 = r.ReadSingle();
+            f3 = r.ReadSingle();
             i1 = r.ReadInt32();
             i2 = r.ReadInt32();
             b1 = r.ReadBoolean();
@@ -73,21 +76,38 @@ namespace TerminusSurvivor.Networking
 
         public static void SendBlastHit(CharacterBody body)
         {
+            // The owner's HUD meter updates immediately; the server value is
+            // confirmed by the Siphon buff stack.
+            if (!NetworkServer.active && body)
+            {
+                TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+                if (siphon && !siphon.active)
+                    siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
+            }
             NetServerActions msg = Make(1, body);
             if (msg != null) msg.SendOrApply();
         }
 
         public static void SendSlam(CharacterBody body, Vector3 position, float radius,
-            float stunDuration, int hits, int kills, bool crush, bool isFaultLine)
+            float stunDuration, int hits, int kills, bool crush, bool isFaultLine, float slamDamage)
         {
             NetServerActions msg = Make((byte)(isFaultLine ? 3 : 2), body);
             if (msg == null) return;
             msg.position = position;
             msg.f1 = radius;
             msg.f2 = stunDuration;
+            msg.f3 = slamDamage;
             msg.i1 = hits;
             msg.i2 = kills;
             msg.b1 = crush;
+            msg.SendOrApply();
+        }
+
+        public static void SendConsumeCharge(CharacterBody body, int count = 1)
+        {
+            NetServerActions msg = Make(4, body);
+            if (msg == null) return;
+            msg.i1 = Mathf.Max(1, count);
             msg.SendOrApply();
         }
 
@@ -210,6 +230,14 @@ namespace TerminusSurvivor.Networking
                             utility.rechargeStopwatch + reduction);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * i1);
+                    if (crush)
+                    {
+                        // The client owner cannot spawn server-only follow-ups.
+                        float slamDamage = f3 > 0f
+                            ? f3
+                            : body.damage * TerminusTuning.ShatterfallDamageCoefficient;
+                        TerminusShockwaveSequence.Spawn(body, position, slamDamage);
+                    }
                     break;
                 }
                 case 3:
@@ -229,6 +257,17 @@ namespace TerminusSurvivor.Networking
                             continue;
                         seen.Add(health);
                         health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+                    }
+                    break;
+                }
+                case 4:
+                {
+                    TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
+                    if (charges)
+                    {
+                        int consume = Mathf.Clamp(i1, 1, TerminusTuning.MaxCharges + 8);
+                        for (int i = 0; i < consume; i++)
+                            charges.ConsumeOne();
                     }
                     break;
                 }

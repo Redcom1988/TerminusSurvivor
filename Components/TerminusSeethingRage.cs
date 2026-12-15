@@ -106,6 +106,10 @@ namespace TerminusSurvivor.Components
             HealthComponent health = body.healthComponent;
             if (!apoptosis || apoptosis.apoptosis <= 100f || !health)
                 return;
+            // Owner previews the cost and the server applies it. Remote observer
+            // copies must not take local health or set a local Rage bonus.
+            if (!NetworkServer.active && !Util.HasEffectiveAuthority(body.gameObject))
+                return;
             float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
             float fraction = (TerminusTuning.OverchargeSelfDamageFraction +
                 over * TerminusTuning.OverchargeSelfDamageExtraFraction) * costMultiplier *

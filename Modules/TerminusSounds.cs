@@ -119,7 +119,7 @@ namespace TerminusSurvivor.Modules
             return true;
         }
 
-        static void Play(string[] events, Vector3 position, float closeRangeDistance = 0f, float volumeMultiplier = 1f)
+        static void Play(string[] events, Vector3 position, float volumeMultiplier = 1f)
         {
             if (!UseWwise || events == null || events.Length == 0)
                 return;
@@ -132,7 +132,7 @@ namespace TerminusSurvivor.Modules
             GameObject sourceObject = new GameObject("TerminusOneShotSound");
             sourceObject.transform.position = position;
             sourceObject.AddComponent<AkGameObj>();
-            ApplyWwiseCloseRangeScale(sourceObject, position, closeRangeDistance, volumeMultiplier);
+            ApplyVolumeMultiplier(sourceObject, volumeMultiplier);
             uint playingId = Util.PlaySound(eventName, sourceObject);
             if (playingId != 0)
             {
@@ -143,12 +143,12 @@ namespace TerminusSurvivor.Modules
             UnityEngine.Object.Destroy(sourceObject);
         }
 
-        static void ApplyWwiseCloseRangeScale(GameObject sourceObject, Vector3 position, float distance,
-            float volumeMultiplier = 1f)
+        // Distance attenuation comes from the Wwise attenuation on each event.
+        // This only applies an optional extra volume scale (for layered footsteps).
+        static void ApplyVolumeMultiplier(GameObject sourceObject, float volumeMultiplier)
         {
-            const float maxVolume = 0.5f;
-            const float closeMinVolume = 0.12f;
-            float scale = 1f;
+            if (!sourceObject || Mathf.Approximately(volumeMultiplier, 1f))
+                return;
             AkAudioListener listener = null;
             List<AkAudioListener> listeners = AkAudioListener.DefaultListeners.ListenerList;
             for (int i = 0; i < listeners.Count; i++)
@@ -161,33 +161,26 @@ namespace TerminusSurvivor.Modules
             }
             if (!listener)
                 return;
-            float listenerDistance = Vector3.Distance(position, listener.transform.position);
-            float range = distance > 0f ? distance : 40f;
-            float fade = Mathf.Clamp01(listenerDistance / Mathf.Max(1f, range));
-            if (fade >= 1f)
-                scale = 0f;
-            else
-                scale = Mathf.Lerp(maxVolume, closeMinVolume * 0.5f, fade);
             AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject,
-                scale * Mathf.Clamp01(volumeMultiplier));
+                Mathf.Clamp01(volumeMultiplier));
         }
 
         internal static void PlayAxeSwing(Vector3 position) => Play(AxeSwingEvents, position);
-        internal static void PlayAxeImpact(Vector3 position) => Play(AxeImpactEvents, position, 6f);
+        internal static void PlayAxeImpact(Vector3 position) => Play(AxeImpactEvents, position);
         internal static void PlayCalamityFire(Vector3 position) => Play(CalamityFireEvents, position);
-        internal static void PlayCalamityImpact(Vector3 position) => Play(CalamityImpactEvents, position, 8f);
-        internal static void PlayCalamityTail(Vector3 position) => Play(CalamityTailEvents, position, 8f);
+        internal static void PlayCalamityImpact(Vector3 position) => Play(CalamityImpactEvents, position);
+        internal static void PlayCalamityTail(Vector3 position) => Play(CalamityTailEvents, position);
         internal static void PlaySiphonActivate(Vector3 position) => Play(SiphonActivateEvents, position);
         internal static void PlaySiphonEnd(Vector3 position) => Play(SiphonEndEvents, position);
-        internal static void PlaySiphonImpact(Vector3 position) => Play(SiphonImpactEvents, position, 6f);
+        internal static void PlaySiphonImpact(Vector3 position) => Play(SiphonImpactEvents, position);
         internal static void PlaySiphonCharge(Vector3 position) => Play(SiphonChargeEvents, position);
         internal static void PlayShatterfallLeap(Vector3 position) => Play(ShatterfallLeapEvents, position);
         // Pitch and weight are handled by the TerminusScale RTPC in Wwise.
         internal static void PlayShatterfallImpact(Vector3 position) =>
-            Play(ShatterfallImpactEvents, position, 8f);
+            Play(ShatterfallImpactEvents, position);
         internal static void PlayUltimateActivation(Vector3 position) => Play(UltimateActivationEvents, position);
         internal static void PlayUltimateForming(Vector3 position) => Play(UltimateFormingEvents, position);
-        internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position, 10f);
+        internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position);
         internal static void PlayWalk(Vector3 position) => Play(WalkEvents, position);
         internal static void SetRTPC(string name, float value)
         {
@@ -197,7 +190,7 @@ namespace TerminusSurvivor.Modules
         internal static void PlayJump(Vector3 position) => Play(JumpEvents, position);
         internal static void PlayLand(Vector3 position) => Play(LandEvents, position);
         internal static void PlayArmorHeavy(Vector3 position, float volumeMultiplier = 1f) =>
-            Play(ArmorHeavyEvents, position, 0f, volumeMultiplier);
+            Play(ArmorHeavyEvents, position, volumeMultiplier);
 
         internal static GameObject StartSiphonLoop(GameObject owner)
         {
@@ -208,7 +201,6 @@ namespace TerminusSurvivor.Modules
             loopObject.transform.SetParent(owner.transform, false);
             loopObject.transform.localPosition = Vector3.zero;
             loopObject.AddComponent<AkGameObj>();
-            ApplyWwiseCloseRangeScale(loopObject, loopObject.transform.position, 0f);
 
             uint playingId = Util.PlaySound(SiphonLoopEvents[0], loopObject);
             if (playingId != 0)

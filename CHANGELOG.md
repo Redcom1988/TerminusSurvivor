@@ -7,7 +7,12 @@
 - Scale sync: clients mirror Apoptosis from the synced buff stack; overcharge decay runs on the server only. Remote body size, ability areas, and VFX scale stay in sync.
 - Shatterfall clears `FullBody, Override` on exit, so remote clients cannot stay stuck in the leap/slam pose.
 - One-shot VFX now show on the host as well as clients via `TerminusEffects.SpawnNetworked`.
-- Fixed Wwise distance falloff so sounds fade down with listener distance and mute past range.
+- Audio proximity now uses the Wwise attenuation curves on every event (weapon 55m, ability 55m, Siphon 30m, ultimate 80m, footsteps 18m). Removed the extra code-side listener fade so one-shots and the Siphon loop scale consistently.
+- Client Calamity Charge spends now reach the server (`NetServerActions` kind 4); clients mirror charges and Abyssal Energy meter from the synced buff stacks after their optimistic grace window.
+- Crush follow-up shockwaves are now server-spawned from `NetServerActions` for client-owned players.
+- Clients now run the visual Reanimate timeline (death, bury, assemble, charge, explode) started by a server event.
+- Fixed duplicated VFX and sound relays on host and remote state copies. Owner-originated VFX and sounds relay once; server-originated events such as Reanimate and Siphon charge also run on the owner client.
+- Remote axe impact, Shatterfall impact, Calamity Blast fire and impact, and Siphon charge sounds are now relayed.
 - Reduced all screen-shake amplitudes to 40%.
 - Disabled hidden Commando `AimAnimator` components to remove unwanted bobbing.
 - Seething Rage tuning is now fully per Apoptosis percent: `SeethingRageArmorPerPercent = 0.25`, `SeethingRageDamagePerPercent = 0.005`, `SeethingRageMoveSpeedPerPercent = -0.004`, `SeethingRageAttackSpeedPerPercent = -0.0045`, `SeethingRageScalePerPercent = 0.022`. At 100% this is +25 armor, +50% damage, -25% move speed, -35% attack speed, and 3.2x size.

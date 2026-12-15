@@ -153,14 +153,15 @@ namespace TerminusSurvivor.SkillStates
             // Landing/impact volume follows the fall speed (0-100).
             TerminusSounds.SetRTPC("VerticalMomentum", Mathf.Clamp01(impactSpeed / 30f) * 100f);
             TerminusSounds.PlayShatterfallImpact(position);
+            Networking.NetVfxSpawn.Send(characterBody, 5, 0, position, Quaternion.identity, Vector3.one);
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity, sizeScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             TerminusFleeting.Apply(characterBody, TerminusTuning.FleetingRadius * sizeScale);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             recoveryTimer = TerminusTuning.ShatterfallRecovery;
-            if (crush && NetworkServer.active)
-                TerminusShockwaveSequence.Spawn(characterBody, position, damageStat * damageCoefficient);
+            // Crush follow-up shockwaves are spawned by the server in
+            // NetServerActions so client-owned players get them as well.
 
             BlastAttack.Result result = new BlastAttack
             {
@@ -241,7 +242,7 @@ namespace TerminusSurvivor.SkillStates
                 ReduceCooldown(stunned, crushKills);
 
             Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
-                stunned, crushKills, crush, false);
+                stunned, crushKills, crush, false, damageStat * damageCoefficient);
 
             if (!crush)
             {

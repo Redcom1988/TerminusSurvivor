@@ -23,6 +23,10 @@ namespace TerminusSurvivor.SkillStates
 
         void SpawnSiphonVfx(float scale)
         {
+            // Only the owner spawns the layers and relays them. Remote copies
+            // receive the relay through NetVfxSpawn, so nothing is duplicated.
+            if (!isAuthority)
+                return;
             TerminusSiphonAnchor siphonAnchor = GetComponent<TerminusSiphonAnchor>();
             Transform parent = siphonAnchor ? siphonAnchor.Anchor : null;
             if (!parent)
@@ -94,7 +98,9 @@ namespace TerminusSurvivor.SkillStates
         {
             base.OnEnter();
             meter = GetComponent<TerminusSiphonMeter>();
-            if (meter && !meter.CanActivate)
+            // Only the owner and the server decide whether the meter can raise.
+            // A remote observer copy must still enter the state for animation.
+            if (meter && !meter.CanActivate && (isAuthority || NetworkServer.active))
             {
                 outer.SetNextStateToMain();
                 return;
@@ -116,7 +122,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
             SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
-            if (TerminusConfig.SiphonDebugOverlay != null && TerminusConfig.SiphonDebugOverlay.Value)
+            if (isAuthority && TerminusConfig.SiphonDebugOverlay != null && TerminusConfig.SiphonDebugOverlay.Value)
             {
                 debugOverlay = TerminusSiphonDebugOverlay.Create(characterBody);
                 float sizeScale = characterBody ? Mathf.Max(1f, characterBody.currentScale) : 1f;

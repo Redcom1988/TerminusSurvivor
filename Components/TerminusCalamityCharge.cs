@@ -24,6 +24,12 @@ namespace TerminusSurvivor.Components
         float lingerTimer;
         /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
         public float stockSyncSuppressedUntil;
+        /// <summary>While a local action is in flight, do not overwrite it from the buff stack.</summary>
+        public float mirrorSuppressedUntil;
+        float localChangeUntil;
+        int lastServerCharges = -1;
+        int lastServerProgress = -1;
+        const float MirrorDelay = 1.5f;
 
         void Awake()
         {
@@ -92,6 +98,8 @@ namespace TerminusSurvivor.Components
                 amount *= TerminusTuning.DecimationChargeGainMultiplier;
             progress = Mathf.Min(MaxCharges, progress + amount);
             Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
@@ -106,9 +114,34 @@ namespace TerminusSurvivor.Components
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
             if (secondary)
                 secondary.stock = Mathf.Max(0, secondary.stock - 1);
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
+        }
+
+        void Update()
+        {
+            // Clients mirror server-authoritative charges (Siphon absorbs,
+            // blast spend, server-confirmed axe hits) from the synced buffs.
+            if (NetworkServer.active || !body || TerminusBuffs.Calamity == null)
+                return;
+            if (Time.time < localChangeUntil || Time.time < mirrorSuppressedUntil)
+                return;
+            int charges = body.GetBuffCount(TerminusBuffs.Calamity.buffIndex);
+            int partial = TerminusBuffs.ChargeProgress != null
+                ? body.GetBuffCount(TerminusBuffs.ChargeProgress.buffIndex) : 0;
+            lastServerCharges = charges;
+            lastServerProgress = partial;
+            float target = Mathf.Clamp(charges + Mathf.Clamp(partial, 0, 99) / 100f, 0f, MaxCharges);
+            if (Mathf.Abs(progress - target) > 0.02f)
+            {
+                progress = target;
+                if (body)
+                    body.MarkAllStatsDirty();
+                SyncStock();
+            }
         }
 
         static readonly System.Reflection.PropertyInfo MaxStockProperty =

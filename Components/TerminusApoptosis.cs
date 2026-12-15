@@ -1,3 +1,4 @@
+using R2API.Networking;
 using RoR2;
 using TerminusSurvivor.Modules;
 using UnityEngine;
@@ -28,9 +29,74 @@ namespace TerminusSurvivor.Components
         float invulnerabilityTimer;
         int displayed = -1;
 
+        // Client-only visual copy of the server's Reanimate timeline.
+        bool clientSequenceActive;
+        int clientPhase;
+        float clientTimer;
+
         public bool IsReanimating
         {
-            get { return pendingReanimate || collapsing || fading; }
+            get { return pendingReanimate || collapsing || fading || clientSequenceActive; }
+        }
+
+        /// <summary>Starts the visual-only Reanimate sequence on a client.</summary>
+        public void BeginClientReanimate()
+        {
+            if (NetworkServer.active || !body)
+                return;
+            clientSequenceActive = true;
+            clientPhase = 0;
+            clientTimer = TerminusTuning.ReanimateDelay;
+            chargePlayed = false;
+            TerminusModelAnimator.Play(body, "FullBody, Override", "Death", 0.1f);
+            body.MarkAllStatsDirty();
+            Log.Debug("Passive", $"Client Reanimate sequence started ({clientTimer:0.##}s delay).");
+        }
+
+        void UpdateClientReanimate(float dt)
+        {
+            if (!clientSequenceActive || !body)
+                return;
+            clientTimer -= dt;
+            if (clientPhase == 0)
+            {
+                if (clientTimer > 0f)
+                    return;
+                clientPhase = 1;
+                clientTimer = TerminusTuning.ReanimateFadeDuration;
+                StartBury();
+                return;
+            }
+            if (clientPhase == 1)
+            {
+                UpdateBury();
+                if (clientTimer > 0f)
+                    return;
+                EndBury();
+                clientPhase = 2;
+                clientTimer = TerminusTuning.ReanimateAssembleDuration + TerminusTuning.ReanimateChargeDuration;
+                chargePlayed = false;
+                TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
+                TerminusSounds.PlayUltimateForming(body.corePosition);
+                return;
+            }
+            if (clientPhase == 2)
+            {
+                if (!chargePlayed && clientTimer <= TerminusTuning.ReanimateChargeDuration)
+                {
+                    chargePlayed = true;
+                    TerminusModelAnimator.Play(body, "FullBody, Override", "UltCharge", 0.1f);
+                }
+                if (clientTimer <= 0f)
+                {
+                    clientSequenceActive = false;
+                    clientPhase = 0;
+                    chargePlayed = false;
+                    TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
+                    TerminusSounds.PlayUltimateExplosion(body.corePosition);
+                    body.MarkAllStatsDirty();
+                }
+            }
         }
 
         bool fading;
@@ -198,8 +264,14 @@ namespace TerminusSurvivor.Components
             // Short delay before the collapse, so it does not snap on instantly.
             pendingReanimate = true;
             pendingTimer = TerminusTuning.ReanimateDelay;
+            chargePlayed = false;
             // Play the death animation during the delay, then the reanimate sequence.
             TerminusModelAnimator.Play(body, "FullBody, Override", "Death", 0.1f);
+            // Clients run a visual-only copy of the same timeline, and root
+            // themselves while it plays.
+            if (body)
+                Networking.NetVfxSpawn.Send(body, 3, 0, Vector3.zero,
+                    Quaternion.identity, Vector3.one);
             Log.Debug("Passive", $"Reanimate armed for {pendingTimer:0.##}s.");
             return true;
         }
@@ -218,6 +290,11 @@ namespace TerminusSurvivor.Components
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
+            if (!NetworkServer.active)
+            {
+                UpdateClientReanimate(dt);
+                return;
+            }
             if (invulnerabilityTimer > 0f)
                 invulnerabilityTimer -= dt;
 
