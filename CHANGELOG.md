@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 - Multiplayer, balance and feel pass
+
+- Multiplayer damage sync: Massacre Axe and Shatterfall fault line now use `BlastAttack`, so client damage reaches the server.
+- Added `NetServerActions` for server-authoritative axe hits, Calamity Blast hits, Shatterfall/Crush effects, and fault line slows: heals, charges, Apoptosis, stun, Weaken, slow, pull, and cooldown reduction.
+- Scale sync: clients mirror Apoptosis from the synced buff stack; overcharge decay runs on the server only. Remote body size, ability areas, and VFX scale stay in sync.
+- Shatterfall clears `FullBody, Override` on exit, so remote clients cannot stay stuck in the leap/slam pose.
+- One-shot VFX now show on the host as well as clients via `TerminusEffects.SpawnNetworked`.
+- Fixed Wwise distance falloff so sounds fade down with listener distance and mute past range.
+- Reduced all screen-shake amplitudes to 40%.
+- Disabled hidden Commando `AimAnimator` components to remove unwanted bobbing.
+- Seething Rage tuning: armor per percent `45` to `25`, damage per percent `0.8` to `0.5` (max +50%), move speed penalty `-0.25`, attack speed penalty `-0.35`.
+- Overcharge self-damage now uses a global `OverchargeSelfDamageMultiplier` (default `3x`) for every ability; base fractions remain `0.01` + `0.04`. Rage damage per health is `12`.
+- Added `Networking` debug tag and host/client/authority networking logs.
+- Updated README config defaults.
+
 ## 0.4.4
 
 - Version 0.4.4.
