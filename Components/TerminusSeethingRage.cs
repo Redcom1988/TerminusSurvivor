@@ -72,7 +72,7 @@ namespace TerminusSurvivor.Components
         void CaptureBase()
         {
             captured = true;
-            baseCurrentScale = body && body._currentScale > 0f ? body._currentScale : 1f;
+            baseCurrentScale = body && body.currentScale > 0f ? body.currentScale : 1f;
             Log.Debug("Model", $"Seething Rage base scale {baseCurrentScale:0.###}");
         }
 
@@ -82,7 +82,7 @@ namespace TerminusSurvivor.Components
                 return;
             if (body)
             {
-                body._currentScale = baseCurrentScale;
+                body.currentScale = baseCurrentScale;
                 body.MarkAllStatsDirty();
             }
             appliedScale = -1f;
@@ -111,9 +111,9 @@ namespace TerminusSurvivor.Components
             if (!Mathf.Approximately(scale, appliedScale))
             {
                 appliedScale = scale;
-                body._currentScale = baseCurrentScale * scale;
+                body.currentScale = baseCurrentScale * scale;
                 body.MarkAllStatsDirty();
-                Log.Debug("Model", $"Seething Rage scale {scale:0.###} (currentScale {body._currentScale:0.###})");
+                Log.Debug("Model", $"Seething Rage scale {scale:0.###} (currentScale {body.currentScale:0.###})");
             }
 
             // Feed the Wwise TerminusScale game parameter (100 default to 400 max).

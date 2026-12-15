@@ -25,14 +25,13 @@ namespace TerminusSurvivor.SkillStates
             base.OnEnter();
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary);
             ApplyOverchargeCost();
-            // Fleeting, as in HIFUComms-EscanorPaladinSkills: the swing keeps
-            // its fixed duration and attack speed raises damage at 66%
-            // effectiveness instead. See THIRD_PARTY_NOTICES.md.
-            duration = TerminusTuning.AxeDuration + TerminusTuning.AxeGrace;
-            swingEnd = TerminusTuning.AxeSwingFraction * duration;
-            hitAge = swingEnd * 0.35f;
             string axeClip = TerminusModelAnimator.NextAxe(characterBody);
             comboFinisher = axeClip == "Shoot2";
+            // The combo finisher is faster, to reward chaining swings.
+            duration = (TerminusTuning.AxeDuration + TerminusTuning.AxeGrace) *
+                (comboFinisher ? TerminusTuning.ComboFinisherDurationMult : 1f);
+            swingEnd = TerminusTuning.AxeSwingFraction * duration;
+            hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             // Paladin-style: ride the swing bone, alternating per combo step.
