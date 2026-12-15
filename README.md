@@ -8,7 +8,8 @@ Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md
 
 ## Preview
 
-![Terminus icon](icon.png)
+![Terminus preview 1](https://i.imgur.com/kUOipaG.png)
+![Terminus preview 2](https://i.imgur.com/89GspMa.png)
 
 ## Requirements
 
