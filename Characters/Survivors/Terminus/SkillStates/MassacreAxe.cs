@@ -36,6 +36,16 @@ namespace TerminusSurvivor.SkillStates
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
+            // fire_01 has a startup delay; fire_02 does not.
+            feedbackDelay = comboFinisher ? 0f : TerminusTuning.AxeFeedbackDelay;
+            if (feedbackDelay <= 0f)
+                PlaySwingFeedback();
+        }
+
+        float feedbackDelay;
+
+        void PlaySwingFeedback()
+        {
             TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
             // Paladin-style: ride the swing bone, alternating per combo step.
             Transform swingBone = TerminusModelAnimator.FindChild(characterBody,
@@ -73,6 +83,12 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            if (feedbackDelay > 0f)
+            {
+                feedbackDelay -= Time.fixedDeltaTime;
+                if (feedbackDelay <= 0f)
+                    PlaySwingFeedback();
+            }
             if (!isAuthority)
                 return;
 

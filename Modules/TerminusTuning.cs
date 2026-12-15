@@ -34,6 +34,7 @@ namespace TerminusSurvivor.Modules
         public static float AxeDamageCoefficient = 3.2f;
         public static float AxeDuration = 1.1f; // wiki swing interval
         public static float AxeGrace = 0.1f;     // small pause between swings
+        public static float AxeFeedbackDelay = 0.1f; // fire_01 startup lag
         // The second combo swing is quicker.
         public static float ComboFinisherDurationMult = 0.8f;
         public static float ComboFinisherGraceMult = 0.5f;
@@ -79,7 +80,7 @@ namespace TerminusSurvivor.Modules
         public static float CrushShockwaveProcCoefficient = 0.7f;
         public static float CrushCooldownPerKill = 1f;
         public static float ShatterfallRecovery = 0.25f;
-        public static float ShatterfallForwardFactor = 0.45f;
+        public static float ShatterfallForwardFactor = 0.65f;
         public static float ShatterfallSprintMultiplier = 1.6f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;
