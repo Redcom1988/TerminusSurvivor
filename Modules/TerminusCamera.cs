@@ -42,7 +42,9 @@ namespace TerminusSurvivor.Modules
             cursor.EmitDelegate<System.Func<Vector3, CameraRigController, Vector3>>((direction, camRig) =>
             {
                 CharacterBody body = camRig.targetBody;
-                return body ? direction * body.currentScale : direction;
+                if (!body || !body.healthComponent || !body.healthComponent.alive)
+                    return direction;
+                return direction * body.currentScale;
             });
             cursor.Emit(OpCodes.Stloc, directionIndex);
         }
@@ -63,7 +65,7 @@ namespace TerminusSurvivor.Modules
             cursor.EmitDelegate<System.Func<float, CameraRigController, float>>((vertical, camRig) =>
             {
                 CharacterBody body = camRig.targetBody;
-                if (!body)
+                if (!body || !body.healthComponent || !body.healthComponent.alive)
                     return vertical;
                 float currentScale = body.currentScale;
                 float halfHeight = Mathf.Abs(body.corePosition.y - body.footPosition.y);

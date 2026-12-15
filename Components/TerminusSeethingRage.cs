@@ -168,13 +168,7 @@ namespace TerminusSurvivor.Components
             if (!body || !apoptosis)
                 return;
 
-            if (body.healthComponent && !body.healthComponent.alive)
-            {
-                // Never hold size or camera overrides on a dead body.
-                RestoreBase();
-                return;
-            }
-
+            // Size is kept on death, so the corpse does not visibly shrink.
             if (!TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
             {
                 RestoreBase();
