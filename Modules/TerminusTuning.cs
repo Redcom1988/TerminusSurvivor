@@ -82,7 +82,7 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallForwardFactor = 0.65f;
         public static float ShatterfallSprintMultiplier = 1.6f;
-        public static float ShatterfallMomentumCarry = 0.75f;
+        public static float ShatterfallMomentumCarry = 0.25f;
         public static float ShatterfallMaxHorizontalSpeed = 40f;
         public static float ShatterfallCooldown = 12f;
         public static float ShatterfallLeapDuration = 0.45f;
@@ -98,6 +98,7 @@ namespace TerminusSurvivor.Modules
         public static float SiphonRefillPerSecond = 6.25f;
         // Extra Special stock (Lysate Cell and similar) also speeds the refill.
         public static float SiphonRefillPerStock = 0.25f;
+        public static float SiphonVfxScaleMultiplier = 1f;
         public static float SiphonRefillDelay = 0f;
         public static float SiphonMinToRaise = 20f;
         public static float SiphonAbsorbRadius = 8f;
