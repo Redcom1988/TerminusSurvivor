@@ -192,7 +192,10 @@ namespace TerminusSurvivor.Components
             if (Time.time - lastScaleDebug >= 1f)
             {
                 lastScaleDebug = Time.time;
-                Log.Message($"Scale debug: desired={GetDesiredScale(body):0.###} current={body.currentScale:0.###} target={targetScale:0.###}");
+                Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
+                Log.Message($"Scale debug: desired={GetDesiredScale(body):0.###} current={body.currentScale:0.###} " +
+                    $"target={targetScale:0.###} modelScale={(model ? model.lossyScale.y : 0f):0.###} " +
+                    $"hurtScale={(body.mainHurtBox ? body.mainHurtBox.transform.lossyScale.y : 0f):0.###}");
             }
             if (!Mathf.Approximately(scale, appliedScale))
             {
