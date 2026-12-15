@@ -77,7 +77,10 @@ namespace TerminusSurvivor.SkillStates
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
             Transform leftHand = TerminusModelAnimator.FindBone(characterBody, "l_hand");
+            if (!leftHand)
+                leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
             Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
+            Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin}");
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             float coefficient = decimation
