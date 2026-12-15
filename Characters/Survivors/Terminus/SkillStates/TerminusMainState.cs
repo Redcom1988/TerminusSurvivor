@@ -226,8 +226,12 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
             Transform foot = FootBone(side);
             if (foot)
+            {
+                Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
+                Vector3 dustPosition = foot.position + forward * (TerminusTuning.FootstepDustForwardOffset * scale);
                 EffectManager.SpawnEffect(TerminusEffects.FootstepDust,
-                    new EffectData { origin = foot.position, scale = 0.4f * scale }, true);
+                    new EffectData { origin = dustPosition, scale = 0.4f * scale }, true);
+            }
         }
 
         const float TurnSpeedThreshold = 120f;

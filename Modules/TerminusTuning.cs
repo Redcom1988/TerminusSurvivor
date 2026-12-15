@@ -28,6 +28,7 @@ namespace TerminusSurvivor.Modules
         // Nudges the model up (+) or down (-) after grounding.
         public static float ModelGroundOffset = -0.2f;
         public static float FootstepContactHeight = 0.15f;
+        public static float FootstepDustForwardOffset = 0.3f;
 
         // Massacre Axe.
         public static float AxeDamageCoefficient = 3.2f;
