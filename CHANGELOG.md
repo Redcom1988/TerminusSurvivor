@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.17 - Fleeting, Rage cost and client audio fixes
+
+- Version 0.6.17.
+- Rage health sacrifice now exits unless the active talent is Seething Rage. Before, any talent at 100% Apoptosis paid health on Primary, Secondary, or Utility.
+- Fleeting now writes the `CharacterBody` attack speed and damage backing fields directly and logs the converted values (`[Talents] Fleeting converted...`). This avoids a private property setter silently doing nothing. Fleeting conversion runs after every `RecalculateStats`.
+- Added a C# listener-distance volume fallback for every Terminus Wwise one-shot and the Siphon loop. Remote clients that ignore the Wwise attenuation share now still reduce volume to zero at the event max distance (18m to 80m, matching the Wwise project).
+- Not copied to the Aryax profile.
+
 ## 0.6.16 - Revert pelvis lock target to 0.6.14
 
 - Version 0.6.16.

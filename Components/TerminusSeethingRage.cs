@@ -60,6 +60,9 @@ namespace TerminusSurvivor.Components
         {
             if (!body)
                 return;
+            // Rage and its health sacrifice belong only to Seething Rage.
+            if (!TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
+                return;
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
             HealthComponent health = body.healthComponent;
             if (!apoptosis || apoptosis.apoptosis < 100f || !health)

@@ -26,7 +26,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.6.16.**
+- **Version 0.6.17.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
 - **Base kit.** 160 health (+48 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.4), 6.5 m/s move speed, 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, and camera use the same 1.3x base scale.
@@ -43,7 +43,7 @@ All players in a network session must use the same mod version.
 - **Crush.** Shatterfall becomes a 12m slam with no fault line. It pulls enemies inward, launches them upward with 900 force, and stuns for 1.5 seconds. Stun-immune enemies get vanilla Weaken for 6 seconds instead. Each hit reduces Shatterfall cooldown by 0.2 seconds; each kill adds another 0.75 seconds. Two `LoaderGroundSlam` shockwaves follow at 0.8x and 0.55x radius, dealing 35% and 20% of the slam damage. The cooldown refund is not shown on the loadout card.
 - **Decimation.** Calamity Blast fires 2 weaker blasts per shot at 85% each, staggered by 0.04 seconds, with 0.3 proc and 4m splash. Each blast applies vanilla Blight for 4 seconds with a 0.5 damage multiplier, up to 5 stacks from Terminus. Charge gain is +10%, and heals are 0.5% max health per hit.
 - **Seething Rage.** Apoptosis grows Terminus up to 2.0x on top of the 30% larger base model, so the physical max size stays the same as before. Each Apoptosis percent grants 0.2 armor, +0.4% attack damage, -0.2% move speed, -0.25% attack speed, and +0.01 body scale. At 100% this is 20 armor, +40% damage, -20% move speed, -25% attack speed, and 2.0x body scale. There are no low-charge bonuses and no Overcharge. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size.
-- **Rage.** At 100% Apoptosis, abilities pay fixed true self-damage and gain Rage damage for 2 seconds. Costs are 2.5% on Primary, 1.5% on Secondary, and 3% on Utility of max health. Each 1% max health paid adds +12% damage, capped at +200%. The sacrifice does not reduce Apoptosis. It ignores armor, block, friendly-fire scaling, damage reduction, and one-shot protection and cannot kill Terminus.
+- **Rage (Seething Rage only).** At 100% Apoptosis, abilities pay fixed true self-damage and gain Rage damage for 2 seconds. Costs are 2.5% on Primary, 1.5% on Secondary, and 3% on Utility of max health. Each 1% max health paid adds +12% damage, capped at +200%. The sacrifice does not reduce Apoptosis. It ignores armor, block, friendly-fire scaling, damage reduction, and one-shot protection and cannot kill Terminus.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
 - All Terminus effects use a Wwise soundbank built from the Paladins banks. Heavy armor footsteps are layered over walking at reduced volume.

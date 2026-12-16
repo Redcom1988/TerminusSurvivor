@@ -160,6 +160,12 @@ namespace TerminusSurvivor.Modules
             typeof(CharacterBody).GetProperty("damage",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
                 System.Reflection.BindingFlags.NonPublic);
+        static readonly System.Reflection.FieldInfo AttackSpeedField =
+            typeof(CharacterBody).GetField("<attackSpeed>k__BackingField",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        static readonly System.Reflection.FieldInfo DamageField =
+            typeof(CharacterBody).GetField("<damage>k__BackingField",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
         static void OnRecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
         {
@@ -181,11 +187,16 @@ namespace TerminusSurvivor.Modules
         /// </summary>
         static void ApplyFleetingConversion(CharacterBody self)
         {
-            if (!self || AttackSpeedProperty == null || DamageProperty == null)
+            if (!self)
                 return;
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
             if (!talent)
                 return;
+            if (AttackSpeedField == null || DamageField == null)
+            {
+                Log.Warning("Fleeting cannot find CharacterBody attackSpeed/damage backing fields.");
+                return;
+            }
 
             // Undying no longer has an attack speed per charge. Only Seething
             // Rage's own attack speed curve is exempt from Fleeting.
@@ -213,12 +224,14 @@ namespace TerminusSurvivor.Modules
             float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus);
             try
             {
-                AttackSpeedProperty.SetValue(self, baseSpeed * allowedMultiplier, null);
                 float ratio = Mathf.Max(0f, TerminusTuning.FleetingAttackSpeedToDamageFraction);
-                DamageProperty.SetValue(self, self.damage * (1f + externalBonus * ratio), null);
+                float oldDamage = self.damage;
+                AttackSpeedField.SetValue(self, baseSpeed * allowedMultiplier);
+                DamageField.SetValue(self, oldDamage * (1f + externalBonus * ratio));
                 Log.Debug("Talents",
                     $"Fleeting converted attack speed +{externalBonus:0.###} into damage x{1f + externalBonus * ratio:0.###} " +
-                    $"(undying={undyingBonus:0.###} seething={seethingBonus:0.###})");
+                    $"(base={baseSpeed:0.###} oldSpeed={totalMultiplier * baseSpeed:0.###} attack={self.attackSpeed:0.###} " +
+                    $"damage={oldDamage:0.###}->{self.damage:0.###} seething={seethingBonus:0.###})");
             }
             catch (System.Exception exception)
             {
