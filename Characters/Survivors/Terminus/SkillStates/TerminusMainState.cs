@@ -77,7 +77,15 @@ namespace TerminusSurvivor.SkillStates
         void UpdateLocomotionParams()
         {
             Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
-            Vector3 localMove = Quaternion.Inverse(GetFacingTransform().rotation) * move;
+            // Terminus always faces the aim direction, so measure strafing
+            // against the flat aim direction. This keeps MoveX = +/-1 for
+            // left/right runs even if the model base is still turning.
+            Quaternion facing = GetFacingTransform().rotation;
+            Vector3 flatAim = inputBank ? inputBank.aimDirection : Vector3.zero;
+            flatAim.y = 0f;
+            if (flatAim.sqrMagnitude > 0.0001f)
+                facing = Quaternion.LookRotation(flatAim.normalized, Vector3.up);
+            Vector3 localMove = Quaternion.Inverse(facing) * move;
             localMove.y = 0f;
             float amount = Mathf.Clamp01(localMove.magnitude);
             if (localMove.sqrMagnitude > 0.0001f)
@@ -278,6 +286,8 @@ namespace TerminusSurvivor.SkillStates
                 $"capsuleTop={(characterMotor ? characterMotor.capsuleHeight : 0f):0.##} " +
                 $"dirMove={(characterDirection ? characterDirection.moveVector.ToString() : "none")} " +
                 $"aim={(inputBank ? inputBank.aimDirection.ToString() : "none")} " +
+                $"inputMove={(inputBank ? inputBank.moveVector.ToString() : "none")} " +
+                $"moveX={(animator ? animator.GetFloat("MoveX") : 0f):0.##} moveY={(animator ? animator.GetFloat("MoveY") : 0f):0.##} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} client={UnityEngine.Networking.NetworkClient.active} " +
                 $"auth={isAuthority} scale={characterBody.currentScale:0.##} apop={characterBody.GetComponent<TerminusApoptosis>()?.apoptosis ?? 0f:0.#} " +
                 AnimatorDiagnostics());

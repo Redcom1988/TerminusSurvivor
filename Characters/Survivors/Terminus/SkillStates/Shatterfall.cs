@@ -16,6 +16,7 @@ namespace TerminusSurvivor.SkillStates
         float duration;
         bool slammed;
         Vector3 leapPoint;
+        Vector3 leapDirection;
 
         public override void OnEnter()
         {
@@ -52,6 +53,12 @@ namespace TerminusSurvivor.SkillStates
                 targetHeight = hitInfo.point.y - transform.position.y;
             }
             leapPoint = transform.position + flatDirection * leapDistance + Vector3.up * targetHeight;
+            leapDirection = flatDirection;
+            // Face the leap direction at once. Without this the body keeps
+            // the last move input direction during the whole leap, so a
+            // sideways or backward input makes the model face left.
+            FaceDirection(flatDirection, true);
+            Log.Debug("Abilities", $"Shatterfall leap dir={flatDirection} aim={aimRay.direction} dist={leapDistance:0.##}");
 
             if (isAuthority && characterMotor)
             {
@@ -83,6 +90,13 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            // Keep the body facing the camera aim for the whole leap and
+            // recovery, same as TerminusMainState.
+            Vector3 facing = inputBank ? inputBank.aimDirection : leapDirection;
+            facing.y = 0f;
+            if (facing.sqrMagnitude < 0.0001f)
+                facing = leapDirection;
+            FaceDirection(facing, false);
             if (slammed)
             {
                 // Short recovery lock after the slam, then back to main.
@@ -132,6 +146,19 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.1f);
             else
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
+        }
+
+        void FaceDirection(Vector3 direction, bool instant)
+        {
+            if (!characterDirection)
+                return;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f)
+                return;
+            direction.Normalize();
+            characterDirection.moveVector = direction;
+            if (instant)
+                characterDirection.forward = direction;
         }
 
         void ReduceCooldown(int hits, int kills)

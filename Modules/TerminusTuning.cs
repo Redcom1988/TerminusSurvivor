@@ -20,7 +20,7 @@ namespace TerminusSurvivor.Modules
         public static float UndyingHealthFractionPerKillStack = 0.0025f;
         public static int UndyingEliteKillStacks = 4;
         public static int UndyingBossKillStacks = 12;
-        public static int UndyingHealthStackCap = 200;
+        public static int UndyingHealthStackCap = 500;
         // At stage start, keep this share of stacks gained during the stage.
         public static float UndyingStageStackKeepFraction = 0.5f;
         // Siphon synergy for Undying.

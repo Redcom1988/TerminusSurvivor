@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.3 - Facing fix, Undying keywords and final balance pass
+
+- Version 0.6.3.
+- Shatterfall now faces the leap direction at once and keeps facing the camera aim during the leap and recovery. Sideways or backward movement input no longer makes the model face left.
+- Movement now measures strafing from the flat aim direction instead of the turning model base. The model log now shows input move, MoveX, and MoveY for checking left/right run blends.
+- Undying uses two keywords: **Abyssal Armor** (held-charge armor and Siphon synergy) and **Undying Vitality** (kill stacks and permanent max health).
+- Undying Vitality stack cap raised from 200 (+50% max health) to 500 (+125% max health).
+- Final balance pass: no other tuning values changed. Charges, Siphon, Seething Rage, Decimation, Crush, and base stats stay at their 0.6.2 values.
+
 ## 0.6.2 - Size, regen, icons and config migration fix
 
 - Version 0.6.2.

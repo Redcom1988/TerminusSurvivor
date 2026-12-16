@@ -146,16 +146,28 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Requires at least <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}</style> Abyssal Energy to raise.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",
+                "<style=cKeywordName>Abyssal Armor</style><style=cSub>Each held Calamity Charge grants " +
+                $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style>. " +
+                $"Charges past {TerminusTuning.MaxCharges} give " +
+                $"{Percent(TerminusTuning.ChargeBeyondCapFactor)} as much armor. " +
+                "Each held charge also improves Power Siphon: " +
+                $"<style=cIsUtility>+{Percent(TerminusTuning.UndyingSiphonChargeGainMultiplier - 1f)} Calamity Charge gain</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.UndyingSiphonDrainMultiplier - 1f)} Abyssal Energy drain</style>, " +
+                $"and <style=cIsUtility>+{Percent(TerminusTuning.UndyingSiphonRefillMultiplierPerCharge)} refill per charge</style>.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_UNDYING_VITALITY",
+                "<style=cKeywordName>Undying Vitality</style><style=cSub>Each stack grants " +
+                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base max health</style> " +
+                $"(max {TerminusTuning.UndyingHealthStackCap} stacks). " +
+                $"Kills grant {TerminusTuning.UndyingEliteKillStacks} stacks for elites, " +
+                $"{TerminusTuning.UndyingBossKillStacks} for bosses, or 1 for normal enemies. " +
+                $"At a new stage, {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of that stage's stacks become permanent.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                $"Held <style=cIsUtility>Calamity Charges</style> grant " +
-                $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> each, " +
-                "with diminishing returns past 4 charges. " +
-                $"Kills grant <style=cIsUtility>Undying</style> stacks worth " +
-                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base max health</style> each; " +
-                $"elites give {TerminusTuning.UndyingEliteKillStacks} stacks and bosses give {TerminusTuning.UndyingBossKillStacks}. " +
-                $"At a new stage, keep {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of that stage's stacks permanently. " +
-                "Siphon gains more Calamity Charges, drains slower, and refills faster for each held charge.");
+                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsHealing>Abyssal Armor</style> " +
+                "and improve <style=cIsUtility>Abyssal Energy</style> for Power Siphon. " +
+                "Kills grant <style=cIsUtility>Undying Vitality</style> stacks. " +
+                "Vitality stacks persist through Reanimate.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> with no fault line. " +
@@ -872,6 +884,10 @@ namespace TerminusSurvivor.Survivors.Terminus
             SeethingRageDef.keywordTokens = new[]
             {
                 TokenPrefix + "KEYWORD_RAGE", TokenPrefix + "KEYWORD_SEETHING"
+            };
+            UndyingDef.keywordTokens = new[]
+            {
+                TokenPrefix + "KEYWORD_ABYSSAL_ARMOR", TokenPrefix + "KEYWORD_UNDYING_VITALITY"
             };
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
