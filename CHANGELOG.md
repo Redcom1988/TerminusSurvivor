@@ -4,7 +4,7 @@
 
 - Version 0.6.1.
 - Refreshed all loadout descriptions and keywords to match current values: axe aim arc and caps, lingering charge armor, fault-line damage and Shatterfall heal, Blast cooldown/meter refund, Siphon description, Crush radius/no fault line, Decimation charge speed, Reanimate eruption Apoptosis seeding, and Inferno on the Abominable unlock.
-- Seething Rage description now starts with `Overcharge. Rage.` and uses three short keywords: Overcharge, Rage, and Seething. Seething holds the per-percent stat scaling. Rage Costs and Apoptosis Thresholds are not shown.
+- Seething Rage description now starts with `Overcharge. Rage.` and uses three short keywords: Overcharge, Rage, and Seething. Seething holds the per-percent stat scaling. Rage describes sacrificing health for extra ability damage, with higher Overcharge costing more; the sacrifice ignores armor and damage reduction and cannot kill you. Rage Costs and Apoptosis Thresholds are not shown.
 - Power Siphon now also feeds on melee and point-blank hits from the front. Those hits still land on Terminus, so Siphon can drain melee damage without blocking it. Ranged attacks in the cone are still blocked.
 
 ## 0.6.0 - Unlocks, AI and feel pass

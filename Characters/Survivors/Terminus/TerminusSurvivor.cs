@@ -99,9 +99,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Overcharge boosts eruption damage and radius, and slowly decays after " +
                 $"{Number(TerminusTuning.SeethingRageOverchargeDelay)}s without landing a hit.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
-                "<style=cKeywordName>Rage</style><style=cSub>Overcharged abilities pay " +
-                "<style=cIsHealth>true self-damage</style> that ignores armor and damage reduction and cannot kill you. " +
-                $"The health paid grants bonus damage for {Number(TerminusTuning.RageDuration)}s.</style>");
+                "<style=cKeywordName>Rage</style><style=cSub>Whilst Overcharged, your abilities sacrifice health " +
+                $"to deal extra damage for {Number(TerminusTuning.RageDuration)}s based on the health sacrificed. " +
+                "Higher Overcharge sacrifices more health. " +
+                "This sacrifice ignores armor and damage reduction and cannot kill you.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
                 $"<style=cIsDamage>Grounding</style>. Swing the axe in a " +
