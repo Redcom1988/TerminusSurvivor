@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.8 - Aim-relative attack animations
+
+- Version 0.6.8.
+- Added aim-relative attack clips: `fire_01_swing_aim`, `fire_01_waitloop_aim`, `fire_01_return_aim`, `fire_02_aim`, `ability_rmb_fire_aim`, and `ability_rmb_return_aim`. Each keeps only shoulder, arm, hand, finger, and weapon curves. Spine, neck, head, hips, and legs are removed so they come from the base and Aim layers.
+- The Gesture layer now uses the aim-relative clips. The Aim layer can stay active during Primary and Secondary without hiding the swing: the arms play the attack clip while the chest faces the crosshair. Rebuilt the asset bundle.
+- Updated `ROR2Resources/playerlook-anim.md` with the aim-relative clip builder pattern.
+
 ## 0.6.7 - Attack facing, cancel window, Siphon taunt and regen pass
 
 - Version 0.6.7.

@@ -20,6 +20,7 @@ public static class TerminusAssetBuilder
     const string AbominablePrefabPath = PrefabFolder + "/mdlTerminusAbominable.prefab";
     const string DisplayPrefabPath = PrefabFolder + "/TerminusDisplay.prefab";
     const string HudPrefabPath = PrefabFolder + "/TerminusHud.prefab";
+    const string AimClipFolder = AssetsFolder + "/AimClips";
     const string BundleName = "terminusassetbundle";
     const string BundleOutput = "AssetBundles";
 
@@ -89,6 +90,9 @@ public static class TerminusAssetBuilder
             clip.wrapMode = IsLoopingClip(clip.name) ? WrapMode.Loop : WrapMode.Once;
             EditorUtility.SetDirty(clip);
         }
+        string[] aimClipPaths;
+        AnimationClip[] aimClips = CreateAimClips(clips, out aimClipPaths);
+        AnimationClip[] allClips = clips.Concat(aimClips).ToArray();
 
         foreach (string file in Directory.GetFiles(TextureFolder, "*.png"))
             ConfigureTexture(file.Replace("\\", "/"), file.Contains("_nrm"));
@@ -101,7 +105,7 @@ public static class TerminusAssetBuilder
         Material abomHeadMaterial = CreateMaterial("matTerminusAbomHead", "t_pc_terminus_id2_skin02a");
         Material abomWeaponMaterial = CreateMaterial("matTerminusAbomWeapon", "t_wep_terminus_skin02a_1p");
 
-        AnimatorController controller = CreateController(clips);
+        AnimatorController controller = CreateController(allClips);
         GameObject modelPrefab = CreateModelPrefab(FbxPath, ModelPrefabPath, "mdlTerminus",
             controller, bodyMaterial, headMaterial, crystalMaterial, weaponMaterial);
         CreateDisplayPrefab(modelPrefab);
@@ -145,7 +149,7 @@ public static class TerminusAssetBuilder
             MaterialFolder + "/matTerminusAbomBody.mat",
             MaterialFolder + "/matTerminusAbomHead.mat",
             MaterialFolder + "/matTerminusAbomWeapon.mat",
-        }.Concat(textures).ToArray();
+        }.Concat(textures).Concat(aimClipPaths).ToArray();
 
         AssetBundleBuild[] buildMap =
         {
@@ -225,6 +229,72 @@ public static class TerminusAssetBuilder
             keepOriginalPositionY = source.keepOriginalPositionY,
             keepOriginalPositionXZ = source.keepOriginalPositionXZ,
         };
+    }
+
+    // Gesture clips are authored as full-body swings. The Gesture layer plays
+    // them with the torso Aim layer on, so make variants that keep only the
+    // shoulder, arm, hand, finger, and weapon curves. Spine, neck, head, hips,
+    // and legs come from the base layer and the Aim layer.
+    static readonly string[] AimClipSources =
+    {
+        "fire_01_swing", "fire_01_waitloop", "fire_01_return", "fire_02",
+        "ability_rmb_fire", "ability_rmb_return"
+    };
+
+    static readonly string[] AimBoneTokens =
+    {
+        "clavicle", "shoulder", "upperarm", "forearm", "hand", "finger",
+        "wep", "weapon", "prop", "muzzle", "axeblur"
+    };
+
+    static bool IsAimBonePath(string path)
+    {
+        if (string.IsNullOrEmpty(path))
+            return false;
+        int slash = path.LastIndexOf('/');
+        string leaf = (slash >= 0 ? path.Substring(slash + 1) : path).ToLowerInvariant();
+        return AimBoneTokens.Any(token => leaf.Contains(token));
+    }
+
+    static AnimationClip[] CreateAimClips(AnimationClip[] clips, out string[] paths)
+    {
+        AssetDatabase.DeleteAsset(AimClipFolder);
+        AssetDatabase.CreateFolder(AssetsFolder, "AimClips");
+        System.Collections.Generic.List<AnimationClip> result = new System.Collections.Generic.List<AnimationClip>();
+        System.Collections.Generic.List<string> assetPaths = new System.Collections.Generic.List<string>();
+        foreach (string sourceName in AimClipSources)
+        {
+            AnimationClip source = FindClip(clips, sourceName);
+            if (!source)
+            {
+                Debug.LogWarning("Aim clip source missing: " + sourceName);
+                continue;
+            }
+            AnimationClip aimed = new AnimationClip();
+            aimed.name = sourceName + "_aim";
+            aimed.frameRate = source.frameRate;
+            aimed.wrapMode = source.wrapMode;
+            aimed.legacy = false;
+            int copied = 0;
+            foreach (EditorCurveBinding binding in AnimationUtility.GetCurveBindings(source))
+            {
+                if (!IsAimBonePath(binding.path))
+                    continue;
+                AnimationCurve curve = AnimationUtility.GetEditorCurve(source, binding);
+                if (curve == null)
+                    continue;
+                AnimationUtility.SetEditorCurve(aimed, binding, curve);
+                copied++;
+            }
+            string path = AimClipFolder + "/" + aimed.name + ".anim";
+            AssetDatabase.CreateAsset(aimed, path);
+            result.Add(aimed);
+            assetPaths.Add(path);
+            Debug.Log("TERMINUS_AIM_CLIP " + aimed.name + " curves=" + copied);
+        }
+        AssetDatabase.SaveAssets();
+        paths = assetPaths.ToArray();
+        return result.ToArray();
     }
 
     static AnimationClip FindClip(AnimationClip[] clips, string simpleName)
@@ -341,17 +411,23 @@ public static class TerminusAssetBuilder
         gesture.defaultState = gestureEmpty;
         // 50% longer swings: play the axe clips at two thirds speed.
         AnimatorState shoot = AddState(gesture, "Shoot",
-            FindClip(clips, "fire_01_swing") ?? FindClip(clips, "fire_01") ?? idle);
+            FindClip(clips, "fire_01_swing_aim") ?? FindClip(clips, "fire_01_swing") ?? FindClip(clips, "fire_01") ?? idle);
         shoot.speed = 1f;
-        AnimatorState waitLoop = AddState(gesture, "WaitLoop", FindClip(clips, "fire_01_waitloop"));
-        AnimatorState axeReturn = AddState(gesture, "Return", FindClip(clips, "fire_01_return"));
-        AnimatorState shoot2 = AddState(gesture, "Shoot2", FindClip(clips, "fire_02") ?? idle);
+        AnimatorState waitLoop = AddState(gesture, "WaitLoop",
+            FindClip(clips, "fire_01_waitloop_aim") ?? FindClip(clips, "fire_01_waitloop"));
+        AnimatorState axeReturn = AddState(gesture, "Return",
+            FindClip(clips, "fire_01_return_aim") ?? FindClip(clips, "fire_01_return"));
+        AnimatorState shoot2 = AddState(gesture, "Shoot2",
+            FindClip(clips, "fire_02_aim") ?? FindClip(clips, "fire_02") ?? idle);
         shoot2.speed = 1f;
-        AnimatorState blastState = AddState(gesture, "Blast", FindClip(clips, "ability_rmb_fire") ?? idle);
+        AnimatorState blastState = AddState(gesture, "Blast",
+            FindClip(clips, "ability_rmb_fire_aim") ?? FindClip(clips, "ability_rmb_fire") ?? idle);
         // The shoot pose loops while the volley fires; C# plays the return.
-        AnimatorState blastReturn = AddState(gesture, "BlastReturn", FindClip(clips, "ability_rmb_return"));
+        AnimatorState blastReturn = AddState(gesture, "BlastReturn",
+            FindClip(clips, "ability_rmb_return_aim") ?? FindClip(clips, "ability_rmb_return"));
         // Plays the return backwards, quickly, as the enter animation.
-        AnimatorState blastEnter = AddState(gesture, "BlastEnter", FindClip(clips, "ability_rmb_return"));
+        AnimatorState blastEnter = AddState(gesture, "BlastEnter",
+            FindClip(clips, "ability_rmb_return_aim") ?? FindClip(clips, "ability_rmb_return"));
         blastEnter.speed = -2f;
         AddExitTimeTransition(blastReturn, gestureEmpty, 1f);
         AddExitTimeTransition(shoot, waitLoop, 1f);
