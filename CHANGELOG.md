@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added unlock conditions: Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier.
+- Added the survivor and Abominable `UnlockableDef` entries, achievement classes, and language tokens.
+- AI pass: primary is now melee range (`0-6.5m`), Shatterfall range is `5-22m`, Calamity Blast starts at `5m`, and Power Siphon is a defensive hold when Terminus is below 80% health at `4-25m`.
+- README: documented unlock conditions and refreshed work-in-progress and known-issues lists.
+
 ## 0.5.2 - Config metadata
 
 - Added config metadata (`[Meta] ConfigVersion` and `[TuningDefaults]`). On upgrade, an untouched tuning key takes a changed default, user-edited keys keep their values, unchanged defaults stay as they are, and removed keys are cleaned from the file.

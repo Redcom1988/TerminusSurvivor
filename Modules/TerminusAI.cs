@@ -30,7 +30,7 @@ namespace TerminusSurvivor.Modules
             Survivors.Terminus.TerminusSurvivor survivor = Survivors.Terminus.TerminusSurvivor.instance;
 
             AISkillDriver shatterfall = AddDriver(masterPrefab, "TerminusShatterfall", SkillSlot.Utility,
-                minDistance: 6f, maxDistance: 30f,
+                minDistance: 5f, maxDistance: 22f,
                 movement: AISkillDriver.MovementType.ChaseMoveTarget,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.PressOnce,
@@ -39,7 +39,7 @@ namespace TerminusSurvivor.Modules
                 shatterfall.requiredSkill = survivor.ShatterfallDef;
 
             AISkillDriver blast = AddDriver(masterPrefab, "TerminusCalamityBlast", SkillSlot.Secondary,
-                minDistance: 8f, maxDistance: 45f,
+                minDistance: 5f, maxDistance: 45f,
                 movement: AISkillDriver.MovementType.ChaseMoveTarget,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.PressOnce,
@@ -47,18 +47,21 @@ namespace TerminusSurvivor.Modules
             if (survivor != null && survivor.CalamityBlastDef != null)
                 blast.requiredSkill = survivor.CalamityBlastDef;
 
+            // Defensive channel: hold Siphon only when Terminus is hurt and an
+            // enemy is in mid range. Do not gate it on the target's health.
             AISkillDriver siphon = AddDriver(masterPrefab, "TerminusPowerSiphon", SkillSlot.Special,
-                minDistance: 10f, maxDistance: 40f,
+                minDistance: 4f, maxDistance: 25f,
                 movement: AISkillDriver.MovementType.StrafeMovetarget,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.Hold,
                 requireReady: true, requiresLoS: true,
-                maxTargetHealthFraction: 0.75f);
+                maxHealthFraction: 0.8f);
             if (survivor != null && survivor.PowerSiphonDef != null)
                 siphon.requiredSkill = survivor.PowerSiphonDef;
 
+            // Melee only. If the enemy is farther away, the chase driver runs.
             AISkillDriver primary = AddDriver(masterPrefab, "TerminusPrimary", SkillSlot.Primary,
-                minDistance: 0f, maxDistance: 70f,
+                minDistance: 0f, maxDistance: 6.5f,
                 movement: AISkillDriver.MovementType.ChaseMoveTarget,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.Hold,

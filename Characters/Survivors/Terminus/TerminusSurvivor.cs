@@ -40,6 +40,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             instance = this;
             RegisterLanguage();
             RegisterStates();
+            Modules.TerminusUnlockables.Init();
             CreatePlaceholderBody();
             AttachBundledModel();
             InitializeEntityStateMachines();
@@ -67,6 +68,16 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The juggernaut falls.");
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
             Modules.Language.Add(TokenPrefix + "SKIN_ABOMINABLE", "Abominable");
+            Modules.Language.Add(TokenPrefix + "UNLOCK_SURVIVOR_NAME", "Terminus");
+            Modules.Language.Add(TokenPrefix + "UNLOCK_ABOMINABLE_NAME", "Abominable Terminus");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_NAME",
+                "The Juggernaut Arrives");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.SurvivorAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
+                "Reach stage 3.");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.AbominableAchievementIdentifier.ToUpperInvariant() + "_NAME",
+                "Abominable");
+            Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.AbominableAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
+                "Complete a run as Terminus on Monsoon or higher, or on Eclipse.");
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
@@ -443,7 +454,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 new Color(0.95f, 0.95f, 0.95f), new Color(0.95f, 0.90f, 0.80f),
                 new Color(0.60f, 0.80f, 1f), new Color(0.15f, 0.15f, 0.15f));
             SkinDef skin = Modules.Skins.CreateSkinDef("TerminusAbominable", icon,
-                characterModel.baseRendererInfos, characterModel.gameObject);
+                characterModel.baseRendererInfos, characterModel.gameObject,
+                Modules.TerminusUnlockables.AbominableUnlockable);
             skin.nameToken = TokenPrefix + "SKIN_ABOMINABLE";
 
             CharacterModel.RendererInfo[] infos =
@@ -1015,6 +1027,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             survivorDef.outroFlavorToken = TokenPrefix + "OUTRO_FLAVOR";
             survivorDef.mainEndingEscapeFailureFlavorToken = TokenPrefix + "OUTRO_FAILURE";
             survivorDef.desiredSortPosition = 100f;
+            survivorDef.unlockableDef = Modules.TerminusUnlockables.SurvivorUnlockable;
             Modules.Content.AddSurvivorDef(survivorDef);
             Log.Message("Registered the Terminus survivor and skill loadout.");
         }

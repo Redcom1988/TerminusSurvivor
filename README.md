@@ -28,6 +28,7 @@ All players in a network session must use the same mod version.
 
 - **Version 0.5.2.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
+- **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
 - **Base kit.** 160 health (+48 per level), 1 health regen (+0.2), 20 armor, 12 damage (+2.4), 7 m/s move speed, 1 jump.
 - **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge grants 6 armor (8 with Undying) and lingers for 4 seconds after spending. Charges past the cap have diminishing returns. Undying also gives 7% move speed and 4% attack speed per charge.
 - **Reanimate.** Kills build 4 Apoptosis for normal enemies, 12 for elites, and 45 for bosses. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2.5 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower. It carries between stages.
@@ -259,17 +260,19 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 
 ## Work in progress
 
-- Full multiplayer and AI tests.
+- AI playtest as an ally, enemy master, and doppelganger.
+- Two-profile multiplayer verification on the latest build.
+- Balance playtest with the 0.5.1 tuning values.
 - Better aim-aligned swing and blast gesture animations.
-- Final balance pass.
-- Unlock challenges.
 - Alternate skills (Cleaver Combo, Calamity Lance, Grave March, Grave Ward).
 - More Paladins value verification.
+- In-game verification of the 0.5.2 config metadata migration.
 
 ## Known issues
 
 - Swing and blast gesture animations use fixed upper-body clips; aim pitch/yaw correction is not applied.
-- Multiplayer networking of attached VFX has not been tested across a real host/client session yet.
+- Multiplayer networking passes code checks, but still needs a full two-profile playtest on the latest build.
+- Unlock achievements and AI drivers compile and register, but have not had an in-game verification pass yet.
 
 ## Asset folders
 
