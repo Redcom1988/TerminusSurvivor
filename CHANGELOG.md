@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Refreshed all loadout descriptions and keywords to match current values: axe aim arc and caps, lingering charge armor, fault-line damage and Shatterfall heal, Blast cooldown/meter refund, Siphon minimum cost and close-range exclusion, Crush radius/no fault line, Decimation charge speed, Reanimate eruption Apoptosis seeding, and Inferno on the Abominable unlock.
+- Split long Seething Rage tooltips into short keywords: Overcharge, Rage, Rage Costs, Apoptosis Scaling, and Apoptosis Thresholds. The Seething Rage talent description now starts with `Overcharge. Rage.` and points to Apoptosis Scaling for per-percent values.
+
 ## 0.6.0 - Unlocks, AI and feel pass
 
 - Version 0.6.0.

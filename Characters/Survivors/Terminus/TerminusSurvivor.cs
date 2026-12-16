@@ -60,10 +60,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cIsUtility>Calamity Charges</style> reward him for mixing the two." +
                 "<style=cSub>\r\n\r\n" +
                 "< ! > Reanimate: kills build up Apoptosis. When it is full, lethal damage makes him collapse, erupt, and rise again.\r\n\r\n" +
-                "< ! > Massacre Axe swings in a wide arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
-                "< ! > Calamity Blast spends every charge to fire more orbs.\r\n\r\n" +
-                "< ! > Shatterfall leaps toward your aim and slams down, slowing enemies.\r\n\r\n" +
-                "< ! > Power Siphon raises a funnel that absorbs enemy projectiles and refills the meter.</style>");
+                "< ! > Massacre Axe swings in an aimable arc, forces flyers down, and builds Calamity Charges.\r\n\r\n" +
+                "< ! > Calamity Blast spends stored charges to fire extra blasts.\r\n\r\n" +
+                "< ! > Shatterfall leaps along your aim and slams down, slowing enemies.\r\n\r\n" +
+                "< ! > Power Siphon raises a funnel that absorbs enemy attacks while its Abyssal Energy drains.</style>");
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "Death is only a delay.");
             Modules.Language.Add(TokenPrefix + "OUTRO_FAILURE", "The juggernaut falls.");
             Modules.Language.Add(TokenPrefix + "SKIN_DEFAULT", "Default");
@@ -77,7 +77,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.AbominableAchievementIdentifier.ToUpperInvariant() + "_NAME",
                 "Abominable");
             Modules.Language.Add("ACHIEVEMENT_" + Modules.TerminusUnlockables.AbominableAchievementIdentifier.ToUpperInvariant() + "_DESCRIPTION",
-                "Complete a run as Terminus on Monsoon or higher, or on Eclipse.");
+                "Complete a run as Terminus on Monsoon or higher, Inferno, or Eclipse.");
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
@@ -86,6 +86,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
+                $"With Seething Rage, eruption hits also seed Apoptosis at a reduced rate. " +
                 $"Each revival in a stage makes the next one charge slower.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
@@ -94,55 +95,83 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Each revival in a stage makes the next one charge slower.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OVERCHARGE",
                 $"<style=cKeywordName>Overcharge</style><style=cSub>Apoptosis can overcharge, up to " +
-                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharge boosts eruption damage and radius. " +
-                "Slowly decays over time.</style>");
+                $"{Number(TerminusTuning.SeethingRageOverchargeMax)}%. Overcharged abilities pay health for Rage. " +
+                $"Overcharge boosts eruption damage and radius, and slowly decays after " +
+                $"{Number(TerminusTuning.SeethingRageOverchargeDelay)}s without landing a hit.</style>");
+            float primaryBaseCost = TerminusTuning.OverchargeSelfDamageFraction *
+                TerminusTuning.RageCostPrimary * TerminusTuning.OverchargeSelfDamageMultiplier;
+            float primaryMaxCost = (TerminusTuning.OverchargeSelfDamageFraction +
+                TerminusTuning.OverchargeSelfDamageExtraFraction) * TerminusTuning.RageCostPrimary *
+                TerminusTuning.OverchargeSelfDamageMultiplier;
+            float secondaryBaseCost = TerminusTuning.OverchargeSelfDamageFraction *
+                TerminusTuning.RageCostSecondary * TerminusTuning.OverchargeSelfDamageMultiplier;
+            float secondaryMaxCost = (TerminusTuning.OverchargeSelfDamageFraction +
+                TerminusTuning.OverchargeSelfDamageExtraFraction) * TerminusTuning.RageCostSecondary *
+                TerminusTuning.OverchargeSelfDamageMultiplier;
+            float utilityBaseCost = TerminusTuning.OverchargeSelfDamageFraction *
+                TerminusTuning.RageCostUtility * TerminusTuning.OverchargeSelfDamageMultiplier;
+            float utilityMaxCost = (TerminusTuning.OverchargeSelfDamageFraction +
+                TerminusTuning.OverchargeSelfDamageExtraFraction) * TerminusTuning.RageCostUtility *
+                TerminusTuning.OverchargeSelfDamageMultiplier;
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
-                "<style=cKeywordName>Rage</style><style=cSub>Each overcharge percentage makes your abilities sacrifice " +
-                $"{Percent(TerminusTuning.OverchargeSelfDamageExtraFraction / (TerminusTuning.SeethingRageOverchargeMax - 100f))} hp " +
-                "to deal additional damage based on health sacrificed. (Health sacrificed max depends on ability type)</style>");
+                "<style=cKeywordName>Rage</style><style=cSub>Overcharged abilities pay " +
+                "<style=cIsHealth>true self-damage</style> that ignores armor and damage reduction and cannot kill you. " +
+                $"The health paid grants bonus damage for {Number(TerminusTuning.RageDuration)}s.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE_COSTS",
+                "<style=cKeywordName>Rage Costs</style><style=cSub>" +
+                $"From 101% to 150% Overcharge: Primary {Percent(primaryBaseCost)}-{Percent(primaryMaxCost)}, " +
+                $"Secondary {Percent(secondaryBaseCost)}-{Percent(secondaryMaxCost)}, " +
+                $"Utility {Percent(utilityBaseCost)}-{Percent(utilityMaxCost)} of max health. " +
+                $"Each 1% max health paid adds <style=cIsDamage>{Percent(TerminusTuning.RageDamageBonusPerFullHealthFraction / 100f)} damage</style>, " +
+                $"capped at <style=cIsDamage>+{Percent(TerminusTuning.RageMaxDamageBonusFraction)}</style>.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                $"<style=cIsDamage>Grounding</style>. Swing the axe for " +
+                $"<style=cIsDamage>Grounding</style>. Swing the axe in a " +
+                $"{Number(TerminusTuning.AxeRadius)}m aimable arc for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
-                $"every {Number(TerminusTuning.AxeDuration)}s. " +
+                $"every {Number(TerminusTuning.AxeDuration)}s. Aim up or down to hit flying enemies. " +
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit)} of a Calamity Charge</style> " +
-                $"healing <style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} health</style> per hit " +
-                $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the combo finisher). " +
-                $"Builds <style=cIsUtility>Calamity Charges</style>.");
+                $"(up to {TerminusTuning.AxeChargeHitsPerSwingCap} hits per swing) and heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style> per hit " +
+                $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the faster combo finisher, " +
+                $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits).");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 $"<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.ArmorPerCharge)} armor</style>. " +
-                $"Diminishing returns past the charge cap. Spent by Calamity Blast.</style>");
+                $"Spent charges keep their armor for {Number(TerminusTuning.ChargeLingerDuration)}s after Calamity Blast uses them. " +
+                "Diminishing returns past the base charge cap. Spent by Calamity Blast.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
-                "<style=cKeywordName>Grounding</style><style=cSub>Every swing forces flying enemies nearby toward the ground. " +
-                "Heavy enemies and flying bosses only dip partway.</style>");
+                $"<style=cKeywordName>Grounding</style><style=cSub>Axe hits and Shatterfall force flying enemies within " +
+                $"{Number(TerminusTuning.FleetingRadius)}m (scaled by size) toward the ground. " +
+                "Normal enemies are slammed down quickly; bosses are pushed down more slowly.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
                 "Capacity and recharge increased from sources that increase special stock.</style>");
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
-                $"Fire a mass of calamity dealing <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> " +
-                $"and an additional one for every stored <style=cIsUtility>Calamity Charge</style>. " +
-                $"Each direct hit restores <style=cIsUtility>Abyssal Energy</style> and heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} health</style>.");
+                $"Fire a hitscan blast for <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style>, " +
+                $"plus one extra shot per stored <style=cIsUtility>Calamity Charge</style>, one at a time. " +
+                $"Each direct hit restores {Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style> " +
+                $"and heals <style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style>. " +
+                $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"<style=cIsDamage>Grounding</style>. Leap toward where you're facing and slam for " +
+                $"<style=cIsDamage>Grounding</style>. Leap along your aim and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
-                $"A fault line extends forward, damaging and slowing enemies. " +
+                $"A fault line extends forward, dealing 50% damage and slowing enemies. " +
                 $"Heals <style=cIsHealing>{Percent(TerminusTuning.ShatterfallHealFractionPerHit)} max health</style> " +
-                $"per enemy hit, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +
+                $"per enemy hit by the slam or fault line, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +
                 $"Hits harder, wider, and sends more fault-line segments the faster you fall.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Raise a funnel that absorbs enemy projectiles, hitscan shots and explosions in front of you, " +
                 "draining <style=cIsUtility>Abyssal Energy</style>. " +
-                $"Pushes nearby enemies back once on activation. Melee attacks are not absorbed. " +
-                $"Requires a minimum of <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}%</style> Abyssal Energy charge to raise. " +
+                $"Pushes nearby enemies back once on activation. Melee and very close hits are not absorbed. " +
+                $"Requires at least <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}</style> Abyssal Energy to raise. " +
                 $"Absorbing damage builds <style=cIsUtility>Calamity Charges</style>.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
@@ -150,12 +179,13 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
                 $"Each <style=cIsUtility>Calamity Charge</style> grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> " +
-                $"instead of {Number(TerminusTuning.ArmorPerCharge)}, and charges grant " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
+                $"instead of {Number(TerminusTuning.ArmorPerCharge)}, including lingering spent-charge armor. " +
+                $"Active charges also grant <style=cIsUtility>{Percent(TerminusTuning.MoveSpeedPerCharge)} move speed</style> and " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.AttackSpeedPerCharge)} attack speed</style>.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                $"Shatterfall pulls enemies inward, launches them upward, and <style=cIsDamage>Stuns</style> them for " +
+                $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> with no fault line. " +
+                $"It pulls enemies inward, launches them upward, and <style=cIsDamage>Stuns</style> them for " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.CrushWeakenDuration)} seconds</style> instead. " +
@@ -167,25 +197,34 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
-                $"They explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)} m</style> " +
-                $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} health</style> on hit.");
-            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
-            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                "Axe and ability hits build up <style=cIsUtility>Apoptosis</style>. " +
-                "Whilst Apoptosis is uncharged, you are <style=cIsUtility>nimble</style>. " +
-                "As Apoptosis charges up, you get <style=cIsHealth>larger and bulkier</style>. " +
-                $"Each Apoptosis percent grants <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>, " +
-                $"increases <style=cIsDamage>attack damage by {Percent(TerminusTuning.SeethingRageDamagePerPercent)}</style>, " +
-                $"changes <style=cIsUtility>move speed by {Percent(TerminusTuning.SeethingRageMoveSpeedPerPercent)}</style> and " +
-                $"<style=cIsUtility>attack speed by {Percent(TerminusTuning.SeethingRageAttackSpeedPerPercent)}</style>, " +
-                $"and grows you by <style=cIsHealth>{Number(TerminusTuning.SeethingRageScalePerPercent)} scale</style>. " +
-                $"At full charge this is <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent * 100f)} armor</style>, " +
+                $"They explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m</style> " +
+                $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} max health</style> on hit. " +
+                $"Calamity Charges build <style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} faster</style>.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS_SCALING",
+                $"<style=cKeywordName>Apoptosis Scaling</style><style=cSub>Each Apoptosis percent grants " +
+                $"<style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>, " +
+                $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent)} attack damage</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageMoveSpeedPerPercent)} move speed</style>, " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageAttackSpeedPerPercent)} attack speed</style>, " +
+                $"and <style=cIsHealth>+{Number(TerminusTuning.SeethingRageScalePerPercent)} scale</style>. " +
+                "Overcharge adds no stats.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS_THRESHOLDS",
+                "<style=cKeywordName>Apoptosis Thresholds</style><style=cSub>" +
+                $"At 0% Apoptosis: <style=cIsUtility>+{Percent(TerminusTuning.SeethingRageLowMoveSpeedBonusFraction)} move speed</style> and " +
+                $"<style=cIsUtility>+{Percent(TerminusTuning.SeethingRageLowAttackSpeedBonusFraction)} attack speed</style>. " +
+                $"At 100% Apoptosis: <style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent * 100f)} armor</style>, " +
                 $"<style=cIsDamage>+{Percent(TerminusTuning.SeethingRageDamagePerPercent * 100f)} damage</style>, " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowMoveSpeedBonusFraction + TerminusTuning.SeethingRageMoveSpeedPerPercent * 100f)} move speed</style>, " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.SeethingRageLowAttackSpeedBonusFraction + TerminusTuning.SeethingRageAttackSpeedPerPercent * 100f)} attack speed</style>, " +
-                $"and <style=cIsHealth>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * 100f)}x size</style>. " +
-                "Your increased size also scales your ability areas, fault line, and Siphon range. " +
-                "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>.");
+                $"and <style=cIsHealth>{Number(1f + TerminusTuning.SeethingRageScalePerPercent * 100f)}x size</style>.</style>");
+            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
+            Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
+                "<style=cIsUtility>Overcharge</style>. <style=cIsUtility>Rage</style>. " +
+                "Axe and ability hits, and kills, build up <style=cIsUtility>Apoptosis</style>. " +
+                "Whilst Apoptosis is uncharged, you are nimble. As it rises, you become larger, bulkier, and stronger. " +
+                "Each Apoptosis percent changes your armor, damage, speed, and size " +
+                "(see <style=cIsUtility>Apoptosis Scaling</style>). " +
+                "Your increased size also scales your ability areas, fault line, and Siphon range.");
         }
 
         static string Percent(float value)
@@ -865,7 +904,12 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
             CrushDef.keywordTokens = new[] { "KEYWORD_STUNNING", "KEYWORD_WEAK" };
-            SeethingRageDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OVERCHARGE", TokenPrefix + "KEYWORD_RAGE" };
+            SeethingRageDef.keywordTokens = new[]
+            {
+                TokenPrefix + "KEYWORD_OVERCHARGE", TokenPrefix + "KEYWORD_RAGE",
+                TokenPrefix + "KEYWORD_RAGE_COSTS", TokenPrefix + "KEYWORD_APOPTOSIS_SCALING",
+                TokenPrefix + "KEYWORD_APOPTOSIS_THRESHOLDS"
+            };
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
             DecimationDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png");
