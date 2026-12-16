@@ -100,7 +100,7 @@ Smallest change to the current code. Keeps the "undead juggernaut" feel. Does no
 
 ---
 
-### Option 5: Second Wind (Borderlands 2 style) — preferred for Seething Rage
+### Option 5 (archived): Second Wind (Borderlands 2 style)
 
 On lethal damage, Terminus does not collapse or erupt. He refuses to fall and gets one short window to earn his life back by killing an enemy.
 
@@ -195,7 +195,7 @@ Cons:
 
 ---
 
-### Option 6: Undying turns Reanimate into "Last Stand"
+### Option 6 (archived): Undying turns Reanimate into "Last Stand"
 
 On lethal damage, Undying does not die and does not revive. Terminus drops to 25% health and enters a short Last Stand. His health drains rapidly, damage taken is heavily reduced, and he must heal through the drain with his own ability healing. Item and proc healing is turned off during the state.
 
@@ -285,89 +285,117 @@ Tune drain first, then duration. Higher drain pushes players toward packs and Bl
 
 ---
 
-### Current recommendation
+## Current talent direction (latest)
 
-- **Undying:** replace Reanimate with **Last Stand**. Keep charge armor, cut the free move and attack speed, and use charges plus damage taken to build Apoptosis.
-- **Seething Rage:** replace Reanimate with **Second Wind**. Keep Dying Stand as an alternate mode if kill-based survival is too frustrating.
-- **Crush and Decimation:** keep Reanimate as the base passive.
-- One death mechanic per build. Do not stack Reanimate with Last Stand or Second Wind.
+This is the current plan. Earlier sections on Second Wind, Last Stand, Dying Stand, and Undying Will are archived ideas, not current plans.
 
----
+All four talents use the same Reanimate passive. No talent replaces or disables Reanimate.
 
-## Talent identity rework (new direction)
-
-This section supersedes the earlier recommendations where they conflict.
-
-Goal: each talent owns one clear fantasy.
-
-| Talent | Fantasy | Death mechanic |
+| Talent | Fantasy | Core mechanic |
 | --- | --- | --- |
-| Undying | Tanky beast. Hold charges, take hits, refuse to die. | Last Stand |
-| Crush | Crowd control and close AoE. | Reanimate |
-| Decimation | Long-range AoE and damage over time. | Reanimate |
-| Seething Rage | Giant fantasy. Size and stats from Apoptosis. | Second Wind |
+| Undying | Tanky beast. Charge tank with Siphon synergy. | Held charges grant armor and max health. Spending charges grants temporary life regen. |
+| Crush | Crowd control and close AoE. | Big stun slam, pull, launch, shockwaves. |
+| Decimation | Long-range AoE and damage over time. | Weaker hits with lower proc that apply a Blight-like stacking DoT. |
+| Seething Rage | Giant fantasy. | Apoptosis 0-100% gives size and stats. Health sacrifice only at 100%. No Overcharge. |
 
 ### Base kit changes
 
 - Remove armor per Calamity Charge from the base kit. Charges are Blast ammo only for non-Undying builds.
-- Remove lingering spent-charge armor from the base kit. It was added for the old charge-armor design.
-- The white shield buff only appears when Undying grants charge armor.
+- Remove lingering spent-charge armor from the base kit (and do not replace it with a new linger).
+- Held-charge bonuses end immediately when a charge is spent. No lingering armor or max health from previous held charges.
+- The white shield buff only appears when Undying grants charge armor. Regen buff and stack count appear after spending charges.
 - Base Terminus keeps 20 base armor, 160/48 health, and 1.0/0.2 regen.
-- Reanimate stays as the base passive for Crush and Decimation.
-- Undying replaces Reanimate with Last Stand. Seething Rage replaces Reanimate with Second Wind.
+- Reanimate is unchanged for all talents. Apoptosis still builds from kills, and at 100% the next lethal hit triggers Reanimate and resets the bar.
 
-### Undying: tanky beast
+### Undying: armored charge tank with Siphon synergy
 
-Core loop: hold charges for defense, get hit to build Apoptosis, use Last Stand when it is full.
+Core loop: hold charges for armor and max health. Spend charges on Calamity Blast when needed, get a short life regen window to recover, then refill charges with the Axe or Siphon.
 
-- Each held Calamity Charge grants armor. Example: 8 armor per held charge.
-- Armor only counts the first 4 held charges. Extra charges from item stock are still Blast ammo, but do not add armor. This stops Backup Magazine from giving 60-70 armor.
-- Spending a charge on Blast removes that armor immediately. No lingering armor by default, or a short 4s linger only for Undying if it feels too harsh. Test both.
-- Remove move speed and attack speed per charge. Undying is not the speed talent. If it feels too slow, give +2% move speed per held charge at most.
-- Full-charge bonus idea: while at 4+ held charges, gain a small bonus such as +10% max health or a slow barrier trickle. Pick one, not both.
+#### Held charge bonuses
 
-How Undying builds Apoptosis:
+Each held Calamity Charge grants:
 
-- Kills give normal Apoptosis.
-- Taking enemy damage gives Apoptosis. Example: 1 Apoptosis per 5% max health lost, or 2 per 10%.
-- Spending charges does not give Apoptosis. The talent should reward holding charges, not dumping them.
-- During Last Stand, Apoptosis stays at 0 and cannot be gained.
-- On Last Stand success, restore 25 Apoptosis.
+- Armor, example 8 per charge.
+- Max health, example 4% per charge.
 
-Last Stand from the earlier section still applies:
+Extra charges from item stock count with diminishing returns using the existing `ChargeBeyondCapFactor = 0.4`.
 
-- Lethal hit at 100% Apoptosis starts Last Stand, consumes the bar, and sets health to 25%.
-- Lasts about 5 seconds.
-- Drain about 8% max health per second as true damage.
-- Enemy damage taken is heavily reduced, about 85%.
-- Item, proc, and regen healing are disabled.
-- Own ability heals (Axe, Blast, Shatterfall) still work. Spending charges to heal with Blast costs armor during the state, so it is a real choice.
-- Survive the timer: exit at current health, 1.5s invulnerability, restore 25 Apoptosis.
-- Fail: die normally.
+Effective charges = `min(held, 4) + max(0, held - 4) * 0.4`.
 
-Why it works:
+Example totals:
 
-- Holding charges gives armor and survival.
-- Taking hits charges Last Stand.
-- Spending charges is a real defensive loss.
-- Blast is still a panic button for healing or burst, but it costs tankiness.
+| Held charges | Effective charges | Armor at 8 each | Max health at 4% each |
+| --- | --- | --- | --- |
+| 4 | 4.0 | 32 | +16% |
+| 6 | 4.8 | 38.4 | +19.2% |
+| 8 | 5.6 | 44.8 | +22.4% |
+
+These replace the old move speed and attack speed per charge.
+
+- Remove `MoveSpeedPerCharge` and `AttackSpeedPerCharge` from Undying. It is the tank talent, not the speed talent.
+- Keep only armor and max health as held-charge bonuses.
+- No lingering armor or max health after spending. The moment a charge is consumed, the held bonus drops.
+
+#### Spending charges gives life regen
+
+Spending charges should be discouraged by the loss of armor and max health, but not punished further.
+
+- Each charge spent grants a temporary life regen stack, for example 1.5% max health per second per stack.
+- Duration, example 4 seconds. Each new spend refreshes the duration.
+- Effective charges spent use the same beyond-cap scaling: `min(spent, 4) + max(0, spent - 4) * 0.4`.
+- Example: spending 4 charges at once gives 6% max health per second for 4s. In return, Terminus loses 32 armor and 16% max health until charges are rebuilt.
+- No instant heal. The regen is over time, so it rewards staying alive and continuing to fight.
+- Cap total regen stacks at the current effective max charges, for example 5.6 stacks with 8 max charges.
+- Name idea: "Undying Vigor". Green regen icon or vanilla regen-style icon with a stack count.
+
+Why this fits "discourage, do not punish":
+
+- Holding charges is clearly better for raw tankiness.
+- Spending is not a trap. It gives a soft recovery window instead of a penalty debuff.
+- Blast remains a real decision: spend to burst or heal now, and lose armor and max health while the regen runs.
+
+#### Siphon synergy
+
+Yes, Undying should reward Siphon. It gives Undying a second way to refill held charges without only swinging the Axe.
+
+Options to test, from simplest to deepest:
+
+1. **Siphon charge gain bonus:** Undying increases Siphon charge gain by 25-50%. This makes Siphon the fast way to rebuild held charges in ranged fights.
+2. **Absorbed damage grants Vigor:** absorbing enemy attacks grants Undying Vigor stacks. Example: each 10% of level health absorbed grants 1 stack of life regen for 4s, capped at 4-5 stacks.
+3. **Siphon efficiency:** Undying reduces Siphon drain by 15-20%, or slightly increases the absorb cone. This is more sustain while channeling.
+
+Recommended first test: option 1 plus a small version of option 2. Keep option 3 if Siphon still feels too short.
+
+This creates the loop: spend charges on Blast, get regen, raise Siphon to absorb the counterattack, refill charges, and get armor and max health back.
+
+Reanimate stays normal for Undying. No special Apoptosis gain from damage taken or from Siphon unless playtesting shows the revive is too slow.
+
+Suggested tuning fields:
+
+| Field | Example | Purpose |
+| --- | --- | --- |
+| `UndyingArmorPerCharge` | 8 | Held charge armor |
+| `UndyingHealthFractionPerCharge` | 0.04 | Held charge max health |
+| `UndyingRegenFractionPerSecondPerChargeSpent` | 0.015 | Vigor regen per effective charge spent |
+| `UndyingRegenDuration` | 4s | Vigor duration |
+| `UndyingSiphonChargeGainMultiplier` | 1.5 | Siphon charge gain bonus |
+| `UndyingSiphonVigorPerHealthFraction` | optional | Vigor from absorbed damage |
+| `ChargeBeyondCapFactor` | 0.4 | Beyond-cap scaling for armor, health, and spent-charge regen |
 
 ### Crush: CC and AoE
 
-Crush already owns this space.
+Crush owns crowd control and close AoE.
 
 - 12m times size slam, no fault line.
 - Stun 1.5s, or Weaken 6s on stun-immune enemies.
 - Pull inward, launch upward, slow 3s, Grounding.
 - Two shockwaves for follow-up AoE damage.
 - No damage-taken debuff on Crushed enemies. The cooldown refund stays hidden from the loadout card.
-- Keep Reanimate.
+- Reanimate stays.
 
 Open checks: shockwave radius should scale with size, and kill-based cooldown refunds should be counted on the server.
 
 ### Decimation: long range and AoE, with a Blight-like DoT
-
-Current Decimation is mostly a direct damage upgrade. Change it into a long-range attrition and area talent.
 
 Direct hit changes:
 
@@ -376,7 +404,7 @@ Direct hit changes:
 - Keep the 4m splash, but the splash should mainly apply the DoT, not big direct damage.
 - Remove or lower the 1.5x charge gain. Try 1.1-1.2x, or 1.0x.
 
-Blight-like debuff idea, name TBD: "Decimation" or "Blight":
+Blight-like debuff idea, name TBD: "Decimation" or "Blight".
 
 - Each Decimation hit applies one stack to the target and refreshes its duration.
 - Example: 1 stack per hit, 4s duration, max 5 stacks.
@@ -391,21 +419,22 @@ Why it works:
 
 - Lower burst and lower proc fix the current "strictly better Blast" problem.
 - DoT rewards long-range sustained hits and boss damage.
-- Splash + DoT gives a clear area role that differs from Crush.
+- Splash plus DoT gives a clear area role that differs from Crush.
 - Weak against trash that dies in one hit; strong against tanky targets and groups.
+- Reanimate stays.
 
 Implementation idea: a server-side `TerminusBlight` component on the victim plus a visible `BuffDef` for stack count. Tick every 0.5s on the server. If a custom DoT is too much work, vanilla Bleed is the fallback, but a custom buff gives the stack display and exact control.
 
-### Seething Rage: giant fantasy, no Overcharge
+### Seething Rage: giant fantasy, no Overcharge, same Reanimate
 
-Remove the 100-150% Overcharge bar and its decay.
+Remove the 100-150% Overcharge bar and its decay. Seething Rage uses the same Reanimate as every other talent.
 
 What stays:
 
 - Apoptosis from 0-100% gives size, armor, damage, move speed, and attack speed changes per percent.
 - At 100% Apoptosis, Terminus is at full giant size and full stat bonuses.
 - Kills and hits with Seething Rage build Apoptosis.
-- Reanimate is replaced by Second Wind.
+- Reanimate at 100% Apoptosis. It consumes the bar and resets Terminus to small after the revive. That reset is an accepted tradeoff for the giant build.
 
 What changes:
 
@@ -414,7 +443,7 @@ What changes:
 - Below 100% Apoptosis: no health sacrifice, no Rage bonus.
 - At 100% Apoptosis: abilities pay fixed true self-damage and grant Rage bonus damage for 2s.
 - The sacrifice ignores armor and damage reduction and cannot kill Terminus.
-- Health sacrifice at 100% does not reduce Apoptosis. You stay at 100% and keep paying health for Rage until you spend the bar on Second Wind or lose it another way.
+- Health sacrifice at 100% does not reduce Apoptosis. You stay at 100% and keep paying health for Rage until the bar is consumed by Reanimate.
 
 Example fixed Rage costs at 100% Apoptosis:
 
@@ -429,34 +458,30 @@ Costs stack into a cap, for example +200%. Tune the fixed costs after testing. T
 Keyword cleanup:
 
 - Delete Overcharge keyword and its related config fields.
-- Rage keyword: "At 100% Apoptosis, abilities sacrifice health to deal extra damage for 2s. Higher health cost gives more damage. The sacrifice ignores armor and damage reduction and cannot kill you."
+- Rage keyword: "At 100% Apoptosis, abilities sacrifice health to deal extra damage for 2s. The sacrifice ignores armor and damage reduction and cannot kill you."
 - Seething keyword: per-percent stat and size changes only.
-
-Second Wind connection:
-
-- Second Wind triggers on lethal damage at 100% Apoptosis and consumes the bar.
-- Success restores 25% health and 25 Apoptosis, so Terminus comes back small and nimble instead of instantly giant. Or restore 100 Apoptosis on success if the giant fantasy should feel stronger. Pick one after playtesting.
-- Failure means death.
 
 Balance watch:
 
 - Area scaling from size is the strongest part. Consider a softer radius scale separate from model size, as noted in `docs/balance-checks.md`.
-- Without Overcharge, Seething Rage loses a damage knob. Tune per-percent damage and Rage costs instead.
+- Without Overcharge, Seething Rage loses a damage knob. Tune per-percent damage and fixed Rage costs instead.
 
 ### Open questions
 
-1. Does Undying armor use only the first 4 held charges, or all held charges with diminishing returns?
-2. Should Undying keep any small move speed per charge?
-3. Last Stand drain: 6%, 8%, or 10% max health per second for 5s?
-4. Should ally healing count during Last Stand? 0% or 50%?
+1. Undying armor and max health per held charge: are 8 armor and 4% max health right, or should one be lower?
+2. Undying Vigor: 1.5% max health per second per effective charge spent for 4s, or a flat hp/s value?
+3. Should Undying cap held-charge bonuses at the base 4 charges only, or keep the 0.4 beyond-cap scaling for item stock?
+4. Siphon synergy: charge gain bonus only, absorbed-damage Vigor only, or both? Should Siphon drain also be reduced?
 5. Decimation Blight: max stacks, tick rate, and whether it spreads on death.
 6. Should the Decimation DoT use a custom buff ticker or vanilla Bleed?
-7. Second Wind success: restore 25 or 100 Apoptosis?
-8. If Seething Rage's Second Wind consumes Apoptosis, is shrinking after the revive acceptable for the giant fantasy?
+7. Seething Rage fixed Rage costs at 100% Apoptosis: 5/3/6% or another spread?
+8. Is losing the giant form on Reanimate acceptable, or should Seething Rage keep 25-50 Apoptosis after revive? (Current plan: same Reanimate, bar resets to 0.)
 
 ---
 
-## Future wiring
+## Archived death-mechanic wiring (not current)
+
+All talents now use Reanimate, so this is reference only.
 
 Right now `TerminusApoptosis.TryInterceptLethal` and `FixedUpdate` hold the whole Reanimate sequence. Split death behavior into a separate strategy later.
 
@@ -477,4 +502,4 @@ Suggested config shape:
 - Add a client visual event through `NetVfxSpawn` for the new state, as Reanimate already does.
 - Keep one death interceptor so Reanimate, Dying Stand, and Undying Will cannot both trigger on the same lethal hit.
 
-Low-risk first step: make Seething Rage disable Reanimate behind a config toggle. Then add Second Wind as the replacement once its numbers are chosen.
+Not current: all talents use Reanimate. Revisit only if a talent later gets its own death mechanic.
