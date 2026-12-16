@@ -355,8 +355,7 @@ public static class TerminusAssetBuilder
         blastEnter.speed = -2f;
         AddExitTimeTransition(blastReturn, gestureEmpty, 1f);
         AddExitTimeTransition(shoot, waitLoop, 1f);
-        // WaitLoop holds until the next swing starts (Shoot2) or gameplay code
-        // plays Return after the combo window expires.
+        AddExitTimeTransition(waitLoop, axeReturn, 1f);
         AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);
         AddExitTimeTransition(shoot2, gestureEmpty, 1f);
 
@@ -570,9 +569,19 @@ public static class TerminusAssetBuilder
         if (source == null)
             throw new InvalidOperationException("Could not load the Terminus FBX for the upper-body mask.");
 
-        Transform[] bones = source.GetComponentsInChildren<Transform>(true)
-            .Where(IsUpperBodyBone)
-            .ToArray();
+        // Keep every upper-body bone and all of its descendants once. This
+        // includes prop1/prop2 and the weapon mount/blur bones under the hands;
+        // dropping them stops the weapon shaft from following the swing.
+        System.Collections.Generic.HashSet<Transform> upper =
+            new System.Collections.Generic.HashSet<Transform>();
+        foreach (Transform bone in source.GetComponentsInChildren<Transform>(true))
+        {
+            if (!IsUpperBodyBone(bone))
+                continue;
+            foreach (Transform child in bone.GetComponentsInChildren<Transform>(true))
+                upper.Add(child);
+        }
+        Transform[] bones = upper.ToArray();
         AvatarMask mask = new AvatarMask();
         for (int i = 0; i < mask.transformCount; i++)
             mask.SetTransformActive(i, false);

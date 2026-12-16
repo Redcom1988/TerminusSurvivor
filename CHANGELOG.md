@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.12 - Restore weapon mount bones in the gesture mask
+
+- Version 0.6.12.
+- Restored automatic `WaitLoop -> Return` after the wait loop. The wait-loop hold change was not the cause of the shaft gap.
+- Fixed the Gesture upper-body mask to include the full upper-body subtree: `prop1`, `prop2`, `r_wep_*`, axe blur, muzzle, face, and hair bones. The keyword-only mask dropped `prop1` and `prop2`, so the hands animated but the weapon mount and shaft offset did not follow during the swing. Mask now has 139 unique paths.
+- Rebuilt the asset bundle. Kept the combo reset when starting Calamity Blast, Power Siphon, or Shatterfall.
+
 ## 0.6.11 - Fix axe combo wait loop
 
 - Version 0.6.11.
