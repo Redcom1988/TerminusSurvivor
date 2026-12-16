@@ -357,6 +357,7 @@ public static class TerminusAssetBuilder
         AddExitTimeTransition(shoot, waitLoop, 1f);
         AddExitTimeTransition(waitLoop, axeReturn, 1f);
         AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);
+        AddExitTimeTransition(shoot2, gestureEmpty, 1f);
 
         // ---- Full body layer: Shatterfall, Unfinished Death, death ----
         AnimatorStateMachine fullBody = AddLayer(controller, "FullBody, Override", 1f);

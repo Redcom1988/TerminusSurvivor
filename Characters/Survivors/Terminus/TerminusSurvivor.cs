@@ -987,10 +987,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 SkinnedMeshRenderer first = displayPrefab.GetComponentInChildren<SkinnedMeshRenderer>(true);
                 model = first ? first.transform : displayPrefab.transform;
             }
-            // The loadout display stays at the original 2.3 scale. The in-game
-            // body is 30% larger (ModelScale), but the character select preview
-            // should not be 30% larger than before.
-            model.localScale *= ModelScale / TerminusSeethingRage.BaseSizeMultiplier;
+            // The loadout display uses the original 2.3 scale, then 30%
+            // smaller, so the giant body does not fill the character select.
+            model.localScale *= (ModelScale / TerminusSeethingRage.BaseSizeMultiplier) * 0.7f;
 
             CharacterModel characterModel = displayPrefab.GetComponentInChildren<CharacterModel>();
             if (!characterModel)

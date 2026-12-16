@@ -28,7 +28,7 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
             Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
-            Apoptosis = Create("TerminusApoptosis", new Color(0.55f, 0.85f, 0.35f), true, false,
+            Apoptosis = Create("TerminusApoptosis", Color.white, true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
             // Visible armor-stack indicator. Reuse the vanilla white shield icon
             // when it is loaded; fall back to an embedded icon if not.

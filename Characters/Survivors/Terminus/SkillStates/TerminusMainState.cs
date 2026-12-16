@@ -326,11 +326,6 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
                 float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
                 float blendYaw = Mathf.Clamp(yaw / AimYawRange, -1f, 1f);
-                // Sideways run clips turn hips and torso toward the movement
-                // direction. Twist the aim layer the other way so chest and
-                // head keep facing the crosshair while the legs strafe.
-                blendYaw = Mathf.Clamp(blendYaw - smoothedMove.x, -1f, 1f);
-
                 targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
             }
 
@@ -359,6 +354,12 @@ namespace TerminusSurvivor.SkillStates
                     layerWeight = 0f;
                 if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
                     layerWeight = 0f;
+                // The left/right/diagonal clips already keep chest and head on
+                // the aim direction while the legs strafe. The neutral Aim
+                // pose would pull the torso back toward the hips, so fade the
+                // layer out during sideways movement and let the clip play.
+                float strafeAmount = Mathf.Clamp01(Mathf.Abs(smoothedMove.x) * 1.5f);
+                layerWeight *= 1f - strafeAmount;
                 animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }
         }

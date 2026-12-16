@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.6 - Siphon charge fix, strafe cleanup and loadout scale
+
+- Version 0.6.6.
+- Power Siphon charge gain raised about 8x: `SiphonChargeGainMultiplier` from `0.25` to `1`, and `SiphonChargeThresholdFraction` from `0.2` to `0.1`. A hit worth 10% of level max health now gives one charge (1.5 with Undying), instead of one charge per four thresholds.
+- Removed the artificial opposite aim twist. Sideways and diagonal strafing now fades out the Aim layer so the authored run clips play as made, with chest and head forward. The body root still faces aim every frame.
+- Fixed `Shoot2` having no exit transition in the animator controller. It could hold the gesture layer after the second swing and keep the Aim layer disabled. Rebuilt the asset bundle.
+- Apoptosis uses the Reanimate passive/ability icon (`Ability_Reanimate.png`) with no colour tint.
+- Loadout select model is 30% smaller than the previous preview scale (2.3 to 1.61).
+
 ## 0.6.5 - Strafe aim compensation
 
 - Version 0.6.5.

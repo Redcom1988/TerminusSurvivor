@@ -132,9 +132,9 @@ namespace TerminusSurvivor.Modules
         public static float SiphonConeHalfAngle = 50f;
         public static float SiphonActivationPushRadius = 3.5f;
         public static float SiphonActivationPushForce = 900f;
-        public static float SiphonChargeThresholdFraction = 0.2f;
+        public static float SiphonChargeThresholdFraction = 0.1f;
         // Absorbed damage converts to pips at this rate (1 = full conversion).
-        public static float SiphonChargeGainMultiplier = 0.25f;
+        public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
 
         // Reanimate.
