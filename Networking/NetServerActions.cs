@@ -204,8 +204,6 @@ namespace TerminusSurvivor.Networking
                                 hurt.SetStun(stunDuration);
                             else
                                 health.body.AddTimedBuff(RoR2Content.Buffs.Weak, TerminusTuning.CrushWeakenDuration);
-                            if (TerminusBuffs.Crushed)
-                                health.body.AddTimedBuff(TerminusBuffs.Crushed, stunDuration);
                             CharacterMotor motor = health.body.characterMotor;
                             if (motor)
                             {

@@ -11,7 +11,6 @@ namespace TerminusSurvivor.Modules
         public static BuffDef ChargeProgress;
         public static BuffDef Siphon;
         public static BuffDef Apoptosis;
-        public static BuffDef Crushed;
         public static BuffDef ChargeArmor;
 
         static Sprite whiteSprite;
@@ -29,8 +28,6 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
             Apoptosis = Create("TerminusApoptosis", new Color(0.55f, 0.85f, 0.35f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
-            Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
-                TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
             // Visible armor-stack indicator. Reuse the vanilla white shield icon
             // when it is loaded; fall back to an embedded icon if not.
             Sprite armorIcon = null;

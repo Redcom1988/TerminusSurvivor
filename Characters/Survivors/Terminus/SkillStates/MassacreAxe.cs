@@ -33,16 +33,18 @@ namespace TerminusSurvivor.SkillStates
                 comboFinisher = axeClip == "Shoot2";
             }
             // The combo finisher is faster, with a shorter grace, but the grace
-            // after it is the normal one.
-            duration = TerminusTuning.AxeDuration *
+            // after it is the normal one. Fleeting removes item attack speed, so
+            // only real attack speed (Undying, Seething Rage) speeds the swing.
+            float attackSpeed = Mathf.Max(0.01f, attackSpeedStat);
+            duration = (TerminusTuning.AxeDuration *
                 (comboFinisher ? TerminusTuning.ComboFinisherDurationMultiplier : 1f) +
                 TerminusTuning.AxeGrace *
-                (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f);
+                (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f)) / attackSpeed;
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
             // fire_01 has a startup delay; fire_02 does not.
-            feedbackDelay = comboFinisher ? 0f : TerminusTuning.AxeFeedbackDelay;
+            feedbackDelay = (comboFinisher ? 0f : TerminusTuning.AxeFeedbackDelay) / attackSpeed;
             if (feedbackDelay <= 0f)
                 PlaySwingFeedback();
         }

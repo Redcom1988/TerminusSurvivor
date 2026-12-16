@@ -60,17 +60,6 @@ namespace TerminusSurvivor.Modules
                 if (siphon)
                     siphon.TryAbsorbHit(damageInfo);
 
-                if (NetworkServer.active && damageInfo.attacker && damageInfo.damage > 0f)
-                {
-                    CharacterBody attackerBody = damageInfo.attacker.GetComponent<CharacterBody>();
-                    CharacterBody victimBody = self.body;
-                    if (attackerBody && victimBody && attackerBody.GetComponent<TerminusTalent>() &&
-                        TerminusTalent.Has(attackerBody, TerminusTalent.Talent.Crush) &&
-                        TerminusBuffs.Crushed && victimBody.HasBuff(TerminusBuffs.Crushed))
-                    {
-                        damageInfo.damage *= 1f + TerminusTuning.CrushDamageBonusFraction;
-                    }
-                }
             }
 
             orig(self, damageInfo);
@@ -126,6 +115,15 @@ namespace TerminusSurvivor.Modules
                 all[i].ResetForStage();
         }
 
+        static readonly System.Reflection.PropertyInfo AttackSpeedProperty =
+            typeof(CharacterBody).GetProperty("attackSpeed",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+        static readonly System.Reflection.PropertyInfo DamageProperty =
+            typeof(CharacterBody).GetProperty("damage",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic);
+
         static void OnRecalculateStats(On.RoR2.CharacterBody.orig_RecalculateStats orig, CharacterBody self)
         {
             orig(self);
@@ -135,6 +133,66 @@ namespace TerminusSurvivor.Modules
             TerminusCalamityCharge charges = self ? self.GetComponent<TerminusCalamityCharge>() : null;
             if (charges)
                 charges.CaptureAfterRecalc();
+            ApplyFleetingConversion(self);
+        }
+
+        /// <summary>
+        /// Fleeting: external attack speed bonuses (items, buffs, other mods)
+        /// do not make Terminus swing faster. They convert into damage at
+        /// FleetingAttackSpeedToDamageFraction (66%). Undying's charge attack
+        /// speed and Seething Rage's attack speed curve stay real attack speed.
+        /// </summary>
+        static void ApplyFleetingConversion(CharacterBody self)
+        {
+            if (!self || AttackSpeedProperty == null || DamageProperty == null)
+                return;
+            TerminusTalent talent = self.GetComponent<TerminusTalent>();
+            if (!talent)
+                return;
+
+            float undyingBonus = 0f;
+            if (talent.Active == TerminusTalent.Talent.Undying)
+            {
+                TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
+                if (charges)
+                    undyingBonus = charges.AttackSpeedBonus;
+            }
+
+            float seethingBonus = 0f;
+            if (talent.Active == TerminusTalent.Talent.SeethingRage)
+            {
+                TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
+                if (apoptosis)
+                {
+                    float percent = Mathf.Clamp(apoptosis.apoptosis, 0f, 100f);
+                    seethingBonus = TerminusTuning.SeethingRageLowAttackSpeedBonusFraction +
+                        percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
+                }
+            }
+
+            float baseSpeed = self.baseAttackSpeed +
+                self.levelAttackSpeed * Mathf.Max(0f, self.level - 1f);
+            if (baseSpeed <= 0.0001f)
+                return;
+            float totalMultiplier = self.attackSpeed / baseSpeed;
+            float externalBonus = totalMultiplier - 1f - undyingBonus - seethingBonus;
+            if (externalBonus <= 0.001f)
+                return;
+
+            float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus);
+            try
+            {
+                AttackSpeedProperty.SetValue(self, baseSpeed * allowedMultiplier, null);
+                float ratio = Mathf.Max(0f, TerminusTuning.FleetingAttackSpeedToDamageFraction);
+                DamageProperty.SetValue(self, self.damage * (1f + externalBonus * ratio), null);
+                Log.Debug("Talents",
+                    $"Fleeting converted attack speed +{externalBonus:0.###} into damage x{1f + externalBonus * ratio:0.###} " +
+                    $"(undying={undyingBonus:0.###} seething={seethingBonus:0.###})");
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning("Could not apply Fleeting conversion: " + exception.Message);
+            }
         }
 
         static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)        {

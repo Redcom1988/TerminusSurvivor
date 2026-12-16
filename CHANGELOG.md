@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Crush: removed the +20% damage taken effect on Crushed enemies and removed the Crushed debuff. Cooldown refunds still work but are no longer listed on the loadout card.
+- Added Fleeting attack speed conversion: attack speed bonuses from items, buffs, and other mods no longer speed up Terminus. They convert into damage at 66% (`FleetingAttackSpeedToDamageFraction`). Undying's charge attack speed and Seething Rage's attack speed curve stay real attack speed.
+- Massacre Axe swing timing now divides by real attack speed, so Undying and Seething Rage actually speed up the swing. Item attack speed no longer increases swing frequency or healing frequency.
+
 ## 0.6.1 - Description and keyword cleanup
 
 - Version 0.6.1.

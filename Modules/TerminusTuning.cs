@@ -48,6 +48,9 @@ namespace TerminusSurvivor.Modules
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 5.5f;
         public static float FleetingRadius = 14f;
+        // Fleeting converts external attack speed bonuses (items, buffs, other mods)
+        // into damage at this rate. Undying and Seething Rage attack speed stays real.
+        public static float FleetingAttackSpeedToDamageFraction = 0.66f;
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
         public static float CameraPivotLift = 0.9f;
@@ -94,7 +97,6 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallCooldown = 10f;
         public static float ShatterfallLeapDuration = 0.45f;
         public static float CrushStun = 1.5f;
-        public static float CrushDamageBonusFraction = 0.20f;
         // Heal per enemy hit by the slam or fault line, capped per cast.
         public static float ShatterfallHealFractionPerHit = 0.02f;
         public static int ShatterfallHealHitCap = 4;

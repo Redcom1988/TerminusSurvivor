@@ -13,7 +13,7 @@ Use this file before changing talent numbers. Update it after a playtest and not
 | Talent | What it does now | Main strength | Main cost / weakness |
 | --- | --- | --- | --- |
 | Undying | Charges give 8 armor instead of 6. Active charges also give +7% move speed and +4% attack speed each. Lingering spent-charge armor uses 8 too. | Always-on defense and speed. No condition or penalty. Strong with extra Secondary stock. | Loses speed and attack speed when charges are spent. Armor lingers; speed does not. |
-| Crush | Replaces the fault line with a 12m (times size) slam. Stuns 1.5s or Weakens 6s. Crushed enemies take +20% from Terminus for 1.5s. Pull, launch, slow, two shockwaves, cooldown refunds. | Huge crowd control, huge radius with size, multiplicative team damage boost, can reset its own cooldown in packs. | No fault line. Needs enemies to be in the slam. Kill-based refund can fail on client-owned players until fixed. |
+| Crush | Replaces the fault line with a 12m (times size) slam. Stuns 1.5s or Weakens 6s. Pull, launch, slow, two shockwaves, cooldown refunds. | Huge crowd control, huge radius with size, can reset its own cooldown in packs. | No fault line. Needs enemies to be in the slam. Kill-based refund can fail on client-owned players until fixed. |
 | Decimation | Blast fires 2 hits per shot at 130% each, staggered. 4m splash, 0.5 proc per hit, 0.6% heal per hit, Calamity Charges build 50% faster. | More single-target damage, AoE splash, and faster charges than the base Blast. | 2.5s cooldown; hits can miss if the first hit kills or moves the target. |
 | Seething Rage | 0-100% Apoptosis gives per-percent armor, damage, speed, and scale. At 0%: +15% move, +10% attack. At 100%: 25 armor, +50% damage, -25% move, -35% attack, 3.2x size. Overcharge to 150% fuels Rage and boosts eruption. | Area scaling with size, armor, damage, Rage burst, explosive revive. | Slow and huge at full charge. Reanimate consumes Apoptosis and resets the build. Area scaling is very strong. |
 
@@ -38,12 +38,23 @@ Suggested first tests:
 - Stop move and attack speed from scaling past the base charge cap. Let only armor use the beyond-cap bonus.
 - Keep `UndyingArmorPerCharge = 8` for now. Check whether 7 is enough after the speed change.
 
+### Alternative Undying designs
+
+If simple stat cuts feel boring, replace part of Undying with a charge-spending payoff instead of permanent speed:
+
+- **Ward on spend:** holding charges gives armor only. Spending charges with Calamity Blast grants a short barrier or damage reduction per charge spent, for example 2-3% barrier per charge for 4s. This rewards the build-and-spend loop instead of giving free movement speed.
+- **Emergency armor:** armor scales up as health drops, or the first lethal hit at 4 charges is reduced to 1 HP once per stage. The second overlaps Reanimate, so it would need to replace Reanimate or share its cooldown.
+- **Charge guard:** each charge grants armor and slow/knockback resistance while active. Remove move and attack speed entirely. This is simple to read and does not compete with item speed.
+- **Overcharge reservoir:** spending charges gives a short damage bonus or extra armor penetration per charge spent, tying Undying to the Blast volley rather than passive stats.
+- **Keep armor, cut speed:** keep 8 armor per charge, remove move speed, and lower attack speed to 2% per charge. Safe fallback if a larger redesign is too much.
+
 Check:
 
 - Charge uptime with Axe only.
 - Charge uptime with Axe plus Siphon.
 - Speed and armor after a full Calamity Blast volley spends all charges.
 - Value with 1-2 Backup Magazines.
+- With Fleeting active, item attack speed converts to damage; do not count item attack speed in Undying tests.
 
 ---
 
@@ -54,7 +65,6 @@ Current Crush refunds `0.2s` per hit and `0.75s` per kill. A 10-hit pack with 3 
 Other strong parts:
 
 - `CrushRadius = 12m` times size. At 3.2x size that is a 38.4m radius.
-- Crushed is +20% damage from Terminus for 1.5s, and it applies to all later hits in the buff window.
 - Two shockwaves add 55% of slam damage with no extra action.
 - Stun or 6s Weaken, pull, launch, slow, and Grounding all come with the same cast.
 
@@ -63,16 +73,16 @@ Suggested first tests:
 - `CrushRadius`: `12 -> 10`
 - `CrushCooldownPerHit`: `0.2 -> 0.1`
 - `CrushCooldownPerKill`: `0.75 -> 0.5`
-- `CrushDamageBonusFraction`: `0.20 -> 0.15`
 - Shockwave damage scales in `TerminusShockwaveSequence`: `0.35/0.20 -> 0.25/0.15`
 - `CrushShockwaveProcCoefficient`: `0.7 -> 0.5`
 - Cap total cooldown refund per cast at 40-50% of the base cooldown.
+
+Removed after 0.6.1: the +20% damage taken debuff on Crushed enemies. The Crushed buff was removed with it. Cooldown refunds still work but are hidden from the loadout description.
 
 Known issues that distort Crush balance:
 
 - Shockwave radius uses `CrushRadius * radiusScale` and does not multiply by Seething Rage size. The slam grows with size; the shockwaves do not.
 - `crushKills` is counted on the owner client before server damage lands. Kill refunds may be wrong for client-owned players. Count kills on the server.
-- Crushed lasts `stunDuration` (1.5s). The second shockwave lands at 1.6s, just after Crushed expires. Check whether that is intended.
 
 ---
 

@@ -168,10 +168,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.CrushWeakenDuration)} seconds</style> instead. " +
-                $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
-                $"Hits reduce Shatterfall's cooldown by <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerHit)}s</style> " +
-                $"and kills by an additional <style=cIsUtility>{Number(TerminusTuning.CrushCooldownPerKill)}s</style>. " +
-                $"<style=cIsDamage>Crushed</style> enemies take <style=cIsDamage>{Percent(TerminusTuning.CrushDamageBonusFraction)} more damage</style> from you.");
+                $"Two shockwaves follow the slam, dealing extra damage and knockback.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +

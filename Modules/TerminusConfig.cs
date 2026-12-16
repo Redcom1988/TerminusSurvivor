@@ -93,7 +93,6 @@ namespace TerminusSurvivor.Modules
             { "CrushRadius", 14f },
             { "CrushCooldownPerKill", 1f },
             { "CrushCooldownPerHit", 0.25f },
-            { "CrushDamageBonusFraction", 0.25f },
             { "ShatterfallCooldown", 12f },
             { "SiphonDrainPerSecond", 22.5f },
             { "SiphonRefillPerSecond", 6.25f },
