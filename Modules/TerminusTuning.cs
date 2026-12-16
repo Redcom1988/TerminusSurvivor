@@ -62,7 +62,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
         public static float BlastTracerSpeed = 2000f;
-        public static float BlastShotInterval = 0.075f;
+        public static float BlastShotInterval = 0.105f;
         public static float DecimationStagger = 0.04f;
         public static int BlastBaseTracers = 1;
         // Decimation: two orbs per shot, each weaker.
@@ -95,6 +95,9 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallLeapDuration = 0.45f;
         public static float CrushStun = 1.5f;
         public static float CrushDamageBonusFraction = 0.20f;
+        // Heal per enemy hit by the slam or fault line, capped per cast.
+        public static float ShatterfallHealFractionPerHit = 0.02f;
+        public static int ShatterfallHealHitCap = 4;
 
         // Power Siphon. Abyssal Energy is stored in meter points (0-100).
         public static float SiphonMaxPoints = 100f;
@@ -127,7 +130,7 @@ namespace TerminusSurvivor.Modules
         // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
         public static float ReanimateAssembleDuration = 1.8f;
         public static float ReanimateChargeDuration = 0.7f;
-        public static float ReanimateDelay = 2.5f;
+        public static float ReanimateDelay = 2f;
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;

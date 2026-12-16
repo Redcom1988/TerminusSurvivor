@@ -133,6 +133,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
                 $"A fault line extends forward, damaging and slowing enemies. " +
+                $"Heals <style=cIsHealing>{Percent(TerminusTuning.ShatterfallHealFractionPerHit)} max health</style> " +
+                $"per enemy hit, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +
                 $"Hits harder, wider, and sends more fault-line segments the faster you fall.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");

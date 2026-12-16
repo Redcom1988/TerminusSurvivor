@@ -260,11 +260,9 @@ namespace TerminusSurvivor.SkillStates
                     crushKills++;
             }
 
+            int totalHits = stunned;
             if (crush)
                 ReduceCooldown(stunned, crushKills);
-
-            Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
-                stunned, crushKills, crush, false, damageStat * damageCoefficient);
 
             if (!crush)
             {
@@ -321,8 +319,12 @@ namespace TerminusSurvivor.SkillStates
                         attackerFiltering = AttackerFiltering.NeverHitSelf
                     }.Fire();
                 }
+                totalHits += lineDamaged.Count;
                 Networking.NetServerActions.SendFaultLine(characterBody, position, lineEnd, lineRadius);
             }
+
+            Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
+                totalHits, crushKills, crush, false, damageStat * damageCoefficient);
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

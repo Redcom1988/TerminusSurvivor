@@ -14,6 +14,9 @@
 - Grounding radius is now 14m times size for axe hits and at least the same for Shatterfall. Grounded enemies also get a direct downward velocity (45 m/s normal, 22 m/s boss) so they actually drop to the ground.
 - Power Siphon: aim direction falls back safely when input aim is zero, minimum absorb range is a flat 3m instead of scaling with body size, and the source check prefers inflictor when attacker is missing.
 - Overcharge self-damage multiplier reduced from `3x` to `2.5x`.
+- Shatterfall now heals 2% max health per enemy hit across the slam and fault line, capped at 4 hits per cast (`ShatterfallHealFractionPerHit`, `ShatterfallHealHitCap`). Updated the ability description.
+- Calamity Blast barrage interval raised from `0.075s` to `0.105s` (+40% between shots, so a full volley takes longer).
+- Reanimate delay lowered from `2.5s` to `2s`.
 - README: documented unlock conditions and refreshed work-in-progress and known-issues lists.
 
 ## 0.5.2 - Config metadata

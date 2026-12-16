@@ -231,6 +231,12 @@ namespace TerminusSurvivor.Networking
                             utility.rechargeStopwatch + reduction);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * i1);
+                    if (body.healthComponent && i1 > 0)
+                    {
+                        int healHits = Mathf.Min(i1, TerminusTuning.ShatterfallHealHitCap);
+                        body.healthComponent.Heal(body.healthComponent.fullHealth *
+                            TerminusTuning.ShatterfallHealFractionPerHit * healHits, default);
+                    }
                     if (crush)
                     {
                         // The client owner cannot spawn server-only follow-ups.
