@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.4 - Strafe animation and Shatterfall facing fix
+
+- Version 0.6.4.
+- Removed the forced pelvis yaw correction. The bundled Terminus clips already turn hips and legs toward movement while chest and head aim forward. The old correction erased the left, right, and diagonal run poses and twisted the Shatterfall poses.
+- Left, right, and diagonal run blends now use the authored strafe poses. The MoveX/MoveY log fields stay in dev builds for checking.
+
 ## 0.6.3 - Facing fix, Undying keywords and final balance pass
 
 - Version 0.6.3.
