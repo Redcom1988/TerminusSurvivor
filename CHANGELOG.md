@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.9 - Fix torso mask hiding attack animation
+
+- Version 0.6.9.
+- Fixed the Aim layer torso mask. `AvatarMask.AddTransformPath(bone, true)` was recursive, so the torso mask included 533 paths with both arms, hands, fingers, and the weapon under spine2. The Aim layer was overriding the whole upper body and hiding Primary and Secondary animations.
+- Torso mask now has only 4 paths: spine, spine1, spine2, neck. Upper body mask is built non-recursively with 64 paths. Rebuilt the asset bundle.
+- Updated `ROR2Resources/playerlook-anim.md` with the AvatarMask trap and a `transformCount` check.
+
 ## 0.6.8 - Aim-relative attack animations
 
 - Version 0.6.8.

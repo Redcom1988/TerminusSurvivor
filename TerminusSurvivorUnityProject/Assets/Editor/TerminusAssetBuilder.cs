@@ -620,10 +620,12 @@ public static class TerminusAssetBuilder
         AvatarMask mask = new AvatarMask();
         for (int i = 0; i < mask.transformCount; i++)
             mask.SetTransformActive(i, false);
+        // recursive=false: recursive=true would also include the arms,
+        // hands, and weapon under spine2 and let the Aim layer hide attacks.
         foreach (Transform bone in bones)
-            mask.AddTransformPath(bone, true);
+            mask.AddTransformPath(bone, false);
         AssetDatabase.CreateAsset(mask, maskPath);
-        Debug.Log("TERMINUS_TORSO_BONES " + bones.Length);
+        Debug.Log("TERMINUS_TORSO_BONES " + bones.Length + " MASK_PATHS " + mask.transformCount);
         return mask;
     }
 
@@ -650,9 +652,9 @@ public static class TerminusAssetBuilder
         for (int i = 0; i < mask.transformCount; i++)
             mask.SetTransformActive(i, false);
         foreach (Transform bone in bones)
-            mask.AddTransformPath(bone, true);
+            mask.AddTransformPath(bone, false);
         AssetDatabase.CreateAsset(mask, maskPath);
-        Debug.Log("TERMINUS_UPPER_BODY_BONES " + bones.Length);
+        Debug.Log("TERMINUS_UPPER_BODY_BONES " + bones.Length + " MASK_PATHS " + mask.transformCount);
         return mask;
     }
 
