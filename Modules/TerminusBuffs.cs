@@ -12,6 +12,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef Siphon;
         public static BuffDef Apoptosis;
         public static BuffDef Crushed;
+        public static BuffDef ChargeArmor;
 
         static Sprite whiteSprite;
 
@@ -30,6 +31,20 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
             Crushed = Create("TerminusCrushed", new Color(0.85f, 0.30f, 0.30f), false, true,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png"));
+            // Visible armor-stack indicator. Reuse the vanilla white shield icon
+            // when it is loaded; fall back to an embedded icon if not.
+            Sprite armorIcon = null;
+            try
+            {
+                if (RoR2Content.Buffs.ArmorBoost)
+                    armorIcon = RoR2Content.Buffs.ArmorBoost.iconSprite;
+            }
+            catch
+            {
+            }
+            if (!armorIcon)
+                armorIcon = TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png");
+            ChargeArmor = Create("TerminusChargeArmor", Color.white, true, false, armorIcon);
             // One stack per percent, drawn as a percentage like Hex of Leaping.
             ChargeProgress.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Apoptosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;

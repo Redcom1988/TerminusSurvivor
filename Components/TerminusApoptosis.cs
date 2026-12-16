@@ -371,7 +371,7 @@ namespace TerminusSurvivor.Components
                 (1f + overcharge * TerminusTuning.EruptionOverchargeRadiusBonusFraction);
             Log.Debug("Passive", $"Eruption overcharge={overcharge:0.##} damage={damage:0.#} radius={radius:0.##}");
 
-            new BlastAttack
+            BlastAttack.Result eruptionResult = new BlastAttack
             {
                 attacker = gameObject,
                 inflictor = gameObject,
@@ -398,7 +398,16 @@ namespace TerminusSurvivor.Components
             // Reset the bar only now, so he keeps his size through the collapse.
             apoptosis = 0f;
             SyncBuff();
-            // The eruption's own damage must not recharge the passive.
+            // With Seething Rage, the eruption's own hits seed the new bar at a
+            // lower rate. Do this before the post-eruption lock starts; the lock
+            // still blocks kills and other procs for its full duration.
+            if (eruptionResult.hitCount > 0)
+            {
+                float previousIgnore = ignoreGainUntil;
+                ignoreGainUntil = float.NegativeInfinity;
+                AddFromHit(body, TerminusTuning.EruptionApoptosisGainPerHit * eruptionResult.hitCount);
+                ignoreGainUntil = previousIgnore;
+            }
             ignoreGainUntil = Time.time + TerminusTuning.PostEruptionGainIgnore;
             GetComponent<TerminusSiphonMeter>()?.RefillFull();
             Log.Message("Reanimate: eruption.");

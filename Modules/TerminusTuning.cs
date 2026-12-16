@@ -46,8 +46,8 @@ namespace TerminusSurvivor.Modules
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
-        public static float AxeRadius = 6.5f;
-        public static float FleetingRadius = 16f;
+        public static float AxeRadius = 5.5f;
+        public static float FleetingRadius = 14f;
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
         public static float CameraPivotLift = 0.9f;
@@ -173,6 +173,8 @@ namespace TerminusSurvivor.Modules
         public static float EruptionOverchargeRadiusBonusFraction = 0.5f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
+        // Apoptosis points per enemy hit by the eruption, with Seething Rage.
+        public static float EruptionApoptosisGainPerHit = 0.5f;
         public static float EruptionHealFraction = 0.5f;
         public static float EruptionInvulnerability = 2f;
 

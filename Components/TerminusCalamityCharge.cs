@@ -22,6 +22,7 @@ namespace TerminusSurvivor.Components
 
         float lingeringCharges;
         float lingerTimer;
+        int displayedArmorStacks = -1;
         /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
         public float stockSyncSuppressedUntil;
         /// <summary>While a local action is in flight, do not overwrite it from the buff stack.</summary>
@@ -111,6 +112,11 @@ namespace TerminusSurvivor.Components
             if (Charges <= 0)
                 return;
             progress = Mathf.Max(0f, progress - 1f);
+            // The armor of spent charges lingers for a short time, so the armor
+            // drop lags behind the Calamity Blast volley.
+            lingeringCharges = Mathf.Min(MaxCharges,
+                (lingerTimer > 0f ? lingeringCharges : 0f) + 1f);
+            lingerTimer = TerminusTuning.ChargeLingerDuration;
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
             if (secondary)
                 secondary.stock = Mathf.Max(0, secondary.stock - 1);
@@ -180,7 +186,8 @@ namespace TerminusSurvivor.Components
             int spent = Charges;
             if (spent <= 0)
                 return 0;
-            lingeringCharges = spent;
+            lingeringCharges = Mathf.Min(MaxCharges,
+                Mathf.Max(lingerTimer > 0f ? lingeringCharges : 0f, spent));
             lingerTimer = TerminusTuning.ChargeLingerDuration;
             // Only fully charged pips are consumed; the partial one carries over.
             progress -= spent;
@@ -195,9 +202,9 @@ namespace TerminusSurvivor.Components
         {
             get
             {
-                if (lingerTimer > 0f)
-                    return ArmorFor(lingeringCharges);
-                return ArmorFor(Charges);
+                float effective = Mathf.Max(Charges,
+                    lingerTimer > 0f ? lingeringCharges : 0f);
+                return ArmorFor(effective);
             }
         }
 
@@ -223,6 +230,7 @@ namespace TerminusSurvivor.Components
                 lingeringCharges = 0f;
                 if (body)
                     body.MarkAllStatsDirty();
+                SyncBuff();
             }
         }
 
@@ -267,6 +275,19 @@ namespace TerminusSurvivor.Components
                 {
                     displayedProgress = partial;
                     body.SetBuffCount(TerminusBuffs.ChargeProgress.buffIndex, partial);
+                }
+            }
+
+            // Visible white-shield stacks: held charges plus spent charge armor
+            // that is still lingering.
+            if (TerminusBuffs.ChargeArmor != null)
+            {
+                int armorStacks = Mathf.FloorToInt(Mathf.Max(Charges,
+                    lingerTimer > 0f ? lingeringCharges : 0f));
+                if (armorStacks != displayedArmorStacks)
+                {
+                    displayedArmorStacks = armorStacks;
+                    body.SetBuffCount(TerminusBuffs.ChargeArmor.buffIndex, armorStacks);
                 }
             }
         }
