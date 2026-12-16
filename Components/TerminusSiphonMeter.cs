@@ -240,8 +240,8 @@ namespace TerminusSurvivor.Components
         }
 
         /// <summary>
-        /// Absorbs hitscan shots and explosions, not only projectiles, as long as
-        /// they come from the front. Melee range is never absorbed.
+        /// Absorbs attacks from the front. Close melee hits still land on the
+        /// body, but they feed Siphon charge just like ranged hits.
         /// </summary>
         public bool TryAbsorbHit(DamageInfo damageInfo)
         {
@@ -266,16 +266,21 @@ namespace TerminusSurvivor.Components
                 : damageInfo.position;
             Vector3 toSource = source - origin;
             float distance = toSource.magnitude;
-            // Only true melee range is excluded. Do not scale this minimum with
-            // body size, or a large Terminus stops absorbing shots from 8-10m.
-            if (distance < 3f)
-                return false;
             Vector3 aim = GetAimDirection();
             float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
             if (toSource.sqrMagnitude > 0.0001f && Vector3.Dot(toSource.normalized, aim) < minDot)
                 return false;
 
             float amount = damageInfo.damage;
+            if (distance < 3f)
+            {
+                // Close melee collision: feed Siphon charge, but do not block
+                // the hit. The hitbox collision still lands on Terminus.
+                AbsorbAmount(amount);
+                Log.Debug("Buffs", $"Siphon drained melee {amount:0.#} damage from {distance:0.#}m without blocking it.");
+                return false;
+            }
+
             damageInfo.damage = 0f;
             AbsorbAmount(amount);
             Log.Debug("Buffs", $"Siphon absorbed {amount:0.#} damage from {distance:0.#}m.");
