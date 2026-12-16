@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.11 - Fix axe combo wait loop
+
+- Version 0.6.11.
+- `fire_01_waitloop` no longer auto-transitions to `fire_01_return`. The first swing holds the wait pose until the next swing starts `fire_02` or the combo window expires. This keeps the left hand on the upper handle for the `fire_02` start.
+- When the combo window expires with no next swing, `TerminusModelAnimator` plays `Return` and resets the combo to `fire_01`.
+- Starting Calamity Blast, Power Siphon, or Shatterfall now resets the axe combo to `fire_01`, same as a cancelled swing. Rebuilt the asset bundle.
+
 ## 0.6.10 - Restore full swing animation, smoother strafe, fix head tilt
 
 - Version 0.6.10.

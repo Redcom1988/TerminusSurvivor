@@ -31,6 +31,7 @@ namespace TerminusSurvivor.SkillStates
         {
             base.OnEnter();
             TerminusActionLock.TryCancelPrimary(gameObject);
+            TerminusModelAnimator.ResetCombo(characterBody);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Secondary);
             TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostSecondary);
             shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);

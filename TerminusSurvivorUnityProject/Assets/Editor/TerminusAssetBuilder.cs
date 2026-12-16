@@ -355,7 +355,8 @@ public static class TerminusAssetBuilder
         blastEnter.speed = -2f;
         AddExitTimeTransition(blastReturn, gestureEmpty, 1f);
         AddExitTimeTransition(shoot, waitLoop, 1f);
-        AddExitTimeTransition(waitLoop, axeReturn, 1f);
+        // WaitLoop holds until the next swing starts (Shoot2) or gameplay code
+        // plays Return after the combo window expires.
         AddExitTimeTransition(axeReturn, gestureEmpty, 0.95f);
         AddExitTimeTransition(shoot2, gestureEmpty, 1f);
 

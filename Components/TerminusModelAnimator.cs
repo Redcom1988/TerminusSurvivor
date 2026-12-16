@@ -15,6 +15,21 @@ namespace TerminusSurvivor.Components
         // Long enough for the 3/4-speed swing, wait loop and return (about 2.44 s).
         const float ComboWindowEnd = 2.4f;
 
+        void Update()
+        {
+            if (!animator)
+                return;
+            int gesture = animator.GetLayerIndex("Gesture, Override");
+            if (gesture < 0 || !animator.GetCurrentAnimatorStateInfo(gesture).IsName("WaitLoop"))
+                return;
+            // The first swing holds its wait pose until the next input or the
+            // end of the combo window. Then it returns to idle.
+            if (Time.time - lastAxeTime <= ComboWindowEnd)
+                return;
+            animator.CrossFadeInFixedTime("Return", 0.1f * FadeMultiplier, gesture);
+            comboIndex = 0;
+        }
+
         /// <summary>
         /// Alternates fire_01 and fire_02. The combo restarts once the window
         /// since the last swing has passed.
