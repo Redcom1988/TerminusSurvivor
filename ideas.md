@@ -293,9 +293,9 @@ All four talents use the same Reanimate passive. No talent replaces or disables 
 
 | Talent | Fantasy | Core mechanic |
 | --- | --- | --- |
-| Undying | Tanky beast. Charge tank with Siphon synergy. | Held charges grant armor and max health. Spending charges grants temporary life regen. |
+| Undying | Tanky beast. Charge tank with Siphon synergy. | Held charges grant armor. Kills grant permanent max health stacks. Siphon is more efficient and hits restore Abyssal Energy. |
 | Crush | Crowd control and close AoE. | Big stun slam, pull, launch, shockwaves. |
-| Decimation | Long-range AoE and damage over time. | Weaker hits with lower proc that apply a Blight-like stacking DoT. |
+| Decimation | Long-range AoE and damage over time. | Weaker hits with lower proc that apply vanilla Blight. |
 | Seething Rage | Giant fantasy. | Apoptosis 0-100% gives size and stats. Health sacrifice only at 100%. No Overcharge. |
 
 ### Base kit changes
@@ -309,64 +309,82 @@ All four talents use the same Reanimate passive. No talent replaces or disables 
 
 ### Undying: armored charge tank with Siphon synergy
 
-Core loop: hold charges for armor and max health. Spend charges on Calamity Blast when needed, get a short life regen window to recover, then refill charges with the Axe or Siphon.
+Core loop: hold charges for armor. Spend them on Calamity Blast when needed. Rebuild charges with Axe or Siphon. Siphon is more efficient and hits restore Abyssal Energy, so Undying can keep siphoning and holding charges. Kills grow max health permanently.
 
-#### Held charge bonuses
+#### Held charge armor
 
-Each held Calamity Charge grants:
+- Each held Calamity Charge grants armor, example 8 per charge.
+- Extra charges from item stock count with diminishing returns using `ChargeBeyondCapFactor = 0.4`.
+- Effective charges = `min(held, 4) + max(0, held - 4) * 0.4`.
+- Example: 4 held charges = 32 armor. 8 held charges = 44.8 armor.
+- Remove move speed and attack speed per charge. Undying is the tank talent, not the speed talent.
+- No lingering armor. The moment a charge is consumed, its armor is gone.
 
-- Armor, example 8 per charge.
-- Max health, example 4% per charge.
+#### No life regen from spending charges
 
-Extra charges from item stock count with diminishing returns using the existing `ChargeBeyondCapFactor = 0.4`.
+- Spending charges does not give life regen or a regen buff.
+- Spending only removes held-charge armor immediately. There is no extra penalty debuff.
+- Siphon efficiency and Abyssal Energy gain on hits are the tools that help rebuild charges after spending.
 
-Effective charges = `min(held, 4) + max(0, held - 4) * 0.4`.
+#### Health: permanent kill stacks (recommended) vs health per held charge
 
-Example totals:
+Option A (recommended): Undying gains permanent max health stacks on kills.
 
-| Held charges | Effective charges | Armor at 8 each | Max health at 4% each |
-| --- | --- | --- | --- |
-| 4 | 4.0 | 32 | +16% |
-| 6 | 4.8 | 38.4 | +19.2% |
-| 8 | 5.6 | 44.8 | +22.4% |
+- Normal kill: 1 stack.
+- Elite kill: 4 stacks.
+- Boss kill: 12 stacks.
+- Each stack grants +0.25% of base max health at the current level, so a level 1 Terminus gets +0.4 max health per stack and a level 20 Terminus gets about +2.7 per stack.
+- Cap: 200 stacks, or +50% base max health.
+- Stacks last for the run. Optional config to reset them each stage instead.
+- Stacks show as a separate buff icon, for example a green heart or regen-style icon, with the stack count.
+- Example values: 200 normal kills to cap, or a mix with elites and bosses.
 
-These replace the old move speed and attack speed per charge.
+Option B: max health per held charge.
 
-- Remove `MoveSpeedPerCharge` and `AttackSpeedPerCharge` from Undying. It is the tank talent, not the speed talent.
-- Keep only armor and max health as held-charge bonuses.
-- No lingering armor or max health after spending. The moment a charge is consumed, the held bonus drops.
+- Example: +4% max health per effective held charge. At 4 charges that is +16%, at 8 charges +22.4%.
+- Strong while holding, but dropping max health when a charge is spent can clamp current health down. That feels like a punishment for spending, which conflicts with "discourage spending, do not punish it".
+- Use only if current health is protected from clamping, for example by keeping health or granting barrier when the max drops.
 
-#### Spending charges gives life regen
+Why kill stacks are recommended:
 
-Spending charges should be discouraged by the loss of armor and max health, but not punished further.
+- Permanent growth rewards fighting and fits the tank fantasy.
+- Spending charges costs armor only, not max health.
+- The bonus survives between fights and cannot be lost by pressing Blast.
+- The cap stops infinite health scaling in long runs and huge enemy waves.
 
-- Each charge spent grants a temporary life regen stack, for example 1.5% max health per second per stack.
-- Duration, example 4 seconds. Each new spend refreshes the duration.
-- Effective charges spent use the same beyond-cap scaling: `min(spent, 4) + max(0, spent - 4) * 0.4`.
-- Example: spending 4 charges at once gives 6% max health per second for 4s. In return, Terminus loses 32 armor and 16% max health until charges are rebuilt.
-- No instant heal. The regen is over time, so it rewards staying alive and continuing to fight.
-- Cap total regen stacks at the current effective max charges, for example 5.6 stacks with 8 max charges.
-- Name idea: "Undying Vigor". Green regen icon or vanilla regen-style icon with a stack count.
+#### Siphon efficiency
 
-Why this fits "discourage, do not punish":
+Undying makes Power Siphon more efficient. Start with two changes and test:
 
-- Holding charges is clearly better for raw tankiness.
-- Spending is not a trap. It gives a soft recovery window instead of a penalty debuff.
-- Blast remains a real decision: spend to burst or heal now, and lose armor and max health while the regen runs.
+1. **Siphon charge gain +50%:** absorbed damage converts into Calamity Charges faster. This is the main way to rebuild held charges at range.
+2. **Siphon drain -20%:** drain drops from 20/s to 16/s. More uptime to absorb a full enemy volley.
 
-#### Siphon synergy
+Optional if Siphon still feels too short:
 
-Yes, Undying should reward Siphon. It gives Undying a second way to refill held charges without only swinging the Axe.
+3. Absorb radius +20% (6m to 7.2m, then scaled by size).
+4. Cone half-angle +10 degrees (50 to 60).
+5. Lower minimum meter to raise from 20 to 15.
 
-Options to test, from simplest to deepest:
+Do not take all of these at once. Charge gain plus drain is enough for the first pass.
 
-1. **Siphon charge gain bonus:** Undying increases Siphon charge gain by 25-50%. This makes Siphon the fast way to rebuild held charges in ranged fights.
-2. **Absorbed damage grants Vigor:** absorbing enemy attacks grants Undying Vigor stacks. Example: each 10% of level health absorbed grants 1 stack of life regen for 4s, capped at 4-5 stacks.
-3. **Siphon efficiency:** Undying reduces Siphon drain by 15-20%, or slightly increases the absorb cone. This is more sustain while channeling.
+#### Hits restore Abyssal Energy
 
-Recommended first test: option 1 plus a small version of option 2. Keep option 3 if Siphon still feels too short.
+Undying also lets weapon and ability hits refill Abyssal Energy:
 
-This creates the loop: spend charges on Blast, get regen, raise Siphon to absorb the counterattack, refill charges, and get armor and max health back.
+- Each unique enemy hit by Massacre Axe restores 1 Abyssal Energy, capped at 4 per swing.
+- Each unique enemy hit by Shatterfall (slam or fault line) restores 1 Abyssal Energy, capped at 4 per cast.
+- Calamity Blast direct hits keep their normal 8 Abyssal Energy refund.
+- Elite and boss hits can count as 2, or stay at 1 for the first test.
+- The gain works while Siphon is active, so hitting enemies extends the funnel.
+- The gain is still smaller than the drain. It extends Siphon in melee; it does not make Siphon free forever.
+
+This gives Undying a clear Siphon loop:
+
+1. Hold charges for armor.
+2. Spend charges on Calamity Blast for burst and healing.
+3. Hit enemies with Axe or Shatterfall to refill Abyssal Energy.
+4. Raise Siphon, absorb incoming attacks, rebuild charges faster.
+5. Get the armor back and keep fighting.
 
 Reanimate stays normal for Undying. No special Apoptosis gain from damage taken or from Siphon unless playtesting shows the revive is too slow.
 
@@ -375,12 +393,16 @@ Suggested tuning fields:
 | Field | Example | Purpose |
 | --- | --- | --- |
 | `UndyingArmorPerCharge` | 8 | Held charge armor |
-| `UndyingHealthFractionPerCharge` | 0.04 | Held charge max health |
-| `UndyingRegenFractionPerSecondPerChargeSpent` | 0.015 | Vigor regen per effective charge spent |
-| `UndyingRegenDuration` | 4s | Vigor duration |
+| `UndyingHealthFractionPerKillStack` | 0.0025 | Max health per kill stack |
+| `UndyingEliteKillStacks` | 4 | Stacks for an elite kill |
+| `UndyingBossKillStacks` | 12 | Stacks for a boss kill |
+| `UndyingHealthStackCap` | 200 | Cap at +50% base max health |
 | `UndyingSiphonChargeGainMultiplier` | 1.5 | Siphon charge gain bonus |
-| `UndyingSiphonVigorPerHealthFraction` | optional | Vigor from absorbed damage |
-| `ChargeBeyondCapFactor` | 0.4 | Beyond-cap scaling for armor, health, and spent-charge regen |
+| `UndyingSiphonDrainMultiplier` | 0.8 | Siphon drain multiplier |
+| `UndyingEnergyPerHit` | 1 | Abyssal Energy per Axe or Shatterfall hit |
+| `UndyingEnergyHitCap` | 4 | Cap per swing or cast |
+| `UndyingSiphonRadiusMultiplier` | 1.0 | Optional radius bonus |
+| `ChargeBeyondCapFactor` | 0.4 | Beyond-cap scaling for held armor |
 
 ### Crush: CC and AoE
 
@@ -395,35 +417,49 @@ Crush owns crowd control and close AoE.
 
 Open checks: shockwave radius should scale with size, and kill-based cooldown refunds should be counted on the server.
 
-### Decimation: long range and AoE, with a Blight-like DoT
+### Decimation: long range and AoE, with vanilla Blight
 
-Direct hit changes:
+Decimation should be the long-range area talent. It fires weaker shots with low proc and applies the game's existing Blight debuff.
+
+#### Direct hit changes
 
 - Lower direct hit damage: 2 hits per shot at about 80-90% each instead of 130%.
 - Lower proc coefficient: about 0.3 per hit instead of 0.5. Total proc per shot is 0.6 instead of 1.0.
-- Keep the 4m splash, but the splash should mainly apply the DoT, not big direct damage.
+- Keep the 4m splash, but let the splash mainly apply Blight instead of big direct damage.
 - Remove or lower the 1.5x charge gain. Try 1.1-1.2x, or 1.0x.
 
-Blight-like debuff idea, name TBD: "Decimation" or "Blight".
+#### Vanilla Blight
 
-- Each Decimation hit applies one stack to the target and refreshes its duration.
-- Example: 1 stack per hit, 4s duration, max 5 stacks.
-- Each stack ticks for a share of damage stat, for example 12-15% per second, every 0.5s.
-- Splash applies one stack to each enemy in the 4m radius.
+RoR2 already has Blight: Acrid's alternate passive. It is `RoR2Content.Buffs.Blight` with `DotController.DotIndex.Blight`. It already has stacking, tick timing, a purple buff icon, and damage attribution. No custom DoT component or new buff is needed.
+
+- Each Decimation blast hit applies Blight on the server with `DotController.InflictDot(victimObject, attackerObject, hitHurtBox, DotController.DotIndex.Blight, duration, damageMultiplier, maxStacksFromAttacker)`.
+- Example starting values: 4s duration, 0.5 damage multiplier per hit, max 5 stacks from Terminus.
+- Splash applies one Blight stack to each enemy in the 4m radius.
 - The two hits of one shot can put two stacks on the same direct target.
-- DoT ticks do not proc items. Only the initial hit uses the lower proc coefficient.
-- DoT is attributed to Terminus so kills and Apoptosis credit him.
-- Optional: when a Blighted enemy dies, pass 1 stack to the nearest enemy in a small radius. Test only if the base version feels weak.
+- Initial hit proc is 0.3. Blight ticks use vanilla DoT rules and do not proc items.
+- Kills from Blight credit Terminus, so they count for Apoptosis and kill effects.
+- No spread on death for the first pass. Add it only if the base version feels weak.
+- `maxStacksFromAttacker` keeps Terminus's Blight stacks separate from another Blight source, such as an Acrid ally. Check the cap behavior with two Blight sources in a co-op test.
 
-Why it works:
+#### Why it works
 
 - Lower burst and lower proc fix the current "strictly better Blast" problem.
-- DoT rewards long-range sustained hits and boss damage.
-- Splash plus DoT gives a clear area role that differs from Crush.
+- Blight rewards long-range sustained hits and boss damage.
+- Splash plus Blight gives a clear area role that differs from Crush.
 - Weak against trash that dies in one hit; strong against tanky targets and groups.
 - Reanimate stays.
 
-Implementation idea: a server-side `TerminusBlight` component on the victim plus a visible `BuffDef` for stack count. Tick every 0.5s on the server. If a custom DoT is too much work, vanilla Bleed is the fallback, but a custom buff gives the stack display and exact control.
+Suggested tuning fields:
+
+| Field | Example | Purpose |
+| --- | --- | --- |
+| `DecimationBlastDamageCoefficient` | 0.85 | Direct damage per hit |
+| `DecimationTracerProcCoefficient` | 0.3 | Proc per hit |
+| `DecimationBlastRadius` | 4m | Splash radius |
+| `DecimationBlightDuration` | 4s | Blight duration |
+| `DecimationBlightDamageMultiplier` | 0.5 | Blight damage per hit |
+| `DecimationBlightMaxStacks` | 5 | Max stacks from Terminus |
+| `DecimationChargeGainMultiplier` | 1.1 | Charge gain multiplier |
 
 ### Seething Rage: giant fantasy, no Overcharge, same Reanimate
 
@@ -468,12 +504,12 @@ Balance watch:
 
 ### Open questions
 
-1. Undying armor and max health per held charge: are 8 armor and 4% max health right, or should one be lower?
-2. Undying Vigor: 1.5% max health per second per effective charge spent for 4s, or a flat hp/s value?
-3. Should Undying cap held-charge bonuses at the base 4 charges only, or keep the 0.4 beyond-cap scaling for item stock?
-4. Siphon synergy: charge gain bonus only, absorbed-damage Vigor only, or both? Should Siphon drain also be reduced?
-5. Decimation Blight: max stacks, tick rate, and whether it spreads on death.
-6. Should the Decimation DoT use a custom buff ticker or vanilla Bleed?
+1. Undying health: permanent kill stacks (recommended) or max health per held charge? Are the kill stack values and +50% cap right?
+2. Undying Siphon: is +50% charge gain and -20% drain enough, or should absorb radius or cone also grow?
+3. Abyssal Energy on hit: 1 per Axe or Shatterfall hit with a 4-hit cap, or also extra on Calamity Blast? Should elites and bosses give 2?
+4. Is losing held armor on spend with no regen compensation okay, or does spending need another small payoff?
+5. Decimation: are 80-90% direct damage, 0.3 proc, 4s Blight, 0.5 multiplier, and 5 max stacks the right starting point?
+6. Blight: does `maxStacksFromAttacker` behave well with an Acrid ally using Blight too?
 7. Seething Rage fixed Rage costs at 100% Apoptosis: 5/3/6% or another spread?
 8. Is losing the giant form on Reanimate acceptable, or should Seething Rage keep 25-50 Apoptosis after revive? (Current plan: same Reanimate, bar resets to 0.)
 
