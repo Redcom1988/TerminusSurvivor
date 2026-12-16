@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.5 - Strafe aim compensation
+
+- Version 0.6.5.
+- The Aim layer now twists the chest and head opposite the sideways run input. Left, right, and diagonal runs keep the upper body on the crosshair while the legs and hips use the authored strafe poses.
+- The body root still faces the camera aim, and Shatterfall keeps its 0.6.4 facing fix.
+
 ## 0.6.4 - Strafe animation and Shatterfall facing fix
 
 - Version 0.6.4.

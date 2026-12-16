@@ -326,6 +326,10 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
                 float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
                 float blendYaw = Mathf.Clamp(yaw / AimYawRange, -1f, 1f);
+                // Sideways run clips turn hips and torso toward the movement
+                // direction. Twist the aim layer the other way so chest and
+                // head keep facing the crosshair while the legs strafe.
+                blendYaw = Mathf.Clamp(blendYaw - smoothedMove.x, -1f, 1f);
 
                 targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
             }
