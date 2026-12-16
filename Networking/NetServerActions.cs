@@ -163,7 +163,8 @@ namespace TerminusSurvivor.Networking
                         body.healthComponent.Heal(body.healthComponent.fullHealth * per * healHits, default);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
-                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius);
+                    float sizeScale = TerminusSeethingRage.ScaleFactor(body);
+                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale);
                     break;
                 }
                 case 1:
@@ -182,7 +183,7 @@ namespace TerminusSurvivor.Networking
                     float stunDuration = f2;
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.ScaleFactor(body);
-                    TerminusFleeting.Apply(body, radius);
+                    TerminusFleeting.Apply(body, Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale));
                     Collider[] overlaps = Physics.OverlapSphere(position, radius,
                         LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                     System.Collections.Generic.HashSet<HealthComponent> seen =

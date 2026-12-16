@@ -6,6 +6,12 @@
 - Added the survivor and Abominable `UnlockableDef` entries, achievement classes, and language tokens.
 - AI pass: primary is now melee range (`0-6.5m`), Shatterfall range is `5-22m`, Calamity Blast starts at `5m`, and Power Siphon is a defensive hold when Terminus is below 80% health at `4-25m`.
 - Fixed death animation being partly overridden by the Aim, Gesture, or Special layers. Added `TerminusDeathState` so real deaths play the full-body `Death` clip, and death/Reanimate now mute the upper layers until the sequence ends.
+- Shatterfall now leaps along the player's aim direction. Fixed the left-side offset caused by using the camera ray origin instead of the player-to-aim-point direction.
+- Massacre Axe hit area is now 6.5m and follows full 3D aim, so aiming up hits flying targets. The hit sphere is shifted forward and filtered to the front hemisphere. Swing animation is still horizontal.
+- Calamity Blast hitbox is now a 0.9m sphere cast (`BlastHitRadius`) with smart collision.
+- Grounding radius is now 16m times size for axe hits and at least the same for Shatterfall. Grounded enemies also get a direct downward velocity (45 m/s normal, 22 m/s boss) so they actually drop to the ground.
+- Power Siphon: aim direction falls back safely when input aim is zero, minimum absorb range is a flat 3m instead of scaling with body size, and the source check prefers inflictor when attacker is missing.
+- Overcharge self-damage multiplier reduced from `3x` to `2.5x`.
 - README: documented unlock conditions and refreshed work-in-progress and known-issues lists.
 
 ## 0.5.2 - Config metadata

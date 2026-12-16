@@ -174,7 +174,8 @@ namespace TerminusSurvivor.SkillStates
                 origin = origin,
                 aimVector = direction,
                 maxDistance = 200f,
-                radius = 0.35f,
+                radius = TerminusTuning.BlastHitRadius,
+                smartCollision = true,
                 // Decimation applies its damage as a blast; the default is single target.
                 damage = decimation ? 0f : damageStat * coefficient,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),

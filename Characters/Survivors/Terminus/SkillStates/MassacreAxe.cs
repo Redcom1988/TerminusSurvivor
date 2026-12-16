@@ -136,21 +136,31 @@ namespace TerminusSurvivor.SkillStates
                 return;
 
             Vector3 origin = transform.position + Vector3.up * 1f;
-            Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
-            forward.y = 0f;
-            if (forward.sqrMagnitude < 0.0001f)
-                forward = transform.forward;
-            forward.y = 0f;
-            forward.Normalize();
+            Vector3 flatForward = inputBank ? inputBank.aimDirection : transform.forward;
+            flatForward.y = 0f;
+            if (flatForward.sqrMagnitude < 0.0001f)
+                flatForward = transform.forward;
+            flatForward.y = 0f;
+            flatForward.Normalize();
+
+            // The hit area follows the full 3D aim direction so aiming up at a
+            // flyer moves the swing area up with it. The visual animation is
+            // still horizontal until the aim animation pass.
+            Vector3 aimForward = inputBank ? inputBank.aimDirection : transform.forward;
+            if (aimForward.sqrMagnitude < 0.0001f)
+                aimForward = flatForward;
+            aimForward.Normalize();
 
             // Short step toward the target so kiting enemies stay in range.
             if (characterMotor)
-                characterMotor.velocity += forward * 3f;
+                characterMotor.velocity += flatForward * 3f;
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
 
             float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
-            Collider[] overlaps = Physics.OverlapSphere(origin, TerminusTuning.AxeRadius * seethingScale,
+            float reach = TerminusTuning.AxeRadius * seethingScale;
+            Vector3 areaCenter = origin + aimForward * (reach * 0.25f);
+            Collider[] overlaps = Physics.OverlapSphere(areaCenter, reach * 0.8f,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             HashSet<HealthComponent> damaged = new HashSet<HealthComponent>();
             int swingHits = 0;
@@ -166,8 +176,9 @@ namespace TerminusSurvivor.SkillStates
                     continue;
 
                 Vector3 to = health.body.corePosition - origin;
-                to.y = 0f;
-                if (to.sqrMagnitude > 0.01f && Vector3.Dot(to.normalized, forward) < 0f)
+                if (to.sqrMagnitude > 0.01f && Vector3.Dot(to.normalized, aimForward) < 0f)
+                    continue;
+                if (to.magnitude > reach * 1.05f)
                     continue;
 
                 if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))

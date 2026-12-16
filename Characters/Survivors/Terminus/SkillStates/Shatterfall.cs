@@ -27,11 +27,31 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
             TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
 
+            // Leap where the player aims. Derive the direction from player to
+            // aim point, not aimRay.origin to aim point: a camera ray starts on
+            // the shoulder, so using its origin shifted the leap to one side.
             Ray aimRay = GetAimRay();
-            leapPoint = aimRay.origin + aimRay.direction * 20f;
+            Vector3 flatDirection = aimRay.direction;
+            flatDirection.y = 0f;
+            if (flatDirection.sqrMagnitude < 0.0001f)
+                flatDirection = transform.forward;
+            flatDirection.y = 0f;
+            flatDirection.Normalize();
+            float leapDistance = 20f;
+            float targetHeight = 0f;
             RaycastHit hitInfo;
             if (Physics.Raycast(aimRay, out hitInfo, 40f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-                leapPoint = hitInfo.point;
+            {
+                Vector3 toHit = hitInfo.point - transform.position;
+                Vector3 flatHit = new Vector3(toHit.x, 0f, toHit.z);
+                if (flatHit.sqrMagnitude > 0.01f)
+                {
+                    leapDistance = Mathf.Min(flatHit.magnitude, 20f);
+                    flatDirection = flatHit.normalized;
+                }
+                targetHeight = hitInfo.point.y - transform.position.y;
+            }
+            leapPoint = transform.position + flatDirection * leapDistance + Vector3.up * targetHeight;
 
             if (isAuthority && characterMotor)
             {
@@ -158,7 +178,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity, sizeScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
-            TerminusFleeting.Apply(characterBody, radius);
+            float groundRadius = Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale);
+            TerminusFleeting.Apply(characterBody, groundRadius);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             recoveryTimer = TerminusTuning.ShatterfallRecovery;
             // Crush follow-up shockwaves are spawned by the server in

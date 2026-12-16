@@ -169,11 +169,19 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
+        Vector3 GetAimDirection()
+        {
+            Vector3 aim = inputBank ? inputBank.aimDirection : Vector3.zero;
+            if (aim.sqrMagnitude < 0.0001f)
+                aim = transform.forward;
+            return aim.normalized;
+        }
+
         void AbsorbProjectiles()
         {
             float sizeScale = body ? Mathf.Max(1f, body.currentScale) : 1f;
             Vector3 origin = transform.position + Vector3.up * (1.5f * sizeScale);
-            Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
+            Vector3 aim = GetAimDirection();
             float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
 
             int count = Physics.OverlapSphereNonAlloc(origin, TerminusTuning.SiphonAbsorbRadius * sizeScale,
@@ -250,14 +258,19 @@ namespace TerminusSurvivor.Components
 
             float sizeScale = body ? Mathf.Max(1f, body.currentScale) : 1f;
             Vector3 origin = transform.position + Vector3.up * (1.5f * sizeScale);
-            Vector3 source = damageInfo.attacker
-                ? damageInfo.attacker.transform.position
+            GameObject sourceObject = damageInfo.attacker
+                ? damageInfo.attacker
+                : damageInfo.inflictor;
+            Vector3 source = sourceObject
+                ? sourceObject.transform.position
                 : damageInfo.position;
             Vector3 toSource = source - origin;
             float distance = toSource.magnitude;
-            if (distance < 3f * sizeScale)
+            // Only true melee range is excluded. Do not scale this minimum with
+            // body size, or a large Terminus stops absorbing shots from 8-10m.
+            if (distance < 3f)
                 return false;
-            Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
+            Vector3 aim = GetAimDirection();
             float minDot = Mathf.Cos(TerminusTuning.SiphonConeHalfAngle * Mathf.Deg2Rad);
             if (toSource.sqrMagnitude > 0.0001f && Vector3.Dot(toSource.normalized, aim) < minDot)
                 return false;

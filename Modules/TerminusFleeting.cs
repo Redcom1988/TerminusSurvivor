@@ -33,6 +33,12 @@ namespace TerminusSurvivor.Modules
 
                 float force = body.isBoss ? bossForce : normalForce;
                 motor.ApplyForce(Vector3.down * force, true, false);
+                // Also drive the velocity down directly so high flyers reach
+                // the ground instead of hovering against the impulse.
+                float downwardSpeed = body.isBoss ? 22f : 45f;
+                Vector3 velocity = motor.velocity;
+                velocity.y = Mathf.Min(velocity.y, -downwardSpeed);
+                motor.velocity = velocity;
             }
         }
     }

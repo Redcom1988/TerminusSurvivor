@@ -46,8 +46,8 @@ namespace TerminusSurvivor.Modules
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
-        public static float AxeRadius = 4.5f;
-        public static float FleetingRadius = 6.5f;
+        public static float AxeRadius = 6.5f;
+        public static float FleetingRadius = 16f;
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
         public static float CameraPivotLift = 0.9f;
@@ -68,6 +68,8 @@ namespace TerminusSurvivor.Modules
         // Decimation: two orbs per shot, each weaker.
         public static int DecimationTracersPerShot = 2;
         public static float DecimationBlastDamageCoefficient = 1.3f;
+        // Sphere-cast radius for the hitscan projectile (forgiving hitbox).
+        public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
         // Abyssal Energy meter points refunded on a blast hit.
@@ -151,7 +153,7 @@ namespace TerminusSurvivor.Modules
         // Overcharged attacks cost a little health. The multiplier applies to
         // every ability's overcharge cost.
         public static float OverchargeSelfDamageFraction = 0.01f;
-        public static float OverchargeSelfDamageMultiplier = 3f;
+        public static float OverchargeSelfDamageMultiplier = 2.5f;
         // Rage: each full-health fraction sacrificed adds this damage bonus
         // fraction, capped at RageMaxDamageBonusFraction (2 = +200%).
         public static float RageDamageBonusPerFullHealthFraction = 12f;
