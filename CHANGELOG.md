@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.16 - Revert pelvis lock target to 0.6.14
+
+- Version 0.6.16.
+- Reverted the pelvis lock target back to the 0.6.14 bind-pose forward orientation. The idle-stance target made the player look about 25 degrees right.
+- Known side effect in 0.6.14 behavior: `fire_02` and `ability_rmb` turn the head about 40 degrees left. The attack clips authored torso, neck, and head local rotations against the idle stance pelvis, so locking the pelvis to bind forward shifts that upper-body chain left. Fixing it needs matching attack clips authored for bind-forward pelvis or an explicit head/neck aim, not pelvis counter rotation.
+
 ## 0.6.15 - Pelvis lock uses idle stance yaw
 
 - Version 0.6.15.

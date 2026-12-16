@@ -21,8 +21,8 @@ namespace TerminusSurvivor.Components
         InputBankTest inputBank;
         Animator animator;
         Transform pelvis;
-        float idlePelvisYawOffset;
-        bool hasIdlePelvisOffset;
+        Quaternion pelvisRestRelative;
+        bool hasPelvisRestPose;
         float pelvisBlend;
         int aimLayerIndex = -1;
         Vector2 smoothedMove;
@@ -47,6 +47,39 @@ namespace TerminusSurvivor.Components
             animator = TerminusModelAnimator.Get(body);
             aimLayerIndex = animator ? animator.GetLayerIndex("Aim") : -1;
             pelvis = animator ? FindTransform(animator.transform, "pelvis") : null;
+            if (pelvis)
+                CachePelvisRestPose();
+        }
+
+        void CachePelvisRestPose()
+        {
+            if (!pelvis || !body || !body.modelLocator || !body.modelLocator.modelTransform)
+                return;
+            Transform model = body.modelLocator.modelTransform;
+            // Use the mesh bind pose, not the live animated pose from Awake.
+            // The live pose can already have a yaw offset, which biases the lock.
+            SkinnedMeshRenderer[] renderers =
+                model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SkinnedMeshRenderer renderer = renderers[i];
+                Mesh mesh = renderer.sharedMesh;
+                if (!mesh || renderer.bones == null || mesh.bindposes == null ||
+                    renderer.bones.Length != mesh.bindposes.Length)
+                    continue;
+                for (int boneIndex = 0; boneIndex < renderer.bones.Length; boneIndex++)
+                {
+                    if (renderer.bones[boneIndex] != pelvis)
+                        continue;
+                    Matrix4x4 bindWorld = renderer.transform.localToWorldMatrix *
+                        mesh.bindposes[boneIndex].inverse;
+                    pelvisRestRelative = Quaternion.Inverse(model.rotation) * bindWorld.rotation;
+                    hasPelvisRestPose = true;
+                    return;
+                }
+            }
+            pelvisRestRelative = Quaternion.Inverse(model.rotation) * pelvis.rotation;
+            hasPelvisRestPose = true;
         }
 
         static Transform FindTransform(Transform root, string name)
@@ -119,42 +152,23 @@ namespace TerminusSurvivor.Components
         // During an attack, keep the pelvis on the aim direction so a sideways
         // locomotion clip does not turn the swing away from the crosshair.
         // Pure locomotion is untouched, and no counter rotation is applied.
-        static float FlatYaw(Vector3 v)
-        {
-            return Mathf.Atan2(v.x, v.z) * Mathf.Rad2Deg;
-        }
-
         void UpdatePelvisLock(bool gestureActive)
         {
-            if (!pelvis || !body || !body.modelLocator || !body.modelLocator.modelTransform)
+            if (!pelvis || !hasPelvisRestPose || !body || !body.modelLocator || !body.modelLocator.modelTransform)
                 return;
-            Transform model = body.modelLocator.modelTransform;
-            // Capture the idle stance pelvis angle once. Attack clips expect
-            // this pelvis orientation; the bind pose is straight ahead and
-            // shifts the torso and head about 45 degrees to the left.
-            if (!hasIdlePelvisOffset && !gestureActive && animator &&
-                animator.GetCurrentAnimatorStateInfo(0).IsName("Locomotion") &&
-                smoothedMove.sqrMagnitude < 0.01f)
-            {
-                Vector3 modelForward = model.forward;
-                modelForward.y = 0f;
-                Vector3 pelvisForward = pelvis.forward;
-                pelvisForward.y = 0f;
-                if (modelForward.sqrMagnitude > 0.0001f && pelvisForward.sqrMagnitude > 0.0001f)
-                {
-                    idlePelvisYawOffset = Mathf.DeltaAngle(FlatYaw(modelForward), FlatYaw(pelvisForward));
-                    hasIdlePelvisOffset = true;
-                }
-            }
             pelvisBlend = Mathf.MoveTowards(pelvisBlend, gestureActive ? 1f : 0f, Time.deltaTime * 12f);
             if (pelvisBlend <= 0f)
                 return;
+            Quaternion desiredWorld = body.modelLocator.modelTransform.rotation * pelvisRestRelative;
+            Vector3 desiredForward = desiredWorld * Vector3.forward;
+            desiredForward.y = 0f;
             Vector3 currentForward = pelvis.forward;
             currentForward.y = 0f;
-            if (currentForward.sqrMagnitude < 0.0001f)
+            if (desiredForward.sqrMagnitude < 0.0001f || currentForward.sqrMagnitude < 0.0001f)
                 return;
-            float targetYaw = FlatYaw(model.forward) + (hasIdlePelvisOffset ? idlePelvisYawOffset : 0f);
-            float correction = Mathf.DeltaAngle(FlatYaw(currentForward), targetYaw) * pelvisBlend;
+            float desiredYaw = Mathf.Atan2(desiredForward.x, desiredForward.z) * Mathf.Rad2Deg;
+            float posedYaw = Mathf.Atan2(currentForward.x, currentForward.z) * Mathf.Rad2Deg;
+            float correction = Mathf.DeltaAngle(posedYaw, desiredYaw) * pelvisBlend;
             if (Mathf.Abs(correction) < 0.001f)
                 return;
             pelvis.rotation = Quaternion.AngleAxis(correction, Vector3.up) * pelvis.rotation;
