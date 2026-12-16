@@ -24,6 +24,7 @@ namespace TerminusSurvivor.Components
         Vector2 smoothedMove;
         Vector2 smoothedAim;
         float aimWeight;
+        float layerBlend;
         bool aimInitialized;
         bool originalAlwaysAim;
         bool forcedAim;
@@ -83,9 +84,10 @@ namespace TerminusSurvivor.Components
                 bool hasAim = aim.sqrMagnitude > 0.0001f;
                 if (hasAim && direction && Util.HasEffectiveAuthority(body.gameObject))
                 {
-                    // Reassert every frame so movement input never turns the body
-                    // away from the camera aim.
-                    direction.moveVector = aim.normalized;
+                    // Snap the body root to the camera aim every frame. Do not
+                    // rely on moveVector smoothing: attack states can leave it
+                    // facing old movement input.
+                    direction.forward = aim.normalized;
                 }
                 UpdateLocomotion(hasAim ? aim.normalized : Vector3.forward);
             }
@@ -102,7 +104,12 @@ namespace TerminusSurvivor.Components
             if (localMove.sqrMagnitude > 0.0001f)
                 localMove.Normalize();
             Vector2 target = new Vector2(localMove.x, localMove.z) * amount;
-            smoothedMove = Vector2.MoveTowards(smoothedMove, target, Time.deltaTime * 6f);
+            // Fast exponential blend: quick direction taps settle in about
+            // 0.08s instead of lagging through old directions.
+            float blend = 1f - Mathf.Exp(-Time.deltaTime * 14f);
+            smoothedMove = Vector2.Lerp(smoothedMove, target, blend);
+            if (smoothedMove.sqrMagnitude > 1f)
+                smoothedMove.Normalize();
             animator.SetFloat("MoveX", smoothedMove.x);
             animator.SetFloat("MoveY", smoothedMove.y);
         }
@@ -130,10 +137,7 @@ namespace TerminusSurvivor.Components
                 float pitch = Mathf.Asin(Mathf.Clamp(aim.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
                 float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
                     (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
-                // During an attack, twist the torso opposite sideways movement
-                // so the chest stays on the crosshair while the legs strafe.
-                float blendYaw = gestureActive ? Mathf.Clamp(-smoothedMove.x, -1f, 1f) : 0f;
-                targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
+                targetAim = new Vector2(0f, Mathf.Clamp(blendPitch, -1f, 1f));
             }
             if (!aimInitialized)
             {
@@ -145,22 +149,27 @@ namespace TerminusSurvivor.Components
             float targetWeight = aimLength > 0.001f ? 1f : 0f;
             aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
 
-            float layerWeight;
+            float targetLayerWeight;
             if (fullBodyActive)
-                layerWeight = 0f;
+                targetLayerWeight = 0f;
             else if (gestureActive)
-                layerWeight = aimWeight;
+            {
+                // Attack clips own the spine and arms while they play. The Aim
+                // layer stays off so the full swing animation can play.
+                targetLayerWeight = 0f;
+            }
             else
             {
                 // Pure strafing uses the authored clips. The neutral Aim pose
                 // would pull the torso back toward the strafing hips.
                 float strafeAmount = Mathf.Clamp01(Mathf.Abs(smoothedMove.x) * 1.5f);
-                layerWeight = aimWeight * (1f - strafeAmount);
+                targetLayerWeight = aimWeight * (1f - strafeAmount);
             }
+            layerBlend = Mathf.MoveTowards(layerBlend, targetLayerWeight, Time.deltaTime * 12f);
             animator.SetFloat("AimX", smoothedAim.x);
             animator.SetFloat("AimY", smoothedAim.y);
             animator.SetFloat("AimWeight", aimWeight);
-            animator.SetLayerWeight(aimLayerIndex, layerWeight);
+            animator.SetLayerWeight(aimLayerIndex, layerBlend);
         }
 
         void RestoreAim()

@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 3927054229
+CRC: 1270668330
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 4573a30edc1bebd39fcffa0776edf0a8
+    Hash: 2f5d40225195570258bbc20921f6014b
   TypeTreeHash:
     serializedVersion: 2
     Hash: baf53e79be5dae9d57756e3854aacb17
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 4573a30edc1bebd39fcffa0776edf0a8
+    Hash: 2f5d40225195570258bbc20921f6014b
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -58,11 +58,8 @@ Assets:
 - Assets/TerminusAssets/Prefabs/mdlTerminus.prefab
 - Assets/TerminusAssets/Prefabs/TerminusHud.prefab
 - Assets/TerminusAssets/Materials/matTerminusAbomBody.mat
-- Assets/TerminusAssets/AimClips/fire_01_waitloop_aim.anim
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_diff.png
-- Assets/TerminusAssets/AimClips/fire_01_return_aim.anim
 - Assets/TerminusAssets/Textures/t_pc_terminus_arms_skin00a_spc.png
-- Assets/TerminusAssets/AimClips/ability_rmb_return_aim.anim
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_msk02.png
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_nrm.png
 - Assets/TerminusAssets/Materials/matTerminusCrystal.mat
@@ -71,7 +68,6 @@ Assets:
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_nrm.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_id2_skin02a_nrm.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin02a_1p_nrm.png
-- Assets/TerminusAssets/AimClips/fire_01_swing_aim.anim
 - Assets/TerminusAssets/Textures/t_pc_terminus_id1_skin02a_spc.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_id2_skin02a_spc.png
 - Assets/TerminusAssets/terminus_unity.fbx
@@ -84,7 +80,6 @@ Assets:
 - Assets/TerminusAssets/Textures/texSiphonArc.png
 - Assets/TerminusAssets/Textures/t_pc_terminus_skin00a_spc.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin01a_1p_diff.png
-- Assets/TerminusAssets/AimClips/ability_rmb_fire_aim.anim
 - Assets/TerminusAssets/Prefabs/TerminusDisplay.prefab
 - Assets/TerminusAssets/Textures/t_dpl_terminus_crystal_skin00a_spc.png
 - Assets/TerminusAssets/Materials/matTerminusHead.mat
@@ -93,7 +88,6 @@ Assets:
 - Assets/TerminusAssets/Textures/t_pc_terminus_id1_skin02a_nrm.png
 - Assets/TerminusAssets/Textures/texChargePip.png
 - Assets/TerminusAssets/Materials/matTerminusBody.mat
-- Assets/TerminusAssets/AimClips/fire_02_aim.anim
 - Assets/TerminusAssets/Textures/t_acc_terminus_skin00a_nrm.png
 - Assets/TerminusAssets/Textures/t_wep_terminus_skin03a_1p_spc.png
 - Assets/TerminusAssets/Materials/matTerminusWeapon.mat

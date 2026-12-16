@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.10 - Restore full swing animation, smoother strafe, fix head tilt
+
+- Version 0.6.10.
+- Restored full `fire_01`, `fire_02`, and `ability_rmb` clips on the Gesture layer. The stripped aim variants removed the spine wind-up and broke `fire_02`. The Aim layer now turns off during attacks so the full swing owns the torso and arms.
+- Body root now uses `CharacterDirection.forward = flatAim` every `LateUpdate`, snapping to the camera aim even during attack states.
+- Smoothed forward/strafe input with a fast exponential blend (rate 14) and smoothed the Aim layer weight instead of toggling it, so quick A/D/S/W taps do not swing through old directions or pop the torso.
+- Removed `neck` from the Aim torso mask (now 3 paths: spine, spine1, spine2). The neutral aim pose bent the neck and made the head look left while walking. Rebuilt the asset bundle.
+- Removed generated aim-variant clips. Updated `ROR2Resources/playerlook-anim.md`.
+
 ## 0.6.9 - Fix torso mask hiding attack animation
 
 - Version 0.6.9.
