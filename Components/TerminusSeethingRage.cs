@@ -14,9 +14,7 @@ namespace TerminusSurvivor.Components
     {
         CharacterBody body;
         TerminusApoptosis apoptosis;
-        float lastDamageTime;
         float lastRtpc = -1f;
-        float rageVfxTimer;
         float baseDesiredScale = 1f;
         float appliedScale = -1f;
         bool captured;
@@ -33,12 +31,6 @@ namespace TerminusSurvivor.Components
             apoptosis = GetComponent<TerminusApoptosis>();
         }
 
-        public static void NotifyHit(CharacterBody body)
-        {
-            TerminusSeethingRage seethingRage = body ? body.GetComponent<TerminusSeethingRage>() : null;
-            if (seethingRage)
-                seethingRage.lastDamageTime = Time.time;
-        }
 
         /// <summary>Scale factor, also used for attack radii and leap height.</summary>
         public static float ScaleFactor(CharacterBody body)
@@ -52,67 +44,20 @@ namespace TerminusSurvivor.Components
                 : 1f;
         }
 
-        TemporaryOverlayInstance shieldOverlay;
-
-        /// <summary>Red shield-material overlay, intensity 0-1. False if unavailable.</summary>
-        bool ApplyShieldOverlay(float intensity)
-        {
-            CharacterModel model = body && body.modelLocator && body.modelLocator.modelTransform
-                ? body.modelLocator.modelTransform.GetComponent<CharacterModel>() : null;
-            Material source = CharacterModel.energyShieldMaterial;
-            if (!model || !source)
-                return false;
-            if (shieldOverlay == null)
-            {
-                shieldOverlay = new TemporaryOverlayInstance(gameObject)
-                {
-                    materialInstance = new Material(source),
-                    duration = float.MaxValue,
-                    destroyComponentOnEnd = false,
-                    destroyObjectOnEnd = false,
-                    animateShaderAlpha = false,
-                    assignedCharacterModel = model
-                };
-                model.AddTempOverlay(shieldOverlay);
-                Log.Debug("Model", "Overcharge shield overlay added.");
-            }
-            Material material = shieldOverlay.materialInstance;
-            if (material)
-            {
-                if (material.HasProperty("_Color"))
-                    material.SetColor("_Color", new Color(1f, 0.1f, 0.1f, 0.25f + 0.5f * intensity));
-                if (material.HasProperty("_EmPower"))
-                    material.SetFloat("_EmPower", 1f + 3f * intensity);
-            }
-            return true;
-        }
-
-        void ClearShieldOverlay()
-        {
-            if (shieldOverlay == null)
-                return;
-            CharacterModel model = shieldOverlay.assignedCharacterModel;
-            if (model)
-                model.RemoveTempOverlay(shieldOverlay);
-            shieldOverlay = null;
-        }
-
-        /// <summary>Overcharged actions cost health that grows with the overcharge.</summary>
+        /// <summary>At 100% Apoptosis, abilities sacrifice fixed health for Rage.</summary>
         public static void ApplyOverchargeCost(CharacterBody body, float costMultiplier = 1f)
         {
             if (!body)
                 return;
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
             HealthComponent health = body.healthComponent;
-            if (!apoptosis || apoptosis.apoptosis <= 100f || !health)
+            if (!apoptosis || apoptosis.apoptosis < 100f || !health)
                 return;
             // Owner previews the cost and the server applies it. Remote observer
             // copies must not take local health or set a local Rage bonus.
             if (!NetworkServer.active && !Util.HasEffectiveAuthority(body.gameObject))
                 return;
-            float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
-            float fraction = (TerminusTuning.OverchargeSelfDamageFraction +
-                over * TerminusTuning.OverchargeSelfDamageExtraFraction) * costMultiplier *
+            float fraction = TerminusTuning.OverchargeSelfDamageFraction * costMultiplier *
                 TerminusTuning.OverchargeSelfDamageMultiplier;
             health.TakeDamage(new DamageInfo
             {
@@ -131,7 +76,7 @@ namespace TerminusSurvivor.Components
                     DamageTypeExtended.BypassDamageCalculations,
                     DamageSource.Primary)
             });
-            Log.Debug("Passive", $"Overcharge cost {fraction:0.###} of max health.");
+            Log.Debug("Passive", $"Rage cost {fraction:0.###} of max health.");
             // The sacrificed health becomes a short damage boost.
             TerminusSeethingRage component = body.GetComponent<TerminusSeethingRage>();
             if (component)
@@ -253,11 +198,6 @@ namespace TerminusSurvivor.Components
             if (!captured)
                 CaptureBase();
 
-            // Overcharge slowly falls off without damage. Only the server
-            // changes the value; clients mirror it from the buff stack.
-            if (NetworkServer.active && apoptosis.apoptosis > 100f &&
-                Time.time - lastDamageTime > TerminusTuning.SeethingRageOverchargeDelay)
-                apoptosis.DecayOvercharge(TerminusTuning.SeethingRageOverchargeDecay * Time.fixedDeltaTime);
 
             float scale = ScaleFactor(body);
             float targetScale = baseDesiredScale * scale;
@@ -283,32 +223,10 @@ namespace TerminusSurvivor.Components
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
 
-            // Overcharge indicator: the shield overlay material, tinted red, with
-            // intensity from the overcharge. Falls back to the particle aura.
-            if (apoptosis.apoptosis > 100f)
-            {
-                float over = Mathf.Clamp01((apoptosis.apoptosis - 100f) / 50f);
-                if (!ApplyShieldOverlay(over))
-                {
-                    rageVfxTimer -= Time.fixedDeltaTime;
-                    if (rageVfxTimer <= 0f)
-                    {
-                        rageVfxTimer = 0.3f;
-                        Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
-                        if (model && TerminusEffects.RageAura)
-                            TerminusEffects.SpawnAttached(TerminusEffects.RageAura, model,
-                                Vector3.up * 1.2f, Quaternion.identity, 0.4f + 0.5f * over);
-                    }
-                }
-            }
-            else
-            {
-                ClearShieldOverlay();
-            }
 
             // Feed the Wwise TerminusScale game parameter (100 default to 400 max).
             float rtpc = Mathf.Lerp(TerminusTuning.TerminusScaleRtpcMin, TerminusTuning.TerminusScaleRtpcMax,
-                Mathf.Clamp01((scale - 1f) / 2.2f));
+                Mathf.Clamp01((scale - 1f) / Mathf.Max(0.01f, 100f * TerminusTuning.SeethingRageScalePerPercent)));
             if (!Mathf.Approximately(rtpc, lastRtpc))
             {
                 lastRtpc = rtpc;

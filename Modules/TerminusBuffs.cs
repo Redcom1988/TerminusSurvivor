@@ -12,6 +12,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef Siphon;
         public static BuffDef Apoptosis;
         public static BuffDef ChargeArmor;
+        public static BuffDef Undying;
 
         static Sprite whiteSprite;
 
@@ -42,6 +43,12 @@ namespace TerminusSurvivor.Modules
             if (!armorIcon)
                 armorIcon = TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png");
             ChargeArmor = Create("TerminusChargeArmor", Color.white, true, false, armorIcon);
+            // Fallback icon until RoR2Content is loaded; ApplyVanillaBuffIcons
+            // swaps in the vanilla Medkit heal icon for Undying stacks.
+            Undying = Create("TerminusUndying", Color.white, true, false,
+                TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
+            RoR2Application.onLoad += ApplyVanillaBuffIcons;
+            ApplyVanillaBuffIcons();
             // One stack per percent, drawn as a percentage like Hex of Leaping.
             ChargeProgress.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Apoptosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
@@ -52,6 +59,20 @@ namespace TerminusSurvivor.Modules
             Calamity.isHidden = customHud;
             ChargeProgress.isHidden = customHud;
             Siphon.isHidden = customHud;
+        }
+
+        static void ApplyVanillaBuffIcons()
+        {
+            try
+            {
+                if (ChargeArmor && RoR2Content.Buffs.ArmorBoost && RoR2Content.Buffs.ArmorBoost.iconSprite)
+                    ChargeArmor.iconSprite = RoR2Content.Buffs.ArmorBoost.iconSprite;
+                if (Undying && RoR2Content.Buffs.MedkitHeal && RoR2Content.Buffs.MedkitHeal.iconSprite)
+                    Undying.iconSprite = RoR2Content.Buffs.MedkitHeal.iconSprite;
+            }
+            catch
+            {
+            }
         }
 
         static BuffDef Create(string name, Color color, bool canStack, bool isDebuff, Sprite icon = null)

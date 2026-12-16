@@ -210,7 +210,7 @@ namespace TerminusSurvivor.SkillStates
                 // Only Decimation deals AoE damage; the default hits one target.
                 if (decimation)
                 {
-                    new BlastAttack
+                    BlastAttack.Result blastResult = new BlastAttack
                     {
                         attacker = gameObject,
                         inflictor = gameObject,
@@ -224,6 +224,14 @@ namespace TerminusSurvivor.SkillStates
                         damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                         crit = crit
                     }.Fire();
+                    // Decimation applies vanilla Blight to every blast hit.
+                    for (int i = 0; i < blastResult.hitPoints.Length; i++)
+                    {
+                        HurtBox blightHurtBox = blastResult.hitPoints[i].hurtBox;
+                        HealthComponent blightHealth = blightHurtBox ? blightHurtBox.healthComponent : null;
+                        if (blightHealth)
+                            Networking.NetServerActions.SendBlight(characterBody, blightHealth.gameObject);
+                    }
                 }
 
                 TerminusSounds.PlayCalamityImpact(hitPoint);

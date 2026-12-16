@@ -23,7 +23,6 @@ namespace TerminusSurvivor.Components
         bool collapsing;
         bool pendingReanimate;
         float pendingTimer;
-        float eruptionPower;
         float ignoreGainUntil;
         float collapseTimer;
         float invulnerabilityTimer;
@@ -183,12 +182,7 @@ namespace TerminusSurvivor.Components
 
         public float MaxApoptosis
         {
-            get
-            {
-                return TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage)
-                    ? TerminusTuning.SeethingRageOverchargeMax
-                    : 100f;
-            }
+            get { return 100f; }
         }
 
         public void AddHit(float amount)
@@ -199,7 +193,6 @@ namespace TerminusSurvivor.Components
             amount /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
             amount *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + amount);
-            TerminusSeethingRage.NotifyHit(body);
             SyncBuff();
         }
 
@@ -215,13 +208,6 @@ namespace TerminusSurvivor.Components
                 apoptosisComponent.AddHit(amount);
         }
 
-        public void DecayOvercharge(float amount)
-        {
-            if (apoptosis <= 100f || amount <= 0f)
-                return;
-            apoptosis = Mathf.Max(100f, apoptosis - amount);
-            SyncBuff();
-        }
 
         public void AddFromKill(CharacterBody victim)
         {
@@ -257,9 +243,7 @@ namespace TerminusSurvivor.Components
             if (apoptosis < 100f)
                 return false;
 
-            eruptionPower = apoptosis;
             triggersThisStage++;
-            eruptionPower = apoptosis;
             SyncBuff();
             damageInfo.damage = 0f;
             // Short delay before the collapse, so it does not snap on instantly.
@@ -361,15 +345,11 @@ namespace TerminusSurvivor.Components
                 rage && rage.RageBonus > 0f);
             TerminusEffects.Spawn(eruptionEffect, position, Quaternion.identity, 1.5f);
 
-            // Overcharge above 100% adds eruption damage and radius.
-            float overcharge = Mathf.Clamp01((eruptionPower - 100f) / 50f);
             float damage = body
-                ? body.damage * TerminusTuning.EruptionDamageCoefficient *
-                  (1f + overcharge * TerminusTuning.EruptionOverchargeDamageBonusFraction)
+                ? body.damage * TerminusTuning.EruptionDamageCoefficient
                 : 100f;
-            float radius = TerminusTuning.EruptionRadius *
-                (1f + overcharge * TerminusTuning.EruptionOverchargeRadiusBonusFraction);
-            Log.Debug("Passive", $"Eruption overcharge={overcharge:0.##} damage={damage:0.#} radius={radius:0.##}");
+            float radius = TerminusTuning.EruptionRadius;
+            Log.Debug("Passive", $"Eruption damage={damage:0.#} radius={radius:0.##}");
 
             BlastAttack.Result eruptionResult = new BlastAttack
             {

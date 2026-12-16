@@ -3,8 +3,15 @@
 ## Unreleased
 
 - Crush: removed the +20% damage taken effect on Crushed enemies and removed the Crushed debuff. Cooldown refunds still work but are no longer listed on the loadout card.
-- Added Fleeting attack speed conversion: attack speed bonuses from items, buffs, and other mods no longer speed up Terminus. They convert into damage at 66% (`FleetingAttackSpeedToDamageFraction`). Undying's charge attack speed and Seething Rage's attack speed curve stay real attack speed.
-- Massacre Axe swing timing now divides by real attack speed, so Undying and Seething Rage actually speed up the swing. Item attack speed no longer increases swing frequency or healing frequency.
+- Added Fleeting attack speed conversion: attack speed bonuses from items, buffs, and other mods no longer speed up Terminus. They convert into damage at 66% (`FleetingAttackSpeedToDamageFraction`). Seething Rage's attack speed curve stays real attack speed.
+- Massacre Axe swing timing now divides by real attack speed. Item attack speed no longer increases swing frequency or healing frequency.
+- Base kit: removed armor per Calamity Charge and removed lingering spent-charge armor. Calamity Charges now only fuel Calamity Blast shots.
+- Undying rework: held charges grant 8 armor each with beyond-cap diminishing returns. Kills grant Undying stacks (1 normal, 4 elite, 12 boss) worth +0.25% base max health each. At stage start, half of the stage's stacks become permanent run stacks. Stacks persist through Reanimate. Removed move and attack speed per charge.
+- Undying Siphon synergy: +50% Siphon charge gain, -20% Siphon drain, and +10% Siphon refill per effective held charge. No Abyssal Energy gain on hits.
+- Undying stacks use the vanilla Medkit heal icon; charge armor uses the vanilla ArmorBoost shield icon.
+- Decimation rework: 2 hits per shot at 85% each, 0.3 proc, 4m splash, 0.5% heal per hit, +10% charge gain. Each blast applies vanilla Blight for 4s at 0.5 damage multiplier, up to 5 stacks from Terminus. Blight is applied server-side through `NetServerActions`.
+- Seething Rage rework: removed Overcharge and low-charge bonuses. Apoptosis 0-100% now gives up to 2.6x size, 20 armor, +40% damage, -20% move speed, and -25% attack speed. Rage only triggers at 100% Apoptosis with fixed true self-damage costs (Primary 2.5%, Secondary 1.5%, Utility 3% max health) and does not reduce Apoptosis. Same Reanimate for all talents.
+- Updated loadout descriptions, keywords, README content, and config table for the rework.
 
 ## 0.6.1 - Description and keyword cleanup
 

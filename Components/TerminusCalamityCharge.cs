@@ -20,8 +20,6 @@ namespace TerminusSurvivor.Components
         int displayedCharges = -1;
         int displayedProgress = -1;
 
-        float lingeringCharges;
-        float lingerTimer;
         int displayedArmorStacks = -1;
         /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
         public float stockSyncSuppressedUntil;
@@ -62,14 +60,18 @@ namespace TerminusSurvivor.Components
             get { return progress; }
         }
 
-        /// <summary>Armor for a charge count, with diminishing returns past the base cap.</summary>
+        /// <summary>Effective charges for held-charge bonuses, with diminishing returns past the base cap.</summary>
+        public float EffectiveCharges
+        {
+            get { return Scaled(Charges, 1f); }
+        }
+
+        /// <summary>Undying armor for held charges, with diminishing returns past the base cap.</summary>
         public float ArmorFor(float charges)
         {
-            bool undying = TerminusTalent.Has(body, TerminusTalent.Talent.Undying);
-            float perPip = undying
-                ? TerminusTuning.UndyingArmorPerCharge
-                : TerminusTuning.ArmorPerCharge;
-            return Scaled(charges, perPip);
+            if (!TerminusTalent.Has(body, TerminusTalent.Talent.Undying))
+                return 0f;
+            return Scaled(charges, TerminusTuning.UndyingArmorPerCharge);
         }
 
         float Scaled(float charges, float perPip)
@@ -78,16 +80,6 @@ namespace TerminusSurvivor.Components
             float capped = Mathf.Min(charges, baseCap);
             float extra = Mathf.Max(0f, charges - baseCap);
             return (capped + extra * TerminusTuning.ChargeBeyondCapFactor) * perPip;
-        }
-
-        public float MoveSpeedBonus
-        {
-            get { return Scaled(Charges, TerminusTuning.MoveSpeedPerCharge); }
-        }
-
-        public float AttackSpeedBonus
-        {
-            get { return Scaled(Charges, TerminusTuning.AttackSpeedPerCharge); }
         }
 
         public void AddCharge(float amount)
@@ -112,11 +104,6 @@ namespace TerminusSurvivor.Components
             if (Charges <= 0)
                 return;
             progress = Mathf.Max(0f, progress - 1f);
-            // The armor of spent charges lingers for a short time, so the armor
-            // drop lags behind the Calamity Blast volley.
-            lingeringCharges = Mathf.Min(MaxCharges,
-                (lingerTimer > 0f ? lingeringCharges : 0f) + 1f);
-            lingerTimer = TerminusTuning.ChargeLingerDuration;
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
             if (secondary)
                 secondary.stock = Mathf.Max(0, secondary.stock - 1);
@@ -186,9 +173,6 @@ namespace TerminusSurvivor.Components
             int spent = Charges;
             if (spent <= 0)
                 return 0;
-            lingeringCharges = Mathf.Min(MaxCharges,
-                Mathf.Max(lingerTimer > 0f ? lingeringCharges : 0f, spent));
-            lingerTimer = TerminusTuning.ChargeLingerDuration;
             // Only fully charged pips are consumed; the partial one carries over.
             progress -= spent;
             if (body)
@@ -202,9 +186,9 @@ namespace TerminusSurvivor.Components
         {
             get
             {
-                float effective = Mathf.Max(Charges,
-                    lingerTimer > 0f ? lingeringCharges : 0f);
-                return ArmorFor(effective);
+                if (!TerminusTalent.Has(body, TerminusTalent.Talent.Undying))
+                    return 0f;
+                return ArmorFor(Charges);
             }
         }
 
@@ -221,17 +205,6 @@ namespace TerminusSurvivor.Components
         void FixedUpdate()
         {
             SyncStock();
-            if (lingerTimer <= 0f)
-                return;
-            lingerTimer -= Time.fixedDeltaTime;
-            if (lingerTimer <= 0f)
-            {
-                lingerTimer = 0f;
-                lingeringCharges = 0f;
-                if (body)
-                    body.MarkAllStatsDirty();
-                SyncBuff();
-            }
         }
 
         /// <summary>
@@ -278,12 +251,10 @@ namespace TerminusSurvivor.Components
                 }
             }
 
-            // Visible white-shield stacks: held charges plus spent charge armor
-            // that is still lingering.
+            // White-shield stacks show Undying held-charge armor only.
             if (TerminusBuffs.ChargeArmor != null)
             {
-                int armorStacks = Mathf.FloorToInt(Mathf.Max(Charges,
-                    lingerTimer > 0f ? lingeringCharges : 0f));
+                int armorStacks = TerminusTalent.Has(body, TerminusTalent.Talent.Undying) ? Charges : 0;
                 if (armorStacks != displayedArmorStacks)
                 {
                     displayedArmorStacks = armorStacks;

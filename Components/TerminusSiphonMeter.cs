@@ -87,14 +87,27 @@ namespace TerminusSurvivor.Components
             get { return meter >= TerminusTuning.SiphonMinToRaisePoints; }
         }
 
-        /// <summary>Refill speed multiplier from extra Special stock.</summary>
+        /// <summary>Refill speed multiplier from extra Special stock and Undying held charges.</summary>
         public float RechargeMultiplier
         {
             get
             {
                 GenericSkill special = body && body.skillLocator ? body.skillLocator.special : null;
-                return 1f + ExtraSpecialStocks() * TerminusTuning.SiphonRefillMultiplierPerStock;
+                float multiplier = 1f + ExtraSpecialStocks() * TerminusTuning.SiphonRefillMultiplierPerStock;
+                if (body && TerminusTalent.Has(body, TerminusTalent.Talent.Undying))
+                {
+                    TerminusCalamityCharge chargeComponent = charges ? charges : body.GetComponent<TerminusCalamityCharge>();
+                    if (chargeComponent)
+                        multiplier += chargeComponent.EffectiveCharges *
+                            TerminusTuning.UndyingSiphonRefillMultiplierPerCharge;
+                }
+                return multiplier;
             }
+        }
+
+        bool IsUndying
+        {
+            get { return body && TerminusTalent.Has(body, TerminusTalent.Talent.Undying); }
         }
 
         public void SetActive(bool value)
@@ -147,7 +160,8 @@ namespace TerminusSurvivor.Components
 
             if (active)
             {
-                meter -= TerminusTuning.SiphonDrainPerSecond * dt;
+                float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
+                meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
                 if (NetworkServer.active)
                     AbsorbProjectiles();
             }
@@ -226,7 +240,10 @@ namespace TerminusSurvivor.Components
 
             // Proportional to absorbed damage, not whole charges per threshold.
             if (charges)
-                charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier);
+            {
+                float gainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonChargeGainMultiplier : 1f;
+                charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier * gainMultiplier);
+            }
 
             // Charge sound stays rate-limited. No barrier: sustain comes from the
             // axe swing and Calamity Blast.

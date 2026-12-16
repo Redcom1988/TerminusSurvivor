@@ -1,6 +1,6 @@
 # Terminus balance checks
 
-Status: audit and proposed targets. Nothing in the "Suggested first tests" column is applied yet.
+Status: audit and proposed targets. The Unreleased talent rework changed Undying, Decimation, and Seething Rage (and removed the Crushed damage bonus). The sections below were written before that pass and are kept as test notes; read `Modules/TerminusTuning.cs` and `ideas.md` for current values.
 
 Last reviewed: 0.6.1.
 

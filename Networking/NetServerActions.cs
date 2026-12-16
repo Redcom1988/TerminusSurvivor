@@ -15,6 +15,7 @@ namespace TerminusSurvivor.Networking
     {
         byte kind;
         NetworkInstanceId bodyNetId;
+        NetworkInstanceId targetNetId;
         Vector3 position;
         Vector3 forward;
         float f1;
@@ -40,6 +41,7 @@ namespace TerminusSurvivor.Networking
         {
             w.Write(kind);
             w.Write(bodyNetId);
+            w.Write(targetNetId);
             w.Write(position);
             w.Write(forward);
             w.Write(f1);
@@ -54,6 +56,7 @@ namespace TerminusSurvivor.Networking
         {
             kind = r.ReadByte();
             bodyNetId = r.ReadNetworkId();
+            targetNetId = r.ReadNetworkId();
             position = r.ReadVector3();
             forward = r.ReadVector3();
             f1 = r.ReadSingle();
@@ -108,6 +111,19 @@ namespace TerminusSurvivor.Networking
             NetServerActions msg = Make(4, body);
             if (msg == null) return;
             msg.i1 = Mathf.Max(1, count);
+            msg.SendOrApply();
+        }
+
+        public static void SendBlight(CharacterBody attacker, GameObject victim)
+        {
+            if (!attacker || !victim)
+                return;
+            NetworkIdentity victimIdentity = victim.GetComponent<NetworkIdentity>();
+            if (!victimIdentity)
+                return;
+            NetServerActions msg = Make(5, attacker);
+            if (msg == null) return;
+            msg.targetNetId = victimIdentity.netId;
             msg.SendOrApply();
         }
 
@@ -273,6 +289,19 @@ namespace TerminusSurvivor.Networking
                         int consume = Mathf.Clamp(i1, 1, TerminusTuning.MaxCharges + 8);
                         for (int i = 0; i < consume; i++)
                             charges.ConsumeOne();
+                    }
+                    break;
+                }
+                case 5:
+                {
+                    GameObject victim = Util.FindNetworkObject(targetNetId);
+                    if (victim)
+                    {
+                        DotController.InflictDot(victim, body.gameObject, null,
+                            default(ProcChainMask), DotController.DotIndex.Blight,
+                            TerminusTuning.DecimationBlightDuration,
+                            TerminusTuning.DecimationBlightDamageMultiplier,
+                            (uint)Mathf.Max(1, TerminusTuning.DecimationBlightMaxStacks));
                     }
                     break;
                 }

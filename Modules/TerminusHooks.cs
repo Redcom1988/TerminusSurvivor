@@ -82,6 +82,9 @@ namespace TerminusSurvivor.Modules
             TerminusApoptosis apoptosis = attacker.GetComponent<TerminusApoptosis>();
             if (apoptosis)
                 apoptosis.AddFromKill(victim);
+            TerminusUndying undying = attacker.GetComponent<TerminusUndying>();
+            if (undying)
+                undying.AddKill(victim);
         }
 
         static void OnHudAwake(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
@@ -113,6 +116,9 @@ namespace TerminusSurvivor.Modules
             TerminusApoptosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusApoptosis>();
             for (int i = 0; i < all.Length; i++)
                 all[i].ResetForStage();
+            TerminusUndying[] undying = UnityEngine.Object.FindObjectsOfType<TerminusUndying>();
+            for (int i = 0; i < undying.Length; i++)
+                undying[i].OnStageStart();
         }
 
         static readonly System.Reflection.PropertyInfo AttackSpeedProperty =
@@ -150,14 +156,9 @@ namespace TerminusSurvivor.Modules
             if (!talent)
                 return;
 
+            // Undying no longer has an attack speed per charge. Only Seething
+            // Rage's own attack speed curve is exempt from Fleeting.
             float undyingBonus = 0f;
-            if (talent.Active == TerminusTalent.Talent.Undying)
-            {
-                TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
-                if (charges)
-                    undyingBonus = charges.AttackSpeedBonus;
-            }
-
             float seethingBonus = 0f;
             if (talent.Active == TerminusTalent.Talent.SeethingRage)
             {
@@ -165,8 +166,7 @@ namespace TerminusSurvivor.Modules
                 if (apoptosis)
                 {
                     float percent = Mathf.Clamp(apoptosis.apoptosis, 0f, 100f);
-                    seethingBonus = TerminusTuning.SeethingRageLowAttackSpeedBonusFraction +
-                        percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
+                    seethingBonus = percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
                 }
             }
 
@@ -200,18 +200,16 @@ namespace TerminusSurvivor.Modules
                 return;
 
             TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
-            if (charges)
+            TerminusTalent talent = self.GetComponent<TerminusTalent>();
+            if (charges && talent && talent.Active == TerminusTalent.Talent.Undying)
             {
                 args.armorAdd += charges.ArmorBonus;
-                // The move and attack speed per charge belong to Undying only.
-                if (TerminusTalent.Has(self, TerminusTalent.Talent.Undying))
-                {
-                    args.moveSpeedMultAdd += charges.MoveSpeedBonus;
-                    args.attackSpeedMultAdd += charges.AttackSpeedBonus;
-                }
+                TerminusUndying undying = self.GetComponent<TerminusUndying>();
+                if (undying)
+                    args.healthMultAdd += undying.TotalStacks *
+                        TerminusTuning.UndyingHealthFractionPerKillStack;
             }
 
-            TerminusTalent talent = self.GetComponent<TerminusTalent>();
             TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
             if (apoptosis && apoptosis.IsReanimating)
             {
@@ -220,13 +218,10 @@ namespace TerminusSurvivor.Modules
             }
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
-                // Swift while uncharged, a bulky mountain as Apoptosis rises.
-                // Overcharge (above 100%) adds no stats.
+                // Apoptosis scales the giant form from 0 to 100 percent.
                 float percent = Mathf.Clamp(apoptosis.apoptosis, 0f, 100f);
-                args.moveSpeedMultAdd += TerminusTuning.SeethingRageLowMoveSpeedBonusFraction +
-                    percent * TerminusTuning.SeethingRageMoveSpeedPerPercent;
-                args.attackSpeedMultAdd += TerminusTuning.SeethingRageLowAttackSpeedBonusFraction +
-                    percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
+                args.moveSpeedMultAdd += percent * TerminusTuning.SeethingRageMoveSpeedPerPercent;
+                args.attackSpeedMultAdd += percent * TerminusTuning.SeethingRageAttackSpeedPerPercent;
                 args.armorAdd += percent * TerminusTuning.SeethingRageArmorPerPercent;
                 args.damageMultAdd += percent * TerminusTuning.SeethingRageDamagePerPercent;
                 // Overcharge adds no stats: it only fuels the Rage sacrifice.

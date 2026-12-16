@@ -15,15 +15,23 @@ namespace TerminusSurvivor.Modules
 
         // Calamity Charges.
         public static int MaxCharges = 4;
-        public static float ArmorPerCharge = 6f;
         public static float UndyingArmorPerCharge = 8f;
-        public static float ChargeLingerDuration = 4f;
+        // Kill stacks: normal kill = 1 stack; elites and bosses give more.
+        public static float UndyingHealthFractionPerKillStack = 0.0025f;
+        public static int UndyingEliteKillStacks = 4;
+        public static int UndyingBossKillStacks = 12;
+        public static int UndyingHealthStackCap = 200;
+        // At stage start, keep this share of stacks gained during the stage.
+        public static float UndyingStageStackKeepFraction = 0.5f;
+        // Siphon synergy for Undying.
+        public static float UndyingSiphonChargeGainMultiplier = 1.5f;
+        public static float UndyingSiphonDrainMultiplier = 0.8f;
+        // Each effective held charge adds this much to the Siphon refill multiplier.
+        public static float UndyingSiphonRefillMultiplierPerCharge = 0.1f;
         public static float AxeChargeFractionPerHit = 0.2f;
         public static int AxeChargeHitsPerSwingCap = 4;
         // Charges past the base cap are worth less armor (diminishing returns).
         public static float ChargeBeyondCapFactor = 0.4f;
-        public static float MoveSpeedPerCharge = 0.07f;
-        public static float AttackSpeedPerCharge = 0.04f;
 
         // Nudges the model up (+) or down (-) after grounding.
         public static float ModelGroundOffset = -0.2f;
@@ -58,8 +66,8 @@ namespace TerminusSurvivor.Modules
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
-        public static float DecimationTracerProcCoefficient = 0.5f;
-        public static float DecimationBlastHealFraction = 0.006f;
+        public static float DecimationTracerProcCoefficient = 0.3f;
+        public static float DecimationBlastHealFraction = 0.005f;
         public static float BlastHealFraction = 0.012f;
         public static float BlastCooldown = 2.5f;
         public static float BlastSpeed = 400f;
@@ -67,10 +75,14 @@ namespace TerminusSurvivor.Modules
         public static float BlastTracerSpeed = 2000f;
         public static float BlastShotInterval = 0.105f;
         public static float DecimationStagger = 0.04f;
+        // Vanilla Blight applied by Decimation blast hits.
+        public static float DecimationBlightDuration = 4f;
+        public static float DecimationBlightDamageMultiplier = 0.5f;
+        public static int DecimationBlightMaxStacks = 5;
         public static int BlastBaseTracers = 1;
         // Decimation: two orbs per shot, each weaker.
         public static int DecimationTracersPerShot = 2;
-        public static float DecimationBlastDamageCoefficient = 1.3f;
+        public static float DecimationBlastDamageCoefficient = 0.85f;
         // Sphere-cast radius for the hitscan projectile (forgiving hitbox).
         public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
@@ -136,24 +148,18 @@ namespace TerminusSurvivor.Modules
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;
-        // Per Apoptosis percent (0-100). At 100% this is +2.2 scale, 3.2x total.
-        public static float SeethingRageScalePerPercent = 0.022f;
+        // Per Apoptosis percent (0-100). At 100% this is +1.6 scale, 2.6x total.
+        public static float SeethingRageScalePerPercent = 0.016f;
         // Wwise TerminusScale game parameter range (default 100, max 400).
         public static float TerminusScaleRtpcMin = 100f;
         public static float TerminusScaleRtpcMax = 400f;
-        public static float SeethingRageOverchargeMax = 150f;
-        public static float SeethingRageOverchargeDelay = 4f;
-        public static float SeethingRageOverchargeDecay = 2.6f;
         // Start bonuses at 0% Apoptosis.
-        public static float SeethingRageLowMoveSpeedBonusFraction = 0.15f;
-        public static float SeethingRageLowAttackSpeedBonusFraction = 0.10f;
-        // Per Apoptosis percent (0-100), added to the start bonus.
-        // At 100%: move speed +15% - 40% = -25%, attack speed +10% - 45% = -35%.
-        public static float SeethingRageMoveSpeedPerPercent = -0.004f;
-        public static float SeethingRageAttackSpeedPerPercent = -0.0045f;
-        // Per Apoptosis percent (0-100). At 100% this is 25 armor and +50% damage.
-        public static float SeethingRageArmorPerPercent = 0.25f;
-        public static float SeethingRageDamagePerPercent = 0.005f;
+        // Per Apoptosis percent (0-100). At 100%: -20% move speed, -25% attack speed.
+        public static float SeethingRageMoveSpeedPerPercent = -0.002f;
+        public static float SeethingRageAttackSpeedPerPercent = -0.0025f;
+        // Per Apoptosis percent (0-100). At 100% this is 20 armor and +40% damage.
+        public static float SeethingRageArmorPerPercent = 0.20f;
+        public static float SeethingRageDamagePerPercent = 0.004f;
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health. The multiplier applies to
         // every ability's overcharge cost.
@@ -169,13 +175,10 @@ namespace TerminusSurvivor.Modules
         public static float RageCostSecondary = 0.6f;
         public static float RageCostUtility = 1.2f;
         // Extra self-damage at full overcharge (150%).
-        public static float OverchargeSelfDamageExtraFraction = 0.04f;
         public static float ApoptosisLevelGainFalloff = 0.05f;
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
-        public static float DecimationChargeGainMultiplier = 1.5f;
-        public static float EruptionOverchargeDamageBonusFraction = 0.5f;
-        public static float EruptionOverchargeRadiusBonusFraction = 0.5f;
+        public static float DecimationChargeGainMultiplier = 1.1f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         // Apoptosis points per enemy hit by the eruption, with Seething Rage.
