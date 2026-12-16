@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.18 - Fix Wwise attenuation on actor-mixer wrapped sounds
+
+- Version 0.6.18.
+- Removed the 0.6.17 C# distance fallback. Drogoz, RocketSurvivor, and the rest of the game rely on Wwise attenuation; C# distance scaling is not needed.
+- Root cause: five Wwise `TerminusAudioController` actor mixers (`AxeSwing`, `AxeImpact`, `Footsteps`, `Jump`, `Land`) had positioning override enabled but no attenuation reference. Their child sounds had attenuation references, but the parent override discarded them in the generated bank. `ShatterfallImpact` also had no attenuation reference.
+- Added the matching attenuation reference to all five actor mixers and to `ShatterfallImpact`, then regenerated `TerminusSoundbank.bnk` with WwiseConsole. Verified the bank now has attenuation IDs on all 5 actor mixers and all sounds.
+- C# `TerminusSounds` now only sets output bus volume for config/layered volume and relies on Wwise for range.
+- Not copied to the Aryax profile.
+
 ## 0.6.17 - Fleeting, Rage cost and client audio fixes
 
 - Version 0.6.17.

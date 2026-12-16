@@ -52,35 +52,6 @@ namespace TerminusSurvivor.Modules
             { "Play_wep_lazarus_swing_b_play", 1.248f },
         };
 
-        // C# distance fallback when a remote client does not apply the Wwise
-        // attenuation share. Max distances match the Wwise project.
-        static float MaxDistanceFor(string eventName)
-        {
-            if (string.IsNullOrEmpty(eventName))
-                return 0f;
-            string name = eventName.ToLowerInvariant();
-            if (name.Contains("wep_lazarus_swing")) return 40f;
-            if (name.Contains("wep_lazarus_impact")) return 45f;
-            if (name.Contains("calamity_fire")) return 45f;
-            if (name.Contains("calamity_impact")) return 50f;
-            if (name.Contains("calamity_tail")) return 35f;
-            if (name.Contains("powersiphon_activate")) return 35f;
-            if (name.Contains("powersiphon_loop")) return 30f;
-            if (name.Contains("powersiphon_end")) return 30f;
-            if (name.Contains("powersiphon_impact")) return 35f;
-            if (name.Contains("powersiphon_charge")) return 30f;
-            if (name.Contains("shatterfall_leap")) return 45f;
-            if (name.Contains("shatterfall_impact")) return 55f;
-            if (name.Contains("ultimate_activation")) return 60f;
-            if (name.Contains("ultimate_forming")) return 55f;
-            if (name.Contains("ultimate_explo")) return 70f;
-            if (name.Contains("armor_heavy")) return 20f;
-            if (name.Contains("footsteps")) return 18f;
-            if (name.Contains("jump")) return 20f;
-            if (name.Contains("land")) return 22f;
-            return 40f;
-        }
-
         internal static string[] AxeSwingEvents = { "Play_wep_lazarus_swing_a_play", "Play_wep_lazarus_swing_b_play" };
         internal static string[] AxeImpactEvents = { "Play_wep_lazarus_impact_play" };
         internal static string[] CalamityFireEvents = { "Play_lazarus_sp_calamity_fire_play" };
@@ -161,7 +132,7 @@ namespace TerminusSurvivor.Modules
             GameObject sourceObject = new GameObject("TerminusOneShotSound");
             sourceObject.transform.position = position;
             sourceObject.AddComponent<AkGameObj>();
-            ApplyDistanceVolume(sourceObject, position, MaxDistanceFor(eventName), volumeMultiplier);
+            ApplyOutputVolume(sourceObject, volumeMultiplier);
             uint playingId = Util.PlaySound(eventName, sourceObject);
             if (playingId != 0)
             {
@@ -172,11 +143,9 @@ namespace TerminusSurvivor.Modules
             UnityEngine.Object.Destroy(sourceObject);
         }
 
-        // Distance attenuation should come from the Wwise attenuation share.
-        // Some clients do not apply that share to runtime-created AkGameObj
-        // emitters, so apply a matching C# per-listener volume fallback too.
-        internal static void ApplyDistanceVolume(GameObject sourceObject, Vector3 position,
-            float maxDistance, float volumeMultiplier)
+        // Wwise attenuation handles distance. This only applies config volume
+        // and the optional layered volume multiplier, and binds the listener.
+        static void ApplyOutputVolume(GameObject sourceObject, float volumeMultiplier)
         {
             if (!sourceObject)
                 return;
@@ -192,15 +161,8 @@ namespace TerminusSurvivor.Modules
             }
             if (!listener)
                 return;
-            float gain = 1f;
-            if (maxDistance > 0.001f)
-            {
-                float distance = Vector3.Distance(position, listener.transform.position);
-                float t = Mathf.Clamp01(distance / maxDistance);
-                gain = Mathf.Pow(1f - t, 4f);
-            }
-            gain *= Mathf.Clamp01(volumeMultiplier);
-            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject, gain);
+            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject,
+                Mathf.Clamp01(volumeMultiplier));
         }
 
         internal static void PlayAxeSwing(Vector3 position) => Play(AxeSwingEvents, position);
@@ -239,9 +201,7 @@ namespace TerminusSurvivor.Modules
             loopObject.transform.SetParent(owner.transform, false);
             loopObject.transform.localPosition = Vector3.zero;
             loopObject.AddComponent<AkGameObj>();
-            TerminusSpatialAudio spatial = loopObject.AddComponent<TerminusSpatialAudio>();
-            spatial.maxDistance = MaxDistanceFor(SiphonLoopEvents[0]);
-            spatial.volumeMultiplier = 1f;
+            ApplyOutputVolume(loopObject, 1f);
 
             uint playingId = Util.PlaySound(SiphonLoopEvents[0], loopObject);
             if (playingId != 0)
@@ -257,24 +217,6 @@ namespace TerminusSurvivor.Modules
                 return;
             StopAll(loopObject);
             UnityEngine.Object.Destroy(loopObject);
-        }
-    }
-
-
-    // Keeps a looped emitter at the same listener-relative distance falloff
-    // as one-shot sounds.
-    public class TerminusSpatialAudio : MonoBehaviour
-    {
-        public float maxDistance = 40f;
-        public float volumeMultiplier = 1f;
-        float nextUpdate;
-
-        void Update()
-        {
-            if (Time.time < nextUpdate)
-                return;
-            nextUpdate = Time.time + 0.1f;
-            TerminusSounds.ApplyDistanceVolume(gameObject, transform.position, maxDistance, volumeMultiplier);
         }
     }
 

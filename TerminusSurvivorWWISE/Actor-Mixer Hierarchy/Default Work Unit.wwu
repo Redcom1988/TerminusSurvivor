@@ -15,7 +15,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusWeaponAttenuation" ID="{D27EB22E-E057-4694-9943-ACA0A24017FF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<Sound Name="wep_lazarus_swing_b_play" ID="{8A9DF931-4B03-45C7-9909-56650966A66F}" ShortID="499899306">
 											<PropertyList>
@@ -134,7 +137,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusWeaponAttenuation" ID="{D27EB22E-E057-4694-9943-ACA0A24017FF}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<Sound Name="wep_lazarus_impact_play" ID="{F381067B-3CF5-45FB-BE36-78114EF451CA}" ShortID="952483156">
 											<PropertyList>
@@ -670,7 +676,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusAbilityAttenuation" ID="{411128A5-0124-4F03-A6EB-03D4BB58FFA1}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<AudioFileSource Name="lazarus_sp_shatterfall_impact_play" ID="{AE72DD3C-D868-49B1-9962-B79CBC78B2D4}">
 											<Language>SFX</Language>
@@ -878,7 +887,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<Sound Name="lazarus_mvt_footsteps_play" ID="{AB9D9B16-ED09-4E64-8EA7-19190C7721FD}" ShortID="571311078">
 											<PropertyList>
@@ -1381,7 +1393,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<Sound Name="lazarus_mvt_jump_play" ID="{B748C004-6BEE-4C52-AF43-61A3E1A5790C}" ShortID="1071116963">
 											<PropertyList>
@@ -1500,7 +1515,10 @@
 										<Reference Name="OutputBus">
 											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{A281A099-D3E2-48FC-97E1-BEF8050963C8}"/>
 										</Reference>
-									</ReferenceList>
+									
+										<Reference Name="Attenuation">
+											<ObjectRef Name="TerminusFootstepAttenuation" ID="{911004D1-8A70-42DE-A2FF-494FB784E93C}" WorkUnitID="{51CC44FD-D724-4C12-AED1-CDB396A02357}"/>
+										</Reference></ReferenceList>
 									<ChildrenList>
 										<Sound Name="lazarus_mvt_land_play" ID="{3803F6C3-3A2C-4035-8D8C-6B4CD1D1A5D4}" ShortID="341510884">
 											<PropertyList>
