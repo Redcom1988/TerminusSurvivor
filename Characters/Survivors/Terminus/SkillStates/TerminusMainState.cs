@@ -8,39 +8,18 @@ namespace TerminusSurvivor.SkillStates
 {
     public class TerminusMainState : GenericCharacterMain
     {
-        // Same approach as DrogozSurvivor's DrogozMainState: the model always
-        // faces the player's look direction, and the aim layer follows the pitch.
-        const float AimPitchDeadZone = 3f;
-        const float AimPitchRange = 70f;
-        const float AimYawRange = 80f;
-
         Animator animator;
-        int aimLayerIndex = -1;
-        Vector2 smoothedAim;
-        float aimWeight;
-        bool initialized;
-        Vector2 smoothedMove;
         float lastMomentumRtpc = -1f;
 
         public override void OnEnter()
         {
             base.OnEnter();
             animator = TerminusModelAnimator.Get(characterBody);
-            aimLayerIndex = -1;
-            initialized = false;
             if (animator)
             {
                 animator.enabled = true;
                 animator.speed = 1f;
                 TerminusModelAnimator.RestoreLayers(characterBody);
-                for (int i = 0; i < animator.layerCount; i++)
-                {
-                    if (animator.GetLayerName(i) == "Aim")
-                    {
-                        aimLayerIndex = i;
-                        break;
-                    }
-                }
             }
         }
 
@@ -67,7 +46,6 @@ namespace TerminusSurvivor.SkillStates
                 return;
 
             UpdateLocomotionParams();
-            UpdateAim();
             UpdateDeath();
             LogModelState();
         }
@@ -76,27 +54,9 @@ namespace TerminusSurvivor.SkillStates
 
         void UpdateLocomotionParams()
         {
-            Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
-            // Terminus always faces the aim direction, so measure strafing
-            // against the flat aim direction. This keeps MoveX = +/-1 for
-            // left/right runs even if the model base is still turning.
-            Quaternion facing = GetFacingTransform().rotation;
-            Vector3 flatAim = inputBank ? inputBank.aimDirection : Vector3.zero;
-            flatAim.y = 0f;
-            if (flatAim.sqrMagnitude > 0.0001f)
-                facing = Quaternion.LookRotation(flatAim.normalized, Vector3.up);
-            Vector3 localMove = Quaternion.Inverse(facing) * move;
-            localMove.y = 0f;
-            float amount = Mathf.Clamp01(localMove.magnitude);
-            if (localMove.sqrMagnitude > 0.0001f)
-                localMove.Normalize();
-
-            // Smooth the blend so idle to walk does not snap.
-            Vector2 target = new Vector2(localMove.x, localMove.z) * amount;
-            smoothedMove = Vector2.MoveTowards(smoothedMove, target, Time.deltaTime * 6f);
-
-            animator.SetFloat("MoveX", smoothedMove.x);
-            animator.SetFloat("MoveY", smoothedMove.y);
+            // MoveX/MoveY are driven every frame by TerminusCameraFacing so
+            // walking and strafing also work during attack states.
+            float amount = inputBank ? Mathf.Clamp01(inputBank.moveVector.magnitude) : 0f;
             // Bigger and heavier means the walk cycle plays slower.
             animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.RangeScaleFactor(characterBody)));
             animator.SetBool("Moving", amount > 0.05f);
@@ -306,61 +266,6 @@ namespace TerminusSurvivor.SkillStates
                         .Append(state.normalizedTime.ToString("0.##")).Append(' ');
                 }
                 return builder.ToString();
-            }
-        }
-
-        void UpdateAim()
-        {
-            if (!inputBank)
-                return;
-
-            Vector3 aimDirection = inputBank.aimDirection;
-            float aimLength = aimDirection.magnitude;
-            Vector2 targetAim = Vector2.zero;
-            if (aimLength > 0.001f)
-            {
-                float pitch = Mathf.Asin(Mathf.Clamp(aimDirection.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
-                float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
-                    (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
-
-                Vector3 localAim = GetFacingTransform().InverseTransformDirection(aimDirection);
-                float yaw = Mathf.Atan2(localAim.x, localAim.z) * Mathf.Rad2Deg;
-                float blendYaw = Mathf.Clamp(yaw / AimYawRange, -1f, 1f);
-                targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
-            }
-
-            if (!initialized)
-            {
-                smoothedAim = targetAim;
-                initialized = true;
-            }
-
-            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim, Time.deltaTime * 4f);
-            float targetWeight = aimLength > 0.001f ? 1f : 0f;
-            aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
-
-            animator.SetFloat("AimX", smoothedAim.x);
-            animator.SetFloat("AimY", smoothedAim.y);
-            animator.SetFloat("AimWeight", aimWeight);
-
-            if (aimLayerIndex >= 0)
-            {
-                // Never blend aim with a swing or blast: those layers own the
-                // upper body while they play.
-                float layerWeight = aimWeight;
-                int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
-                int gestureLayer = animator.GetLayerIndex("Gesture, Override");
-                if (fullBodyLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty"))
-                    layerWeight = 0f;
-                if (gestureLayer >= 0 && !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty"))
-                    layerWeight = 0f;
-                // The left/right/diagonal clips already keep chest and head on
-                // the aim direction while the legs strafe. The neutral Aim
-                // pose would pull the torso back toward the hips, so fade the
-                // layer out during sideways movement and let the clip play.
-                float strafeAmount = Mathf.Clamp01(Mathf.Abs(smoothedMove.x) * 1.5f);
-                layerWeight *= 1f - strafeAmount;
-                animator.SetLayerWeight(aimLayerIndex, layerWeight);
             }
         }
 

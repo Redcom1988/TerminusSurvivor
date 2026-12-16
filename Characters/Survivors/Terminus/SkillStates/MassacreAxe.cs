@@ -19,11 +19,11 @@ namespace TerminusSurvivor.SkillStates
         float hitAge;
         bool hasHit;
         bool comboFinisher;
+        bool completed;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary);
             ApplyOverchargeCost();
             // Remote copies receive comboFinisher from OnDeserialize and must not
             // advance their own combo counter.
@@ -40,6 +40,8 @@ namespace TerminusSurvivor.SkillStates
                 (comboFinisher ? TerminusTuning.ComboFinisherDurationMultiplier : 1f) +
                 TerminusTuning.AxeGrace *
                 (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f)) / attackSpeed;
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary,
+                duration * TerminusTuning.AxeCancelWindowFraction);
             swingEnd = TerminusTuning.AxeSwingFraction * duration;
             hitAge = swingEnd * 0.35f;
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
@@ -118,11 +120,17 @@ namespace TerminusSurvivor.SkillStates
             }
 
             if (fixedAge >= duration)
+            {
+                completed = true;
                 outer.SetNextStateToMain();
+            }
         }
 
         public override void OnExit()
         {
+            // A cancelled swing drops the combo back to fire_01.
+            if (!completed && isAuthority)
+                TerminusModelAnimator.ResetCombo(characterBody);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Primary);
             base.OnExit();
         }

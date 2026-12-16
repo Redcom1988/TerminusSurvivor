@@ -5,13 +5,15 @@ using UnityEngine;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// One exclusive action at a time. Shatterfall may interrupt anything, and
-    /// Primary can be cancelled into Secondary or Special after a short window.
+    /// One exclusive action at a time. Shatterfall may interrupt anything.
+    /// Primary can be cancelled into Secondary or Special only late in its
+    /// swing, and a cancelled swing resets the axe combo.
     /// </summary>
     public class TerminusActionLock : MonoBehaviour
     {
         SkillSlot? active;
         float beginTime;
+        float cancelReadyTime;
 
         public SkillSlot? ActiveSlot
         {
@@ -42,16 +44,17 @@ namespace TerminusSurvivor.Components
             }
             if (active == null || active == slot)
                 return true;
-            // Keep the axe snappy: Secondary or Special may cancel it early.
+            // Primary only allows cancelling late in the swing.
             if (active == SkillSlot.Primary && (slot == SkillSlot.Secondary || slot == SkillSlot.Special))
-                return ActiveDuration >= TerminusTuning.AxeCancelWindow;
+                return Time.time >= cancelReadyTime;
             return false;
         }
 
-        public void Begin(SkillSlot slot)
+        public void Begin(SkillSlot slot, float cancelDelay = 0f)
         {
             active = slot;
             beginTime = Time.time;
+            cancelReadyTime = beginTime + Mathf.Max(0f, cancelDelay);
         }
 
         public void End(SkillSlot slot)
@@ -65,7 +68,7 @@ namespace TerminusSurvivor.Components
         {
             TerminusActionLock actionLock = owner ? owner.GetComponent<TerminusActionLock>() : null;
             if (!actionLock || actionLock.active != SkillSlot.Primary ||
-                actionLock.ActiveDuration < TerminusTuning.AxeCancelWindow)
+                Time.time < actionLock.cancelReadyTime)
                 return;
             EntityStateMachine weapon = EntityStateMachine.FindByCustomName(owner, "Weapon");
             if (weapon && weapon.state is TerminusSurvivor.SkillStates.MassacreAxe)

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.7 - Attack facing, cancel window, Siphon taunt and regen pass
+
+- Version 0.6.7.
+- Moved facing, MoveX/MoveY, AimX/AimY, and Aim layer weights into a persistent `TerminusCameraFacing` driver. They now update in every state, including Primary, Secondary, Special, and Utility.
+- Body root stays on the flat camera aim every frame. During attacks the Aim layer stays on so the chest faces the crosshair while shoulders and arms swing. During pure strafing it stays off so the authored strafe clips play. Aim-layer yaw counters sideways movement only while attacking.
+- Massacre Axe cancel moved from a fixed `0.35s` window to `AxeCancelWindowFraction = 0.75` of the current swing duration. Secondary and Special can only cancel late in the swing. A cancelled swing resets the combo to `fire_01`.
+- Base regen lowered to `1.5 + 0.25/level` (was `2.5 + 0.5/level`). Vanilla survivors are mostly `1 + 0.2`; only Croco and Loader use `2.5 + 0.5`.
+- Power Siphon now taunts nearby enemies in front while raised: 20m radius times size, 75 degree half-angle, refreshed every 0.25s. `BaseAI.ManagedFixedUpdate` now copies the taunt target into `currentEnemy` like TauntAggroFix. Taunted enemies attack Terminus and feed the Siphon.
+- Added `ROR2Resources/playerlook-anim.md` with the full body-facing, strafe blend, Aim layer, and gesture exit pattern.
+
 ## 0.6.6 - Siphon charge fix, strafe cleanup and loadout scale
 
 - Version 0.6.6.

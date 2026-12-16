@@ -141,7 +141,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Raise a funnel that absorbs attacks from the front while draining " +
                 "<style=cIsUtility>Abyssal Energy</style>. " +
-                "Pushes nearby enemies back on activation. " +
+                "Pushes nearby enemies back on activation and taunts nearby enemies in front to attack you. " +
                 $"Absorbed damage builds <style=cIsUtility>Calamity Charges</style>. " +
                 $"Requires at least <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}</style> Abyssal Energy to raise.");
 

@@ -6,8 +6,8 @@ namespace TerminusSurvivor.Modules
         // Base stats.
         public static float BaseHealth = 160f;
         public static float HealthPerLevel = 48f;
-        public static float BaseRegen = 2.5f;
-        public static float RegenPerLevel = 0.5f;
+        public static float BaseRegen = 1.5f;
+        public static float RegenPerLevel = 0.25f;
         public static float BaseArmor = 20f;
         public static float BaseDamage = 12f;
         public static float DamagePerLevel = 2.4f;
@@ -50,7 +50,7 @@ namespace TerminusSurvivor.Modules
         // Torso pitch during swings (1 = the pitch split across spine, neck, head).
         public static float TorsoAimMultiplier = 1f;
         // Primary can be cancelled into Secondary or Special after this time.
-        public static float AxeCancelWindow = 0.35f;
+        public static float AxeCancelWindowFraction = 0.75f; // share of the swing before Secondary or Special can cancel
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
@@ -136,6 +136,11 @@ namespace TerminusSurvivor.Modules
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
+        // Siphon taunt: enemies in front are forced to attack Terminus.
+        public static float SiphonTauntRadius = 20f;
+        public static float SiphonTauntHalfAngle = 75f;
+        public static float SiphonTauntDuration = 0.6f;
+        public static float SiphonTauntInterval = 0.25f;
 
         // Reanimate.
         public static float ApoptosisPerNormalKill = 4f;

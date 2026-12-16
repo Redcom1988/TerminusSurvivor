@@ -2,6 +2,8 @@ using R2API;
 using RoR2;
 using TerminusSurvivor.Components;
 using TerminusSurvivor.Modules;
+using RoR2.CharacterAI;
+using RoR2.Projectile;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -26,9 +28,38 @@ namespace TerminusSurvivor.Modules
             // desiredScale-from-items computation cannot override our size.
             On.RoR2.CharacterBody.RecalculateStats += OnRecalculateStats;
             On.RoR2.UI.HUD.Awake += OnHudAwake;
+            On.RoR2.CharacterAI.BaseAI.ManagedFixedUpdate += OnBaseAIManagedFixedUpdate;
             TerminusCamera.Init();
 
             hooked = true;
+        }
+
+        // Vanilla Taunted only sets customTarget. Copy that target into
+        // currentEnemy so taunted enemies actually attack the source, the same
+        // fix as TauntAggroFix.
+        static void OnBaseAIManagedFixedUpdate(On.RoR2.CharacterAI.BaseAI.orig_ManagedFixedUpdate orig,
+            BaseAI self, float deltaTime)
+        {
+            orig(self, deltaTime);
+            if (!NetworkServer.active || !self || !self.body)
+                return;
+            if (!DLC3Content.Buffs.Taunted || !self.body.HasBuff(DLC3Content.Buffs.Taunted))
+                return;
+            GameObject target = self.customTarget != null ? self.customTarget.gameObject : null;
+            if (!target || target == self.body.gameObject)
+                return;
+            ProjectileController projectile = target.GetComponent<ProjectileController>();
+            if (projectile && projectile.owner)
+                target = projectile.owner;
+            TeamComponent targetTeam = target.GetComponent<TeamComponent>();
+            TeamComponent bodyTeam = self.body.teamComponent;
+            if (!targetTeam || !bodyTeam)
+                return;
+            if (targetTeam.teamIndex == bodyTeam.teamIndex || targetTeam.teamIndex == TeamIndex.Neutral)
+                return;
+            if (self.currentEnemy.gameObject != target)
+                self.currentEnemy.gameObject = target;
+            self.enemyAttention = self.enemyAttentionDuration;
         }
 
         static void OnTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,

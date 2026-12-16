@@ -4,18 +4,27 @@ using UnityEngine;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Keeps the body facing the crosshair while moving sideways. The Terminus
-    /// animation clips already angle hips and legs toward the movement direction
-    /// while the chest and head face forward, so the pelvis must not be rotated
-    /// back. Forcing the pelvis forward erased the strafe poses and twisted the
-    /// Shatterfall clips.
+    /// Drives facing, locomotion blend and the torso aim layer for the Terminus
+    /// model in every state. The body root always faces the crosshair. Strafe
+    /// clips keep their authored hips/legs while their upper body stays forward.
+    /// During attacks the Gesture layer plays the arms, and the Aim layer keeps
+    /// the chest on the crosshair.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public class TerminusCameraFacing : MonoBehaviour
     {
+        const float AimPitchDeadZone = 3f;
+        const float AimPitchRange = 70f;
+
         CharacterBody body;
         CharacterDirection direction;
         InputBankTest inputBank;
+        Animator animator;
+        int aimLayerIndex = -1;
+        Vector2 smoothedMove;
+        Vector2 smoothedAim;
+        float aimWeight;
+        bool aimInitialized;
         bool originalAlwaysAim;
         bool forcedAim;
 
@@ -25,22 +34,13 @@ namespace TerminusSurvivor.Components
             direction = GetComponent<CharacterDirection>();
             inputBank = GetComponent<InputBankTest>();
             originalAlwaysAim = body && body.alwaysAim;
+            CacheAnimator();
         }
 
-        void LateUpdate()
+        void CacheAnimator()
         {
-            // Some movement logic writes the move input into CharacterDirection.
-            // Put the camera aim back every frame for the local owner so the body
-            // root never turns toward movement input.
-            if (!body || !direction || !inputBank || !body.healthComponent || !body.healthComponent.alive)
-                return;
-            if (!Util.HasEffectiveAuthority(body.gameObject))
-                return;
-            Vector3 aim = inputBank.aimDirection;
-            aim.y = 0f;
-            if (aim.sqrMagnitude < 0.0001f)
-                return;
-            direction.moveVector = aim.normalized;
+            animator = TerminusModelAnimator.Get(body);
+            aimLayerIndex = animator ? animator.GetLayerIndex("Aim") : -1;
         }
 
         void Update()
@@ -64,6 +64,103 @@ namespace TerminusSurvivor.Components
             {
                 RestoreAim();
             }
+        }
+
+        void LateUpdate()
+        {
+            if (!body || !body.healthComponent || !body.healthComponent.alive)
+                return;
+            if (!animator)
+            {
+                CacheAnimator();
+                if (!animator)
+                    return;
+            }
+            if (inputBank)
+            {
+                Vector3 aim = inputBank.aimDirection;
+                aim.y = 0f;
+                bool hasAim = aim.sqrMagnitude > 0.0001f;
+                if (hasAim && direction && Util.HasEffectiveAuthority(body.gameObject))
+                {
+                    // Reassert every frame so movement input never turns the body
+                    // away from the camera aim.
+                    direction.moveVector = aim.normalized;
+                }
+                UpdateLocomotion(hasAim ? aim.normalized : Vector3.forward);
+            }
+            UpdateAimLayer();
+        }
+
+        void UpdateLocomotion(Vector3 flatForward)
+        {
+            Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
+            Quaternion facing = Quaternion.LookRotation(flatForward, Vector3.up);
+            Vector3 localMove = Quaternion.Inverse(facing) * move;
+            localMove.y = 0f;
+            float amount = Mathf.Clamp01(localMove.magnitude);
+            if (localMove.sqrMagnitude > 0.0001f)
+                localMove.Normalize();
+            Vector2 target = new Vector2(localMove.x, localMove.z) * amount;
+            smoothedMove = Vector2.MoveTowards(smoothedMove, target, Time.deltaTime * 6f);
+            animator.SetFloat("MoveX", smoothedMove.x);
+            animator.SetFloat("MoveY", smoothedMove.y);
+        }
+
+        void UpdateAimLayer()
+        {
+            if (aimLayerIndex < 0)
+            {
+                aimLayerIndex = animator.GetLayerIndex("Aim");
+                if (aimLayerIndex < 0)
+                    return;
+            }
+            int fullBodyLayer = animator.GetLayerIndex("FullBody, Override");
+            int gestureLayer = animator.GetLayerIndex("Gesture, Override");
+            bool fullBodyActive = fullBodyLayer >= 0 &&
+                !animator.GetCurrentAnimatorStateInfo(fullBodyLayer).IsName("Empty");
+            bool gestureActive = gestureLayer >= 0 &&
+                !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty");
+
+            Vector3 aim = inputBank ? inputBank.aimDirection : Vector3.zero;
+            float aimLength = aim.magnitude;
+            Vector2 targetAim = Vector2.zero;
+            if (aimLength > 0.001f)
+            {
+                float pitch = Mathf.Asin(Mathf.Clamp(aim.y / aimLength, -1f, 1f)) * Mathf.Rad2Deg;
+                float blendPitch = Mathf.Abs(pitch) <= AimPitchDeadZone ? 0f :
+                    (pitch - Mathf.Sign(pitch) * AimPitchDeadZone) / (AimPitchRange - AimPitchDeadZone);
+                // During an attack, twist the torso opposite sideways movement
+                // so the chest stays on the crosshair while the legs strafe.
+                float blendYaw = gestureActive ? Mathf.Clamp(-smoothedMove.x, -1f, 1f) : 0f;
+                targetAim = new Vector2(blendYaw, Mathf.Clamp(blendPitch, -1f, 1f));
+            }
+            if (!aimInitialized)
+            {
+                smoothedAim = targetAim;
+                aimInitialized = true;
+            }
+            smoothedAim = Vector2.MoveTowards(smoothedAim, targetAim,
+                Time.deltaTime * (gestureActive ? 12f : 4f));
+            float targetWeight = aimLength > 0.001f ? 1f : 0f;
+            aimWeight = Mathf.MoveTowards(aimWeight, targetWeight, Time.deltaTime * 8f);
+
+            float layerWeight;
+            if (fullBodyActive)
+                layerWeight = 0f;
+            else if (gestureActive)
+                layerWeight = aimWeight;
+            else
+            {
+                // Pure strafing uses the authored clips. The neutral Aim pose
+                // would pull the torso back toward the strafing hips.
+                float strafeAmount = Mathf.Clamp01(Mathf.Abs(smoothedMove.x) * 1.5f);
+                layerWeight = aimWeight * (1f - strafeAmount);
+            }
+            animator.SetFloat("AimX", smoothedAim.x);
+            animator.SetFloat("AimY", smoothedAim.y);
+            animator.SetFloat("AimWeight", aimWeight);
+            animator.SetLayerWeight(aimLayerIndex, layerWeight);
         }
 
         void RestoreAim()

@@ -1,4 +1,5 @@
 using RoR2;
+using RoR2.CharacterAI;
 using RoR2.Projectile;
 using System.Collections.Generic;
 using TerminusSurvivor.Modules;
@@ -24,6 +25,7 @@ namespace TerminusSurvivor.Components
 
         float refillDelay;
         float grantTimer;
+        float tauntTimer;
         int displayedStacks = -1;
         int lastServerStacks = -1;
         float localChangeUntil;
@@ -115,7 +117,9 @@ namespace TerminusSurvivor.Components
             if (active == value)
                 return;
             active = value;
-            if (!value)
+            if (value)
+                tauntTimer = 0f;
+            else
                 refillDelay = TerminusTuning.SiphonRefillDelay;
         }
 
@@ -163,7 +167,15 @@ namespace TerminusSurvivor.Components
                 float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
                 meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
                 if (NetworkServer.active)
+                {
                     AbsorbProjectiles();
+                    tauntTimer -= dt;
+                    if (tauntTimer <= 0f)
+                    {
+                        tauntTimer = Mathf.Max(0.05f, TerminusTuning.SiphonTauntInterval);
+                        TauntEnemies();
+                    }
+                }
             }
             else
             {
@@ -181,6 +193,50 @@ namespace TerminusSurvivor.Components
                 grantTimer -= dt;
 
             SyncBuff();
+        }
+
+        /// <summary>
+        /// While Siphon is raised, force nearby enemies in front to attack
+        /// Terminus. Projectiles then feed the Siphon.
+        /// </summary>
+        void TauntEnemies()
+        {
+            if (!body || !NetworkServer.active)
+                return;
+            float radius = TerminusTuning.SiphonTauntRadius * Mathf.Max(1f, body.currentScale);
+            float radiusSq = radius * radius;
+            float minDot = Mathf.Cos(TerminusTuning.SiphonTauntHalfAngle * Mathf.Deg2Rad);
+            Vector3 origin = body.corePosition;
+            Vector3 flatAim = GetAimDirection();
+            flatAim.y = 0f;
+            if (flatAim.sqrMagnitude < 0.0001f)
+                flatAim = transform.forward;
+            flatAim.Normalize();
+            TeamIndex myTeam = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
+            System.Collections.Generic.List<CharacterBody> bodies = InstanceTracker.GetInstancesList<CharacterBody>();
+            for (int i = 0; i < bodies.Count; i++)
+            {
+                CharacterBody other = bodies[i];
+                if (!other || other == body || !other.healthComponent || !other.healthComponent.alive)
+                    continue;
+                if (other.teamComponent && other.teamComponent.teamIndex == myTeam)
+                    continue;
+                CharacterMaster master = other.master;
+                BaseAI ai = master ? master.GetComponent<BaseAI>() : null;
+                if (!ai)
+                    continue;
+                Vector3 to = other.corePosition - origin;
+                to.y = 0f;
+                if (to.sqrMagnitude > radiusSq || to.sqrMagnitude < 0.04f)
+                    continue;
+                if (Vector3.Dot(to.normalized, flatAim) < minDot)
+                    continue;
+                if (DLC3Content.Buffs.Taunted)
+                    other.AddTimedBuff(DLC3Content.Buffs.Taunted, TerminusTuning.SiphonTauntDuration);
+                ai.customTarget.gameObject = body.gameObject;
+                ai.currentEnemy.gameObject = body.gameObject;
+                ai.enemyAttention = ai.enemyAttentionDuration;
+            }
         }
 
         Vector3 GetAimDirection()
