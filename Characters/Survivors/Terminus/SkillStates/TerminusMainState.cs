@@ -32,6 +32,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 animator.enabled = true;
                 animator.speed = 1f;
+                TerminusModelAnimator.RestoreLayers(characterBody);
                 for (int i = 0; i < animator.layerCount; i++)
                 {
                     if (animator.GetLayerName(i) == "Aim")
@@ -257,7 +258,7 @@ namespace TerminusSurvivor.SkillStates
             if (deathPlayed || !healthComponent || healthComponent.alive)
                 return;
             deathPlayed = true;
-            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Death", 0.1f);
+            TerminusModelAnimator.PlayDeath(characterBody);
         }
 
         float lastModelLog;

@@ -48,7 +48,7 @@ namespace TerminusSurvivor.Components
             clientPhase = 0;
             clientTimer = TerminusTuning.ReanimateDelay;
             chargePlayed = false;
-            TerminusModelAnimator.Play(body, "FullBody, Override", "Death", 0.1f);
+            TerminusModelAnimator.PlayDeath(body);
             body.MarkAllStatsDirty();
             Log.Debug("Passive", $"Client Reanimate sequence started ({clientTimer:0.##}s delay).");
         }
@@ -93,6 +93,7 @@ namespace TerminusSurvivor.Components
                     clientPhase = 0;
                     chargePlayed = false;
                     TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
+                    TerminusModelAnimator.RestoreLayers(body);
                     TerminusSounds.PlayUltimateExplosion(body.corePosition);
                     body.MarkAllStatsDirty();
                 }
@@ -266,7 +267,7 @@ namespace TerminusSurvivor.Components
             pendingTimer = TerminusTuning.ReanimateDelay;
             chargePlayed = false;
             // Play the death animation during the delay, then the reanimate sequence.
-            TerminusModelAnimator.Play(body, "FullBody, Override", "Death", 0.1f);
+            TerminusModelAnimator.PlayDeath(body);
             // Clients run a visual-only copy of the same timeline, and root
             // themselves while it plays.
             if (body)
@@ -353,6 +354,7 @@ namespace TerminusSurvivor.Components
             collapsing = false;
             Vector3 position = body ? body.corePosition : transform.position;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
+            TerminusModelAnimator.RestoreLayers(body);
             TerminusSounds.PlayUltimateExplosion(position);
             TerminusSeethingRage rage = body ? body.GetComponent<TerminusSeethingRage>() : null;
             GameObject eruptionEffect = TerminusEffects.ApoptosisEruptionFor(body,

@@ -204,6 +204,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(Shatterfall));
             Modules.Content.AddEntityState(typeof(PowerSiphon));
             Modules.Content.AddEntityState(typeof(TalentState));
+            Modules.Content.AddEntityState(typeof(TerminusDeathState));
         }
 
         void CreatePlaceholderBody()
@@ -779,7 +780,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             CharacterDeathBehavior deathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();
             if (deathBehavior)
-                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.GenericCharacterDeath));
+                deathBehavior.deathState = new EntityStates.SerializableEntityStateType(typeof(TerminusDeathState));
         }
 
         void InitializeSkills()

@@ -147,5 +147,57 @@ namespace TerminusSurvivor.Components
             if (target)
                 target.SetBool(parameter, value);
         }
+
+        static void SetLayerWeight(Animator target, string layerName, float weight)
+        {
+            if (!target)
+                return;
+            int index = target.GetLayerIndex(layerName);
+            if (index >= 0)
+                target.SetLayerWeight(index, weight);
+        }
+
+        /// <summary>
+        /// Plays the full-body Death clip and disables the upper-body layers.
+        /// Gesture, Special, and Aim sit above FullBody, so a late skill exit
+        /// or aim pose can otherwise override parts of the death animation.
+        /// </summary>
+        public static void PlayDeath(CharacterBody body)
+        {
+            Animator target = Get(body);
+            if (!target)
+                return;
+            SetLayerWeight(target, "Gesture, Override", 0f);
+            SetLayerWeight(target, "Special", 0f);
+            SetLayerWeight(target, "Aim", 0f);
+            int fullBody = target.GetLayerIndex("FullBody, Override");
+            if (fullBody >= 0)
+            {
+                target.SetLayerWeight(fullBody, 1f);
+                target.CrossFadeInFixedTime("Death", 0f, fullBody);
+            }
+            Log.Debug("Anim", "FullBody, Override/Death (upper layers muted)");
+        }
+
+        /// <summary>Re-enables the upper layers after death or Reanimate.</summary>
+        public static void RestoreLayers(CharacterBody body)
+        {
+            Animator target = Get(body);
+            if (!target)
+                return;
+            ResetLayerToEmpty(target, "Gesture, Override");
+            ResetLayerToEmpty(target, "Special");
+            SetLayerWeight(target, "Gesture, Override", 1f);
+            SetLayerWeight(target, "FullBody, Override", 1f);
+            SetLayerWeight(target, "Special", 1f);
+            SetLayerWeight(target, "Aim", 0f);
+        }
+
+        static void ResetLayerToEmpty(Animator target, string layerName)
+        {
+            int index = target.GetLayerIndex(layerName);
+            if (index >= 0)
+                target.CrossFadeInFixedTime("Empty", 0f, index);
+        }
     }
 }
