@@ -55,7 +55,30 @@ namespace TerminusSurvivor.Components
         {
             if (!pelvis || !body || !body.modelLocator || !body.modelLocator.modelTransform)
                 return;
-            pelvisRestRelative = Quaternion.Inverse(body.modelLocator.modelTransform.rotation) * pelvis.rotation;
+            Transform model = body.modelLocator.modelTransform;
+            // Use the mesh bind pose, not the live animated pose from Awake.
+            // The live pose can already have a yaw offset, which biases the lock.
+            SkinnedMeshRenderer[] renderers =
+                model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                SkinnedMeshRenderer renderer = renderers[i];
+                Mesh mesh = renderer.sharedMesh;
+                if (!mesh || renderer.bones == null || mesh.bindposes == null ||
+                    renderer.bones.Length != mesh.bindposes.Length)
+                    continue;
+                for (int boneIndex = 0; boneIndex < renderer.bones.Length; boneIndex++)
+                {
+                    if (renderer.bones[boneIndex] != pelvis)
+                        continue;
+                    Matrix4x4 bindWorld = renderer.transform.localToWorldMatrix *
+                        mesh.bindposes[boneIndex].inverse;
+                    pelvisRestRelative = Quaternion.Inverse(model.rotation) * bindWorld.rotation;
+                    hasPelvisRestPose = true;
+                    return;
+                }
+            }
+            pelvisRestRelative = Quaternion.Inverse(model.rotation) * pelvis.rotation;
             hasPelvisRestPose = true;
         }
 

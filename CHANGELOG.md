@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.14 - Fix pelvis lock rest pose offset
+
+- Version 0.6.14.
+- The pelvis lock read the live pelvis rotation in `Awake`, which could already include an animated yaw offset. That made the attack lock aim about 25 degrees to the right.
+- The pelvis rest relative rotation is now read from the skinned mesh bind pose, so the lock points at the model forward exactly.
+
 ## 0.6.13 - Pelvis lock during attacks
 
 - Version 0.6.13.
