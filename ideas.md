@@ -100,10 +100,106 @@ Smallest change to the current code. Keeps the "undead juggernaut" feel. Does no
 
 ---
 
+### Option 5: Second Wind (Borderlands 2 style) — preferred for Seething Rage
+
+On lethal damage, Terminus does not collapse or erupt. He refuses to fall and gets one short window to earn his life back by killing an enemy.
+
+This is the Borderlands 2 "Fight For Your Life" loop adapted to RoR2.
+
+#### Core loop
+
+| Step | Rule |
+| --- | --- |
+| Trigger | Lethal damage while Apoptosis is full. Consume 100 Apoptosis. |
+| Window | 8 seconds. |
+| Health | Locked at 1 HP. Incoming lethal damage is consumed during the window. The timer is the real health bar. |
+| Movement | 25% slower. |
+| Actions | Axe, Calamity Blast, Shatterfall, and Siphon still work. |
+| Healing | Does not end the state. The bar is locked until the window ends. |
+| Win | Terminus kills an enemy before the timer ends. |
+| Win reward | Exit the state, heal to 25% max health, gain 1s invulnerability, and restore 25 Apoptosis. |
+| Fail | Timer reaches 0. Terminus dies normally. |
+| Reanimate | Disabled for Seething Rage while Second Wind is active. No collapse, no eruption. |
+
+Killing any enemy counts: normal, elite, or boss. The final boss dying during the window counts before the run ends.
+
+#### Why it fits
+
+- It is the BL2 fantasy: you are almost dead, so you go all-in for one kill.
+- It rewards aggression, which is exactly what Seething Rage is about.
+- It does not give a free revive. You must earn it.
+- It keeps Apoptosis as a real resource instead of deleting it for an auto-revive.
+- Axe, Blast, and Shatterfall healing still matter after the revive, because you come back at low health.
+
+#### Open questions
+
+- Should Second Wind require full Apoptosis, or trigger on any lethal hit with a once-per-stage cooldown?
+  - Full Apoptosis keeps the resource loop and prevents early free saves. This is the safer first version.
+  - Any lethal hit is closer to BL2, but much stronger. Add a stage cooldown or a config gate.
+- Should an ally kill count, or only Terminus's own kill?
+  - Own kill gives clear ownership and matches BL2.
+  - Any team kill is friendlier in co-op. Make this a config option.
+- What happens if no enemy is alive or reachable when it triggers?
+  - Then the run ends unless the stage/boss dies in time. That is the intended risk.
+- What about damage over time from an item? It counts if the kill is credited to Terminus.
+- What if a teammate revives Terminus with an item during the window? End Second Wind cleanly and keep the revive.
+- Can he still use Siphon to absorb damage?
+  - Yes, but it does not refill the timer. The timer only stops on a kill or timeout.
+
+#### UI and feedback
+
+- A clear countdown bar or ring on the HUD.
+- Red or ghostly aura while active.
+- Start, success, and fail sounds.
+- Short "Second Wind" banner on success.
+- Screen desaturation or red vignette is optional. RoR2 does not make that easy, so an aura plus HUD timer is enough for the first pass.
+- No new animation is required for the first pass. Use a hunched or slowed movement pose, or keep the current locomotion at 25% slower speed.
+
+#### Tuning fields
+
+| Field | Default | Purpose |
+| --- | --- | --- |
+| `SecondWindDuration` | 8s | Time to get a kill |
+| `SecondWindMoveSpeedPenalty` | -0.25 | Slower movement while down |
+| `SecondWindReviveHealthFraction` | 0.25 | Health after success |
+| `SecondWindReviveApoptosis` | 25 | Apoptosis after success |
+| `SecondWindInvulnerability` | 1s | Safe moment after success |
+| `SecondWindRequiredApoptosis` | 100 | Cost and trigger threshold |
+| `SecondWindAllowAllyKills` | false | Co-op kill credit |
+
+#### Implementation notes
+
+- `TerminusApoptosis.TryInterceptLethal` is the entry point. When Seething Rage is active and Apoptosis is full, start Second Wind instead of Reanimate.
+- While active, intercept lethal damage and keep health at 1, or set health to 1 and consume all lethal hits.
+- Tick the timer on the server in `FixedUpdate`.
+- `TerminusHooks.OnCharacterDeath` already runs on the server with `DamageReport`. Check whether the attacker is Terminus and Second Wind is active. If yes, call `CompleteSecondWind`.
+- On success, heal to the configured fraction, clear the state, and start the invulnerability timer.
+- On timeout, clear the state first, then kill Terminus normally so the death hook cannot re-enter Second Wind.
+- Send start, success, and fail events to clients. Reuse `NetVfxSpawn` with new event kinds, like Reanimate.
+- Clients mirror the local timer for HUD only. The server decides success or failure.
+
+#### Pros and cons
+
+Pros:
+
+- Strong Borderlands 2 feel.
+- Active and skill-based.
+- Fits Seething Rage's aggressive identity.
+- More interesting than simply deleting Reanimate.
+
+Cons:
+
+- Needs a server timer, client events, HUD, and clean kill/death hooks.
+- A boss with no adds can be an automatic fail unless the boss itself dies in the window.
+- Strong in dense enemy waves, weak against single bosses. Tune duration and Apoptosis cost after playtests.
+
+---
+
 ### Current recommendation
 
 - Keep Reanimate as the base passive for Undying, Crush, and Decimation.
-- For Seething Rage, replace Reanimate with **Dying Stand**.
+- For Seething Rage, replace Reanimate with **Second Wind**.
+- Keep **Dying Stand** as an alternate Seething Rage mode if Second Wind feels too kill-dependent.
 - Keep Undying as the charge-based armor and speed talent. Do not give it a second revive unless Reanimate is also removed from it.
 - Do not have both a free Reanimate and Undying Will on the same build. Pick one death mechanic per build.
 
@@ -119,6 +215,7 @@ Right now `TerminusApoptosis.TryInterceptLethal` and `FixedUpdate` hold the whol
 | 1 | Seething Rage | Disable Reanimate. No special death state. |
 | 2 | Seething Rage option | Dying Stand |
 | 3 | Undying option | Undying Will |
+| 4 | Seething Rage default | Second Wind |
 
 Suggested config shape:
 
@@ -128,4 +225,4 @@ Suggested config shape:
 - Add a client visual event through `NetVfxSpawn` for the new state, as Reanimate already does.
 - Keep one death interceptor so Reanimate, Dying Stand, and Undying Will cannot both trigger on the same lethal hit.
 
-Low-risk first step: make Seething Rage disable Reanimate behind a config toggle. Then add Dying Stand as the replacement once its numbers are chosen.
+Low-risk first step: make Seething Rage disable Reanimate behind a config toggle. Then add Second Wind as the replacement once its numbers are chosen.
