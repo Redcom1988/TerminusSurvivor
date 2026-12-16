@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.15 - Pelvis lock uses idle stance yaw
+
+- Version 0.6.15.
+- The pelvis lock now targets the idle stance orientation (model yaw plus the captured idle pelvis offset), not the straight-ahead bind pose. Attack clips were authored relative to the idle stance, so binding the pelvis to zero yaw shifted the torso and head about 45 degrees left in `fire_02` and `ability_rmb`.
+- Pelvis lock still runs only while the Gesture layer is active and still has no counter rotation.
+
 ## 0.6.14 - Fix pelvis lock rest pose offset
 
 - Version 0.6.14.
