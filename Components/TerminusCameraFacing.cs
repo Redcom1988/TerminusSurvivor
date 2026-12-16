@@ -20,6 +20,10 @@ namespace TerminusSurvivor.Components
         CharacterDirection direction;
         InputBankTest inputBank;
         Animator animator;
+        Transform pelvis;
+        Quaternion pelvisRestRelative;
+        bool hasPelvisRestPose;
+        float pelvisBlend;
         int aimLayerIndex = -1;
         Vector2 smoothedMove;
         Vector2 smoothedAim;
@@ -42,6 +46,30 @@ namespace TerminusSurvivor.Components
         {
             animator = TerminusModelAnimator.Get(body);
             aimLayerIndex = animator ? animator.GetLayerIndex("Aim") : -1;
+            pelvis = animator ? FindTransform(animator.transform, "pelvis") : null;
+            if (pelvis)
+                CachePelvisRestPose();
+        }
+
+        void CachePelvisRestPose()
+        {
+            if (!pelvis || !body || !body.modelLocator || !body.modelLocator.modelTransform)
+                return;
+            pelvisRestRelative = Quaternion.Inverse(body.modelLocator.modelTransform.rotation) * pelvis.rotation;
+            hasPelvisRestPose = true;
+        }
+
+        static Transform FindTransform(Transform root, string name)
+        {
+            if (root.name == name)
+                return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindTransform(root.GetChild(i), name);
+                if (found)
+                    return found;
+            }
+            return null;
         }
 
         void Update()
@@ -92,6 +120,35 @@ namespace TerminusSurvivor.Components
                 UpdateLocomotion(hasAim ? aim.normalized : Vector3.forward);
             }
             UpdateAimLayer();
+            int gestureLayer = animator.GetLayerIndex("Gesture, Override");
+            bool gestureActive = gestureLayer >= 0 &&
+                !animator.GetCurrentAnimatorStateInfo(gestureLayer).IsName("Empty");
+            UpdatePelvisLock(gestureActive);
+        }
+
+        // During an attack, keep the pelvis on the aim direction so a sideways
+        // locomotion clip does not turn the swing away from the crosshair.
+        // Pure locomotion is untouched, and no counter rotation is applied.
+        void UpdatePelvisLock(bool gestureActive)
+        {
+            if (!pelvis || !hasPelvisRestPose || !body || !body.modelLocator || !body.modelLocator.modelTransform)
+                return;
+            pelvisBlend = Mathf.MoveTowards(pelvisBlend, gestureActive ? 1f : 0f, Time.deltaTime * 12f);
+            if (pelvisBlend <= 0f)
+                return;
+            Quaternion desiredWorld = body.modelLocator.modelTransform.rotation * pelvisRestRelative;
+            Vector3 desiredForward = desiredWorld * Vector3.forward;
+            desiredForward.y = 0f;
+            Vector3 currentForward = pelvis.forward;
+            currentForward.y = 0f;
+            if (desiredForward.sqrMagnitude < 0.0001f || currentForward.sqrMagnitude < 0.0001f)
+                return;
+            float desiredYaw = Mathf.Atan2(desiredForward.x, desiredForward.z) * Mathf.Rad2Deg;
+            float posedYaw = Mathf.Atan2(currentForward.x, currentForward.z) * Mathf.Rad2Deg;
+            float correction = Mathf.DeltaAngle(posedYaw, desiredYaw) * pelvisBlend;
+            if (Mathf.Abs(correction) < 0.001f)
+                return;
+            pelvis.rotation = Quaternion.AngleAxis(correction, Vector3.up) * pelvis.rotation;
         }
 
         void UpdateLocomotion(Vector3 flatForward)

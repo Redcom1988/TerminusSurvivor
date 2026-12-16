@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.13 - Pelvis lock during attacks
+
+- Version 0.6.13.
+- Added a pelvis yaw lock while the Gesture layer is playing an attack. If the player swings while strafing, the pelvis turns to the aim line instead of the sideways locomotion direction. The lock fades in and out and is off during pure locomotion, so strafe clips keep their authored pose.
+- No Aim-layer counter rotation is used anywhere.
+
 ## 0.6.12 - Restore weapon mount bones in the gesture mask
 
 - Version 0.6.12.
