@@ -294,6 +294,168 @@ Tune drain first, then duration. Higher drain pushes players toward packs and Bl
 
 ---
 
+## Talent identity rework (new direction)
+
+This section supersedes the earlier recommendations where they conflict.
+
+Goal: each talent owns one clear fantasy.
+
+| Talent | Fantasy | Death mechanic |
+| --- | --- | --- |
+| Undying | Tanky beast. Hold charges, take hits, refuse to die. | Last Stand |
+| Crush | Crowd control and close AoE. | Reanimate |
+| Decimation | Long-range AoE and damage over time. | Reanimate |
+| Seething Rage | Giant fantasy. Size and stats from Apoptosis. | Second Wind |
+
+### Base kit changes
+
+- Remove armor per Calamity Charge from the base kit. Charges are Blast ammo only for non-Undying builds.
+- Remove lingering spent-charge armor from the base kit. It was added for the old charge-armor design.
+- The white shield buff only appears when Undying grants charge armor.
+- Base Terminus keeps 20 base armor, 160/48 health, and 1.0/0.2 regen.
+- Reanimate stays as the base passive for Crush and Decimation.
+- Undying replaces Reanimate with Last Stand. Seething Rage replaces Reanimate with Second Wind.
+
+### Undying: tanky beast
+
+Core loop: hold charges for defense, get hit to build Apoptosis, use Last Stand when it is full.
+
+- Each held Calamity Charge grants armor. Example: 8 armor per held charge.
+- Armor only counts the first 4 held charges. Extra charges from item stock are still Blast ammo, but do not add armor. This stops Backup Magazine from giving 60-70 armor.
+- Spending a charge on Blast removes that armor immediately. No lingering armor by default, or a short 4s linger only for Undying if it feels too harsh. Test both.
+- Remove move speed and attack speed per charge. Undying is not the speed talent. If it feels too slow, give +2% move speed per held charge at most.
+- Full-charge bonus idea: while at 4+ held charges, gain a small bonus such as +10% max health or a slow barrier trickle. Pick one, not both.
+
+How Undying builds Apoptosis:
+
+- Kills give normal Apoptosis.
+- Taking enemy damage gives Apoptosis. Example: 1 Apoptosis per 5% max health lost, or 2 per 10%.
+- Spending charges does not give Apoptosis. The talent should reward holding charges, not dumping them.
+- During Last Stand, Apoptosis stays at 0 and cannot be gained.
+- On Last Stand success, restore 25 Apoptosis.
+
+Last Stand from the earlier section still applies:
+
+- Lethal hit at 100% Apoptosis starts Last Stand, consumes the bar, and sets health to 25%.
+- Lasts about 5 seconds.
+- Drain about 8% max health per second as true damage.
+- Enemy damage taken is heavily reduced, about 85%.
+- Item, proc, and regen healing are disabled.
+- Own ability heals (Axe, Blast, Shatterfall) still work. Spending charges to heal with Blast costs armor during the state, so it is a real choice.
+- Survive the timer: exit at current health, 1.5s invulnerability, restore 25 Apoptosis.
+- Fail: die normally.
+
+Why it works:
+
+- Holding charges gives armor and survival.
+- Taking hits charges Last Stand.
+- Spending charges is a real defensive loss.
+- Blast is still a panic button for healing or burst, but it costs tankiness.
+
+### Crush: CC and AoE
+
+Crush already owns this space.
+
+- 12m times size slam, no fault line.
+- Stun 1.5s, or Weaken 6s on stun-immune enemies.
+- Pull inward, launch upward, slow 3s, Grounding.
+- Two shockwaves for follow-up AoE damage.
+- No damage-taken debuff on Crushed enemies. The cooldown refund stays hidden from the loadout card.
+- Keep Reanimate.
+
+Open checks: shockwave radius should scale with size, and kill-based cooldown refunds should be counted on the server.
+
+### Decimation: long range and AoE, with a Blight-like DoT
+
+Current Decimation is mostly a direct damage upgrade. Change it into a long-range attrition and area talent.
+
+Direct hit changes:
+
+- Lower direct hit damage: 2 hits per shot at about 80-90% each instead of 130%.
+- Lower proc coefficient: about 0.3 per hit instead of 0.5. Total proc per shot is 0.6 instead of 1.0.
+- Keep the 4m splash, but the splash should mainly apply the DoT, not big direct damage.
+- Remove or lower the 1.5x charge gain. Try 1.1-1.2x, or 1.0x.
+
+Blight-like debuff idea, name TBD: "Decimation" or "Blight":
+
+- Each Decimation hit applies one stack to the target and refreshes its duration.
+- Example: 1 stack per hit, 4s duration, max 5 stacks.
+- Each stack ticks for a share of damage stat, for example 12-15% per second, every 0.5s.
+- Splash applies one stack to each enemy in the 4m radius.
+- The two hits of one shot can put two stacks on the same direct target.
+- DoT ticks do not proc items. Only the initial hit uses the lower proc coefficient.
+- DoT is attributed to Terminus so kills and Apoptosis credit him.
+- Optional: when a Blighted enemy dies, pass 1 stack to the nearest enemy in a small radius. Test only if the base version feels weak.
+
+Why it works:
+
+- Lower burst and lower proc fix the current "strictly better Blast" problem.
+- DoT rewards long-range sustained hits and boss damage.
+- Splash + DoT gives a clear area role that differs from Crush.
+- Weak against trash that dies in one hit; strong against tanky targets and groups.
+
+Implementation idea: a server-side `TerminusBlight` component on the victim plus a visible `BuffDef` for stack count. Tick every 0.5s on the server. If a custom DoT is too much work, vanilla Bleed is the fallback, but a custom buff gives the stack display and exact control.
+
+### Seething Rage: giant fantasy, no Overcharge
+
+Remove the 100-150% Overcharge bar and its decay.
+
+What stays:
+
+- Apoptosis from 0-100% gives size, armor, damage, move speed, and attack speed changes per percent.
+- At 100% Apoptosis, Terminus is at full giant size and full stat bonuses.
+- Kills and hits with Seething Rage build Apoptosis.
+- Reanimate is replaced by Second Wind.
+
+What changes:
+
+- No Overcharge state above 100%. No Overcharge decay timer.
+- Health sacrifice (Rage) only happens at 100% Apoptosis.
+- Below 100% Apoptosis: no health sacrifice, no Rage bonus.
+- At 100% Apoptosis: abilities pay fixed true self-damage and grant Rage bonus damage for 2s.
+- The sacrifice ignores armor and damage reduction and cannot kill Terminus.
+- Health sacrifice at 100% does not reduce Apoptosis. You stay at 100% and keep paying health for Rage until you spend the bar on Second Wind or lose it another way.
+
+Example fixed Rage costs at 100% Apoptosis:
+
+| Ability | Health cost | Rage bonus at 12% damage per 1% paid |
+| --- | --- | --- |
+| Primary | 5% | +60% for 2s |
+| Secondary | 3% | +36% for 2s |
+| Utility | 6% | +72% for 2s |
+
+Costs stack into a cap, for example +200%. Tune the fixed costs after testing. The old 100-150% scaling costs and `Rage Costs` keyword go away.
+
+Keyword cleanup:
+
+- Delete Overcharge keyword and its related config fields.
+- Rage keyword: "At 100% Apoptosis, abilities sacrifice health to deal extra damage for 2s. Higher health cost gives more damage. The sacrifice ignores armor and damage reduction and cannot kill you."
+- Seething keyword: per-percent stat and size changes only.
+
+Second Wind connection:
+
+- Second Wind triggers on lethal damage at 100% Apoptosis and consumes the bar.
+- Success restores 25% health and 25 Apoptosis, so Terminus comes back small and nimble instead of instantly giant. Or restore 100 Apoptosis on success if the giant fantasy should feel stronger. Pick one after playtesting.
+- Failure means death.
+
+Balance watch:
+
+- Area scaling from size is the strongest part. Consider a softer radius scale separate from model size, as noted in `docs/balance-checks.md`.
+- Without Overcharge, Seething Rage loses a damage knob. Tune per-percent damage and Rage costs instead.
+
+### Open questions
+
+1. Does Undying armor use only the first 4 held charges, or all held charges with diminishing returns?
+2. Should Undying keep any small move speed per charge?
+3. Last Stand drain: 6%, 8%, or 10% max health per second for 5s?
+4. Should ally healing count during Last Stand? 0% or 50%?
+5. Decimation Blight: max stacks, tick rate, and whether it spreads on death.
+6. Should the Decimation DoT use a custom buff ticker or vanilla Bleed?
+7. Second Wind success: restore 25 or 100 Apoptosis?
+8. If Seething Rage's Second Wind consumes Apoptosis, is shrinking after the revive acceptable for the giant fantasy?
+
+---
+
 ## Future wiring
 
 Right now `TerminusApoptosis.TryInterceptLethal` and `FixedUpdate` hold the whole Reanimate sequence. Split death behavior into a separate strategy later.
