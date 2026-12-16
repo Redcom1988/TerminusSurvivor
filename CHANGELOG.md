@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.2 - Size, regen, icons and config migration fix
+
+- Version 0.6.2.
 
 - Crush: removed the +20% damage taken effect on Crushed enemies and removed the Crushed debuff. Cooldown refunds still work but are no longer listed on the loadout card.
 - Added Fleeting attack speed conversion: attack speed bonuses from items, buffs, and other mods no longer speed up Terminus. They convert into damage at 66% (`FleetingAttackSpeedToDamageFraction`). Seething Rage's attack speed curve stays real attack speed.
@@ -8,10 +10,16 @@
 - Base kit: removed armor per Calamity Charge and removed lingering spent-charge armor. Calamity Charges now only fuel Calamity Blast shots.
 - Undying rework: held charges grant 8 armor each with beyond-cap diminishing returns. Kills grant Undying stacks (1 normal, 4 elite, 12 boss) worth +0.25% base max health each. At stage start, half of the stage's stacks become permanent run stacks. Stacks persist through Reanimate. Removed move and attack speed per charge.
 - Undying Siphon synergy: +50% Siphon charge gain, -20% Siphon drain, and +10% Siphon refill per effective held charge. No Abyssal Energy gain on hits.
-- Undying stacks use the vanilla Medkit heal icon; charge armor uses the vanilla ArmorBoost shield icon.
+- Undying stacks use the vanilla Medkit heal icon; charge armor uses the vanilla white shield icon.
 - Decimation rework: 2 hits per shot at 85% each, 0.3 proc, 4m splash, 0.5% heal per hit, +10% charge gain. Each blast applies vanilla Blight for 4s at 0.5 damage multiplier, up to 5 stacks from Terminus. Blight is applied server-side through `NetServerActions`.
-- Seething Rage rework: removed Overcharge and low-charge bonuses. Apoptosis 0-100% now gives up to 2.6x size, 20 armor, +40% damage, -20% move speed, and -25% attack speed. Rage only triggers at 100% Apoptosis with fixed true self-damage costs (Primary 2.5%, Secondary 1.5%, Utility 3% max health) and does not reduce Apoptosis. Same Reanimate for all talents.
+- Seething Rage rework: removed Overcharge and low-charge bonuses. Apoptosis 0-100% now gives up to 2.0x body size (on the 30% larger base model), 20 armor, +40% damage, -20% move speed, and -25% attack speed. Rage only triggers at 100% Apoptosis with fixed true self-damage costs (Primary 2.5%, Secondary 1.5%, Utility 3% max health) and does not reduce Apoptosis. Same Reanimate for all talents.
 - Updated loadout descriptions, keywords, README content, and config table for the rework.
+- Default body size raised 30% (`ModelScale` 2.3 to 2.99). New `RangeScaleFactor` applies the same 1.3x base scale to Axe, Grounding, Shatterfall, Siphon, VFX, footsteps, and camera distance/pivot.
+- Seething Rage max body scale lowered from 2.6x to 2.0x so the physical max size with the larger base model stays the same as before. Loadout select preview stays at the original 2.3 scale.
+- Melee regen bonus restored: base regen 1.0/0.2 to 2.5/0.5. Base move speed lowered 7 to 6.5.
+- Hit area now uses the camera crosshair ray hit point (falls back to aim direction) and full 3D aim. Axe radius stays 5.5m.
+- Vanilla icon sprites now load through Addressables at `RoR2Application.onLoad`: `RoR2/Base/Common/texBuffGenericShield.tif` for charge armor and `RoR2/Base/Medkit/texBuffMedkitHealIcon.tif` for Undying health stacks. Added `ROR2Resources/iconref-guide.md`.
+- Config metadata fix: upgrades now recognize old defaults from all earlier releases (0.1.0 to 0.6.1), including configs first migrated by 0.6.1. Untouched old defaults move to new values; edited values stay. Unknown old keys still get cleaned. Startup log now shows the previous version, updated count, kept count, and removed key count.
 
 ## 0.6.1 - Description and keyword cleanup
 

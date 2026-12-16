@@ -32,16 +32,27 @@ namespace TerminusSurvivor.Components
         }
 
 
-        /// <summary>Scale factor, also used for attack radii and leap height.</summary>
+        // Default Terminus is 30% larger than the original 2.3 scale.
+        public const float BaseSizeMultiplier = 1.3f;
+
+        /// <summary>Body scale from the Seething Rage talent only (1 to 2.0).</summary>
         public static float ScaleFactor(CharacterBody body)
         {
             if (!body || !TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
                 return 1f;
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
-            // Overcharge never grows him past the 100% size.
             return apoptosis
                 ? 1f + Mathf.Clamp(apoptosis.apoptosis, 0f, 100f) * TerminusTuning.SeethingRageScalePerPercent
                 : 1f;
+        }
+
+        /// <summary>
+        /// Ability, VFX, and radius scale. Includes the 30% larger base body,
+        /// so all ranges grow with the default size as well as Seething Rage.
+        /// </summary>
+        public static float RangeScaleFactor(CharacterBody body)
+        {
+            return BaseSizeMultiplier * ScaleFactor(body);
         }
 
         /// <summary>At 100% Apoptosis, abilities sacrifice fixed health for Rage.</summary>

@@ -78,7 +78,7 @@ namespace TerminusSurvivor.SkillStates
             // Spawn the disc in front of the body. Attaching it to the animated
             // hand bone made it scale with the rig and drift with the swing.
             Vector3 forward = characterDirection ? characterDirection.forward : transform.forward;
-            float vfxScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            float vfxScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Vector3 mirror = comboFinisher ? Vector3.one : new Vector3(-1f, 1f, 1f);
             Vector3 swingPosition = (characterBody ? characterBody.corePosition : transform.position) +
                 forward * (1.2f * vfxScale) + Vector3.up * (0.6f * vfxScale);
@@ -132,6 +132,33 @@ namespace TerminusSurvivor.SkillStates
             TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostPrimary);
         }
 
+        Vector3 GetCrosshairAimDirection(Vector3 origin, Vector3 fallback)
+        {
+            float extraDistance;
+            Ray aimRay = CameraRigController.ModifyAimRayIfApplicable(GetAimRay(), gameObject, out extraDistance);
+            Vector3 point = aimRay.origin + aimRay.direction * 40f;
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, 40f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].distance >= bestDistance)
+                    continue;
+                HurtBox hurtBox = hits[i].collider
+                    ? hits[i].collider.GetComponentInParent<HurtBox>() : null;
+                if (hurtBox && hurtBox.healthComponent == healthComponent)
+                    continue;
+                bestDistance = hits[i].distance;
+                point = hits[i].point;
+            }
+            Vector3 direction = point - origin;
+            if (direction.sqrMagnitude < 0.04f || Vector3.Dot(direction.normalized, aimRay.direction) < 0f)
+                direction = inputBank ? inputBank.aimDirection : fallback;
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = fallback;
+            return direction.normalized;
+        }
+
         void DoHit()
         {
             if (!characterBody)
@@ -146,12 +173,10 @@ namespace TerminusSurvivor.SkillStates
             flatForward.Normalize();
 
             // The hit area follows the full 3D aim direction so aiming up at a
-            // flyer moves the swing area up with it. The visual animation is
-            // still horizontal until the aim animation pass.
-            Vector3 aimForward = inputBank ? inputBank.aimDirection : transform.forward;
-            if (aimForward.sqrMagnitude < 0.0001f)
-                aimForward = flatForward;
-            aimForward.Normalize();
+            // flyer moves the swing area up with it. Use the camera/crosshair
+            // ray hit point when available, then aim from the body to that
+            // point instead of only using the raw aim vector.
+            Vector3 aimForward = GetCrosshairAimDirection(origin, flatForward);
 
             // Short step toward the target so kiting enemies stay in range.
             if (characterMotor)
@@ -159,7 +184,7 @@ namespace TerminusSurvivor.SkillStates
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
 
-            float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             float reach = TerminusTuning.AxeRadius * seethingScale;
             Vector3 areaCenter = origin + aimForward * (reach * 0.25f);
             Collider[] overlaps = Physics.OverlapSphere(areaCenter, reach * 0.8f,

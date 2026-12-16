@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 {
     public class TerminusSurvivor
     {
-        public const float ModelScale = 2.3f;
+        public const float ModelScale = 2.3f * TerminusSeethingRage.BaseSizeMultiplier;
         public const string BodyName = "TerminusBody";
         public const string DisplayName = "TerminusDisplay";
         public const string TokenPrefix = TerminusSurvivorPlugin.DEVELOPER_PREFIX + "_TERMINUS_";
@@ -660,7 +660,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             CharacterCameraParams parameters = UnityEngine.Object.Instantiate(cameraTarget.cameraParams);
             Vector3 baseCameraPos = parameters.data.idealLocalCameraPos.value;
             parameters.data.idealLocalCameraPos.value =
-                new Vector3(baseCameraPos.x, baseCameraPos.y * 1.05f, baseCameraPos.z * 1.05f);
+                new Vector3(baseCameraPos.x, baseCameraPos.y * 1.05f, baseCameraPos.z * 1.05f) *
+                TerminusSeethingRage.BaseSizeMultiplier;
             // CommandoBody's CameraTargetParams.cameraPivotTransform is empty, so
             // the game uses pivotVerticalOffset from the body root. Lift THAT,
             // not the unused CameraPivot child transform.
@@ -970,9 +971,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 SkinnedMeshRenderer first = displayPrefab.GetComponentInChildren<SkinnedMeshRenderer>(true);
                 model = first ? first.transform : displayPrefab.transform;
             }
-            // The display uses the same 0.01-normalized model, so it needs the
-            // same scale as the body to stop looking tiny.
-            model.localScale *= ModelScale;
+            // The loadout display stays at the original 2.3 scale. The in-game
+            // body is 30% larger (ModelScale), but the character select preview
+            // should not be 30% larger than before.
+            model.localScale *= ModelScale / TerminusSeethingRage.BaseSizeMultiplier;
 
             CharacterModel characterModel = displayPrefab.GetComponentInChildren<CharacterModel>();
             if (!characterModel)

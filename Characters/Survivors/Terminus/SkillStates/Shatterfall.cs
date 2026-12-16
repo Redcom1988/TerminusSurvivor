@@ -60,7 +60,7 @@ namespace TerminusSurvivor.SkillStates
                 float t = Mathf.Max(0.2f, duration);
                 // Mostly upward by default, with a shorter forward hop.
                 float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t);
-                float seethingScale = TerminusSeethingRage.ScaleFactor(characterBody);
+                float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
                 float forwardFactor = TerminusTuning.ShatterfallForwardFactor *
                     (characterBody && characterBody.isSprinting ? TerminusTuning.ShatterfallSprintMultiplier : 1f);
                 // Keep existing horizontal momentum (Wax Quail, slides) and cap it.
@@ -105,7 +105,7 @@ namespace TerminusSurvivor.SkillStates
             // floaty when he is big.
             if (characterMotor && fixedAge > 0.15f)
             {
-                float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+                float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
                 // Extra gravity on the whole arc keeps airtime short at big sizes.
                 float extraGravity = 30f * (scale - 1f);
                 if (extraGravity > 0f)
@@ -168,7 +168,7 @@ namespace TerminusSurvivor.SkillStates
                 : TerminusTuning.ShatterfallImpactRadius * (1f + 0.5f * airBonus);
             // Only the Crush talent stuns. The default slam slows and grounds.
             float stunDuration = crush ? TerminusTuning.CrushStun : 0f;
-            float sizeScale = TerminusSeethingRage.ScaleFactor(characterBody);
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             radius *= sizeScale;
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             // Landing/impact volume follows the fall speed (0-100).

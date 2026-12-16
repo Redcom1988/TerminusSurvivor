@@ -90,7 +90,7 @@ namespace TerminusSurvivor.SkillStates
             animator.SetFloat("MoveX", smoothedMove.x);
             animator.SetFloat("MoveY", smoothedMove.y);
             // Bigger and heavier means the walk cycle plays slower.
-            animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.ScaleFactor(characterBody)));
+            animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.RangeScaleFactor(characterBody)));
             animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
@@ -127,7 +127,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusSounds.SetRTPC("VerticalMomentum",
                     Mathf.Clamp01(lastFallSpeed / 30f) * 100f);
                 TerminusSounds.PlayLand(position);
-                float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+                float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
                 Vector3 groundPosition = characterBody ? characterBody.footPosition : position;
                 // Vanilla effects must be spawned through EffectManager, or their
                 // particle systems never start.
@@ -218,7 +218,7 @@ namespace TerminusSurvivor.SkillStates
 
         void PlayStep(string side)
         {
-            float scale = TerminusSeethingRage.ScaleFactor(characterBody);
+            float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Log.Message($"Footstep fired: {side} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);

@@ -1,5 +1,6 @@
 using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace TerminusSurvivor.Modules
 {
@@ -63,15 +64,36 @@ namespace TerminusSurvivor.Modules
 
         static void ApplyVanillaBuffIcons()
         {
+            Sprite shield = LoadVanillaSprite("RoR2/Base/Common/texBuffGenericShield.tif",
+                RoR2Content.Buffs.ArmorBoost);
+            if (ChargeArmor && shield)
+                ChargeArmor.iconSprite = shield;
+            Sprite medkit = LoadVanillaSprite("RoR2/Base/Medkit/texBuffMedkitHealIcon.tif",
+                RoR2Content.Buffs.MedkitHeal);
+            if (Undying && medkit)
+                Undying.iconSprite = medkit;
+        }
+
+        // Vanilla buff icons are separate Sprite assets. Load them by their
+        // Addressables path; the BuffDef.iconSprite field is only a fallback.
+        static Sprite LoadVanillaSprite(string addressablePath, BuffDef fallbackBuff)
+        {
             try
             {
-                if (ChargeArmor && RoR2Content.Buffs.ArmorBoost && RoR2Content.Buffs.ArmorBoost.iconSprite)
-                    ChargeArmor.iconSprite = RoR2Content.Buffs.ArmorBoost.iconSprite;
-                if (Undying && RoR2Content.Buffs.MedkitHeal && RoR2Content.Buffs.MedkitHeal.iconSprite)
-                    Undying.iconSprite = RoR2Content.Buffs.MedkitHeal.iconSprite;
+                Sprite sprite = Addressables.LoadAssetAsync<Sprite>(addressablePath).WaitForCompletion();
+                if (sprite)
+                    return sprite;
             }
             catch
             {
+            }
+            try
+            {
+                return fallbackBuff ? fallbackBuff.iconSprite : null;
+            }
+            catch
+            {
+                return null;
             }
         }
 

@@ -6,12 +6,12 @@ namespace TerminusSurvivor.Modules
         // Base stats.
         public static float BaseHealth = 160f;
         public static float HealthPerLevel = 48f;
-        public static float BaseRegen = 1f;
-        public static float RegenPerLevel = 0.2f;
+        public static float BaseRegen = 2.5f;
+        public static float RegenPerLevel = 0.5f;
         public static float BaseArmor = 20f;
         public static float BaseDamage = 12f;
         public static float DamagePerLevel = 2.4f;
-        public static float BaseMoveSpeed = 7f;
+        public static float BaseMoveSpeed = 6.5f;
 
         // Calamity Charges.
         public static int MaxCharges = 4;
@@ -61,7 +61,7 @@ namespace TerminusSurvivor.Modules
         public static float FleetingAttackSpeedToDamageFraction = 0.66f;
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
-        public static float CameraPivotLift = 0.9f;
+        public static float CameraPivotLift = 1.17f;
 
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
@@ -148,8 +148,8 @@ namespace TerminusSurvivor.Modules
         public static float PostEruptionGainIgnore = 2f;
         public static float ReanimateFadeDuration = 0.3f;
         public static float ReanimateBuryDepth = 2f;
-        // Per Apoptosis percent (0-100). At 100% this is +1.6 scale, 2.6x total.
-        public static float SeethingRageScalePerPercent = 0.016f;
+        // Per Apoptosis percent (0-100). At 100% this is +1.0 body scale (2.0x); with the 30% larger base model the physical max is unchanged.
+        public static float SeethingRageScalePerPercent = 0.010f;
         // Wwise TerminusScale game parameter range (default 100, max 400).
         public static float TerminusScaleRtpcMin = 100f;
         public static float TerminusScaleRtpcMax = 400f;

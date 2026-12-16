@@ -72,34 +72,96 @@ namespace TerminusSurvivor.Modules
         const string DefaultsSection = "TuningDefaults";
         const string MetaSection = "Meta";
 
-        // Defaults that changed in 0.5.1. Configs written before metadata existed
-        // (0.5.1 and older) have no stored baseline, so these are the old values
-        // to recognise as "untouched". Keys not listed here keep their current
-        // value on the first metadata migration.
-        static readonly Dictionary<string, float> LegacyTuningDefaults = new Dictionary<string, float>
+        // Old defaults from earlier releases. Configs written before metadata
+        // existed, and configs migrated by 0.6.1 and older, can hold these
+        // values without the player ever editing them. Any match is treated
+        // as untouched and moved to the current default. Keys that never
+        // changed are not listed.
+        static readonly Dictionary<string, float[]> HistoricTuningDefaults = new Dictionary<string, float[]>
         {
-            { "BaseHealth", 180f },
-            { "HealthPerLevel", 54f },
-            { "BaseRegen", 2.5f },
-            { "RegenPerLevel", 0.5f },
-            { "FleetingRadius", 12f },
-            { "AxeRadius", 8f },
-            { "AxeHealFractionPerHit", 0.02f },
-            { "ComboHealFractionPerHit", 0.03f },
-            { "BlastCooldown", 2f },
-            { "DecimationBlastHealFraction", 0.0075f },
-            { "BlastHealFraction", 0.015f },
-            { "DecimationBlastDamageCoefficient", 1.5f },
-            { "CrushRadius", 14f },
-            { "CrushCooldownPerKill", 1f },
-            { "CrushCooldownPerHit", 0.25f },
-            { "ShatterfallCooldown", 12f },
-            { "SiphonDrainPerSecond", 22.5f },
-            { "SiphonRefillPerSecond", 6.25f },
-            { "ApoptosisPerNormalKill", 3f },
-            { "ApoptosisPerEliteKill", 10f },
-            { "ApoptosisPerBossKill", 35f },
+            { "ApoptosisPerBossKill", new[] { 35f } },
+            { "ApoptosisPerEliteKill", new[] { 10f } },
+            { "ApoptosisPerNormalKill", new[] { 3f } },
+            { "AxeChargeHitsPerSwingCap", new[] { 3f } },
+            { "AxeHealFractionPerHit", new[] { 0.02f } },
+            { "AxeHealHitsPerSwingCap", new[] { 3f } },
+            { "AxeRadius", new[] { 4.5f, 6.5f, 8f } },
+            { "BaseHealth", new[] { 180f } },
+            { "BaseMoveSpeed", new[] { 7f } },
+            { "BaseRegen", new[] { 1f } },
+            { "BlastCooldown", new[] { 2f } },
+            { "BlastHealFraction", new[] { 0.005f, 0.01f, 0.015f } },
+            { "BlastShotInterval", new[] { 0.075f, 0.1f, 0.125f, 0.15f } },
+            { "BlastSpeed", new[] { 180f } },
+            { "CameraPivotLift", new[] { 0.9f } },
+            { "ComboHealFractionPerHit", new[] { 0.03f } },
+            { "CrushCooldownPerHit", new[] { 0.25f } },
+            { "CrushCooldownPerKill", new[] { 1f } },
+            { "CrushRadius", new[] { 14f } },
+            { "DecimationBlastDamageCoefficient", new[] { 1.3f, 1.5f } },
+            { "DecimationBlastHealFraction", new[] { 0.006f, 0.0075f, 0.01f, 0.02f } },
+            { "DecimationChargeGainMultiplier", new[] { 1.5f } },
+            { "DecimationStagger", new[] { 0.075f } },
+            { "DecimationTracerProcCoefficient", new[] { 0.5f } },
+            { "FleetingRadius", new[] { 6.5f, 12f, 16f } },
+            { "HealthPerLevel", new[] { 54f } },
+            { "ModelGroundOffset", new[] { 0f } },
+            { "OverchargeSelfDamageFraction", new[] { 0.016f } },
+            { "OverchargeSelfDamageMultiplier", new[] { 2f, 3f } },
+            { "ReanimateDelay", new[] { 1f, 2.5f } },
+            { "RegenPerLevel", new[] { 0.2f } },
+            { "SeethingRageArmorPerPercent", new[] { 0.25f, 20f, 25f, 30f, 45f } },
+            { "SeethingRageAttackSpeedPerPercent", new[] { -0.0045f } },
+            { "SeethingRageDamagePerPercent", new[] { 0.005f, 0.5f, 0.6f, 0.8f, 1f, 1.2f } },
+            { "SeethingRageMoveSpeedPerPercent", new[] { -0.004f } },
+            { "SeethingRageScalePerPercent", new[] { 0.016f, 0.022f, 1f, 1.4667f, 2.2f } },
+            { "ShatterfallCooldown", new[] { 12f } },
+            { "ShatterfallForwardFactor", new[] { 0.45f } },
+            { "ShatterfallMomentumCarry", new[] { 0.75f } },
+            { "SiphonAbsorbRadius", new[] { 8f } },
+            { "SiphonChargeThresholdFraction", new[] { 0.1f } },
+            { "SiphonConeHalfAngle", new[] { 60f } },
+            { "SiphonDrainPerSecond", new[] { 22.5f } },
+            { "SiphonRefillDelay", new[] { 1f } },
+            { "SiphonRefillPerSecond", new[] { 6.25f } },
+            { "SiphonVfxScaleMultiplier", new[] { 1f, 1.5f } },
+            { "SwingVfxRoll", new[] { 90f } },
         };
+
+        // 0.6.1 and older could write metadata without fixing old default
+        // values. Run the historic-value repair once for those configs.
+        static bool NeedsHistoricRepair(string version)
+        {
+            if (string.IsNullOrEmpty(version))
+                return true;
+            System.Version parsed;
+            if (!System.Version.TryParse(version, out parsed))
+                return false;
+            return parsed < new System.Version(0, 6, 2);
+        }
+
+        static bool MatchesHistoricDefault(FieldInfo field, object value)
+        {
+            float[] candidates;
+            if (!HistoricTuningDefaults.TryGetValue(field.Name, out candidates))
+                return false;
+            double current;
+            try
+            {
+                current = System.Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture);
+            }
+            catch
+            {
+                return false;
+            }
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                double candidate = candidates[i];
+                if (System.Math.Abs(current - candidate) <= 0.00001 * System.Math.Max(1.0, System.Math.Abs(candidate)))
+                    return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Binds every public static tuning field to [Tuning]. [Meta] ConfigVersion
@@ -115,7 +177,9 @@ namespace TerminusSurvivor.Modules
             {
                 ConfigEntry<string> versionEntry = File.Bind(MetaSection, "ConfigVersion", string.Empty,
                     "Last mod version that wrote this config. Used to migrate unchanged tuning defaults.");
-                bool hasMetadata = !string.IsNullOrEmpty(versionEntry.Value);
+                string previousVersion = versionEntry.Value;
+                bool hasMetadata = !string.IsNullOrEmpty(previousVersion);
+                bool historicRepair = NeedsHistoricRepair(previousVersion);
 
                 List<FieldInfo> fields = new List<FieldInfo>();
                 Dictionary<string, ConfigEntryBase> entries = new Dictionary<string, ConfigEntryBase>();
@@ -131,35 +195,35 @@ namespace TerminusSurvivor.Modules
                     entries[field.Name] = entry;
                 }
 
+                int updated = 0;
+                int kept = 0;
                 foreach (FieldInfo field in fields)
                 {
                     object newDefault = field.GetValue(null);
                     ConfigEntryBase entry = entries[field.Name];
-                    if (!hasMetadata)
-                    {
-                        // First config with metadata. Replace only values equal to a
-                        // known old default; custom values are kept.
-                        object oldDefault = newDefault;
-                        if (LegacyTuningDefaults.TryGetValue(field.Name, out float legacy) &&
-                            field.FieldType == typeof(float))
-                            oldDefault = legacy;
-                        if (entry.BoxedValue.Equals(oldDefault) && !entry.BoxedValue.Equals(newDefault))
-                            entry.BoxedValue = newDefault;
-                    }
-                    else
+                    object oldValue = entry.BoxedValue;
+                    bool matchedStored = false;
+                    if (hasMetadata)
                     {
                         ConfigEntryBase stored = BindTuningEntry(DefaultsSection, field, newDefault);
                         // Untouched means current value equals the last recorded default.
-                        if (entry.BoxedValue.Equals(stored.BoxedValue))
-                            entry.BoxedValue = newDefault;
+                        matchedStored = entry.BoxedValue.Equals(stored.BoxedValue);
+                    }
+                    if (matchedStored || (historicRepair && MatchesHistoricDefault(field, oldValue)))
+                    {
+                        entry.BoxedValue = newDefault;
                     }
                     BindTuningEntry(DefaultsSection, field, newDefault).BoxedValue = newDefault;
                     field.SetValue(null, entry.BoxedValue);
+                    if (!entry.BoxedValue.Equals(oldValue))
+                        updated++;
+                    else if (hasMetadata && !matchedStored)
+                        kept++;
                 }
 
-                RemoveOrphanedTuningEntries(fieldNames);
+                int removed = RemoveOrphanedTuningEntries(fieldNames);
                 versionEntry.Value = TerminusSurvivorPlugin.MODVERSION;
-                Log.Message($"Bound {fields.Count} tuning values from config (version {versionEntry.Value}).");
+                Log.Message($"Bound {fields.Count} tuning values from config (version {(hasMetadata ? previousVersion : "none")} -> {versionEntry.Value}, updated {updated}, kept {kept}, removed {removed} old keys).");
             }
             finally
             {
@@ -187,7 +251,7 @@ namespace TerminusSurvivor.Modules
         /// BepInEx keeps unknown keys privately as orphaned entries, so use
         /// reflection and fail quietly if that internal changes.
         /// </summary>
-        static void RemoveOrphanedTuningEntries(HashSet<string> fieldNames)
+        static int RemoveOrphanedTuningEntries(HashSet<string> fieldNames)
         {
             try
             {
@@ -196,7 +260,7 @@ namespace TerminusSurvivor.Modules
                 Dictionary<ConfigDefinition, string> orphaned =
                     property != null ? property.GetValue(File) as Dictionary<ConfigDefinition, string> : null;
                 if (orphaned == null)
-                    return;
+                    return 0;
                 List<ConfigDefinition> remove = new List<ConfigDefinition>();
                 foreach (KeyValuePair<ConfigDefinition, string> pair in orphaned)
                 {
@@ -207,10 +271,12 @@ namespace TerminusSurvivor.Modules
                 }
                 foreach (ConfigDefinition key in remove)
                     orphaned.Remove(key);
+                return remove.Count;
             }
             catch (System.Exception exception)
             {
                 Log.Warning("Could not clean old tuning keys: " + exception.Message);
+                return 0;
             }
         }
 
