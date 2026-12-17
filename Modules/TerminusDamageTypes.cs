@@ -1,0 +1,101 @@
+using R2API;
+using RoR2;
+using TerminusSurvivor.Components;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace TerminusSurvivor.Modules
+{
+    /// <summary>
+    /// Carries Terminus hit side effects on the vanilla damage packet through
+    /// R2API modded damage types, the same pattern Cloudburst uses. This
+    /// removes the extra client-to-server game-action round trip per hit.
+    /// </summary>
+    internal static class TerminusDamageTypes
+    {
+        internal static DamageAPI.ModdedDamageType AxeHit;
+        internal static DamageAPI.ModdedDamageType AxeComboHit;
+        internal static DamageAPI.ModdedDamageType BlastHit;
+        internal static DamageAPI.ModdedDamageType DecimationBlight;
+
+        static bool initialized;
+
+        internal static void Init()
+        {
+            if (initialized)
+                return;
+            initialized = true;
+            AxeHit = DamageAPI.ReserveDamageType();
+            AxeComboHit = DamageAPI.ReserveDamageType();
+            BlastHit = DamageAPI.ReserveDamageType();
+            DecimationBlight = DamageAPI.ReserveDamageType();
+            GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
+            Log.Message("Registered Terminus modded damage types for hit effects.");
+        }
+
+        static void OnServerDamageDealt(DamageReport report)
+        {
+            if (!NetworkServer.active || report == null || report.damageInfo == null)
+                return;
+            CharacterBody attacker = report.attackerBody;
+            CharacterBody victim = report.victimBody;
+            if (!attacker || !victim || !attacker.GetComponent<TerminusTalent>())
+                return;
+            DamageInfo info = report.damageInfo;
+            TerminusHitTracker tracker = attacker.GetComponent<TerminusHitTracker>();
+            if (!tracker)
+                tracker = attacker.gameObject.AddComponent<TerminusHitTracker>();
+
+            if (info.HasModdedDamageType(AxeHit))
+            {
+                if (Time.time - tracker.lastAxeHitTime > 0.15f)
+                {
+                    tracker.lastAxeHitTime = Time.time;
+                    tracker.axeHits = 0;
+                }
+                int hitIndex = tracker.axeHits++;
+                bool combo = info.HasModdedDamageType(AxeComboHit);
+                TerminusCalamityCharge charges = attacker.GetComponent<TerminusCalamityCharge>();
+                if (charges && hitIndex < TerminusTuning.AxeChargeHitsPerSwingCap)
+                    charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
+                HealthComponent health = attacker.healthComponent;
+                if (health && hitIndex < TerminusTuning.AxeHealHitsPerSwingCap)
+                {
+                    float per = combo ? TerminusTuning.ComboHealFractionPerHit
+                        : TerminusTuning.AxeHealFractionPerHit;
+                    health.Heal(health.fullHealth * per, default);
+                }
+                TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
+                if (hitIndex == 0)
+                    TerminusFleeting.Apply(attacker,
+                        TerminusTuning.FleetingRadius * TerminusSeethingRage.RangeScaleFactor(attacker));
+            }
+
+            if (info.HasModdedDamageType(BlastHit))
+            {
+                // One shot can hit several targets through Decimation splash;
+                // apply the self reward once per bullet hit burst.
+                if (Time.time - tracker.lastBlastEffectTime > 0.02f)
+                {
+                    tracker.lastBlastEffectTime = Time.time;
+                    TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
+                    if (attacker.healthComponent)
+                        attacker.healthComponent.Heal(attacker.maxHealth *
+                            TerminusTuning.BlastHealFraction, default);
+                    TerminusSiphonMeter siphon = attacker.GetComponent<TerminusSiphonMeter>();
+                    if (siphon && !siphon.active)
+                        siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
+                }
+            }
+
+            if (info.HasModdedDamageType(DecimationBlight))
+            {
+                DotController.InflictDot(victim.gameObject, attacker.gameObject, null,
+                    default(ProcChainMask), DotController.DotIndex.Blight,
+                    TerminusTuning.DecimationBlightDuration,
+                    TerminusTuning.DecimationBlightDamageMultiplier,
+                    (uint)Mathf.Max(1, TerminusTuning.DecimationBlightMaxStacks));
+            }
+        }
+    }
+}

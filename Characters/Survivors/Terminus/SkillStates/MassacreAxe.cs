@@ -1,4 +1,5 @@
 using EntityStates;
+using R2API;
 using RoR2;
 using System.Collections.Generic;
 using TerminusSurvivor.Components;
@@ -227,7 +228,8 @@ namespace TerminusSurvivor.SkillStates
                 swingHits++;
 
                 // BlastAttack reports client damage to the server automatically.
-                new BlastAttack
+                // Hit effects ride that damage packet via modded damage types.
+                BlastAttack axeHit = new BlastAttack
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
@@ -241,7 +243,11 @@ namespace TerminusSurvivor.SkillStates
                     bonusForce = Vector3.up * 20f,
                     damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Primary),
                     attackerFiltering = AttackerFiltering.NeverHitSelf
-                }.Fire();
+                };
+                axeHit.AddModdedDamageType(TerminusDamageTypes.AxeHit);
+                if (comboFinisher)
+                    axeHit.AddModdedDamageType(TerminusDamageTypes.AxeComboHit);
+                axeHit.Fire();
                 TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
                 TerminusEffects.SpawnShake(health.body.corePosition, 1.2f, 0.25f, 60f);
@@ -263,8 +269,6 @@ namespace TerminusSurvivor.SkillStates
                 TerminusSounds.PlayAxeImpact(impactPosition);
                 Networking.NetVfxSpawn.Send(characterBody, 4, 0, impactPosition,
                     Quaternion.identity, Vector3.one);
-                Networking.NetServerActions.SendAxeHit(characterBody, swingHits, comboFinisher,
-                    impactPosition);
             }
         }
 

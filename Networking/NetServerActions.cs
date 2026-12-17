@@ -99,30 +99,6 @@ namespace TerminusSurvivor.Networking
             }
         }
 
-        public static void SendAxeHit(CharacterBody body, int hits, bool combo, Vector3 position)
-        {
-            NetServerActions msg = Make(0, body);
-            if (msg == null) return;
-            msg.i1 = hits;
-            msg.b1 = combo;
-            msg.position = position;
-            msg.SendOrApply();
-        }
-
-        public static void SendBlastHit(CharacterBody body)
-        {
-            // The owner's HUD meter updates immediately; the server value is
-            // confirmed by the Siphon buff stack.
-            if (!NetworkServer.active && body)
-            {
-                TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
-                if (siphon && !siphon.active)
-                    siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
-            }
-            NetServerActions msg = Make(1, body);
-            if (msg != null) msg.SendOrApply();
-        }
-
         public static void SendSlam(CharacterBody body, Vector3 position, float radius,
             float stunDuration, int hits, int kills, bool crush, bool isFaultLine, float slamDamage)
         {
@@ -143,19 +119,6 @@ namespace TerminusSurvivor.Networking
             NetServerActions msg = Make(4, body);
             if (msg == null) return;
             msg.i1 = Mathf.Max(1, count);
-            msg.SendOrApply();
-        }
-
-        public static void SendBlight(CharacterBody attacker, GameObject victim)
-        {
-            if (!attacker || !victim)
-                return;
-            NetworkIdentity victimIdentity = victim.GetComponent<NetworkIdentity>();
-            if (!victimIdentity)
-                return;
-            NetServerActions msg = Make(5, attacker);
-            if (msg == null) return;
-            msg.targetNetId = victimIdentity.netId;
             msg.SendOrApply();
         }
 

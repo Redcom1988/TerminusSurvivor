@@ -13,13 +13,14 @@ namespace TerminusSurvivor
     [BepInDependency(R2API.RecalculateStatsAPI.PluginGUID)]
     [BepInDependency(R2API.SoundAPI.PluginGUID)]
     [BepInDependency(R2API.Networking.NetworkingAPI.PluginGUID)]
+    [BepInDependency("com.bepis.r2api.damagetype")]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
     public class TerminusSurvivorPlugin : BaseUnityPlugin
     {
         public const string MODUID = "com.Personal.TerminusSurvivor";
         public const string MODNAME = "TerminusSurvivor";
-        public const string MODVERSION = "0.6.20";
+        public const string MODVERSION = "0.6.21";
 
         // A prefix for name tokens to prevent conflicts.
         public const string DEVELOPER_PREFIX = "TERMINUS";
@@ -35,6 +36,7 @@ namespace TerminusSurvivor
 
             Modules.TerminusBuffs.Init();
             Modules.TerminusHooks.Init();
+            Modules.TerminusDamageTypes.Init();
             Modules.TerminusEffects.Init();
             Modules.TerminusSounds.Init();
             Modules.Projectiles.Init();

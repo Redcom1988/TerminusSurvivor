@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.21 - Hit side effects over vanilla damage packets
+
+- Version 0.6.21.
+- Refactored axe, Calamity Blast, and Decimation Blight side effects to R2API modded damage types carried on the vanilla damage packet, the same pattern Cloudburst uses. Removed `NetServerActions` messages for `AxeHit`, `BlastHit`, and `Blight`, so those effects no longer add a separate client-to-server round trip.
+- Axe charge, heal, Apoptosis, and Fleeting effects now run server-side from `GlobalEventManager.onServerDamageDealt` with per-swing hit caps. Blast heal, meter refund, and Apoptosis run from the same event. Decimation applies Blight from the damage event per victim.
+- Added R2API_DamageType dependency.
+- Not copied to the Aryax profile.
+
 ## 0.6.20 - Size collision, jump, Seething debuff and networking cleanup
 
 - Version 0.6.20.

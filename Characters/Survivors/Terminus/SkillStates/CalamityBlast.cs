@@ -1,4 +1,5 @@
 using EntityStates;
+using R2API;
 using RoR2;
 using RoR2.Projectile;
 using TerminusSurvivor.Components;
@@ -191,6 +192,8 @@ namespace TerminusSurvivor.SkillStates
                 muzzleName = muzzleName,
                 hitEffectPrefab = null
             };
+            if (!decimation)
+                bullet.AddModdedDamageType(TerminusDamageTypes.BlastHit);
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
             {
                 Vector3 hitPoint = hitInfo.point;
@@ -211,7 +214,7 @@ namespace TerminusSurvivor.SkillStates
                 // Only Decimation deals AoE damage; the default hits one target.
                 if (decimation)
                 {
-                    BlastAttack.Result blastResult = new BlastAttack
+                    BlastAttack blast = new BlastAttack
                     {
                         attacker = gameObject,
                         inflictor = gameObject,
@@ -225,23 +228,23 @@ namespace TerminusSurvivor.SkillStates
                         falloffModel = BlastAttack.FalloffModel.None,
                         damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                         crit = crit
-                    }.Fire();
-                    // Decimation applies vanilla Blight to every blast hit.
-                    for (int i = 0; i < blastResult.hitPoints.Length; i++)
-                    {
-                        HurtBox blightHurtBox = blastResult.hitPoints[i].hurtBox;
-                        HealthComponent blightHealth = blightHurtBox ? blightHurtBox.healthComponent : null;
-                        if (blightHealth)
-                            Networking.NetServerActions.SendBlight(characterBody, blightHealth.gameObject);
-                    }
+                    };
+                    blast.AddModdedDamageType(TerminusDamageTypes.BlastHit);
+                    blast.AddModdedDamageType(TerminusDamageTypes.DecimationBlight);
+                    blast.Fire();
+                }
+                else if (!UnityEngine.Networking.NetworkServer.active)
+                {
+                    // Keep the owner's Siphon HUD responsive; the server event
+                    // applies the authoritative meter and rewards.
+                    TerminusSiphonMeter localSiphon = GetComponent<TerminusSiphonMeter>();
+                    if (localSiphon && !localSiphon.active)
+                        localSiphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
                 }
 
                 TerminusSounds.PlayCalamityImpact(hitPoint);
                 Networking.NetVfxSpawn.Send(characterBody, 7, 0, hitPoint,
                     Quaternion.identity, Vector3.one);
-                // Server applies heal, meter refund and Apoptosis for both host
-                // and client-owned shots.
-                Networking.NetServerActions.SendBlastHit(characterBody);
                 Log.Debug("Abilities", $"Blast hit enemy={hitInfo.hitHurtBox.healthComponent.name} " +
                     $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
                 return true;
