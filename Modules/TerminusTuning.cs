@@ -62,6 +62,8 @@ namespace TerminusSurvivor.Modules
 
         // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
         public static float CameraPivotLift = 1.17f;
+        // Extra jump power per +1.0 of RangeScaleFactor above 1.
+        public static float JumpPowerScalePerSize = 0.25f;
 
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
@@ -160,8 +162,8 @@ namespace TerminusSurvivor.Modules
         public static float TerminusScaleRtpcMax = 400f;
         // Start bonuses at 0% Apoptosis.
         // Per Apoptosis percent (0-100). At 100%: -20% move speed, -25% attack speed.
-        public static float SeethingRageMoveSpeedPerPercent = -0.002f;
-        public static float SeethingRageAttackSpeedPerPercent = -0.0025f;
+        public static float SeethingRageMoveSpeedPerPercent = -0.0015f;
+        public static float SeethingRageAttackSpeedPerPercent = -0.002f;
         // Per Apoptosis percent (0-100). At 100% this is 20 armor and +40% damage.
         public static float SeethingRageArmorPerPercent = 0.20f;
         public static float SeethingRageDamagePerPercent = 0.004f;

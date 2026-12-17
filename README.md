@@ -26,10 +26,10 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.6.19.**
+- **Version 0.6.20.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
-- **Base kit.** 160 health (+48 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.4), 6.5 m/s move speed, 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, and camera use the same 1.3x base scale.
+- **Base kit.** 160 health (+48 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.4), 6.5 m/s move speed, 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, camera, physical collision capsule, and jump power use the same size scaling.
 - **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge fuels one extra Calamity Blast shot. Base charges give no armor or other stat. Built by Axe hits and Power Siphon absorbs.
 - **Reanimate.** Kills build 4 Apoptosis for normal enemies, 12 for elites, and 45 for bosses. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower. It carries between stages. With Seething Rage, enemies hit by the eruption seed the new bar for 0.5 Apoptosis per enemy; normal Apoptosis gain is still locked for 2 seconds after the eruption.
 - **Massacre Axe (Primary).** 320% damage in a 5.5m aimable front arc every 1.1 seconds. The hit area follows the camera crosshair aim point and full 3D aim, so aiming up hits flying targets. The combo finisher is faster. Secondary or Special can cancel a swing only after 75% of its duration; a cancelled swing resets the combo to the first swing. Each swing heals 1.5% max health per unique enemy hit (2.5% on the finisher, capped per swing), builds Calamity Charges, and applies Grounding. 0.1 second feedback delay on the first swing only.
@@ -42,7 +42,7 @@ All players in a network session must use the same mod version.
 - **Undying.** Held Calamity Charges grant **Abyssal Armor**: 8 armor each (white shield stacks), with charges past 4 giving 40% as much armor. Each held charge also strengthens Power Siphon: +50% Calamity Charge gain from absorbed damage, -20% Abyssal Energy drain, and +10% refill per effective held charge. Kills grant **Undying Vitality** stacks (1 normal, 4 elite, 12 boss) worth +0.25% base max health each, up to 500 stacks (+125%). Within a stage those stacks are temporary; at the next stage, half of the stage's stacks become permanent for the run. Stacks persist through Reanimate (green medkit icon). No move or attack speed per charge, and no lingering armor after spending.
 - **Crush.** Shatterfall becomes a 12m slam with no fault line. It pulls enemies inward, launches them upward with 900 force, and stuns for 1.5 seconds. Stun-immune enemies get vanilla Weaken for 6 seconds instead. Each hit reduces Shatterfall cooldown by 0.2 seconds; each kill adds another 0.75 seconds. Two `LoaderGroundSlam` shockwaves follow at 0.8x and 0.55x radius, dealing 35% and 20% of the slam damage. The cooldown refund is not shown on the loadout card.
 - **Decimation.** Calamity Blast fires 2 weaker blasts per shot at 85% each, staggered by 0.04 seconds, with 0.3 proc and 4m splash. Each blast applies vanilla Blight for 4 seconds with a 0.5 damage multiplier, up to 5 stacks from Terminus. Charge gain is +10%, and heals are 0.5% max health per hit.
-- **Seething Rage.** Apoptosis grows Terminus up to 2.0x on top of the 30% larger base model, so the physical max size stays the same as before. Each Apoptosis percent grants 0.2 armor, +0.4% attack damage, -0.2% move speed, -0.25% attack speed, and +0.01 body scale. At 100% this is 20 armor, +40% damage, -20% move speed, -25% attack speed, and 2.0x body scale. There are no low-charge bonuses and no Overcharge. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size.
+- **Seething Rage.** Apoptosis grows Terminus up to 2.0x on top of the 30% larger base model, so the physical max size stays the same as before. Each Apoptosis percent grants 0.2 armor, +0.4% attack damage, -0.2% move speed, -0.25% attack speed, and +0.01 body scale. At 100% this is 20 armor, +40% damage, -15% move speed, -20% attack speed, and 2.0x body scale. There are no low-charge bonuses and no Overcharge. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size.
 - **Rage (Seething Rage only).** At 100% Apoptosis, abilities pay fixed true self-damage and gain Rage damage for 2 seconds. Costs are 2.5% on Primary, 1.5% on Secondary, and 3% on Utility of max health. Each 1% max health paid adds +12% damage, capped at +200%. The sacrifice does not reduce Apoptosis. It ignores armor, block, friendly-fire scaling, damage reduction, and one-shot protection and cannot kill Terminus.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
@@ -116,6 +116,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | ModelGroundOffset | -0.2 |
 | FootstepContactHeight | 0.15 |
 | CameraPivotLift | 1.17 |
+| JumpPowerScalePerSize | 0.25 (+25% jump power per +1.0 size above base) |
 
 ### Calamity Charges and Massacre Axe
 
@@ -250,8 +251,8 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | EruptionApoptosisGainPerHit | 0.5 (Apoptosis points per enemy hit with Seething Rage) |
 | EruptionInvulnerability | 2s |
 | SeethingRageScalePerPercent | 0.01 (+1.0 body scale, 2.0x at 100%; 30% larger base model) |
-| SeethingRageMoveSpeedPerPercent | -0.002 (-0.2% per percent; -20% at 100%) |
-| SeethingRageAttackSpeedPerPercent | -0.0025 (-0.25% per percent; -25% at 100%) |
+| SeethingRageMoveSpeedPerPercent | -0.0015 (-0.15% per percent; -15% at 100%) |
+| SeethingRageAttackSpeedPerPercent | -0.002 (-0.2% per percent; -20% at 100%) |
 | SeethingRageArmorPerPercent | 0.20 (+20 armor at 100% Apoptosis) |
 | SeethingRageDamagePerPercent | 0.004 (+0.4% damage per percent, +40% at 100%) |
 | SeethingRageHitGain | 1.5 |

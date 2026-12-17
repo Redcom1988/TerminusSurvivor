@@ -245,6 +245,10 @@ namespace TerminusSurvivor.Modules
 
             TerminusCalamityCharge charges = self.GetComponent<TerminusCalamityCharge>();
             TerminusTalent talent = self.GetComponent<TerminusTalent>();
+            // Larger bodies jump a little stronger so they can still climb.
+            float sizeFactor = TerminusSeethingRage.RangeScaleFactor(self);
+            if (sizeFactor > 1f)
+                args.jumpPowerMultAdd += (sizeFactor - 1f) * TerminusTuning.JumpPowerScalePerSize;
             if (charges && talent && talent.Active == TerminusTalent.Talent.Undying)
             {
                 args.armorAdd += charges.ArmorBonus;

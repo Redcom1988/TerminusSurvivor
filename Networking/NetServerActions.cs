@@ -41,30 +41,62 @@ namespace TerminusSurvivor.Networking
         {
             w.Write(kind);
             w.Write(bodyNetId);
-            w.Write(targetNetId);
-            w.Write(position);
-            w.Write(forward);
-            w.Write(f1);
-            w.Write(f2);
-            w.Write(f3);
-            w.Write(i1);
-            w.Write(i2);
-            w.Write(b1);
+            switch (kind)
+            {
+                case 0: // AxeHit
+                    w.Write(i1); w.Write(b1);
+                    break;
+                case 1: // BlastHit
+                case 4: // ConsumeCharge
+                    if (kind == 4) w.Write(i1);
+                    break;
+                case 2: // Slam
+                    w.Write(position); w.Write(f1); w.Write(f2); w.Write(f3);
+                    w.Write(i1); w.Write(i2); w.Write(b1);
+                    break;
+                case 3: // FaultLine
+                    w.Write(position); w.Write(forward); w.Write(f1);
+                    break;
+                case 5: // Blight
+                    w.Write(targetNetId);
+                    break;
+                default:
+                    w.Write(targetNetId); w.Write(position); w.Write(forward);
+                    w.Write(f1); w.Write(f2); w.Write(f3); w.Write(i1); w.Write(i2); w.Write(b1);
+                    break;
+            }
         }
 
         public void Deserialize(NetworkReader r)
         {
             kind = r.ReadByte();
             bodyNetId = r.ReadNetworkId();
-            targetNetId = r.ReadNetworkId();
-            position = r.ReadVector3();
-            forward = r.ReadVector3();
-            f1 = r.ReadSingle();
-            f2 = r.ReadSingle();
-            f3 = r.ReadSingle();
-            i1 = r.ReadInt32();
-            i2 = r.ReadInt32();
-            b1 = r.ReadBoolean();
+            switch (kind)
+            {
+                case 0:
+                    i1 = r.ReadInt32(); b1 = r.ReadBoolean();
+                    break;
+                case 1:
+                    break;
+                case 2:
+                    position = r.ReadVector3(); f1 = r.ReadSingle(); f2 = r.ReadSingle();
+                    f3 = r.ReadSingle(); i1 = r.ReadInt32(); i2 = r.ReadInt32(); b1 = r.ReadBoolean();
+                    break;
+                case 3:
+                    position = r.ReadVector3(); forward = r.ReadVector3(); f1 = r.ReadSingle();
+                    break;
+                case 4:
+                    i1 = r.ReadInt32();
+                    break;
+                case 5:
+                    targetNetId = r.ReadNetworkId();
+                    break;
+                default:
+                    targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
+                    f1 = r.ReadSingle(); f2 = r.ReadSingle(); f3 = r.ReadSingle();
+                    i1 = r.ReadInt32(); i2 = r.ReadInt32(); b1 = r.ReadBoolean();
+                    break;
+            }
         }
 
         public static void SendAxeHit(CharacterBody body, int hits, bool combo, Vector3 position)

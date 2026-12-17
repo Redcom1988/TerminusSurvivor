@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.20 - Size collision, jump, Seething debuff and networking cleanup
+
+- Version 0.6.20.
+- Physical player capsule now scales with `RangeScaleFactor` through `KinematicCharacterMotor.SetCapsuleDimensions` (new `TerminusSizeController`). Terminus can no longer squeeze into gaps narrower than his model.
+- Jump power now rises with size: `JumpPowerScalePerSize = 0.25` (+7.5% jump power at base 1.3 size, +40% at max Seething size).
+- Lowered Seething Rage speed penalties because max scale is lower: move speed `-0.2%/percent` to `-0.15%/percent` (-15% at 100%), attack speed `-0.25%/percent` to `-0.2%/percent` (-20% at 100%).
+- Compacted `NetServerActions` wire format: each message now writes only the fields its kind uses instead of all 10 fields.
+- Reanimate already rejects and clears `ExecuteLowHealth` (old guillotine-style execution) in 0.6.19, not just `VoidDeath`.
+- Not copied to the Aryax profile.
+
 ## 0.6.19 - Reanimate instant-kill fix and teammate safety
 
 - Version 0.6.19.

@@ -267,6 +267,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusSeethingRage>();
             if (!bodyPrefab.GetComponent<TerminusUndying>())
                 bodyPrefab.AddComponent<TerminusUndying>();
+            if (!bodyPrefab.GetComponent<TerminusSizeController>())
+                bodyPrefab.AddComponent<TerminusSizeController>();
             if (!bodyPrefab.GetComponent<TerminusCameraFacing>())
                 bodyPrefab.AddComponent<TerminusCameraFacing>();
 
