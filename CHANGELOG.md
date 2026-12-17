@@ -1,12 +1,17 @@
 # Changelog
 
+## 0.7.1 - Maintenance
+
+- Version 0.7.1.
+- README requirements list now includes R2API DamageType.
+- Removed internal deployment notes from older changelog entries.
+
 ## 0.7.0 - Hit side effects over vanilla damage packets
 
 - Version 0.7.0.
 - Refactored axe, Calamity Blast, and Decimation Blight side effects to R2API modded damage types carried on the vanilla damage packet, the same pattern Cloudburst uses. Removed `NetServerActions` messages for `AxeHit`, `BlastHit`, and `Blight`, so those effects no longer add a separate client-to-server round trip.
 - Axe charge, heal, Apoptosis, and Fleeting effects now run server-side from `GlobalEventManager.onServerDamageDealt` with per-swing hit caps. Blast heal, meter refund, and Apoptosis run from the same event. Decimation applies Blight from the damage event per victim.
 - Added R2API_DamageType dependency.
-- Not copied to the Aryax profile.
 
 ## 0.6.20 - Size collision, jump, Seething debuff and networking cleanup
 
@@ -16,7 +21,6 @@
 - Lowered Seething Rage speed penalties because max scale is lower: move speed `-0.2%/percent` to `-0.15%/percent` (-15% at 100%), attack speed `-0.25%/percent` to `-0.2%/percent` (-20% at 100%).
 - Compacted `NetServerActions` wire format: each message now writes only the fields its kind uses instead of all 10 fields.
 - Reanimate already rejects and clears `ExecuteLowHealth` (old guillotine-style execution) in 0.6.19, not just `VoidDeath`.
-- Not copied to the Aryax profile.
 
 ## 0.6.19 - Reanimate instant-kill fix and teammate safety
 
@@ -24,7 +28,6 @@
 - Reanimate now also intercepts `VoidDeath` hits. `HealthComponent.TakeDamageProcess` kills on the `VoidDeath` flag even when damage is zero, which bypassed the old revive after the hook zeroed the hit. Intercepted hits now set `rejected` and clear `VoidDeath`, `ExecuteLowHealth`, `Suffocate`, and `Recycled` from the damage type. The invulnerability window during Reanimate rejects hits the same way.
 - `TerminusFleeting` now skips bodies on the same team as the source and dead bodies. This stops Shatterfall grounding from pushing teammates down.
 - Massacre Axe, Shatterfall, Decimation blast, and the server-side slam/fault-line loops use the explicit `teamComponent` team and skip same-team bodies before friendly-fire checks.
-- Not copied to the Aryax profile.
 
 ## 0.6.18 - Fix Wwise attenuation on actor-mixer wrapped sounds
 
@@ -33,7 +36,6 @@
 - Root cause: five Wwise `TerminusAudioController` actor mixers (`AxeSwing`, `AxeImpact`, `Footsteps`, `Jump`, `Land`) had positioning override enabled but no attenuation reference. Their child sounds had attenuation references, but the parent override discarded them in the generated bank. `ShatterfallImpact` also had no attenuation reference.
 - Added the matching attenuation reference to all five actor mixers and to `ShatterfallImpact`, then regenerated `TerminusSoundbank.bnk` with WwiseConsole. Verified the bank now has attenuation IDs on all 5 actor mixers and all sounds.
 - C# `TerminusSounds` now only sets output bus volume for config/layered volume and relies on Wwise for range.
-- Not copied to the Aryax profile.
 
 ## 0.6.17 - Fleeting, Rage cost and client audio fixes
 
@@ -41,7 +43,6 @@
 - Rage health sacrifice now exits unless the active talent is Seething Rage. Before, any talent at 100% Apoptosis paid health on Primary, Secondary, or Utility.
 - Fleeting now writes the `CharacterBody` attack speed and damage backing fields directly and logs the converted values (`[Talents] Fleeting converted...`). This avoids a private property setter silently doing nothing. Fleeting conversion runs after every `RecalculateStats`.
 - Added a C# listener-distance volume fallback for every Terminus Wwise one-shot and the Siphon loop. Remote clients that ignore the Wwise attenuation share now still reduce volume to zero at the event max distance (18m to 80m, matching the Wwise project).
-- Not copied to the Aryax profile.
 
 ## 0.6.16 - Revert pelvis lock target to 0.6.14
 

@@ -20,13 +20,14 @@ Third-party asset notices and license information are in `THIRD_PARTY_NOTICES.md
 - R2API Language
 - R2API RecalculateStats
 - R2API Networking
+- R2API DamageType
 - R2API Sound
 
 All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.7.0.**
+- **Version 0.7.1.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
 - **Base kit.** 160 health (+48 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.4), 6.5 m/s move speed, 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, camera, physical collision capsule, and jump power use the same size scaling.
