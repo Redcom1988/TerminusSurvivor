@@ -25,6 +25,11 @@ namespace TerminusSurvivor.Modules
                 CharacterBody body = hurtBox && hurtBox.healthComponent ? hurtBox.healthComponent.body : null;
                 if (!body || body == source || bodies.Contains(body))
                     continue;
+                if (body.teamComponent && source.teamComponent &&
+                    body.teamComponent.teamIndex == source.teamComponent.teamIndex)
+                    continue;
+                if (body.healthComponent && !body.healthComponent.alive)
+                    continue;
                 bodies.Add(body);
 
                 CharacterMotor motor = body.characterMotor;

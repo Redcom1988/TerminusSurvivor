@@ -208,6 +208,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             float groundRadius = Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale);
             TerminusFleeting.Apply(characterBody, groundRadius);
+            TeamIndex team = characterBody && characterBody.teamComponent
+                ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
             recoveryTimer = TerminusTuning.ShatterfallRecovery;
             // Crush follow-up shockwaves are spawned by the server in
@@ -222,7 +224,7 @@ namespace TerminusSurvivor.SkillStates
                 radius = radius,
                 position = position,
                 procCoefficient = 1f,
-                teamIndex = GetTeam(),
+                teamIndex = team,
                 falloffModel = BlastAttack.FalloffModel.None,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
                 crit = RollCrit()
@@ -242,7 +244,9 @@ namespace TerminusSurvivor.SkillStates
                 HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
                 if (!health || !health.body || health == healthComponent || seen.Contains(health))
                     continue;
-                if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
                     continue;
                 seen.Add(health);
                 stunned++;
@@ -325,7 +329,9 @@ namespace TerminusSurvivor.SkillStates
                     if (!health || !health.body || health == healthComponent ||
                         lineDamaged.Contains(health))
                         continue;
-                    if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                    if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                        continue;
+                    if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
                         continue;
                     lineDamaged.Add(health);
                     new BlastAttack
@@ -336,7 +342,7 @@ namespace TerminusSurvivor.SkillStates
                         radius = 0.1f,
                         position = health.body.corePosition,
                         procCoefficient = 0.5f,
-                        teamIndex = GetTeam(),
+                        teamIndex = team,
                         falloffModel = BlastAttack.FalloffModel.None,
                         crit = lineCrit,
                         damageType = new DamageTypeCombo(DamageType.Generic,

@@ -228,17 +228,23 @@ namespace TerminusSurvivor.Components
         /// <summary>Returns true when the incoming damage was consumed.</summary>
         public bool TryInterceptLethal(DamageInfo damageInfo, HealthComponent self)
         {
-            if (!NetworkServer.active || damageInfo == null || damageInfo.damage <= 0f || !self)
+            if (!NetworkServer.active || damageInfo == null || !self || damageInfo.rejected)
+                return false;
+            bool voidDeath = (damageInfo.damageType.damageType & DamageType.VoidDeath) != 0 &&
+                (!body || (body.bodyFlags & CharacterBody.BodyFlags.ImmuneToVoidDeath) == 0);
+            if (damageInfo.damage <= 0f && !voidDeath)
                 return false;
 
-            if (invulnerabilityTimer > 0f || collapsing || pendingReanimate)
+            if (invulnerabilityTimer > 0f || collapsing || pendingReanimate || fading)
             {
                 damageInfo.damage = 0f;
+                damageInfo.rejected = true;
+                ClearInstantKillFlags(damageInfo);
                 return true;
             }
 
             float pool = self.health + self.shield + self.barrier;
-            if (damageInfo.damage < pool)
+            if (!voidDeath && damageInfo.damage < pool)
                 return false;
             if (apoptosis < 100f)
                 return false;
@@ -246,6 +252,10 @@ namespace TerminusSurvivor.Components
             triggersThisStage++;
             SyncBuff();
             damageInfo.damage = 0f;
+            // VoidDeath kills in TakeDamageProcess even when damage is zero.
+            // Reject the hit and strip the instant-kill flags too.
+            damageInfo.rejected = true;
+            ClearInstantKillFlags(damageInfo);
             // Short delay before the collapse, so it does not snap on instantly.
             pendingReanimate = true;
             pendingTimer = TerminusTuning.ReanimateDelay;
@@ -259,6 +269,15 @@ namespace TerminusSurvivor.Components
                     Quaternion.identity, Vector3.one);
             Log.Debug("Passive", $"Reanimate armed for {pendingTimer:0.##}s.");
             return true;
+        }
+
+        static void ClearInstantKillFlags(DamageInfo damageInfo)
+        {
+            DamageTypeCombo dtype = damageInfo.damageType;
+            dtype.damageType &= ~DamageType.VoidDeath;
+            dtype.damageTypeExtended &= ~(DamageTypeExtended.ExecuteLowHealth |
+                DamageTypeExtended.Suffocate | DamageTypeExtended.Recycled);
+            damageInfo.damageType = dtype;
         }
 
         void StartCollapse()

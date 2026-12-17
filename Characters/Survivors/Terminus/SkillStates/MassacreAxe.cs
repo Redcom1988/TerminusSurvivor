@@ -191,6 +191,8 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.velocity += flatForward * 3f;
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
+            TeamIndex team = characterBody && characterBody.teamComponent
+                ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
 
             float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             float reach = TerminusTuning.AxeRadius * seethingScale;
@@ -216,7 +218,9 @@ namespace TerminusSurvivor.SkillStates
                 if (to.magnitude > reach * 1.05f)
                     continue;
 
-                if (!FriendlyFireManager.ShouldSplashHitProceed(health, GetTeam()))
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
                     continue;
 
                 damaged.Add(health);
@@ -231,7 +235,7 @@ namespace TerminusSurvivor.SkillStates
                     radius = 0.1f,
                     position = health.body.corePosition,
                     procCoefficient = TerminusTuning.AxeProcCoefficient,
-                    teamIndex = GetTeam(),
+                    teamIndex = team,
                     falloffModel = BlastAttack.FalloffModel.None,
                     crit = RollCrit(),
                     bonusForce = Vector3.up * 20f,

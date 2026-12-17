@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.19 - Reanimate instant-kill fix and teammate safety
+
+- Version 0.6.19.
+- Reanimate now also intercepts `VoidDeath` hits. `HealthComponent.TakeDamageProcess` kills on the `VoidDeath` flag even when damage is zero, which bypassed the old revive after the hook zeroed the hit. Intercepted hits now set `rejected` and clear `VoidDeath`, `ExecuteLowHealth`, `Suffocate`, and `Recycled` from the damage type. The invulnerability window during Reanimate rejects hits the same way.
+- `TerminusFleeting` now skips bodies on the same team as the source and dead bodies. This stops Shatterfall grounding from pushing teammates down.
+- Massacre Axe, Shatterfall, Decimation blast, and the server-side slam/fault-line loops use the explicit `teamComponent` team and skip same-team bodies before friendly-fire checks.
+- Not copied to the Aryax profile.
+
 ## 0.6.18 - Fix Wwise attenuation on actor-mixer wrapped sounds
 
 - Version 0.6.18.

@@ -200,6 +200,7 @@ namespace TerminusSurvivor.Networking
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
                     TerminusFleeting.Apply(body, Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale));
+                    TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
                     Collider[] overlaps = Physics.OverlapSphere(position, radius,
                         LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                     System.Collections.Generic.HashSet<HealthComponent> seen =
@@ -210,7 +211,9 @@ namespace TerminusSurvivor.Networking
                         HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
                         if (!health || !health.body || health == body.healthComponent || seen.Contains(health))
                             continue;
-                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player))
+                        if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                            continue;
+                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
                             continue;
                         seen.Add(health);
                         if (crush)
@@ -264,6 +267,7 @@ namespace TerminusSurvivor.Networking
                 case 3:
                 {
                     Vector3 end = forward;
+                    TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
                     Collider[] hits = Physics.OverlapCapsule(position, end, f1,
                         LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                     System.Collections.Generic.HashSet<HealthComponent> seen =
@@ -274,7 +278,9 @@ namespace TerminusSurvivor.Networking
                         HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
                         if (!health || !health.body || health == body.healthComponent || seen.Contains(health))
                             continue;
-                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player))
+                        if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                            continue;
+                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
                             continue;
                         seen.Add(health);
                         health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);

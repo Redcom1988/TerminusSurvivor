@@ -220,7 +220,8 @@ namespace TerminusSurvivor.SkillStates
                         radius = blastRadius,
                         position = hitPoint,
                         procCoefficient = proc,
-                        teamIndex = GetTeam(),
+                        teamIndex = characterBody && characterBody.teamComponent
+                            ? characterBody.teamComponent.teamIndex : TeamIndex.Player,
                         falloffModel = BlastAttack.FalloffModel.None,
                         damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                         crit = crit
