@@ -86,9 +86,13 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
-            // Decimation fills the Calamity Charge pips faster.
+            // Decimation: +100% charge gain at 0 charges, fading to normal at full.
             if (TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
-                amount *= TerminusTuning.DecimationChargeGainMultiplier;
+            {
+                float filled = Mathf.Clamp01(progress / Mathf.Max(1, MaxCharges));
+                float maxMultiplier = Mathf.Max(1f, TerminusTuning.DecimationChargeGainMultiplier);
+                amount *= Mathf.Lerp(maxMultiplier, 1f, filled);
+            }
             progress = Mathf.Min(MaxCharges, progress + amount);
             Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
             if (!NetworkServer.active)

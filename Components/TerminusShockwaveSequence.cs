@@ -14,10 +14,11 @@ namespace TerminusSurvivor.Components
         CharacterBody body;
         Vector3 position;
         float slamDamage;
+        float slamRadius;
         float age;
         int fired;
 
-        public static void Spawn(CharacterBody body, Vector3 position, float slamDamage)
+        public static void Spawn(CharacterBody body, Vector3 position, float slamDamage, float slamRadius)
         {
             if (!NetworkServer.active || !body)
                 return;
@@ -25,6 +26,7 @@ namespace TerminusSurvivor.Components
             sequence.body = body;
             sequence.position = position;
             sequence.slamDamage = slamDamage;
+            sequence.slamRadius = slamRadius > 0f ? slamRadius : TerminusTuning.CrushRadius;
         }
 
         void FixedUpdate()
@@ -50,14 +52,15 @@ namespace TerminusSurvivor.Components
 
         void Fire(float radiusScale, float damageScale)
         {
-            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, position, Quaternion.identity);
+            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, position, Quaternion.identity,
+                Mathf.Max(0.5f, slamRadius / TerminusTuning.CrushRadius));
             new BlastAttack
             {
                 attacker = body.gameObject,
                 inflictor = body.gameObject,
                 baseDamage = slamDamage * damageScale,
                 baseForce = 1200f,
-                radius = TerminusTuning.CrushRadius * radiusScale,
+                radius = slamRadius * radiusScale,
                 position = position,
                 procCoefficient = TerminusTuning.CrushShockwaveProcCoefficient,
                 teamIndex = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player,

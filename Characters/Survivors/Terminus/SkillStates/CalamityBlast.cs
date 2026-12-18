@@ -149,7 +149,8 @@ namespace TerminusSurvivor.SkillStates
                 pendingSecondShot = fixedAge + TerminusTuning.DecimationStagger;
         }
 
-        // True hitscan: a bullet, with splash only for Decimation.
+        // True hitscan. Normal Blast uses BulletAttack; Decimation resolves the
+        // impact point directly and fires a BlastAttack, so its AoE always runs.
         void FireHitscan(Vector3 origin, Ray aimRay, float coefficient, float proc,
             float blastRadius, bool decimation)
         {
@@ -169,6 +170,13 @@ namespace TerminusSurvivor.SkillStates
             Log.Debug("Abilities", $"Blast tracer={(tracerPrefab ? tracerPrefab.name : "none")} " +
                 $"skin={(characterBody ? characterBody.skinIndex.ToString() : "none")} rage={raging} " +
                 $"sizeScale={sizeScale:0.##}");
+            if (decimation)
+            {
+                FireDecimationBlast(origin, direction, coefficient, proc, blastRadius, crit,
+                    tracerPrefab, impactPrefab, sizeScale);
+                return;
+            }
+
             BulletAttack bullet = new BulletAttack
             {
                 owner = gameObject,
@@ -178,8 +186,7 @@ namespace TerminusSurvivor.SkillStates
                 maxDistance = 200f,
                 radius = TerminusTuning.BlastHitRadius,
                 smartCollision = true,
-                // Decimation applies its damage as a blast; the default is single target.
-                damage = decimation ? 0f : damageStat * coefficient,
+                damage = damageStat * coefficient,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                 damageColorIndex = DamageColorIndex.Default,
                 procCoefficient = proc,
@@ -192,8 +199,7 @@ namespace TerminusSurvivor.SkillStates
                 muzzleName = muzzleName,
                 hitEffectPrefab = null
             };
-            if (!decimation)
-                bullet.AddModdedDamageType(TerminusDamageTypes.BlastHit);
+            bullet.AddModdedDamageType(TerminusDamageTypes.BlastHit);
             bullet.hitCallback += (BulletAttack attack, ref BulletAttack.BulletHit hitInfo) =>
             {
                 Vector3 hitPoint = hitInfo.point;
@@ -209,31 +215,7 @@ namespace TerminusSurvivor.SkillStates
                 // World hits spawn the impact effect, but they are not enemy
                 // hits: do not grant AoE, healing, Apoptosis or meter.
                 bool hitEnemy = hitInfo.hitHurtBox && hitInfo.hitHurtBox.healthComponent;
-                if (!hitEnemy)
-                    return true;
-                // Only Decimation deals AoE damage; the default hits one target.
-                if (decimation)
-                {
-                    BlastAttack blast = new BlastAttack
-                    {
-                        attacker = gameObject,
-                        inflictor = gameObject,
-                        baseDamage = damageStat * coefficient,
-                        baseForce = 0f,
-                        radius = blastRadius,
-                        position = hitPoint,
-                        procCoefficient = proc,
-                        teamIndex = characterBody && characterBody.teamComponent
-                            ? characterBody.teamComponent.teamIndex : TeamIndex.Player,
-                        falloffModel = BlastAttack.FalloffModel.None,
-                        damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
-                        crit = crit
-                    };
-                    blast.AddModdedDamageType(TerminusDamageTypes.BlastHit);
-                    blast.AddModdedDamageType(TerminusDamageTypes.DecimationBlight);
-                    blast.Fire();
-                }
-                else if (!UnityEngine.Networking.NetworkServer.active)
+                if (hitEnemy && !UnityEngine.Networking.NetworkServer.active)
                 {
                     // Keep the owner's Siphon HUD responsive; the server event
                     // applies the authoritative meter and rewards.
@@ -245,11 +227,96 @@ namespace TerminusSurvivor.SkillStates
                 TerminusSounds.PlayCalamityImpact(hitPoint);
                 Networking.NetVfxSpawn.Send(characterBody, 7, 0, hitPoint,
                     Quaternion.identity, Vector3.one);
-                Log.Debug("Abilities", $"Blast hit enemy={hitInfo.hitHurtBox.healthComponent.name} " +
+                Log.Debug("Abilities", $"Blast hit enemy={(hitEnemy ? hitInfo.hitHurtBox.healthComponent.name : "world")} " +
                     $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
                 return true;
             };
             bullet.Fire();
+        }
+
+        // Decimation: find the first world or enemy hit with the same forgiving
+        // sphere-cast radius as Blast, then explode there. The blast is fired
+        // directly so nearby enemies always take damage and Blight.
+        void FireDecimationBlast(Vector3 origin, Vector3 direction, float coefficient, float proc,
+            float blastRadius, bool crit, GameObject tracerPrefab, GameObject impactPrefab, float sizeScale)
+        {
+            const float maxDistance = 200f;
+            Vector3 endPoint = origin + direction * maxDistance;
+            RaycastHit[] hits = Physics.SphereCastAll(origin, TerminusTuning.BlastHitRadius, direction,
+                maxDistance, LayerIndex.entityPrecise.mask | LayerIndex.world.mask,
+                QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            bool found = false;
+            RaycastHit bestHit = default(RaycastHit);
+            for (int i = 0; i < hits.Length; i++)
+            {
+                HurtBox hurtBox = hits[i].collider ? hits[i].collider.GetComponent<HurtBox>() : null;
+                if (hurtBox && hurtBox.healthComponent == healthComponent)
+                    continue;
+                if (hits[i].distance < bestDistance)
+                {
+                    bestDistance = hits[i].distance;
+                    bestHit = hits[i];
+                    found = true;
+                }
+            }
+            bool hitEnemy = false;
+            if (found)
+            {
+                endPoint = bestHit.distance > 0f ? bestHit.point : origin + direction * maxDistance;
+                HurtBox hurtBox = bestHit.collider ? bestHit.collider.GetComponent<HurtBox>() : null;
+                hitEnemy = hurtBox && hurtBox.healthComponent && hurtBox.healthComponent != healthComponent;
+                if (impactPrefab)
+                {
+                    Quaternion impactRotation = bestHit.normal.sqrMagnitude > 0.0001f
+                        ? Quaternion.LookRotation(bestHit.normal)
+                        : Quaternion.identity;
+                    TerminusEffects.Spawn(impactPrefab, endPoint, impactRotation, sizeScale);
+                }
+            }
+            if (tracerPrefab)
+            {
+                EffectData tracerData = new EffectData
+                {
+                    origin = endPoint,
+                    start = origin
+                };
+                ChildLocator childLocator = characterBody && characterBody.modelLocator &&
+                    characterBody.modelLocator.modelTransform
+                    ? characterBody.modelLocator.modelTransform.GetComponent<ChildLocator>() : null;
+                int muzzleIndex = childLocator ? childLocator.FindChildIndex(muzzleName) : -1;
+                tracerData.SetChildLocatorTransformReference(gameObject, muzzleIndex);
+                EffectManager.SpawnEffect(tracerPrefab, tracerData, true);
+            }
+
+            if (hitEnemy)
+            {
+                BlastAttack blast = new BlastAttack
+                {
+                    attacker = gameObject,
+                    inflictor = gameObject,
+                    baseDamage = damageStat * coefficient,
+                    baseForce = 0f,
+                    radius = blastRadius,
+                    position = endPoint,
+                    procCoefficient = proc,
+                    teamIndex = characterBody && characterBody.teamComponent
+                        ? characterBody.teamComponent.teamIndex : TeamIndex.Player,
+                    falloffModel = BlastAttack.FalloffModel.None,
+                    damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
+                    crit = crit,
+                    attackerFiltering = AttackerFiltering.NeverHitSelf
+                };
+                blast.AddModdedDamageType(TerminusDamageTypes.BlastHit);
+                blast.AddModdedDamageType(TerminusDamageTypes.DecimationBlight);
+                blast.Fire();
+            }
+
+            TerminusSounds.PlayCalamityImpact(endPoint);
+            Networking.NetVfxSpawn.Send(characterBody, 7, 0, endPoint,
+                Quaternion.identity, Vector3.one);
+            Log.Debug("Abilities", $"Decimation blast hitEnemy={hitEnemy} point={endPoint} " +
+                $"radius={blastRadius:0.##} server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
         }
 
         /// <summary>First point the camera ray hits, ignoring Terminus himself.</summary>

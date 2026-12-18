@@ -87,12 +87,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.EruptionRadius)}m, and rise at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
                 $"With Seething Rage, eruption hits also seed Apoptosis at a reduced rate. " +
-                $"Each revival in a stage makes the next one charge slower.");
+                $"Apoptosis carries over between stages. Each revival in a stage makes the next one charge slower.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from kills, and from hits with Seething Rage. " +
                 "At 100% the next lethal damage is consumed: you collapse, erupt, and revive. " +
-                "Each revival in a stage makes the next one charge slower.</style>");
+                "Apoptosis carries over between stages. Each revival in a stage makes the next one charge slower.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, your abilities sacrifice health " +
                 $"to deal extra damage for {Number(TerminusTuning.RageDuration)}s based on the health sacrificed. " +
@@ -110,11 +110,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits).");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot. " +
-                "Built by Axe hits and by Power Siphon absorbing attacks.</style>");
+                "Built by Axe hits, Shatterfall hits, and Power Siphon absorbing attacks.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
-                $"<style=cKeywordName>Grounding</style><style=cSub>Axe hits and Shatterfall force flying enemies within " +
-                $"{Number(TerminusTuning.FleetingRadius)}m (scaled by size) toward the ground. " +
-                "Normal enemies are slammed down quickly; bosses are pushed down more slowly.</style>");
+                $"<style=cKeywordName>Grounding</style><style=cSub>Drags enemies to the ground for " +
+                $"{Number(TerminusTuning.GroundingDuration)}s. Axe hits and Shatterfall reach " +
+                $"{Number(TerminusTuning.FleetingRadius)}m wide and {Number(TerminusTuning.FleetingHeight)}m tall " +
+                "(scaled by size). Normal enemies are dragged down quickly; bosses more slowly.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
@@ -129,13 +130,14 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"<style=cIsDamage>Grounding</style>. Leap along your aim and slam for " +
+                $"<style=cIsDamage>Grounding</style>. <style=cIsDamage>Heavy</style>. Leap along your aim and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
                 $"A fault line extends forward, dealing 50% damage and slowing enemies. " +
                 $"Heals <style=cIsHealing>{Percent(TerminusTuning.ShatterfallHealFractionPerHit)} max health</style> " +
                 $"per enemy hit by the slam or fault line, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +
-                $"Hits harder, wider, and sends more fault-line segments the faster you fall.");
+                $"Builds a Calamity Charge per enemy hit, up to {TerminusTuning.ShatterfallChargeHitsPerCastCap} per cast. " +
+                $"The slam hits harder and wider the faster you fall, with no damage cap.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -170,7 +172,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Vitality stacks persist through Reanimate.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> with no fault line. " +
+                $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> with no fault line, " +
+                $"growing wider with fall speed and size. " +
                 $"It pulls enemies inward, launches them upward, and <style=cIsDamage>Stuns</style> them for " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
@@ -184,7 +187,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"apply <style=cIsDamage>Blight</style> for {Number(TerminusTuning.DecimationBlightDuration)}s, " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} max health</style> on hit. " +
                 $"Blight stacks up to {TerminusTuning.DecimationBlightMaxStacks} times. " +
-                $"Calamity Charges build <style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} faster</style>.");
+                $"At 0 charges, Calamity Charge gain is <style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} higher</style>, " +
+                $"fading to normal as charges fill.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
                 $"<style=cKeywordName>Seething</style><style=cSub>Each Apoptosis percent grants " +
                 $"<style=cIsHealing>{Number(TerminusTuning.SeethingRageArmorPerPercent)} armor</style>, " +
@@ -248,6 +252,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             prefabCharacterBody.levelDamage = TerminusTuning.DamagePerLevel;
             prefabCharacterBody.baseMoveSpeed = TerminusTuning.BaseMoveSpeed;
             prefabCharacterBody.levelMoveSpeed = 0f;
+            prefabCharacterBody.baseJumpPower = TerminusTuning.BaseJumpPower;
+            prefabCharacterBody.levelJumpPower = TerminusTuning.JumpPowerPerLevel;
             prefabCharacterBody.baseJumpCount = 1;
             prefabCharacterBody.sprintingSpeedMultiplier = 1.45f;
 
@@ -843,7 +849,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_GROUNDING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_GROUNDING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -882,7 +888,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
-            CrushDef.keywordTokens = new[] { "KEYWORD_STUNNING", "KEYWORD_WEAK" };
+            CrushDef.keywordTokens = new[] { "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK" };
             SeethingRageDef.keywordTokens = new[]
             {
                 TokenPrefix + "KEYWORD_RAGE", TokenPrefix + "KEYWORD_SEETHING"

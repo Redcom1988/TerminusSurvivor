@@ -1,22 +1,28 @@
 using RoR2;
 using System.Collections.Generic;
+using TerminusSurvivor.Components;
 using UnityEngine;
 using UnityEngine.Networking;
 
 namespace TerminusSurvivor.Modules
 {
     /// <summary>
-    /// Fleeting: forces flying enemies toward the ground. Bosses only dip partway.
+    /// Grounding: drags enemies in a tall area toward the ground for a few
+    /// seconds, like Paladin's Torpor grounding. The area is taller than it is
+    /// wide so high flyers are caught.
     /// </summary>
     internal static class TerminusFleeting
     {
-        internal static void Apply(CharacterBody source, float radius, float normalForce = 1600f,
-            float bossForce = 800f)
+        internal static void Apply(CharacterBody source, float radius, float sizeScale = 1f)
         {
             if (!NetworkServer.active || !source)
                 return;
 
-            Collider[] overlaps = Physics.OverlapSphere(source.gameObject.transform.position, radius,
+            Vector3 origin = source.transform.position;
+            float reach = TerminusTuning.FleetingHeight * Mathf.Max(0.01f, sizeScale);
+            Vector3 bottom = origin + Vector3.up * (TerminusTuning.FleetingBottomOffset * Mathf.Max(0.01f, sizeScale));
+            Vector3 top = origin + Vector3.up * reach;
+            Collider[] overlaps = Physics.OverlapCapsule(bottom, top, radius,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             HashSet<CharacterBody> bodies = new HashSet<CharacterBody>();
             for (int i = 0; i < overlaps.Length; i++)
@@ -32,18 +38,10 @@ namespace TerminusSurvivor.Modules
                     continue;
                 bodies.Add(body);
 
-                CharacterMotor motor = body.characterMotor;
-                if (!motor || motor.isGrounded)
-                    continue;
-
-                float force = body.isBoss ? bossForce : normalForce;
-                motor.ApplyForce(Vector3.down * force, true, false);
-                // Also drive the velocity down directly so high flyers reach
-                // the ground instead of hovering against the impulse.
-                float downwardSpeed = body.isBoss ? 22f : 45f;
-                Vector3 velocity = motor.velocity;
-                velocity.y = Mathf.Min(velocity.y, -downwardSpeed);
-                motor.velocity = velocity;
+                TerminusGroundingController grounding = body.GetComponent<TerminusGroundingController>();
+                if (!grounding)
+                    grounding = body.gameObject.AddComponent<TerminusGroundingController>();
+                grounding.remaining = TerminusTuning.GroundingDuration;
             }
         }
     }

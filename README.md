@@ -27,23 +27,23 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.7.1.**
+- **Version 0.8.0.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
-- **Base kit.** 160 health (+48 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.4), 6.5 m/s move speed, 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, camera, physical collision capsule, and jump power use the same size scaling.
-- **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge fuels one extra Calamity Blast shot. Base charges give no armor or other stat. Built by Axe hits and Power Siphon absorbs.
-- **Reanimate.** Kills build 4 Apoptosis for normal enemies, 12 for elites, and 45 for bosses. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower. It carries between stages. With Seething Rage, enemies hit by the eruption seed the new bar for 0.5 Apoptosis per enemy; normal Apoptosis gain is still locked for 2 seconds after the eruption.
+- **Base kit.** 160 health (+44 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.2), 6.5 m/s move speed, 15 base jump power (+0.3 per level), 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Grounding, Siphon, VFX, camera, physical collision capsule, and jump power use the same size scaling.
+- **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge fuels one extra Calamity Blast shot. Base charges give no armor or other stat. Built by Axe hits, Shatterfall hits, and Power Siphon absorbs.
+- **Reanimate.** Kills build 4 Apoptosis for normal enemies, 12 for elites, and 45 for bosses. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower. Apoptosis (the Reanimate stacks) carries between stages. With Seething Rage, enemies hit by the eruption seed the new bar for 0.5 Apoptosis per enemy; normal Apoptosis gain is still locked for 2 seconds after the eruption.
 - **Massacre Axe (Primary).** 320% damage in a 5.5m aimable front arc every 1.1 seconds. The hit area follows the camera crosshair aim point and full 3D aim, so aiming up hits flying targets. The combo finisher is faster. Secondary or Special can cancel a swing only after 75% of its duration; a cancelled swing resets the combo to the first swing. Each swing heals 1.5% max health per unique enemy hit (2.5% on the finisher, capped per swing), builds Calamity Charges, and applies Grounding. 0.1 second feedback delay on the first swing only.
-- **Grounding.** Every swing forces flying enemies within 14m (scaled by size) toward the ground. Normal enemies get 1600 downward force plus a 45 m/s downward velocity; bosses get 800 plus 22 m/s. Shatterfall grounds at least 14m times size, or its slam radius if larger. Method inspired by HIFUComms-EscanorPaladinSkills.
+- **Grounding.** Axe hits and Shatterfall drag enemies in a tall area to the ground for 5 seconds, like Paladin's Torpor grounding. The area is 20m wide and reaches 36m upward (4m below the user), scaled by size. Normal enemies are pulled down quickly (up to 45 m/s); bosses more slowly (up to 22 m/s). Grounded enemies are unaffected until they jump or fly again.
 - **Fleeting.** Attack speed bonuses from items, buffs, and other mods do not make Terminus swing faster. They convert into damage at 66% effectiveness (`FleetingAttackSpeedToDamageFraction`). Seething Rage's own attack speed curve remains real attack speed. Massacre Axe timing scales with real attack speed, so item attack speed no longer inflates swing or healing frequency.
 - **Calamity Blast (Secondary).** True hitscan blast from his left finger with a forgiving 0.9m sphere-cast hitbox. Fires one base shot plus one per stored Calamity Charge, one at a time every 0.105 seconds. 200% damage and 0.7 proc coefficient per shot; Decimation fires 2 weaker 85% blasts with 0.3 proc and 4m splash. 2.5 second cooldown. Direct enemy hits heal 1.2% max health (0.5% with Decimation), restore 8 Abyssal Energy, and charge Apoptosis with Seething Rage. Ground hits only spawn impact VFX. Tracer, muzzle flash, and impact use skin and Rage colour variants and scale with Seething Rage size.
-- **Shatterfall (Utility).** Leap along the player's aim direction and slam. Base damage is 500% times (1 + vertical momentum bonus up to 100%), with a body radius of 4m to 6m times size. It slows for 3 seconds, cancels fall damage, has 0.25 seconds of recovery, and has a 10 second cooldown. It heals 2% max health per enemy hit across the slam and fault line, capped at 4 hits per cast. A fault line extends forward with 5 to 8 segments at 3.5m times size spacing. Fault line radius is (4.5m + up to 2m momentum) times size. Fault line damage is 250% to 500% per enemy, applied once per enemy across the whole line, with 3 seconds of slow. Visual segments are `ClayShockwaveEffect` scaled 1.8x times size.
+- **Shatterfall (Utility).** **Heavy** and **Grounding**. Leap along the player's aim direction and slam. Damage scales with downward speed like Loader's Heavy attacks: `500% + 30% per m/s of fall speed`, with no damage cap. The slam radius starts at 4m times size and grows with fall speed up to 2.5x (the cap is reached at 100 m/s of fall speed), then scales by size. It slows for 3 seconds, cancels fall damage, has 0.25 seconds of recovery, and has a 10 second cooldown. Slam and fault-line hits each build 20% of a Calamity Charge, capped at 4 charges per cast. It heals 2% max health per enemy hit across the slam and fault line, capped at 4 hits per cast. A fault line extends forward with 5 to 12 segments at 3.5m times size spacing. Fault line radius is (4.5m up to 9m) times size. Fault line damage is 250% to unlimited per enemy (half of the slam damage), applied once per enemy across the whole line, with 3 seconds of slow. Visual segments are `ClayShockwaveEffect` scaled 1.8x times size.
 - **Power Siphon (Special).** A meter-driven funnel that absorbs attacks from a frontal cone. Absorb radius is 6m times size and cone half-angle is 50 degrees. Ranged attacks inside the cone are blocked and feed Siphon charge. Melee and point-blank hits still land on Terminus, but if they hit from the front they also feed Siphon charge. On activation it pushes nearby enemies within 3.5m times size away with 900 times size force, then taunts nearby enemies in front to attack Terminus while raised. VFX layers spawn every 0.25 seconds and last 2.2 seconds. The meter holds 100, drains 20 per second, refills at 7.5 per second, needs 20 to raise, and is locked in for 0.5 seconds. Extra Special stock adds 25 max meter and 25% refill speed per stock. Absorbed damage builds Calamity Charges: 1 charge per 10% of level max health absorbed. Reviving refills it. With Undying, charge gain is 50% higher, drain is 20% lower, and each effective held charge adds 10% refill speed.
 - **Talents.** All four options are in one Talent row: Undying, Crush, Decimation, Seething Rage.
-- **Undying.** Held Calamity Charges grant **Abyssal Armor**: 8 armor each (white shield stacks), with charges past 4 giving 40% as much armor. Each held charge also strengthens Power Siphon: +50% Calamity Charge gain from absorbed damage, -20% Abyssal Energy drain, and +10% refill per effective held charge. Kills grant **Undying Vitality** stacks (1 normal, 4 elite, 12 boss) worth +0.25% base max health each, up to 500 stacks (+125%). Within a stage those stacks are temporary; at the next stage, half of the stage's stacks become permanent for the run. Stacks persist through Reanimate (green medkit icon). No move or attack speed per charge, and no lingering armor after spending.
-- **Crush.** Shatterfall becomes a 12m slam with no fault line. It pulls enemies inward, launches them upward with 900 force, and stuns for 1.5 seconds. Stun-immune enemies get vanilla Weaken for 6 seconds instead. Each hit reduces Shatterfall cooldown by 0.2 seconds; each kill adds another 0.75 seconds. Two `LoaderGroundSlam` shockwaves follow at 0.8x and 0.55x radius, dealing 35% and 20% of the slam damage. The cooldown refund is not shown on the loadout card.
-- **Decimation.** Calamity Blast fires 2 weaker blasts per shot at 85% each, staggered by 0.04 seconds, with 0.3 proc and 4m splash. Each blast applies vanilla Blight for 4 seconds with a 0.5 damage multiplier, up to 5 stacks from Terminus. Charge gain is +10%, and heals are 0.5% max health per hit.
-- **Seething Rage.** Apoptosis grows Terminus up to 2.0x on top of the 30% larger base model, so the physical max size stays the same as before. Each Apoptosis percent grants 0.2 armor, +0.4% attack damage, -0.2% move speed, -0.25% attack speed, and +0.01 body scale. At 100% this is 20 armor, +40% damage, -15% move speed, -20% attack speed, and 2.0x body scale. There are no low-charge bonuses and no Overcharge. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size.
+- **Undying.** Held Calamity Charges grant **Abyssal Armor**: 8 armor each (white shield stacks), with charges past 4 giving 40% as much armor. Each held charge also strengthens Power Siphon: +50% Calamity Charge gain from absorbed damage, -20% Abyssal Energy drain, and +10% refill per effective held charge. Kills grant **Undying Vitality** stacks (1 normal, 4 elite, 12 boss) worth +0.25% base max health each, up to 500 stacks (+125%). Within a stage those stacks are temporary; at the next stage, 75% of the stage's stacks become permanent for the run. Stacks persist through Reanimate (green medkit icon). No move or attack speed per charge, and no lingering armor after spending.
+- **Crush.** Shatterfall becomes a 12m base slam with no fault line; its radius grows with fall speed and size the same way as normal Shatterfall. It pulls enemies inward, launches them upward with 900 force, and stuns for 1.5 seconds. Stun-immune enemies get vanilla Weaken for 6 seconds instead. Each hit reduces Shatterfall cooldown by 0.2 seconds; each kill adds another 0.75 seconds. Two `LoaderGroundSlam` shockwaves follow at 0.8x and 0.55x of the slam radius, dealing 35% and 20% of the slam damage. The cooldown refund is not shown on the loadout card.
+- **Decimation.** Calamity Blast fires 2 weaker blasts per shot at 85% each, staggered by 0.04 seconds, with 0.3 proc and 4m splash. The blast is resolved directly at the impact point, so its AoE reliably damages and applies Blight to every enemy in the radius. Each blast applies vanilla Blight for 4 seconds with a 0.5 damage multiplier, up to 5 stacks from Terminus. At 0 charges, Calamity Charge gain is doubled (+100%); the bonus fades linearly to normal at full charges. Heals are 0.5% max health per hit.
+- **Seething Rage.** Apoptosis grows Terminus up to 2.0x on top of the 30% larger base model, so the physical max size stays the same as before. Each Apoptosis percent grants 0.3 armor, +0.4% attack damage, -0.15% move speed, -0.2% attack speed, and +0.01 body scale. At 100% this is 30 armor, +40% damage, -15% move speed, -20% attack speed, and 2.0x body scale. There are no low-charge bonuses and no Overcharge. Ability areas, fault line, Siphon range, tracer and impact VFX scale with size.
 - **Rage (Seething Rage only).** At 100% Apoptosis, abilities pay fixed true self-damage and gain Rage damage for 2 seconds. Costs are 2.5% on Primary, 1.5% on Secondary, and 3% on Utility of max health. Each 1% max health paid adds +12% damage, capped at +200%. The sacrifice does not reduce Apoptosis. It ignores armor, block, friendly-fire scaling, damage reduction, and one-shot protection and cannot kill Terminus.
 - Animated Paladins Terminus model with 69 animation clips and the baked axe.
 - Paladins body, head, crystal, and weapon textures.
@@ -107,13 +107,15 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | Setting | Default |
 | --- | --- |
 | BaseHealth | 160 |
-| HealthPerLevel | 48 |
+| HealthPerLevel | 44 |
 | BaseRegen | 1.5 |
 | RegenPerLevel | 0.25 |
 | BaseArmor | 20 |
 | BaseDamage | 12 |
-| DamagePerLevel | 2.4 |
+| DamagePerLevel | 2.2 |
 | BaseMoveSpeed | 6.5 |
+| BaseJumpPower | 15 |
+| JumpPowerPerLevel | 0.3 (+0.3 jump power per level) |
 | ModelGroundOffset | -0.2 |
 | FootstepContactHeight | 0.15 |
 | CameraPivotLift | 1.17 |
@@ -129,7 +131,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | UndyingEliteKillStacks | 4 |
 | UndyingBossKillStacks | 12 |
 | UndyingHealthStackCap | 500 (+125% base max health) |
-| UndyingStageStackKeepFraction | 0.5 (half of stage stacks become permanent) |
+| UndyingStageStackKeepFraction | 0.75 (75% of stage stacks become permanent) |
 | UndyingSiphonChargeGainMultiplier | 1.5 |
 | UndyingSiphonDrainMultiplier | 0.8 |
 | UndyingSiphonRefillMultiplierPerCharge | 0.1 (+10% refill per effective held charge) |
@@ -146,7 +148,13 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | AxeSwingFraction | 0.6 |
 | AxeProcCoefficient | 1 |
 | AxeRadius | 5.5m (aimable front arc) |
-| FleetingRadius | 14m (grounding radius; scales with size) |
+| FleetingRadius | 20m (grounding radius; scales with size) |
+| FleetingHeight | 36m (grounding reaches this far upward; scales with size) |
+| FleetingBottomOffset | -4m (grounding starts this far below; scales with size) |
+| GroundingDuration | 5s |
+| GroundingAcceleration | 50 |
+| GroundingNormalDownSpeed | 45 m/s |
+| GroundingBossDownSpeed | 22 m/s |
 | FleetingAttackSpeedToDamageFraction | 0.66 (external attack speed bonus to damage) |
 | AxeChargeFractionPerHit | 0.2 (20% of a charge) |
 | AxeChargeHitsPerSwingCap | 4 |
@@ -176,7 +184,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | DecimationBlastHealFraction | 0.005 (0.5%) |
 | DecimationBlastRadius | 4m |
 | DecimationStagger | 0.04s |
-| DecimationChargeGainMultiplier | 1.1 (+10%) |
+| DecimationChargeGainMultiplier | 2.0 (max +100% charge gain at 0 charges, fades to +0% at full) |
 | DecimationBlightDuration | 4s |
 | DecimationBlightDamageMultiplier | 0.5 |
 | DecimationBlightMaxStacks | 5 |
@@ -186,7 +194,12 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | Setting | Default |
 | --- | --- |
 | ShatterfallDamageCoefficient | 5 (500%) |
+| ShatterfallSpeedDamageCoefficient | 0.3 (+30% damage per m/s of fall speed, no cap) |
+| ShatterfallRadiusPerSpeed | 0.015 (+1.5% slam radius per m/s of fall speed) |
+| ShatterfallMaxRadiusScale | 2.5 (slam radius caps at 2.5x from speed) |
 | ShatterfallImpactRadius | 4m |
+| ShatterfallChargeFractionPerHit | 0.2 (20% of a charge) |
+| ShatterfallChargeHitsPerCastCap | 4 |
 | ShatterfallRecovery | 0.25s |
 | ShatterfallForwardFactor | 0.65 |
 | ShatterfallSprintMultiplier | 1.6 |
@@ -254,7 +267,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | SeethingRageScalePerPercent | 0.01 (+1.0 body scale, 2.0x at 100%; 30% larger base model) |
 | SeethingRageMoveSpeedPerPercent | -0.0015 (-0.15% per percent; -15% at 100%) |
 | SeethingRageAttackSpeedPerPercent | -0.002 (-0.2% per percent; -20% at 100%) |
-| SeethingRageArmorPerPercent | 0.20 (+20 armor at 100% Apoptosis) |
+| SeethingRageArmorPerPercent | 0.30 (+30 armor at 100% Apoptosis) |
 | SeethingRageDamagePerPercent | 0.004 (+0.4% damage per percent, +40% at 100%) |
 | SeethingRageHitGain | 1.5 |
 | OverchargeSelfDamageFraction | 0.01 (1%) |

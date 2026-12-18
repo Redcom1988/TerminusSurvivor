@@ -67,8 +67,10 @@ namespace TerminusSurvivor.Modules
                 }
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
                 if (hitIndex == 0)
-                    TerminusFleeting.Apply(attacker,
-                        TerminusTuning.FleetingRadius * TerminusSeethingRage.RangeScaleFactor(attacker));
+                {
+                    float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
+                    TerminusFleeting.Apply(attacker, TerminusTuning.FleetingRadius * sizeScale, sizeScale);
+                }
             }
 
             if (info.HasModdedDamageType(BlastHit))

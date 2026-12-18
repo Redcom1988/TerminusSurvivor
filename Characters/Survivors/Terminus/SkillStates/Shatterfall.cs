@@ -17,6 +17,7 @@ namespace TerminusSurvivor.SkillStates
         bool slammed;
         Vector3 leapPoint;
         Vector3 leapDirection;
+        float maxFallSpeed;
 
         public override void OnEnter()
         {
@@ -26,6 +27,7 @@ namespace TerminusSurvivor.SkillStates
             InterruptOtherActions();
             TerminusModelAnimator.ResetCombo(characterBody);
             duration = TerminusTuning.ShatterfallLeapDuration;
+            maxFallSpeed = 0f;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
             TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
 
@@ -128,6 +130,8 @@ namespace TerminusSurvivor.SkillStates
                 if (characterMotor.velocity.y < 0f)
                     characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
             }
+            if (characterMotor && characterMotor.velocity.y < 0f)
+                maxFallSpeed = Mathf.Max(maxFallSpeed, -characterMotor.velocity.y);
             if (fixedAge >= 0.15f && characterMotor && characterMotor.isGrounded)
                 Slam();
         }
@@ -181,33 +185,35 @@ namespace TerminusSurvivor.SkillStates
             slammed = true;
 
             Vector3 position = transform.position;
-            // Vertical momentum at impact drives the boost, not airtime.
-            float impactSpeed = Mathf.Abs(characterMotor ? characterMotor.velocity.y : 0f);
+            // Heavy-style scaling: linear in fall speed, with no damage cap.
+            float impactSpeed = Mathf.Max(maxFallSpeed, Mathf.Abs(characterMotor ? characterMotor.velocity.y : 0f));
             float airBonus = Mathf.Clamp01(impactSpeed / 30f);
-            float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient * (1f + airBonus);
+            float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient +
+                impactSpeed * TerminusTuning.ShatterfallSpeedDamageCoefficient;
             this.damageCoefficient = damageCoefficient;
             slamPosition = position;
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
-            // Default hits a small body AoE and sends a fault line forward.
-            // Crush replaces the line with one big AoE.
-            float radius = crush
-                ? TerminusTuning.CrushRadius
-                : TerminusTuning.ShatterfallImpactRadius * (1f + 0.5f * airBonus);
+            // Default hits a body AoE and sends a fault line forward.
+            // Crush replaces the line with one big AoE. Both grow with fall speed.
+            float radiusScale = Mathf.Clamp(1f + impactSpeed * TerminusTuning.ShatterfallRadiusPerSpeed,
+                1f, TerminusTuning.ShatterfallMaxRadiusScale);
+            float baseRadius = crush ? TerminusTuning.CrushRadius : TerminusTuning.ShatterfallImpactRadius;
+            float radius = baseRadius * radiusScale;
             // Only the Crush talent stuns. The default slam slows and grounds.
             float stunDuration = crush ? TerminusTuning.CrushStun : 0f;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             radius *= sizeScale;
-            Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
+            Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} impact={impactSpeed:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             // Landing/impact volume follows the fall speed (0-100).
-            TerminusSounds.SetRTPC("VerticalMomentum", Mathf.Clamp01(impactSpeed / 30f) * 100f);
+            TerminusSounds.SetRTPC("VerticalMomentum", airBonus * 100f);
             TerminusSounds.PlayShatterfallImpact(position);
             Networking.NetVfxSpawn.Send(characterBody, 5, 0, position, Quaternion.identity, Vector3.one);
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
-                position, Quaternion.identity, sizeScale);
+                position, Quaternion.identity, sizeScale * radiusScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             float groundRadius = Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale);
-            TerminusFleeting.Apply(characterBody, groundRadius);
+            TerminusFleeting.Apply(characterBody, groundRadius, sizeScale);
             TeamIndex team = characterBody && characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
@@ -303,8 +309,8 @@ namespace TerminusSurvivor.SkillStates
                     forward = transform.forward;
                 forward.y = 0f;
                 forward.Normalize();
-                int segments = 5 + Mathf.RoundToInt(airBonus * 3f);
-                float lineRadius = (4.5f + airBonus * 2f) * sizeScale;
+                int segments = Mathf.Clamp(5 + Mathf.RoundToInt((radiusScale - 1f) * 6f), 5, 12);
+                float lineRadius = (4.5f + (radiusScale - 1f) * 3f) * sizeScale;
                 float lineSpacing = 3.5f * sizeScale;
                 for (int i = 1; i <= segments; i++)
                 {
@@ -354,6 +360,17 @@ namespace TerminusSurvivor.SkillStates
                 Networking.NetServerActions.SendFaultLine(characterBody, position, lineEnd, lineRadius);
             }
 
+            // Owner preview for responsiveness; the server applies the real charges.
+            if (!NetworkServer.active && totalHits > 0)
+            {
+                TerminusCalamityCharge previewCharges = GetComponent<TerminusCalamityCharge>();
+                if (previewCharges)
+                {
+                    int previewHits = Mathf.Min(totalHits, TerminusTuning.ShatterfallChargeHitsPerCastCap);
+                    for (int i = 0; i < previewHits; i++)
+                        previewCharges.AddCharge(TerminusTuning.ShatterfallChargeFractionPerHit);
+                }
+            }
             Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
                 totalHits, crushKills, crush, false, damageStat * damageCoefficient);
         }

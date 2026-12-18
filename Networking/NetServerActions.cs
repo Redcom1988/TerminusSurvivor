@@ -175,7 +175,7 @@ namespace TerminusSurvivor.Networking
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
-                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale);
+                    TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale, sizeScale);
                     break;
                 }
                 case 1:
@@ -194,7 +194,7 @@ namespace TerminusSurvivor.Networking
                     float stunDuration = f2;
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
-                    TerminusFleeting.Apply(body, Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale));
+                    TerminusFleeting.Apply(body, Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale), sizeScale);
                     TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
                     Collider[] overlaps = Physics.OverlapSphere(position, radius,
                         LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
@@ -249,13 +249,20 @@ namespace TerminusSurvivor.Networking
                         body.healthComponent.Heal(body.healthComponent.fullHealth *
                             TerminusTuning.ShatterfallHealFractionPerHit * healHits, default);
                     }
+                    TerminusCalamityCharge shatterCharges = body.GetComponent<TerminusCalamityCharge>();
+                    if (shatterCharges && i1 > 0)
+                    {
+                        int chargeHits = Mathf.Min(i1, TerminusTuning.ShatterfallChargeHitsPerCastCap);
+                        for (int i = 0; i < chargeHits; i++)
+                            shatterCharges.AddCharge(TerminusTuning.ShatterfallChargeFractionPerHit);
+                    }
                     if (crush)
                     {
                         // The client owner cannot spawn server-only follow-ups.
                         float slamDamage = f3 > 0f
                             ? f3
                             : body.damage * TerminusTuning.ShatterfallDamageCoefficient;
-                        TerminusShockwaveSequence.Spawn(body, position, slamDamage);
+                        TerminusShockwaveSequence.Spawn(body, position, slamDamage, radius);
                     }
                     break;
                 }

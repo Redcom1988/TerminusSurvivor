@@ -5,13 +5,16 @@ namespace TerminusSurvivor.Modules
     {
         // Base stats.
         public static float BaseHealth = 160f;
-        public static float HealthPerLevel = 48f;
+        public static float HealthPerLevel = 44f;
         public static float BaseRegen = 1.5f;
         public static float RegenPerLevel = 0.25f;
         public static float BaseArmor = 20f;
         public static float BaseDamage = 12f;
-        public static float DamagePerLevel = 2.4f;
+        public static float DamagePerLevel = 2.2f;
         public static float BaseMoveSpeed = 6.5f;
+        public static float BaseJumpPower = 15f;
+        // Extra jump power per level. Jump height grows faster than this because height is quadratic in jump power.
+        public static float JumpPowerPerLevel = 0.3f;
 
         // Calamity Charges.
         public static int MaxCharges = 4;
@@ -22,7 +25,7 @@ namespace TerminusSurvivor.Modules
         public static int UndyingBossKillStacks = 12;
         public static int UndyingHealthStackCap = 500;
         // At stage start, keep this share of stacks gained during the stage.
-        public static float UndyingStageStackKeepFraction = 0.5f;
+        public static float UndyingStageStackKeepFraction = 0.75f;
         // Siphon synergy for Undying.
         public static float UndyingSiphonChargeGainMultiplier = 1.5f;
         public static float UndyingSiphonDrainMultiplier = 0.8f;
@@ -55,7 +58,14 @@ namespace TerminusSurvivor.Modules
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 5.5f;
-        public static float FleetingRadius = 14f;
+        public static float FleetingRadius = 20f;
+        // Grounding reaches upward this far (scaled by size) and pulls for this long.
+        public static float FleetingHeight = 36f;
+        public static float FleetingBottomOffset = -4f;
+        public static float GroundingDuration = 5f;
+        public static float GroundingAcceleration = 50f;
+        public static float GroundingNormalDownSpeed = 45f;
+        public static float GroundingBossDownSpeed = 22f;
         // Fleeting converts external attack speed bonuses (items, buffs, other mods)
         // into damage at this rate. Undying and Seething Rage attack speed stays real.
         public static float FleetingAttackSpeedToDamageFraction = 0.66f;
@@ -94,6 +104,15 @@ namespace TerminusSurvivor.Modules
 
         // Shatterfall.
         public static float ShatterfallDamageCoefficient = 5f;
+        // Heavy-style speed scaling (Loader charged fist uses speed * 0.3 * damage).
+        // No damage cap: faster falls add this much damage coefficient per m/s.
+        public static float ShatterfallSpeedDamageCoefficient = 0.3f;
+        // Slam radius grows with vertical impact speed, up to ShatterfallMaxRadiusScale.
+        public static float ShatterfallRadiusPerSpeed = 0.015f;
+        public static float ShatterfallMaxRadiusScale = 2.5f;
+        // Charges per enemy hit by Shatterfall (slam and fault line, capped per cast).
+        public static float ShatterfallChargeFractionPerHit = 0.2f;
+        public static int ShatterfallChargeHitsPerCastCap = 4;
         // Default slam: small body AoE plus a forward fault line.
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
@@ -164,8 +183,8 @@ namespace TerminusSurvivor.Modules
         // Per Apoptosis percent (0-100). At 100%: -20% move speed, -25% attack speed.
         public static float SeethingRageMoveSpeedPerPercent = -0.0015f;
         public static float SeethingRageAttackSpeedPerPercent = -0.002f;
-        // Per Apoptosis percent (0-100). At 100% this is 20 armor and +40% damage.
-        public static float SeethingRageArmorPerPercent = 0.20f;
+        // Per Apoptosis percent (0-100). At 100% this is 30 armor and +40% damage.
+        public static float SeethingRageArmorPerPercent = 0.30f;
         public static float SeethingRageDamagePerPercent = 0.004f;
         public static float SeethingRageHitGain = 1.5f;
         // Overcharged attacks cost a little health. The multiplier applies to
@@ -185,7 +204,8 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisLevelGainFalloff = 0.05f;
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
-        public static float DecimationChargeGainMultiplier = 1.1f;
+        // Decimation: max charge gain multiplier at 0 charges; fades to 1x at full charges.
+        public static float DecimationChargeGainMultiplier = 2.0f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         // Apoptosis points per enemy hit by the eruption, with Seething Rage.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 - Decimation, Shatterfall speed scaling, Grounding and balance pass
+
+- Version 0.8.0.
+- Decimation: Calamity Charge gain is doubled (+100%) at 0 charges and fades linearly to normal at full charges. Decimation's blast now resolves its impact point directly and fires a `BlastAttack` there, so the 4m AoE reliably hits nearby enemies and applies Blight.
+- Shatterfall: added the vanilla `Heavy` keyword. Damage now scales with fall speed with no cap (`500% + 30% per m/s`, like Loader's Heavy attack scaling). Slam radius grows with fall speed up to 2.5x for both normal and Crush, and Crush shockwaves use the scaled radius. Fault line segments and radius also grow with speed.
+- Shatterfall now builds Calamity Charges on enemy hits, capped at 4 hits per cast. Grounding uses a taller capsule area instead of a sphere.
+- Grounding reworked to Paladin-style drag: enemies in a 20m wide, 36m tall area (scaled by size) are pulled toward the ground for 5s. Normal enemies fall up to 45 m/s; bosses up to 22 m/s. Description updated.
+- Seething Rage armor raised from 0.2 to 0.3 per Apoptosis percent (30 armor at 100%).
+- Undying Vitality keeps 75% of stage stacks as permanent at the next stage (was 50%).
+- Base kit: jump power now scales with level (`+0.3` per level). Health per level lowered from 48 to 44 and damage per level from 2.4 to 2.2.
+- Reanimate Apoptosis stacks persist between stages; description now says so explicitly.
+
 ## 0.7.1 - Maintenance
 
 - Version 0.7.1.
