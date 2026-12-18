@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 - Fleeting keyword from EscanorPaladinSkills
+
+- Version 0.8.2.
+- Fleeting keyword description now matches HIFUComms-EscanorPaladinSkills: "Attack speed increases skill damage instead, at 66% effectiveness."
+- Removed the 60% Torpor slow added in 0.8.1. The drag-to-ground effect stays, and skill descriptions now mention it directly.
+
 ## 0.8.1 - Crush damage, faster Calamity Blast, Fleeting keyword
 
 - Version 0.8.1.

@@ -107,19 +107,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"(up to {TerminusTuning.AxeChargeHitsPerSwingCap} hits per swing) and heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style> per hit " +
                 $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the faster combo finisher, " +
-                $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits).");
+                $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits). " +
+                $"Axe hits drag nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot. " +
                 "Built by Axe hits, Shatterfall hits, and Power Siphon absorbing attacks.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
-                $"<style=cKeywordName>Fleeting</style><style=cSub>Applies a " +
-                $"<style=cIsHealth>{Percent(TerminusTuning.FleetingSlowAmount)}</style> attack and movement speed " +
-                $"<style=cIsDamage>slow</style>. <style=cIsHealth>Drags enemies to the ground.</style> " +
-                $"Axe hits and Shatterfall reach {Number(TerminusTuning.FleetingRadius)}m wide and " +
-                $"{Number(TerminusTuning.FleetingHeight)}m tall (scaled by size); normal enemies are dragged down " +
-                $"quickly, bosses more slowly. The slow and drag last {Number(TerminusTuning.GroundingDuration)}s. " +
-                $"Attack speed bonuses from items and buffs convert into damage at " +
-                $"{Percent(TerminusTuning.FleetingAttackSpeedToDamageFraction)} instead of making you attack faster.</style>");
+                $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
+                $"<style=cIsDamage>skill damage</style> instead, at " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.FleetingAttackSpeedToDamageFraction)}</style> effectiveness.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
@@ -136,7 +132,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 $"<style=cIsDamage>Fleeting</style>. <style=cIsDamage>Heavy</style>. Leap along your aim and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
-                $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
+                $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies " +
+                $"and dragging nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s. " +
                 $"A fault line extends forward, dealing 50% damage and slowing enemies. " +
                 $"Heals <style=cIsHealing>{Percent(TerminusTuning.ShatterfallHealFractionPerHit)} max health</style> " +
                 $"per enemy hit by the slam or fault line, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +

@@ -59,8 +59,6 @@ namespace TerminusSurvivor.Modules
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 5.5f;
         public static float FleetingRadius = 20f;
-        // Fleeting applies Paladin Torpor-style slow and drag for this long.
-        public static float FleetingSlowAmount = 0.6f;
         // Grounding reaches upward this far (scaled by size) and pulls for this long.
         public static float FleetingHeight = 36f;
         public static float FleetingBottomOffset = -4f;

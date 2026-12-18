@@ -38,8 +38,6 @@ namespace TerminusSurvivor.Modules
                     continue;
                 bodies.Add(body);
 
-                if (TerminusBuffs.FleetingDebuff)
-                    body.AddTimedBuff(TerminusBuffs.FleetingDebuff.buffIndex, TerminusTuning.GroundingDuration);
                 TerminusGroundingController grounding = body.GetComponent<TerminusGroundingController>();
                 if (!grounding)
                     grounding = body.gameObject.AddComponent<TerminusGroundingController>();
