@@ -163,7 +163,7 @@ namespace TerminusSurvivor.SkillStates
                 lastFootDebug = Time.time;
                 Transform leftBone = FootBone("l");
                 Transform rightBone = FootBone("r");
-                Log.Message($"Foot debug: l={(leftBone ? leftBone.position.y.ToString("0.##") : "none")} " +
+                Log.Debug("Anim", $"Foot debug: l={(leftBone ? leftBone.position.y.ToString("0.##") : "none")} " +
                     $"r={(rightBone ? rightBone.position.y.ToString("0.##") : "none")} " +
                     $"bodyFoot={characterBody.footPosition.y:0.##} contactL={left} contactR={right}");
             }
@@ -187,7 +187,7 @@ namespace TerminusSurvivor.SkillStates
         void PlayStep(string side)
         {
             float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            Log.Message($"Footstep fired: {side} scale={scale:0.##}");
+            Log.Debug("Audio", $"Footstep fired: {side} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
             TerminusSounds.PlayWalk(soundPosition);
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);

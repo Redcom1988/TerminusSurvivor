@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.3 - Debug logging follows config
+
+- Version 0.8.3.
+- Footstep debug and per-step log messages now use `Log.Debug("Anim", ...)` and `Log.Debug("Audio", ...)` instead of always-on `Log.Message`.
+- The recurring blast origin, Siphon overlay, and scale debug messages now also follow the debug tag config.
+
 ## 0.8.2 - Fleeting keyword from EscanorPaladinSkills
 
 - Version 0.8.2.

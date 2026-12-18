@@ -120,7 +120,7 @@ namespace TerminusSurvivor.SkillStates
             // BulletAttack resolves the tracer start from the ChildLocator entry
             // of this name, registered on the Commando model root in prefab setup.
             muzzleName = "TerminusBlastMuzzle";
-            Log.Message($"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
+            Log.Debug("Abilities", $"Blast origin bone={(leftHand ? leftHand.name : "none")} origin={origin} aimOrigin={aimRay.origin} " +
                 $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")} muzzle={muzzleName}");
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);

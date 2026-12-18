@@ -128,7 +128,7 @@ namespace TerminusSurvivor.SkillStates
                 debugOverlay = TerminusSiphonDebugOverlay.Create(characterBody);
                 float sizeScale = characterBody ? Mathf.Max(1f, characterBody.currentScale) : 1f;
                 Vector3 center = transform.position + Vector3.up * (1.5f * sizeScale);
-                Log.Message($"Siphon debug: center={center} radius={TerminusTuning.SiphonAbsorbRadius * sizeScale:0.##} halfAngle={TerminusTuning.SiphonConeHalfAngle:0.##} sizeScale={sizeScale:0.##}");
+                Log.Debug("Abilities", $"Siphon debug: center={center} radius={TerminusTuning.SiphonAbsorbRadius * sizeScale:0.##} halfAngle={TerminusTuning.SiphonConeHalfAngle:0.##} sizeScale={sizeScale:0.##}");
             }
         }
 

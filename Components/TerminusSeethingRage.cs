@@ -227,7 +227,7 @@ namespace TerminusSurvivor.Components
             {
                 lastScaleDebug = Time.time;
                 Transform model = body.modelLocator ? body.modelLocator.modelTransform : null;
-                Log.Message($"Scale debug: desired={GetDesiredScale(body):0.###} current={body.currentScale:0.###} " +
+                Log.Debug("Model", $"Scale debug: desired={GetDesiredScale(body):0.###} current={body.currentScale:0.###} " +
                     $"target={targetScale:0.###} modelScale={(model ? model.lossyScale.y : 0f):0.###} " +
                     $"hurtScale={(body.mainHurtBox ? body.mainHurtBox.transform.lossyScale.y : 0f):0.###}");
             }
