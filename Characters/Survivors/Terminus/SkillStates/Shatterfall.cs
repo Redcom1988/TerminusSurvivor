@@ -190,10 +190,12 @@ namespace TerminusSurvivor.SkillStates
             float airBonus = Mathf.Clamp01(impactSpeed / 30f);
             float damageCoefficient = TerminusTuning.ShatterfallDamageCoefficient +
                 impactSpeed * TerminusTuning.ShatterfallSpeedDamageCoefficient;
-            this.damageCoefficient = damageCoefficient;
-            slamPosition = position;
             TerminusTalent.Talent talent = TerminusTalent.GetActive(characterBody);
             bool crush = talent == TerminusTalent.Talent.Crush;
+            if (crush)
+                damageCoefficient *= TerminusTuning.CrushDamageMultiplier;
+            this.damageCoefficient = damageCoefficient;
+            slamPosition = position;
             // Default hits a body AoE and sends a fault line forward.
             // Crush replaces the line with one big AoE. Both grow with fall speed.
             float radiusScale = Mathf.Clamp(1f + impactSpeed * TerminusTuning.ShatterfallRadiusPerSpeed,

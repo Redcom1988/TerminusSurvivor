@@ -59,6 +59,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 5.5f;
         public static float FleetingRadius = 20f;
+        // Fleeting applies Paladin Torpor-style slow and drag for this long.
+        public static float FleetingSlowAmount = 0.6f;
         // Grounding reaches upward this far (scaled by size) and pulls for this long.
         public static float FleetingHeight = 36f;
         public static float FleetingBottomOffset = -4f;
@@ -85,7 +87,11 @@ namespace TerminusSurvivor.Modules
         public static float BlastSpeed = 400f;
         public static float BlastShakeAmplitude = 0.25f;
         public static float BlastTracerSpeed = 2000f;
-        public static float BlastShotInterval = 0.105f;
+        public static float BlastShotInterval = 0.08f;
+        // Shot interval floor: high attack speed cannot fire faster than this.
+        public static float BlastMinShotInterval = 0.035f;
+        // Effective attack speed floor for the shot interval, so slow debuffs cannot drag it below this.
+        public static float BlastMinAttackSpeed = 0.75f;
         public static float DecimationStagger = 0.04f;
         // Vanilla Blight applied by Decimation blast hits.
         public static float DecimationBlightDuration = 4f;
@@ -117,6 +123,8 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
         public static float CrushRadius = 12f;
+        // Crush gives up the fault line, so its slam and shockwaves hit harder.
+        public static float CrushDamageMultiplier = 1.2f;
         public static float CrushShockwaveProcCoefficient = 0.7f;
         public static float CrushCooldownPerKill = 0.75f;
         public static float CrushCooldownPerHit = 0.2f;

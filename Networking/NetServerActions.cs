@@ -261,7 +261,8 @@ namespace TerminusSurvivor.Networking
                         // The client owner cannot spawn server-only follow-ups.
                         float slamDamage = f3 > 0f
                             ? f3
-                            : body.damage * TerminusTuning.ShatterfallDamageCoefficient;
+                            : body.damage * TerminusTuning.ShatterfallDamageCoefficient *
+                              TerminusTuning.CrushDamageMultiplier;
                         TerminusShockwaveSequence.Spawn(body, position, slamDamage, radius);
                     }
                     break;

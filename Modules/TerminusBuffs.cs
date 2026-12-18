@@ -14,6 +14,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef Apoptosis;
         public static BuffDef ChargeArmor;
         public static BuffDef Undying;
+        public static BuffDef FleetingDebuff;
 
         static Sprite whiteSprite;
 
@@ -48,6 +49,18 @@ namespace TerminusSurvivor.Modules
             // swaps in the vanilla Medkit heal icon for Undying stacks.
             Undying = Create("TerminusUndying", Color.white, true, false,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
+            Sprite slowIcon = null;
+            try
+            {
+                if (RoR2Content.Buffs.Slow50)
+                    slowIcon = RoR2Content.Buffs.Slow50.iconSprite;
+            }
+            catch
+            {
+            }
+            if (!slowIcon)
+                slowIcon = TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png");
+            FleetingDebuff = Create("TerminusFleetingDebuff", new Color(0.55f, 0.75f, 1f), false, true, slowIcon);
             RoR2Application.onLoad += ApplyVanillaBuffIcons;
             ApplyVanillaBuffIcons();
             // One stack per percent, drawn as a percentage like Hex of Leaping.

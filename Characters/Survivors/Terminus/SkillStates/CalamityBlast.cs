@@ -35,8 +35,9 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.ResetCombo(characterBody);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Secondary);
             TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostSecondary);
-            shotInterval = ShotInterval / Mathf.Max(0.01f, attackSpeedStat);
-            nextShotTime = FirstShotDelay / Mathf.Max(0.01f, attackSpeedStat);
+            float effectiveAttackSpeed = Mathf.Max(TerminusTuning.BlastMinAttackSpeed, attackSpeedStat);
+            shotInterval = Mathf.Max(TerminusTuning.BlastMinShotInterval, ShotInterval / effectiveAttackSpeed);
+            nextShotTime = FirstShotDelay / Mathf.Max(0.01f, effectiveAttackSpeed);
             StartAimMode(GetAimRay(), 1f);
             // Quick reversed return as the enter, then the shoot loop takes over.
             TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
@@ -144,9 +145,10 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayCalamityFire(origin);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
-            // Decimation's second hit follows a short stagger.
+            // Decimation's second hit follows a short stagger. Never let the
+            // stagger outlast the next shot, or the next shot would overwrite it.
             if (!staggered && decimation)
-                pendingSecondShot = fixedAge + TerminusTuning.DecimationStagger;
+                pendingSecondShot = fixedAge + Mathf.Min(TerminusTuning.DecimationStagger, shotInterval * 0.75f);
         }
 
         // True hitscan. Normal Blast uses BulletAttack; Decimation resolves the

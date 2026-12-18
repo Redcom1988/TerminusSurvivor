@@ -99,7 +99,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "This sacrifice ignores armor and damage reduction and cannot kill you.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                $"<style=cIsDamage>Grounding</style>. Swing the axe in a " +
+                $"<style=cIsDamage>Fleeting</style>. Swing the axe in a " +
                 $"{Number(TerminusTuning.AxeRadius)}m aimable arc for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> " +
                 $"every {Number(TerminusTuning.AxeDuration)}s. Aim up or down to hit flying enemies. " +
@@ -111,11 +111,15 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot. " +
                 "Built by Axe hits, Shatterfall hits, and Power Siphon absorbing attacks.</style>");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
-                $"<style=cKeywordName>Grounding</style><style=cSub>Drags enemies to the ground for " +
-                $"{Number(TerminusTuning.GroundingDuration)}s. Axe hits and Shatterfall reach " +
-                $"{Number(TerminusTuning.FleetingRadius)}m wide and {Number(TerminusTuning.FleetingHeight)}m tall " +
-                "(scaled by size). Normal enemies are dragged down quickly; bosses more slowly.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
+                $"<style=cKeywordName>Fleeting</style><style=cSub>Applies a " +
+                $"<style=cIsHealth>{Percent(TerminusTuning.FleetingSlowAmount)}</style> attack and movement speed " +
+                $"<style=cIsDamage>slow</style>. <style=cIsHealth>Drags enemies to the ground.</style> " +
+                $"Axe hits and Shatterfall reach {Number(TerminusTuning.FleetingRadius)}m wide and " +
+                $"{Number(TerminusTuning.FleetingHeight)}m tall (scaled by size); normal enemies are dragged down " +
+                $"quickly, bosses more slowly. The slow and drag last {Number(TerminusTuning.GroundingDuration)}s. " +
+                $"Attack speed bonuses from items and buffs convert into damage at " +
+                $"{Percent(TerminusTuning.FleetingAttackSpeedToDamageFraction)} instead of making you attack faster.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
@@ -130,7 +134,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"<style=cIsDamage>Grounding</style>. <style=cIsDamage>Heavy</style>. Leap along your aim and slam for " +
+                $"<style=cIsDamage>Fleeting</style>. <style=cIsDamage>Heavy</style>. Leap along your aim and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
                 $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
                 $"A fault line extends forward, dealing 50% damage and slowing enemies. " +
@@ -173,7 +177,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> with no fault line, " +
-                $"growing wider with fall speed and size. " +
+                $"dealing {Percent(TerminusTuning.CrushDamageMultiplier - 1f)} more damage and growing wider with fall speed and size. " +
                 $"It pulls enemies inward, launches them upward, and <style=cIsDamage>Stuns</style> them for " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
@@ -833,7 +837,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_CALAMITY" };
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
@@ -849,7 +853,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_GROUNDING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",

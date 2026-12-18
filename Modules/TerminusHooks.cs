@@ -258,6 +258,13 @@ namespace TerminusSurvivor.Modules
                         TerminusTuning.UndyingHealthFractionPerKillStack;
             }
 
+            if (TerminusBuffs.FleetingDebuff &&
+                self.HasBuff(TerminusBuffs.FleetingDebuff.buffIndex))
+            {
+                args.moveSpeedMultAdd -= TerminusTuning.FleetingSlowAmount;
+                args.attackSpeedMultAdd -= TerminusTuning.FleetingSlowAmount;
+            }
+
             TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
             if (apoptosis && apoptosis.IsReanimating)
             {

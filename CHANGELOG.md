@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 - Crush damage, faster Calamity Blast, Fleeting keyword
+
+- Version 0.8.1.
+- Crush: slam and shockwaves now deal 20% more damage (`CrushDamageMultiplier = 1.2`).
+- Calamity Blast: base shot interval lowered from `0.105s` to `0.08s`. The shot interval has a floor of `0.035s`, and effective attack speed for the interval has a floor of `0.75`. Decimation's second-shot stagger now scales down with the shot interval so fast shots cannot overwrite it.
+- Renamed the Grounding keyword to Fleeting and merged its description with Fleeting's attack speed-to-damage conversion. Fleeting now also applies Paladin Torpor's 60% attack and movement speed slow for 5s, matching its new description.
+
 ## 0.8.0 - Decimation, Shatterfall speed scaling, Grounding and balance pass
 
 - Version 0.8.0.
