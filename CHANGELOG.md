@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.6 - Fix doppelganger death pose during Shatterfall
+
+- Version 0.8.6.
+- `TerminusModelAnimator.Play` and `PlayAt` now ignore requests when the body is dead. This stops a late Shatterfall or Calamity Blast `OnExit` from clearing the `FullBody, Override` Death clip after a doppelganger dies mid-air. Before, the Utility machine's exit to Idle could override Death and expose the base layer's air state on the corpse.
+
 ## 0.8.5 - Fix Fleeting FieldAccessException
 
 - Version 0.8.5.

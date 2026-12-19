@@ -115,8 +115,19 @@ namespace TerminusSurvivor.Components
         // Slightly longer fades smooth the transitions between states.
         public const float FadeMultiplier = 1.5f;
 
+        // A late skill OnExit or FixedUpdate must not overwrite the Death clip.
+        // When a doppelganger dies during Shatterfall, its Utility machine is
+        // also sent to Idle, and Shatterfall.OnExit used to clear FullBody
+        // after Death started, exposing the base layer's air state on the corpse.
+        static bool IsDead(CharacterBody body)
+        {
+            return body && body.healthComponent && !body.healthComponent.alive;
+        }
+
         public static void Play(CharacterBody body, string layer, string state, float fade)
         {
+            if (IsDead(body))
+                return;
             Animator target = Get(body);
             if (!target)
                 return;
@@ -130,6 +141,8 @@ namespace TerminusSurvivor.Components
         public static void PlayAt(CharacterBody body, string layer, string state, float fade,
             float normalizedTime)
         {
+            if (IsDead(body))
+                return;
             Animator target = Get(body);
             if (!target)
                 return;
