@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.5 - Fix Fleeting FieldAccessException
+
+- Version 0.8.5.
+- Fixed a `FieldAccessException` on `CharacterBody.transform` in `TerminusFleeting.Apply` that broke Shatterfall's landing logic after the 0.8.0 Grounding changes. The origin now uses `source.gameObject.transform.position`.
+
 ## 0.8.4 - Remote animation stuck fixes
 
 - Version 0.8.4.

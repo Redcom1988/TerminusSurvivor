@@ -18,7 +18,7 @@ namespace TerminusSurvivor.Modules
             if (!NetworkServer.active || !source)
                 return;
 
-            Vector3 origin = source.transform.position;
+            Vector3 origin = source.gameObject.transform.position;
             float reach = TerminusTuning.FleetingHeight * Mathf.Max(0.01f, sizeScale);
             Vector3 bottom = origin + Vector3.up * (TerminusTuning.FleetingBottomOffset * Mathf.Max(0.01f, sizeScale));
             Vector3 top = origin + Vector3.up * reach;
