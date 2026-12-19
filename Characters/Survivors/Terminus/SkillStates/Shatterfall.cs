@@ -89,6 +89,7 @@ namespace TerminusSurvivor.SkillStates
         float recoveryTimer;
         float damageCoefficient;
         Vector3 slamPosition;
+        bool landedVisually;
 
         public override void FixedUpdate()
         {
@@ -115,9 +116,21 @@ namespace TerminusSurvivor.SkillStates
                     outer.SetNextStateToMain();
                 return;
             }
-            UpdateLeapAnimation();
+            if (!landedVisually)
+                UpdateLeapAnimation();
             if (!isAuthority)
+            {
+                // Observers cannot run Slam(), but they still need the landing
+                // clip. FallLand exits to Empty by itself.
+                if (!landedVisually && fixedAge >= 0.15f && characterMotor &&
+                    characterMotor.isGrounded)
+                {
+                    landedVisually = true;
+                    TerminusModelAnimator.Play(characterBody, "FullBody, Override",
+                        "FallLand", 0.1f);
+                }
                 return;
+            }
             // Quick drop after the apex, scaled with size so the leap is not
             // floaty when he is big.
             if (characterMotor && fixedAge > 0.15f)

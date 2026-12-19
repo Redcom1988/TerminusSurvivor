@@ -92,7 +92,7 @@ namespace TerminusSurvivor.Components
                     clientPhase = 0;
                     chargePlayed = false;
                     TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
-                    TerminusModelAnimator.RestoreLayers(body);
+                    TerminusModelAnimator.RestoreUpperLayers(body);
                     TerminusSounds.PlayUltimateExplosion(body.corePosition);
                     body.MarkAllStatsDirty();
                 }
@@ -178,6 +178,21 @@ namespace TerminusSurvivor.Components
         public void ResetForStage()
         {
             triggersThisStage = 0;
+        }
+
+        /// <summary>Stops a client-only Reanimate timeline if the body truly dies.</summary>
+        public void CancelClientReanimate()
+        {
+            if (NetworkServer.active)
+                return;
+            if (clientSequenceActive || buryModel)
+            {
+                clientSequenceActive = false;
+                clientPhase = 0;
+                chargePlayed = false;
+                EndBury();
+                Log.Debug("Passive", "Client Reanimate sequence cancelled by death.");
+            }
         }
 
         public float MaxApoptosis
@@ -357,7 +372,7 @@ namespace TerminusSurvivor.Components
             collapsing = false;
             Vector3 position = body ? body.corePosition : transform.position;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
-            TerminusModelAnimator.RestoreLayers(body);
+            TerminusModelAnimator.RestoreUpperLayers(body);
             TerminusSounds.PlayUltimateExplosion(position);
             TerminusSeethingRage rage = body ? body.GetComponent<TerminusSeethingRage>() : null;
             GameObject eruptionEffect = TerminusEffects.ApoptosisEruptionFor(body,

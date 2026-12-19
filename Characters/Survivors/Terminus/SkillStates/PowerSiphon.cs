@@ -139,13 +139,14 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (!isAuthority)
-                return;
+            // Observers play the idle loop too; QIntro has no exit transition.
             if (!idleStarted && fixedAge >= IntroDuration)
             {
                 idleStarted = true;
                 TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
             }
+            if (!isAuthority)
+                return;
 
             // Keep a visible funnel up only while the Siphon is actually active.
             vfxTimer -= Time.fixedDeltaTime;

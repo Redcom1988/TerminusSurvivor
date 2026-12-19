@@ -12,6 +12,9 @@ namespace TerminusSurvivor.SkillStates
     {
         public override void PlayDeathAnimation(float crossfadeDuration = 0.1f)
         {
+            TerminusApoptosis apoptosis = characterBody ? characterBody.GetComponent<TerminusApoptosis>() : null;
+            if (apoptosis)
+                apoptosis.CancelClientReanimate();
             TerminusModelAnimator.PlayDeath(characterBody);
         }
     }

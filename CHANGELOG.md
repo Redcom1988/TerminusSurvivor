@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.4 - Remote animation stuck fixes
+
+- Version 0.8.4.
+- `TerminusModelAnimator.RestoreLayers` now also clears the `FullBody, Override` layer. This fixes Death, Shatterfall, Reanimate, or stun poses staying on the model for observers after revival or recovery.
+- Reanimate now uses `RestoreUpperLayers`, so `UltExplode` can finish through its exit transition instead of being cut off or left active.
+- Observers now play Calamity Blast's `Blast` loop, Power Siphon's `QIdle` loop, and Shatterfall's `FallLand` clip. These used to play only on the owner.
+- A client-only Reanimate timeline is cancelled if the body truly dies, so it cannot override the death clip.
+
 ## 0.8.3 - Debug logging follows config
 
 - Version 0.8.3.

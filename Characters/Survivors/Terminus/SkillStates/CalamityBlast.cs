@@ -46,14 +46,14 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (!isAuthority)
-                return;
-
+            // Observers play the same loop pose while the volley runs.
             if (!blastLoopStarted && fixedAge >= BlastEnterDuration)
             {
                 blastLoopStarted = true;
                 TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
             }
+            if (!isAuthority)
+                return;
 
             if (!spentCharges)
             {

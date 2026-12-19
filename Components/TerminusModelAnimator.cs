@@ -179,8 +179,31 @@ namespace TerminusSurvivor.Components
             Log.Debug("Anim", "FullBody, Override/Death (upper layers muted)");
         }
 
-        /// <summary>Re-enables the upper layers after death or Reanimate.</summary>
+        /// <summary>
+        /// Re-enables every layer and clears all override clips. Use when
+        /// entering main, respawning, or recovering from a stun so a death,
+        /// Shatterfall, Reanimate, or interrupt pose cannot stay on the model.
+        /// </summary>
         public static void RestoreLayers(CharacterBody body)
+        {
+            Animator target = Get(body);
+            if (!target)
+                return;
+            ResetLayerToEmpty(target, "Gesture, Override");
+            ResetLayerToEmpty(target, "Special");
+            ResetLayerToEmpty(target, "FullBody, Override");
+            SetLayerWeight(target, "Gesture, Override", 1f);
+            SetLayerWeight(target, "FullBody, Override", 1f);
+            SetLayerWeight(target, "Special", 1f);
+            SetLayerWeight(target, "Aim", 0f);
+        }
+
+        /// <summary>
+        /// Clears the upper-body layers but leaves a full-body one-shot clip
+        /// playing. Reanimate uses this after UltExplode so the explosion can
+        /// finish and hand control back through its animator exit transition.
+        /// </summary>
+        public static void RestoreUpperLayers(CharacterBody body)
         {
             Animator target = Get(body);
             if (!target)
