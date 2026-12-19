@@ -74,6 +74,11 @@ namespace TerminusSurvivor.Networking
             // Only relay messages that came from a client to the server.
             if (NetworkServer.active && !fromServer)
             {
+                GameObject senderObject = Util.FindNetworkObject(bodyNetId);
+                CharacterBody senderBody = senderObject ? senderObject.GetComponent<CharacterBody>() : null;
+                TerminusApoptosis reanimating = senderBody ? senderBody.GetComponent<TerminusApoptosis>() : null;
+                if (reanimating && reanimating.IsReanimating)
+                    return;
                 new NetVfxSpawn(kind, variant, bodyNetId, position, rotation, scale, true, false)
                     .Send(NetworkDestination.Clients);
                 return;

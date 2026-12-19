@@ -155,6 +155,9 @@ namespace TerminusSurvivor.Networking
             CharacterBody body = obj ? obj.GetComponent<CharacterBody>() : null;
             if (!body)
                 return;
+            TerminusApoptosis reanimating = body.GetComponent<TerminusApoptosis>();
+            if (reanimating && reanimating.IsReanimating)
+                return;
             switch (kind)
             {
                 case 0:

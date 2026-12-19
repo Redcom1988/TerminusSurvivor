@@ -23,9 +23,11 @@ namespace TerminusSurvivor.Modules
             new Dictionary<HealthComponent, List<Credit>>();
         static float lastCleanup;
 
-        internal static void Record(CharacterBody attacker, CharacterBody victim)
+        internal static void Record(CharacterBody attacker, CharacterBody victim, float damageDealt)
         {
-            if (!NetworkServer.active || !attacker || !victim || attacker == victim)
+            if (!NetworkServer.active || !attacker || !victim || attacker == victim || damageDealt <= 0f)
+                return;
+            if (!attacker.healthComponent || !attacker.healthComponent.alive)
                 return;
             HealthComponent victimHealth = victim.healthComponent;
             if (!victimHealth || !victimHealth.alive)
@@ -102,6 +104,12 @@ namespace TerminusSurvivor.Modules
                 for (int i = 0; i < remove.Count; i++)
                     credits.Remove(remove[i]);
             }
+        }
+
+        internal static void Clear()
+        {
+            credits.Clear();
+            lastCleanup = 0f;
         }
 
         internal static List<CharacterBody> TakeAssists(CharacterBody victim, CharacterBody killer)

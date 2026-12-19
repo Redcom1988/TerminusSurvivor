@@ -220,6 +220,18 @@ namespace TerminusSurvivor.Components
             displayed = -1;
             SyncBuff();
             body.MarkAllStatsDirty();
+            Networking.NetPersistentSnapshot.Send(body);
+        }
+
+        /// <summary>Applies the server's saved bar to a freshly spawned client body.</summary>
+        public void ApplyClientSnapshot(float value)
+        {
+            if (NetworkServer.active)
+                return;
+            apoptosis = Mathf.Clamp(value, 0f, MaxApoptosis);
+            displayed = -1;
+            if (body)
+                body.MarkAllStatsDirty();
         }
 
         void SaveState()

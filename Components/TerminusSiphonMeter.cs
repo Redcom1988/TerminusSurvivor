@@ -64,6 +64,15 @@ namespace TerminusSurvivor.Components
                 state.siphonMeter = meter;
         }
 
+        public void ApplyClientSnapshot(float value)
+        {
+            if (NetworkServer.active)
+                return;
+            meter = Mathf.Clamp(value, 0f, MaxMeter);
+            localChangeUntil = 0f;
+            lastServerStacks = -1;
+        }
+
         public float MaxMeter
         {
             get
@@ -173,11 +182,15 @@ namespace TerminusSurvivor.Components
             int stacks = body.GetBuffCount(TerminusBuffs.Siphon.buffIndex);
             lastServerStacks = stacks;
             // Correct real drift (missed refunds, revives, late join) without
-            // overwriting the smooth local drain/refill every frame. Compare
-            // even when the stack did not change, so a rejected optimistic
-            // update is also corrected once its grace window ends.
-            if (Time.time >= localChangeUntil && Mathf.Abs(meter - stacks) > 1.25f)
-                meter = Mathf.Clamp(stacks, 0f, MaxMeter);
+            // overwriting the smooth local drain/refill every frame. Keep the
+            // local fractional part instead of snapping to the integer buff.
+            if (Time.time >= localChangeUntil)
+            {
+                float fraction = meter - Mathf.Floor(meter);
+                float corrected = stacks + fraction;
+                if (Mathf.Abs(meter - corrected) > 1.25f)
+                    meter = Mathf.Clamp(corrected, 0f, MaxMeter);
+            }
         }
 
         void FixedUpdate()

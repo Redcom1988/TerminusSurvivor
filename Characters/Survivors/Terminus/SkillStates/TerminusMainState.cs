@@ -9,22 +9,38 @@ namespace TerminusSurvivor.SkillStates
     public class TerminusMainState : GenericCharacterMain
     {
         Animator animator;
+        TerminusApoptosis apoptosis;
 
         public override void OnEnter()
         {
             base.OnEnter();
             animator = TerminusModelAnimator.Get(characterBody);
+            apoptosis = GetComponent<TerminusApoptosis>();
             if (animator)
             {
                 animator.enabled = true;
                 animator.speed = 1f;
-                TerminusModelAnimator.RestoreLayers(characterBody);
-                RefreshActiveSkillAnimations();
+                // A stun can end during Reanimate. Do not clear the Reanimate
+                // full-body clip by restoring the layers at that moment.
+                if (!apoptosis || !apoptosis.IsReanimating)
+                {
+                    TerminusModelAnimator.RestoreLayers(characterBody);
+                    RefreshActiveSkillAnimations();
+                }
             }
         }
 
         public override void HandleMovements()
         {
+            if (apoptosis && apoptosis.IsReanimating)
+            {
+                if (characterMotor)
+                {
+                    characterMotor.moveDirection = Vector3.zero;
+                    characterMotor.velocity = Vector3.zero;
+                }
+                return;
+            }
             base.HandleMovements();
             if (!characterDirection || !inputBank)
                 return;
@@ -76,7 +92,6 @@ namespace TerminusSurvivor.SkillStates
             // MoveX/MoveY are driven every frame by TerminusCameraFacing so
             // walking and strafing also work during attack states.
             float amount = inputBank ? Mathf.Clamp01(inputBank.moveVector.magnitude) : 0f;
-            TerminusApoptosis apoptosis = GetComponent<TerminusApoptosis>();
             if (apoptosis && apoptosis.IsReanimating)
                 amount = 0f;
             // Bigger and heavier means the walk cycle plays slower.

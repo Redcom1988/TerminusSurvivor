@@ -67,6 +67,23 @@ namespace TerminusSurvivor.Modules
         {
             if (self && self.body && damageInfo != null)
             {
+                // A client owner can send attacks during the one-way latency
+                // before the Reanimate event reaches it. Reject those hits
+                // server-side while the attacker is reanimating.
+                if (NetworkServer.active && damageInfo.attacker &&
+                    damageInfo.attacker != self.gameObject)
+                {
+                    TerminusApoptosis attackerApoptosis =
+                        damageInfo.attacker.GetComponent<TerminusApoptosis>();
+                    if (attackerApoptosis && attackerApoptosis.IsReanimating)
+                    {
+                        damageInfo.damage = 0f;
+                        damageInfo.force = Vector3.zero;
+                        damageInfo.rejected = true;
+                        orig(self, damageInfo);
+                        return;
+                    }
+                }
                 // Heavy body: only a fraction of knockback lands, and none during
                 // Shatterfall.
                 if (self.body.GetComponent<TerminusActionLock>())
@@ -174,6 +191,8 @@ namespace TerminusSurvivor.Modules
                 TerminusPersistentState persistent = master.GetComponent<TerminusPersistentState>();
                 if (persistent)
                     persistent.BeginStage();
+                if (NetworkServer.active)
+                    TerminusAssistTracker.Clear();
             }
             TerminusApoptosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusApoptosis>();
             for (int i = 0; i < all.Length; i++)

@@ -60,6 +60,23 @@ namespace TerminusSurvivor.Components
                 state.calamityProgress = progress;
         }
 
+        public void ApplyClientSnapshot(float value)
+        {
+            if (NetworkServer.active)
+                return;
+            progress = Mathf.Max(0f, value);
+            localChangeUntil = 0f;
+            mirrorSuppressedUntil = 0f;
+            stockSyncSuppressedUntil = 0f;
+            lastServerCharges = -1;
+            lastServerProgress = -1;
+            if (body)
+            {
+                body.MarkAllStatsDirty();
+                SyncStock();
+            }
+        }
+
         // Item-granted extra stock, read from the Secondary's own recalculated
         // maxStock while no charges are held. No specific item is named.
         int itemStockBonus;

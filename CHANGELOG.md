@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.1 - Reanimate guard, snapshot sync and meter precision fixes
+
+- Version 0.10.1.
+- During Reanimate, the server now rejects outgoing damage from the reanimating player, and `NetServerActions`/`NetVfxSpawn` ignore their messages. This closes the one-way latency gap where an authority client could still land one attack before the Reanimate event arrived.
+- `TerminusMainState.OnEnter` no longer calls `RestoreLayers` while Reanimate is active, so a stun ending during Reanimate cannot clear the collapse clip. `HandleMovements` is skipped while reanimating, which stops body turning and input movement during the freeze.
+- Assist tracking ignores zero-damage events and dead attackers, and clears at stage start.
+- Added `NetPersistentSnapshot`: the server sends the saved Apoptosis, Calamity Charge progress, and Siphon meter to clients when a new body spawns, so the fresh client body does not start with wrong values until the next buff sync.
+- Siphon client mirroring keeps the local fractional meter instead of snapping to the integer buff stack.
+- Pruned the per-body Calamity Blast audio throttle dictionaries and applied output volume for every local listener in split screen.
+
 ## 0.10.0 - Assists, Reanimate interruption/freeze, full persistence, per-body RTPCs
 
 - Version 0.10.0.

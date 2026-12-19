@@ -184,20 +184,16 @@ namespace TerminusSurvivor.Modules
         {
             if (!sourceObject)
                 return;
-            AkAudioListener listener = null;
             List<AkAudioListener> listeners = AkAudioListener.DefaultListeners.ListenerList;
+            float volume = Mathf.Clamp01(volumeMultiplier);
             for (int i = 0; i < listeners.Count; i++)
             {
                 if (listeners[i])
                 {
-                    listener = listeners[i];
-                    break;
+                    AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject,
+                        listeners[i].gameObject, volume);
                 }
             }
-            if (!listener)
-                return;
-            AkSoundEngine.SetGameObjectOutputBusVolume(sourceObject, listener.gameObject,
-                Mathf.Clamp01(volumeMultiplier));
         }
 
         // Blast volleys fire several shots close together. Throttle per body
@@ -213,6 +209,24 @@ namespace TerminusSurvivor.Modules
 
         static bool ShouldPlay(Dictionary<int, float> times, CharacterBody body, float interval)
         {
+            if (times.Count > 64)
+            {
+                List<int> stale = null;
+                foreach (KeyValuePair<int, float> pair in times)
+                {
+                    if (Time.time - pair.Value > 10f)
+                    {
+                        if (stale == null)
+                            stale = new List<int>();
+                        stale.Add(pair.Key);
+                    }
+                }
+                if (stale != null)
+                {
+                    for (int i = 0; i < stale.Count; i++)
+                        times.Remove(stale[i]);
+                }
+            }
             int key = body ? body.GetInstanceID() : 0;
             if (times.TryGetValue(key, out float last) && Time.time - last < interval)
                 return false;
