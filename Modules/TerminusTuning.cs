@@ -173,6 +173,8 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisPerNormalKill = 4f;
         public static float ApoptosisPerEliteKill = 12f;
         public static float ApoptosisPerBossKill = 45f;
+        // Recent Terminus damage within this window counts as an assist on death.
+        public static float ApoptosisAssistWindow = 10f;
         // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
         public static float ReanimateAssembleDuration = 1.8f;
         public static float ReanimateChargeDuration = 0.7f;

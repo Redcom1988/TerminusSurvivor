@@ -115,13 +115,19 @@ namespace TerminusSurvivor.Components
         // Slightly longer fades smooth the transitions between states.
         public const float FadeMultiplier = 1.5f;
 
+        bool deathPlaying;
+
         // A late skill OnExit or FixedUpdate must not overwrite the Death clip.
-        // When a doppelganger dies during Shatterfall, its Utility machine is
-        // also sent to Idle, and Shatterfall.OnExit used to clear FullBody
-        // after Death started, exposing the base layer's air state on the corpse.
+        // deathPlaying closes the race where an observer receives the Death
+        // state before the replicated health alive flag turns false.
         static bool IsDead(CharacterBody body)
         {
-            return body && body.healthComponent && !body.healthComponent.alive;
+            if (!body)
+                return false;
+            if (body.healthComponent && !body.healthComponent.alive)
+                return true;
+            TerminusModelAnimator holder = body.GetComponent<TerminusModelAnimator>();
+            return holder && holder.deathPlaying;
         }
 
         public static void Play(CharacterBody body, string layer, string state, float fade)
@@ -175,11 +181,14 @@ namespace TerminusSurvivor.Components
         /// Gesture, Special, and Aim sit above FullBody, so a late skill exit
         /// or aim pose can otherwise override parts of the death animation.
         /// </summary>
-        public static void PlayDeath(CharacterBody body)
+        public static void PlayDeath(CharacterBody body, bool reanimate = false)
         {
             Animator target = Get(body);
             if (!target)
                 return;
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            if (holder)
+                holder.deathPlaying = !reanimate;
             SetLayerWeight(target, "Gesture, Override", 0f);
             SetLayerWeight(target, "Special", 0f);
             SetLayerWeight(target, "Aim", 0f);
@@ -202,6 +211,9 @@ namespace TerminusSurvivor.Components
             Animator target = Get(body);
             if (!target)
                 return;
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            if (holder)
+                holder.deathPlaying = false;
             ResetLayerToEmpty(target, "Gesture, Override");
             ResetLayerToEmpty(target, "Special");
             ResetLayerToEmpty(target, "FullBody, Override");

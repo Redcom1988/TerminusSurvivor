@@ -699,7 +699,7 @@
 														</PropertyList>
 														<ReferenceList>
 															<Reference Name="ControlInput">
-																<ObjectRef Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+																<ObjectRef Name="VerticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
 															</Reference>
 															<Reference Name="Curve">
 																<Custom>
@@ -1630,7 +1630,7 @@
 														</PropertyList>
 														<ReferenceList>
 															<Reference Name="ControlInput">
-																<ObjectRef Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+																<ObjectRef Name="VerticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
 															</Reference>
 															<Reference Name="Curve">
 																<Custom>

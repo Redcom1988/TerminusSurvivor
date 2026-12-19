@@ -9,7 +9,7 @@
 						<Property Name="Max" Type="Real64" Value="400"/>
 					</PropertyList>
 				</GameParameter>
-				<GameParameter Name="VerrticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}">
+				<GameParameter Name="VerticalMomentum" ID="{52FEDEB0-2FC5-4380-8436-A1C8B61FD65D}">
 					<PropertyList>
 						<Property Name="InitialValue" Type="Real64" Value="0"/>
 					</PropertyList>

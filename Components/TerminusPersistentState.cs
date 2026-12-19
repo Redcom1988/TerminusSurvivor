@@ -14,6 +14,9 @@ namespace TerminusSurvivor.Components
     public class TerminusPersistentState : MonoBehaviour
     {
         public float apoptosis;
+        public int reanimateTriggersThisStage;
+        public float calamityProgress;
+        public float siphonMeter = TerminusTuning.SiphonMaxPoints;
         public int undyingPermanentStacks;
         public int undyingStageStacks;
 
@@ -65,6 +68,15 @@ namespace TerminusSurvivor.Components
             undyingPermanentStacks = Mathf.Min(TerminusTuning.UndyingHealthStackCap,
                 undyingPermanentStacks + keep);
             undyingStageStacks = 0;
+        }
+
+        /// <summary>Stage-start reset: roll Undying stacks and clear the per-stage Reanimate penalty.</summary>
+        public void BeginStage()
+        {
+            if (!NetworkServer.active)
+                return;
+            RollStageStacks();
+            reanimateTriggersThisStage = 0;
         }
     }
 }

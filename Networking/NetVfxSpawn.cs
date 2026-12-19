@@ -123,7 +123,8 @@ namespace TerminusSurvivor.Networking
                     if (muzzle)
                         TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, muzzle,
                             Vector3.zero, Quaternion.identity);
-                    TerminusSounds.PlayCalamityFire(muzzle ? muzzle.position : body.corePosition);
+                    TerminusSounds.PlayCalamityFire(body, muzzle ? muzzle.position : body.corePosition,
+                        Mathf.Max(1, (int)variant));
                     break;
                 }
                 case 2:
@@ -151,16 +152,16 @@ namespace TerminusSurvivor.Networking
                     break;
                 }
                 case 4:
-                    TerminusSounds.PlayAxeImpact(position);
+                    TerminusSounds.PlayAxeImpact(body, position);
                     break;
                 case 5:
-                    TerminusSounds.PlayShatterfallImpact(position);
+                    TerminusSounds.PlayShatterfallImpact(body, position, scale.x);
                     break;
                 case 6:
-                    TerminusSounds.PlaySiphonCharge(position);
+                    TerminusSounds.PlaySiphonCharge(body, position);
                     break;
                 case 7:
-                    TerminusSounds.PlayCalamityImpact(position);
+                    TerminusSounds.PlayCalamityImpact(body, position, Mathf.Max(1, (int)variant));
                     break;
             }
         }

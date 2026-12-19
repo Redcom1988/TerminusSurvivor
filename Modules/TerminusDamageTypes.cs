@@ -39,7 +39,10 @@ namespace TerminusSurvivor.Modules
                 return;
             CharacterBody attacker = report.attackerBody;
             CharacterBody victim = report.victimBody;
-            if (!attacker || !victim || !attacker.GetComponent<TerminusTalent>())
+            if (!attacker || !victim)
+                return;
+            TerminusAssistTracker.Record(attacker, victim);
+            if (!attacker.GetComponent<TerminusTalent>())
                 return;
             DamageInfo info = report.damageInfo;
             TerminusHitTracker tracker = attacker.GetComponent<TerminusHitTracker>();

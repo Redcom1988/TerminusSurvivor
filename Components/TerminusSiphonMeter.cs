@@ -43,6 +43,27 @@ namespace TerminusSurvivor.Components
             charges = GetComponent<TerminusCalamityCharge>();
         }
 
+        void Start()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (!state)
+                return;
+            meter = Mathf.Clamp(state.siphonMeter, 0f, MaxMeter);
+            displayedStacks = -1;
+            SyncBuff();
+        }
+
+        void SaveMeter()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (state)
+                state.siphonMeter = meter;
+        }
+
         public float MaxMeter
         {
             get
@@ -128,6 +149,7 @@ namespace TerminusSurvivor.Components
             if (amount <= 0f)
                 return;
             meter = Mathf.Min(MaxMeter, meter + amount);
+            SaveMeter();
             if (!NetworkServer.active)
                 localChangeUntil = Time.time + MirrorDelay;
             SyncBuff();
@@ -138,6 +160,7 @@ namespace TerminusSurvivor.Components
         {
             meter = MaxMeter;
             refillDelay = 0f;
+            SaveMeter();
             if (!NetworkServer.active)
                 localChangeUntil = Time.time + MirrorDelay;
             SyncBuff();
@@ -192,6 +215,8 @@ namespace TerminusSurvivor.Components
             if (grantTimer > 0f)
                 grantTimer -= dt;
 
+            if (NetworkServer.active)
+                SaveMeter();
             SyncBuff();
         }
 

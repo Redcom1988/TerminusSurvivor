@@ -63,6 +63,12 @@ namespace TerminusSurvivor.Components
                 active = null;
         }
 
+        /// <summary>Clears the action lock when Reanimate interrupts all skills.</summary>
+        public void CancelAll()
+        {
+            active = null;
+        }
+
         /// <summary>Stops the running axe once the cancel window has passed.</summary>
         public static void TryCancelPrimary(GameObject owner)
         {

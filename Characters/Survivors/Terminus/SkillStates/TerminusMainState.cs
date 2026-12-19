@@ -9,7 +9,6 @@ namespace TerminusSurvivor.SkillStates
     public class TerminusMainState : GenericCharacterMain
     {
         Animator animator;
-        float lastMomentumRtpc = -1f;
 
         public override void OnEnter()
         {
@@ -20,6 +19,7 @@ namespace TerminusSurvivor.SkillStates
                 animator.enabled = true;
                 animator.speed = 1f;
                 TerminusModelAnimator.RestoreLayers(characterBody);
+                RefreshActiveSkillAnimations();
             }
         }
 
@@ -52,25 +52,38 @@ namespace TerminusSurvivor.SkillStates
 
         bool deathPlayed;
 
+        void RefreshActiveSkillAnimations()
+        {
+            // Stun recovery returns Body to main, and RestoreLayers cleared
+            // every override layer. Replay the clip of any skill that is still
+            // active so its animation does not vanish after the stun.
+            EntityStateMachine machine = EntityStateMachine.FindByCustomName(gameObject, "Weapon");
+            if (machine && machine.state is MassacreAxe axe)
+                axe.RefreshAnimation();
+            machine = EntityStateMachine.FindByCustomName(gameObject, "Secondary");
+            if (machine && machine.state is CalamityBlast blast)
+                blast.RefreshAnimation();
+            machine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
+            if (machine && machine.state is Shatterfall shatterfall)
+                shatterfall.RefreshAnimation();
+            machine = EntityStateMachine.FindByCustomName(gameObject, "Special");
+            if (machine && machine.state is PowerSiphon siphon)
+                siphon.RefreshAnimation();
+        }
+
         void UpdateLocomotionParams()
         {
             // MoveX/MoveY are driven every frame by TerminusCameraFacing so
             // walking and strafing also work during attack states.
             float amount = inputBank ? Mathf.Clamp01(inputBank.moveVector.magnitude) : 0f;
+            TerminusApoptosis apoptosis = GetComponent<TerminusApoptosis>();
+            if (apoptosis && apoptosis.IsReanimating)
+                amount = 0f;
             // Bigger and heavier means the walk cycle plays slower.
             animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.RangeScaleFactor(characterBody)));
             animator.SetBool("Moving", amount > 0.05f);
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
-            if (!characterMotor.isGrounded)
-            {
-                float momentum = Mathf.Clamp01(Mathf.Abs(characterMotor.velocity.y) / 30f) * 100f;
-                if (!Mathf.Approximately(momentum, lastMomentumRtpc))
-                {
-                    lastMomentumRtpc = momentum;
-                    TerminusSounds.SetRTPC("VerticalMomentum", momentum);
-                }
-            }
             UpdateTurnAnimation(amount);
             UpdateFootsteps(amount);
             UpdateJumpAndLand();
@@ -88,13 +101,12 @@ namespace TerminusSurvivor.SkillStates
             Vector3 position = characterBody ? characterBody.corePosition : transform.position;
 
             if (wasGroundedForFx && !grounded && verticalSpeed > 0.5f)
-                TerminusSounds.PlayJump(position);
+                TerminusSounds.PlayJump(characterBody, position);
             else if (!wasGroundedForFx && grounded)
             {
                 // Landing volume follows how fast he was falling (0-100).
-                TerminusSounds.SetRTPC("VerticalMomentum",
-                    Mathf.Clamp01(lastFallSpeed / 30f) * 100f);
-                TerminusSounds.PlayLand(position);
+                float landMomentum = Mathf.Clamp01(lastFallSpeed / 30f) * 100f;
+                TerminusSounds.PlayLand(characterBody, position, landMomentum);
                 float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
                 Vector3 groundPosition = characterBody ? characterBody.footPosition : position;
                 // Vanilla effects must be spawned through EffectManager, or their
@@ -189,9 +201,9 @@ namespace TerminusSurvivor.SkillStates
             float scale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Log.Debug("Audio", $"Footstep fired: {side} scale={scale:0.##}");
             Vector3 soundPosition = characterBody ? characterBody.corePosition : transform.position;
-            TerminusSounds.PlayWalk(soundPosition);
+            TerminusSounds.PlayWalk(characterBody, soundPosition);
             float heavyVolume = 0.3f + 0.7f * Mathf.Clamp01((scale - 1f) / 2.2f);
-            TerminusSounds.PlayArmorHeavy(soundPosition, heavyVolume);
+            TerminusSounds.PlayArmorHeavy(characterBody, soundPosition, heavyVolume);
             TerminusEffects.SpawnShake(soundPosition, 0.195f * scale, 0.12f, 40f);
         }
 

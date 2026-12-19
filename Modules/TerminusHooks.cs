@@ -107,15 +107,32 @@ namespace TerminusSurvivor.Modules
 
             CharacterBody attacker = report.attackerBody;
             CharacterBody victim = report.victimBody;
-            if (!attacker || !victim)
+            if (!victim)
                 return;
 
-            TerminusApoptosis apoptosis = attacker.GetComponent<TerminusApoptosis>();
-            if (apoptosis)
-                apoptosis.AddFromKill(victim);
-            TerminusUndying undying = attacker.GetComponent<TerminusUndying>();
-            if (undying)
-                undying.AddKill(victim);
+            if (attacker)
+            {
+                TerminusApoptosis apoptosis = attacker.GetComponent<TerminusApoptosis>();
+                if (apoptosis)
+                    apoptosis.AddFromKill(victim);
+                TerminusUndying undying = attacker.GetComponent<TerminusUndying>();
+                if (undying)
+                    undying.AddKill(victim);
+            }
+
+            // Any other Terminus that damaged the victim recently gets the
+            // Apoptosis kill gain as an assist. Undying stacks stay kill-only.
+            System.Collections.Generic.List<CharacterBody> assists =
+                TerminusAssistTracker.TakeAssists(victim, attacker);
+            for (int i = 0; i < assists.Count; i++)
+            {
+                CharacterBody helper = assists[i];
+                if (!helper || helper == attacker)
+                    continue;
+                TerminusApoptosis helperApoptosis = helper.GetComponent<TerminusApoptosis>();
+                if (helperApoptosis)
+                    helperApoptosis.AddFromKill(victim);
+            }
         }
 
         static void OnHudAwake(On.RoR2.UI.HUD.orig_Awake orig, RoR2.UI.HUD self)
@@ -156,7 +173,7 @@ namespace TerminusSurvivor.Modules
                     continue;
                 TerminusPersistentState persistent = master.GetComponent<TerminusPersistentState>();
                 if (persistent)
-                    persistent.RollStageStacks();
+                    persistent.BeginStage();
             }
             TerminusApoptosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusApoptosis>();
             for (int i = 0; i < all.Length; i++)

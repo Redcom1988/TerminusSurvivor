@@ -120,7 +120,7 @@ namespace TerminusSurvivor.SkillStates
                 $"baseMaxStock={(specialSkill && specialSkill.skillDef ? specialSkill.skillDef.baseMaxStock : 0)}");
             TerminusModelAnimator.SetBool(characterBody, "Siphoning", true);
             TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
-            TerminusSounds.PlaySiphonActivate(characterBody ? characterBody.corePosition : transform.position);
+            TerminusSounds.PlaySiphonActivate(characterBody, characterBody ? characterBody.corePosition : transform.position);
             SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
             if (isAuthority && TerminusConfig.SiphonDebugOverlay != null && TerminusConfig.SiphonDebugOverlay.Value)
@@ -134,6 +134,16 @@ namespace TerminusSurvivor.SkillStates
 
         bool idleStarted;
         const float IntroDuration = 0.13f;
+
+        public void RefreshAnimation()
+        {
+            if (!raised)
+                return;
+            if (idleStarted)
+                TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
+            else
+                TerminusModelAnimator.Play(characterBody, "Special", "QIntro", 0.05f);
+        }
         float vfxTimer;
 
         public override void FixedUpdate()
@@ -145,6 +155,8 @@ namespace TerminusSurvivor.SkillStates
                 idleStarted = true;
                 TerminusModelAnimator.Play(characterBody, "Special", "QIdle", 0.1f);
             }
+            if (siphonLoop && characterBody)
+                TerminusSounds.UpdateBodyRtpc(siphonLoop, characterBody);
             if (!isAuthority)
                 return;
 
@@ -189,7 +201,7 @@ namespace TerminusSurvivor.SkillStates
                     meter.SetActive(false);
                 TerminusModelAnimator.SetBool(characterBody, "Siphoning", false);
                 TerminusModelAnimator.Play(characterBody, "Special", "QOutro", 0.05f);
-                TerminusSounds.PlaySiphonEnd(characterBody ? characterBody.corePosition : transform.position);
+                TerminusSounds.PlaySiphonEnd(characterBody, characterBody ? characterBody.corePosition : transform.position);
             }
         }
 

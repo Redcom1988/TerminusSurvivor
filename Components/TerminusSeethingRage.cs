@@ -14,7 +14,6 @@ namespace TerminusSurvivor.Components
     {
         CharacterBody body;
         TerminusApoptosis apoptosis;
-        float lastRtpc = -1f;
         float baseDesiredScale = 1f;
         float appliedScale = -1f;
         bool captured;
@@ -236,16 +235,7 @@ namespace TerminusSurvivor.Components
                 appliedScale = scale;
                 Log.Debug("Model", $"Seething Rage scale {scale:0.###} (desiredScale {targetScale:0.###})");
             }
-
-
-            // Feed the Wwise TerminusScale game parameter (100 default to 400 max).
-            float rtpc = Mathf.Lerp(TerminusTuning.TerminusScaleRtpcMin, TerminusTuning.TerminusScaleRtpcMax,
-                Mathf.Clamp01((scale - 1f) / Mathf.Max(0.01f, 100f * TerminusTuning.SeethingRageScalePerPercent)));
-            if (!Mathf.Approximately(rtpc, lastRtpc))
-            {
-                lastRtpc = rtpc;
-                AkSoundEngine.SetRTPCValue("TerminusScale", rtpc);
-            }
+            // TerminusScale is set per sound source in TerminusSounds now.
         }
     }
 }

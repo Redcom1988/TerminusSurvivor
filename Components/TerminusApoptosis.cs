@@ -1,3 +1,4 @@
+using EntityStates;
 using R2API.Networking;
 using RoR2;
 using TerminusSurvivor.Modules;
@@ -13,7 +14,27 @@ namespace TerminusSurvivor.Components
     public class TerminusApoptosis : MonoBehaviour
     {
         public float apoptosis;
-        public int triggersThisStage;
+
+        // Saved on the CharacterMaster so a mid-stage body respawn cannot
+        // reset the Reanimate revival penalty.
+        public int triggersThisStage
+        {
+            get
+            {
+                TerminusPersistentState state = TerminusPersistentState.Find(
+                    body ? body : GetComponent<CharacterBody>());
+                return state ? state.reanimateTriggersThisStage : 0;
+            }
+            set
+            {
+                if (!NetworkServer.active)
+                    return;
+                TerminusPersistentState state = TerminusPersistentState.Ensure(
+                    body ? body : GetComponent<CharacterBody>());
+                if (state)
+                    state.reanimateTriggersThisStage = Mathf.Max(0, value);
+            }
+        }
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -47,15 +68,38 @@ namespace TerminusSurvivor.Components
             clientPhase = 0;
             clientTimer = TerminusTuning.ReanimateDelay;
             chargePlayed = false;
-            TerminusModelAnimator.PlayDeath(body);
+            InterruptSkills();
+            if (motor)
+                motor.velocity = Vector3.zero;
+            TerminusModelAnimator.PlayDeath(body, true);
             body.MarkAllStatsDirty();
             Log.Debug("Passive", $"Client Reanimate sequence started ({clientTimer:0.##}s delay).");
+        }
+
+        void InterruptSkills()
+        {
+            string[] machines = { "Weapon", "Secondary", "Utility", "Special" };
+            for (int i = 0; i < machines.Length; i++)
+            {
+                EntityStateMachine machine = EntityStateMachine.FindByCustomName(gameObject, machines[i]);
+                if (!machine || (machine.IsInMainState() && !machine.HasPendingState()))
+                    continue;
+                // Apply the exit now instead of next FixedUpdate, so a skill's
+                // OnExit cannot play a clip after PlayDeath has started.
+                SerializableEntityStateType mainType = machine.mainStateType;
+                machine.SetState(EntityStateCatalog.InstantiateState(ref mainType));
+            }
+            TerminusActionLock actionLock = GetComponent<TerminusActionLock>();
+            if (actionLock)
+                actionLock.CancelAll();
         }
 
         void UpdateClientReanimate(float dt)
         {
             if (!clientSequenceActive || !body)
                 return;
+            if (motor)
+                motor.velocity = Vector3.zero;
             clientTimer -= dt;
             if (clientPhase == 0)
             {
@@ -76,7 +120,7 @@ namespace TerminusSurvivor.Components
                 clientTimer = TerminusTuning.ReanimateAssembleDuration + TerminusTuning.ReanimateChargeDuration;
                 chargePlayed = false;
                 TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
-                TerminusSounds.PlayUltimateForming(body.corePosition);
+                TerminusSounds.PlayUltimateForming(body, body.corePosition);
                 return;
             }
             if (clientPhase == 2)
@@ -93,7 +137,7 @@ namespace TerminusSurvivor.Components
                     chargePlayed = false;
                     TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
                     TerminusModelAnimator.RestoreUpperLayers(body);
-                    TerminusSounds.PlayUltimateExplosion(body.corePosition);
+                    TerminusSounds.PlayUltimateExplosion(body, body.corePosition);
                     body.MarkAllStatsDirty();
                 }
             }
@@ -200,7 +244,8 @@ namespace TerminusSurvivor.Components
 
         public void ResetForStage()
         {
-            triggersThisStage = 0;
+            if (NetworkServer.active)
+                triggersThisStage = 0;
         }
 
         /// <summary>Stops a client-only Reanimate timeline if the body truly dies.</summary>
@@ -263,6 +308,8 @@ namespace TerminusSurvivor.Components
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SaveState();
             SyncBuff();
+            if (TerminusBuffs.Apoptosis != null && body)
+                body.MarkAllStatsDirty();
         }
 
         /// <summary>Returns true when the incoming damage was consumed.</summary>
@@ -300,8 +347,11 @@ namespace TerminusSurvivor.Components
             pendingReanimate = true;
             pendingTimer = TerminusTuning.ReanimateDelay;
             chargePlayed = false;
+            // Stop active skills before the collapse, so no leap, shot, or
+            // upper-body clip can keep running or override the Reanimate clips.
+            InterruptSkills();
             // Play the death animation during the delay, then the reanimate sequence.
-            TerminusModelAnimator.PlayDeath(body);
+            TerminusModelAnimator.PlayDeath(body, true);
             // Clients run a visual-only copy of the same timeline, and root
             // themselves while it plays.
             if (body)
@@ -327,7 +377,7 @@ namespace TerminusSurvivor.Components
             if (motor)
                 motor.velocity = Vector3.zero;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltAssemble", 0.1f);
-            TerminusSounds.PlayUltimateForming(body ? body.corePosition : transform.position);
+            TerminusSounds.PlayUltimateForming(body, body ? body.corePosition : transform.position);
             Log.Message("Reanimate: collapsing.");
         }
 
@@ -337,6 +387,8 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active)
             {
                 UpdateClientReanimate(dt);
+                if (clientSequenceActive && motor)
+                    motor.velocity = Vector3.zero;
                 return;
             }
             if (invulnerabilityTimer > 0f)
@@ -398,7 +450,7 @@ namespace TerminusSurvivor.Components
             Vector3 position = body ? body.corePosition : transform.position;
             TerminusModelAnimator.Play(body, "FullBody, Override", "UltExplode", 0.05f);
             TerminusModelAnimator.RestoreUpperLayers(body);
-            TerminusSounds.PlayUltimateExplosion(position);
+            TerminusSounds.PlayUltimateExplosion(body, position);
             TerminusSeethingRage rage = body ? body.GetComponent<TerminusSeethingRage>() : null;
             GameObject eruptionEffect = TerminusEffects.ApoptosisEruptionFor(body,
                 rage && rage.RageBonus > 0f);

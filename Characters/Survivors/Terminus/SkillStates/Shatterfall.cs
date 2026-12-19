@@ -29,7 +29,7 @@ namespace TerminusSurvivor.SkillStates
             duration = TerminusTuning.ShatterfallLeapDuration;
             maxFallSpeed = 0f;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
-            TerminusSounds.PlayShatterfallLeap(characterBody ? characterBody.corePosition : transform.position);
+            TerminusSounds.PlayShatterfallLeap(characterBody, characterBody ? characterBody.corePosition : transform.position);
 
             // Leap where the player aims. Derive the direction from player to
             // aim point, not aimRay.origin to aim point: a camera ray starts on
@@ -149,6 +149,17 @@ namespace TerminusSurvivor.SkillStates
                 Slam();
         }
 
+        public void RefreshAnimation()
+        {
+            if (slammed || landedVisually)
+            {
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
+                return;
+            }
+            animPhase = 0;
+            UpdateLeapAnimation();
+        }
+
         void UpdateLeapAnimation()
         {
             if (!characterMotor)
@@ -221,9 +232,10 @@ namespace TerminusSurvivor.SkillStates
             radius *= sizeScale;
             Log.Debug("Abilities", $"Shatterfall airtime={fixedAge:0.##} impact={impactSpeed:0.##} damage={damageCoefficient:0.##} radius={radius:0.##} crush={crush}");
             // Landing/impact volume follows the fall speed (0-100).
-            TerminusSounds.SetRTPC("VerticalMomentum", airBonus * 100f);
-            TerminusSounds.PlayShatterfallImpact(position);
-            Networking.NetVfxSpawn.Send(characterBody, 5, 0, position, Quaternion.identity, Vector3.one);
+            float verticalMomentum = airBonus * 100f;
+            TerminusSounds.PlayShatterfallImpact(characterBody, position, verticalMomentum);
+            Networking.NetVfxSpawn.Send(characterBody, 5, 0, position, Quaternion.identity,
+                new Vector3(verticalMomentum, 1f, 1f));
             TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity, sizeScale * radiusScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);

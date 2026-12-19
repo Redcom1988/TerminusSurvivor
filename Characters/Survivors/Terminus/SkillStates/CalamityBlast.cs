@@ -105,6 +105,17 @@ namespace TerminusSurvivor.SkillStates
 
         float pendingSecondShot = -1f;
         string muzzleName = string.Empty;
+        int currentConsecutiveShot = 1;
+
+        public void RefreshAnimation()
+        {
+            if (returningBlast)
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", "BlastReturn", 0.1f);
+            else if (blastLoopStarted)
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Blast", 0.1f);
+            else
+                TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
+        }
 
         void FireOne(bool staggered)
         {
@@ -134,15 +145,15 @@ namespace TerminusSurvivor.SkillStates
                 ? TerminusTuning.DecimationBlastRadius
                 : TerminusTuning.BlastRadius;
 
-            TerminusSounds.SetRTPC("ConsecutiveShot", TerminusModelAnimator.NextConsecutiveShot(characterBody));
+            currentConsecutiveShot = TerminusModelAnimator.NextConsecutiveShot(characterBody);
             TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
             // Muzzle flash at the hand; the bullet itself is aimed from the camera ray.
             if (leftHand && TerminusEffects.MuzzleFlash)
                 TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, leftHand,
                     Vector3.zero, Quaternion.identity);
-            Networking.NetVfxSpawn.Send(characterBody, 1, 0,
+            Networking.NetVfxSpawn.Send(characterBody, 1, currentConsecutiveShot,
                 Vector3.zero, Quaternion.identity, Vector3.one);
-            TerminusSounds.PlayCalamityFire(origin);
+            TerminusSounds.PlayCalamityFire(characterBody, origin, currentConsecutiveShot);
             FireHitscan(origin, aimRay, coefficient, proc, blastRadius, decimation);
 
             // Decimation's second hit follows a short stagger. Never let the
@@ -226,8 +237,8 @@ namespace TerminusSurvivor.SkillStates
                         localSiphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
                 }
 
-                TerminusSounds.PlayCalamityImpact(hitPoint);
-                Networking.NetVfxSpawn.Send(characterBody, 7, 0, hitPoint,
+                TerminusSounds.PlayCalamityImpact(characterBody, hitPoint, currentConsecutiveShot);
+                Networking.NetVfxSpawn.Send(characterBody, 7, currentConsecutiveShot, hitPoint,
                     Quaternion.identity, Vector3.one);
                 Log.Debug("Abilities", $"Blast hit enemy={(hitEnemy ? hitInfo.hitHurtBox.healthComponent.name : "world")} " +
                     $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
@@ -314,8 +325,8 @@ namespace TerminusSurvivor.SkillStates
                 blast.Fire();
             }
 
-            TerminusSounds.PlayCalamityImpact(endPoint);
-            Networking.NetVfxSpawn.Send(characterBody, 7, 0, endPoint,
+            TerminusSounds.PlayCalamityImpact(characterBody, endPoint, currentConsecutiveShot);
+            Networking.NetVfxSpawn.Send(characterBody, 7, currentConsecutiveShot, endPoint,
                 Quaternion.identity, Vector3.one);
             Log.Debug("Abilities", $"Decimation blast hitEnemy={hitEnemy} point={endPoint} " +
                 $"radius={blastRadius:0.##} server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");

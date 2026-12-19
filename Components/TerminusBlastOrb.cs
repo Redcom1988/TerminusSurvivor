@@ -55,7 +55,7 @@ namespace TerminusSurvivor.Components
                         : TerminusTuning.BlastHealFraction;
                     ownerBody.healthComponent.Heal(ownerBody.maxHealth * heal, default);
                 }
-                TerminusSounds.PlayCalamityImpact(transform.position);
+                TerminusSounds.PlayCalamityImpact(ownerBody, transform.position, 1);
                 TerminusSiphonMeter siphon = controller.owner.GetComponent<TerminusSiphonMeter>();
                 if (siphon && !siphon.active)
                     siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);

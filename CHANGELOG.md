@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 - Assists, Reanimate interruption/freeze, full persistence, per-body RTPCs
+
+- Version 0.10.0.
+- Apoptosis now counts assists: any Terminus that damaged the victim within `ApoptosisAssistWindow` (10s) gets the Apoptosis kill gain if another player or the environment gets the final blow. Undying stacks stay kill-only.
+- Reanimate now interrupts active Weapon, Secondary, Utility, and Special states and clears the action lock on the server and on clients. During Reanimate the owner and observers zero movement velocity, and camera-facing/locomotion stop turning or walking the model.
+- Persisted the per-stage Reanimate revival counter (`triggersThisStage`) on the character master so a mid-stage body respawn no longer resets it.
+- Persisted Calamity Charge progress and the Abyssal Energy meter on the character master so they survive stage body respawns. The stage start roll also resets the Reanimate penalty on master state.
+- Death protection now sets a `deathPlaying` flag in `PlayDeath` (cleared by `RestoreLayers`) so an observer whose Death state arrives before the health update cannot have Death overwritten by a late skill exit.
+- All Wwise RTPCs (`TerminusScale`, `VerticalMomentum`, `ConsecutiveShot`) are now set on each sound source game object instead of globally. This stops two Terminus bodies on one machine from changing each other's pitch/volume. Fixed the Wwise game parameter typo `VerrticalMomentum` to `VerticalMomentum` and regenerated `TerminusSoundbank.bnk`.
+- Calamity Blast fire/impact throttles are now per body, not machine-wide.
+- `TerminusMainState.OnEnter` now replays the active skill's animation after `RestoreLayers`, so a skill that survives a stun no longer loses its animation.
+
 ## 0.9.0 - Persistent stacks across stages and Calamity Blast audio
 
 - Version 0.9.0.

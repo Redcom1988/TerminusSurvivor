@@ -1,6 +1,7 @@
 using static AkSoundEngine;
 using R2API;
 using RoR2;
+using TerminusSurvivor.Components;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -119,7 +120,8 @@ namespace TerminusSurvivor.Modules
             return true;
         }
 
-        static void Play(string[] events, Vector3 position, float volumeMultiplier = 1f)
+        static void Play(CharacterBody body, string[] events, Vector3 position,
+            float volumeMultiplier = 1f, float? verticalMomentum = null, int? consecutiveShot = null)
         {
             if (!UseWwise || events == null || events.Length == 0)
                 return;
@@ -132,6 +134,7 @@ namespace TerminusSurvivor.Modules
             GameObject sourceObject = new GameObject("TerminusOneShotSound");
             sourceObject.transform.position = position;
             sourceObject.AddComponent<AkGameObj>();
+            ApplyObjectRtpc(sourceObject, body, verticalMomentum, consecutiveShot);
             ApplyOutputVolume(sourceObject, volumeMultiplier);
             uint playingId = Util.PlaySound(eventName, sourceObject);
             if (playingId != 0)
@@ -141,6 +144,38 @@ namespace TerminusSurvivor.Modules
                 return;
             }
             UnityEngine.Object.Destroy(sourceObject);
+        }
+
+        // RTPCs are set on the source game object, not globally. Otherwise two
+        // Terminus bodies on one machine change each other's pitch and volume.
+        static void ApplyObjectRtpc(GameObject target, CharacterBody body,
+            float? verticalMomentum = null, int? consecutiveShot = null)
+        {
+            if (!target)
+                return;
+            if (body)
+                AkSoundEngine.SetRTPCValue("TerminusScale", ScaleRtpc(body), target);
+            if (verticalMomentum.HasValue)
+                AkSoundEngine.SetRTPCValue("VerticalMomentum", verticalMomentum.Value, target);
+            if (consecutiveShot.HasValue)
+                AkSoundEngine.SetRTPCValue("ConsecutiveShot", consecutiveShot.Value, target);
+        }
+
+        internal static float ScaleRtpc(CharacterBody body)
+        {
+            if (!body)
+                return TerminusTuning.TerminusScaleRtpcMin;
+            float scale = TerminusSeethingRage.ScaleFactor(body);
+            return Mathf.Lerp(TerminusTuning.TerminusScaleRtpcMin, TerminusTuning.TerminusScaleRtpcMax,
+                Mathf.Clamp01((scale - 1f) /
+                Mathf.Max(0.01f, 100f * TerminusTuning.SeethingRageScalePerPercent)));
+        }
+
+        internal static void UpdateBodyRtpc(GameObject target, CharacterBody body)
+        {
+            if (!target || !body)
+                return;
+            AkSoundEngine.SetRTPCValue("TerminusScale", ScaleRtpc(body), target);
         }
 
         // Wwise attenuation handles distance. This only applies config volume
@@ -165,55 +200,72 @@ namespace TerminusSurvivor.Modules
                 Mathf.Clamp01(volumeMultiplier));
         }
 
-        // Blast volleys fire several shots 0.08s apart (Decimation adds two
-        // impacts per shot), and repeated identical samples stack into a very
-        // loud blast. Keep one fire/impact voice per short window and trim
-        // their output volume.
+        // Blast volleys fire several shots close together. Throttle per body
+        // and trim volume so overlapping identical samples do not stack into a
+        // very loud blast. A second Terminus on the same machine keeps its own
+        // timer.
         const float CalamityFireVolume = 0.8f;
         const float CalamityImpactVolume = 0.65f;
         const float CalamityFireMinInterval = 0.05f;
         const float CalamityImpactMinInterval = 0.06f;
-        static float lastCalamityFireTime = -10f;
-        static float lastCalamityImpactTime = -10f;
+        static readonly Dictionary<int, float> lastCalamityFireTimes = new Dictionary<int, float>();
+        static readonly Dictionary<int, float> lastCalamityImpactTimes = new Dictionary<int, float>();
 
-        internal static void PlayAxeSwing(Vector3 position) => Play(AxeSwingEvents, position);
-        internal static void PlayAxeImpact(Vector3 position) => Play(AxeImpactEvents, position);
-        internal static void PlayCalamityFire(Vector3 position)
+        static bool ShouldPlay(Dictionary<int, float> times, CharacterBody body, float interval)
         {
-            if (Time.time - lastCalamityFireTime < CalamityFireMinInterval)
-                return;
-            lastCalamityFireTime = Time.time;
-            Play(CalamityFireEvents, position, CalamityFireVolume);
-        }
-        internal static void PlayCalamityImpact(Vector3 position)
-        {
-            if (Time.time - lastCalamityImpactTime < CalamityImpactMinInterval)
-                return;
-            lastCalamityImpactTime = Time.time;
-            Play(CalamityImpactEvents, position, CalamityImpactVolume);
-        }
-        internal static void PlayCalamityTail(Vector3 position) => Play(CalamityTailEvents, position);
-        internal static void PlaySiphonActivate(Vector3 position) => Play(SiphonActivateEvents, position);
-        internal static void PlaySiphonEnd(Vector3 position) => Play(SiphonEndEvents, position);
-        internal static void PlaySiphonImpact(Vector3 position) => Play(SiphonImpactEvents, position);
-        internal static void PlaySiphonCharge(Vector3 position) => Play(SiphonChargeEvents, position);
-        internal static void PlayShatterfallLeap(Vector3 position) => Play(ShatterfallLeapEvents, position);
-        // Pitch and weight are handled by the TerminusScale RTPC in Wwise.
-        internal static void PlayShatterfallImpact(Vector3 position) =>
-            Play(ShatterfallImpactEvents, position);
-        internal static void PlayUltimateActivation(Vector3 position) => Play(UltimateActivationEvents, position);
-        internal static void PlayUltimateForming(Vector3 position) => Play(UltimateFormingEvents, position);
-        internal static void PlayUltimateExplosion(Vector3 position) => Play(UltimateExplosionEvents, position);
-        internal static void PlayWalk(Vector3 position) => Play(WalkEvents, position);
-        internal static void SetRTPC(string name, float value)
-        {
-            AkSoundEngine.SetRTPCValue(name, value);
+            int key = body ? body.GetInstanceID() : 0;
+            if (times.TryGetValue(key, out float last) && Time.time - last < interval)
+                return false;
+            times[key] = Time.time;
+            return true;
         }
 
-        internal static void PlayJump(Vector3 position) => Play(JumpEvents, position);
-        internal static void PlayLand(Vector3 position) => Play(LandEvents, position);
-        internal static void PlayArmorHeavy(Vector3 position, float volumeMultiplier = 1f) =>
-            Play(ArmorHeavyEvents, position, volumeMultiplier);
+        internal static void PlayAxeSwing(CharacterBody body, Vector3 position) =>
+            Play(body, AxeSwingEvents, position);
+        internal static void PlayAxeImpact(CharacterBody body, Vector3 position) =>
+            Play(body, AxeImpactEvents, position);
+        internal static void PlayCalamityFire(CharacterBody body, Vector3 position, int consecutiveShot)
+        {
+            if (!ShouldPlay(lastCalamityFireTimes, body, CalamityFireMinInterval))
+                return;
+            Play(body, CalamityFireEvents, position, CalamityFireVolume, null,
+                Mathf.Max(1, consecutiveShot));
+        }
+        internal static void PlayCalamityImpact(CharacterBody body, Vector3 position, int consecutiveShot)
+        {
+            if (!ShouldPlay(lastCalamityImpactTimes, body, CalamityImpactMinInterval))
+                return;
+            Play(body, CalamityImpactEvents, position, CalamityImpactVolume, null,
+                Mathf.Max(1, consecutiveShot));
+        }
+        internal static void PlayCalamityTail(CharacterBody body, Vector3 position, int consecutiveShot = 1) =>
+            Play(body, CalamityTailEvents, position, 1f, null, Mathf.Max(1, consecutiveShot));
+        internal static void PlaySiphonActivate(CharacterBody body, Vector3 position) =>
+            Play(body, SiphonActivateEvents, position);
+        internal static void PlaySiphonEnd(CharacterBody body, Vector3 position) =>
+            Play(body, SiphonEndEvents, position);
+        internal static void PlaySiphonImpact(CharacterBody body, Vector3 position) =>
+            Play(body, SiphonImpactEvents, position);
+        internal static void PlaySiphonCharge(CharacterBody body, Vector3 position) =>
+            Play(body, SiphonChargeEvents, position);
+        internal static void PlayShatterfallLeap(CharacterBody body, Vector3 position) =>
+            Play(body, ShatterfallLeapEvents, position);
+        internal static void PlayShatterfallImpact(CharacterBody body, Vector3 position, float verticalMomentum) =>
+            Play(body, ShatterfallImpactEvents, position, 1f, verticalMomentum);
+        internal static void PlayUltimateActivation(CharacterBody body, Vector3 position) =>
+            Play(body, UltimateActivationEvents, position);
+        internal static void PlayUltimateForming(CharacterBody body, Vector3 position) =>
+            Play(body, UltimateFormingEvents, position);
+        internal static void PlayUltimateExplosion(CharacterBody body, Vector3 position) =>
+            Play(body, UltimateExplosionEvents, position);
+        internal static void PlayWalk(CharacterBody body, Vector3 position) =>
+            Play(body, WalkEvents, position);
+        internal static void PlayJump(CharacterBody body, Vector3 position) =>
+            Play(body, JumpEvents, position);
+        internal static void PlayLand(CharacterBody body, Vector3 position, float verticalMomentum) =>
+            Play(body, LandEvents, position, 1f, verticalMomentum);
+        internal static void PlayArmorHeavy(CharacterBody body, Vector3 position, float volumeMultiplier = 1f) =>
+            Play(body, ArmorHeavyEvents, position, volumeMultiplier);
 
         internal static GameObject StartSiphonLoop(GameObject owner)
         {
@@ -224,6 +276,7 @@ namespace TerminusSurvivor.Modules
             loopObject.transform.SetParent(owner.transform, false);
             loopObject.transform.localPosition = Vector3.zero;
             loopObject.AddComponent<AkGameObj>();
+            ApplyObjectRtpc(loopObject, owner.GetComponent<CharacterBody>());
             ApplyOutputVolume(loopObject, 1f);
 
             uint playingId = Util.PlaySound(SiphonLoopEvents[0], loopObject);

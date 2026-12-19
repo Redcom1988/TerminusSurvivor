@@ -68,11 +68,17 @@ namespace TerminusSurvivor.SkillStates
             axeClip = comboFinisher ? "Shoot2" : "Shoot";
         }
 
+        public void RefreshAnimation()
+        {
+            if (!string.IsNullOrEmpty(axeClip))
+                TerminusModelAnimator.Play(characterBody, "Gesture, Override", axeClip, 0.1f);
+        }
+
         void PlaySwingFeedback()
         {
             // Every machine hears the local swing sound. Only the owner spawns
             // the VFX and relays it, so the other copies cannot duplicate it.
-            TerminusSounds.PlayAxeSwing(characterBody ? characterBody.corePosition : transform.position);
+            TerminusSounds.PlayAxeSwing(characterBody, characterBody ? characterBody.corePosition : transform.position);
             if (!isAuthority)
                 return;
             // Visual only: a red slash while the Rage damage boost is active.
@@ -266,7 +272,7 @@ namespace TerminusSurvivor.SkillStates
             if (swingHits > 0)
             {
                 Vector3 impactPosition = characterBody ? characterBody.corePosition : transform.position;
-                TerminusSounds.PlayAxeImpact(impactPosition);
+                TerminusSounds.PlayAxeImpact(characterBody, impactPosition);
                 Networking.NetVfxSpawn.Send(characterBody, 4, 0, impactPosition,
                     Quaternion.identity, Vector3.one);
             }

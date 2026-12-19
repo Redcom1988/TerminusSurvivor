@@ -35,6 +35,31 @@ namespace TerminusSurvivor.Components
             body = GetComponent<CharacterBody>();
         }
 
+        void Start()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (!state)
+                return;
+            progress = Mathf.Max(0f, state.calamityProgress);
+            displayedCharges = -1;
+            displayedProgress = -1;
+            displayedArmorStacks = -1;
+            SyncBuff();
+            SyncStock();
+            body.MarkAllStatsDirty();
+        }
+
+        void SaveState()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (state)
+                state.calamityProgress = progress;
+        }
+
         // Item-granted extra stock, read from the Secondary's own recalculated
         // maxStock while no charges are held. No specific item is named.
         int itemStockBonus;
@@ -94,6 +119,7 @@ namespace TerminusSurvivor.Components
                 amount *= Mathf.Lerp(maxMultiplier, 1f, filled);
             }
             progress = Mathf.Min(MaxCharges, progress + amount);
+            SaveState();
             Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
             if (!NetworkServer.active)
                 localChangeUntil = Time.time + MirrorDelay;
@@ -108,6 +134,7 @@ namespace TerminusSurvivor.Components
             if (Charges <= 0)
                 return;
             progress = Mathf.Max(0f, progress - 1f);
+            SaveState();
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
             if (secondary)
                 secondary.stock = Mathf.Max(0, secondary.stock - 1);
@@ -168,6 +195,9 @@ namespace TerminusSurvivor.Components
                 return;
             // The game computed 1 + item stock here; remember the item part.
             itemStockBonus = Mathf.Max(0, secondary.maxStock - 1);
+            if (progress > MaxCharges)
+                progress = MaxCharges;
+            SaveState();
             // Only the base charge may recharge.
             SetMaxStock(secondary, 1 + Charges);
         }
@@ -179,6 +209,7 @@ namespace TerminusSurvivor.Components
                 return 0;
             // Only fully charged pips are consumed; the partial one carries over.
             progress -= spent;
+            SaveState();
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();
@@ -202,6 +233,7 @@ namespace TerminusSurvivor.Components
             if (amount <= 0f)
                 return;
             progress = Mathf.Min(MaxCharges, progress + amount);
+            SaveState();
             SyncBuff();
             SyncStock();
         }

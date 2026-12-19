@@ -128,19 +128,21 @@ namespace TerminusSurvivor.Components
                 if (!animator)
                     return;
             }
+            TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
+            bool frozen = apoptosis && apoptosis.IsReanimating;
             if (inputBank)
             {
                 Vector3 aim = inputBank.aimDirection;
                 aim.y = 0f;
                 bool hasAim = aim.sqrMagnitude > 0.0001f;
-                if (hasAim && direction && Util.HasEffectiveAuthority(body.gameObject))
+                if (hasAim && direction && !frozen && Util.HasEffectiveAuthority(body.gameObject))
                 {
                     // Snap the body root to the camera aim every frame. Do not
                     // rely on moveVector smoothing: attack states can leave it
                     // facing old movement input.
                     direction.forward = aim.normalized;
                 }
-                UpdateLocomotion(hasAim ? aim.normalized : Vector3.forward);
+                UpdateLocomotion(frozen ? Vector3.zero : (hasAim ? aim.normalized : Vector3.forward), frozen);
             }
             UpdateAimLayer();
             int gestureLayer = animator.GetLayerIndex("Gesture, Override");
@@ -174,8 +176,15 @@ namespace TerminusSurvivor.Components
             pelvis.rotation = Quaternion.AngleAxis(correction, Vector3.up) * pelvis.rotation;
         }
 
-        void UpdateLocomotion(Vector3 flatForward)
+        void UpdateLocomotion(Vector3 flatForward, bool frozen = false)
         {
+            if (frozen)
+            {
+                smoothedMove = Vector2.zero;
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", 0f);
+                return;
+            }
             Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
             Quaternion facing = Quaternion.LookRotation(flatForward, Vector3.up);
             Vector3 localMove = Quaternion.Inverse(facing) * move;
