@@ -165,10 +165,33 @@ namespace TerminusSurvivor.Modules
                 Mathf.Clamp01(volumeMultiplier));
         }
 
+        // Blast volleys fire several shots 0.08s apart (Decimation adds two
+        // impacts per shot), and repeated identical samples stack into a very
+        // loud blast. Keep one fire/impact voice per short window and trim
+        // their output volume.
+        const float CalamityFireVolume = 0.8f;
+        const float CalamityImpactVolume = 0.65f;
+        const float CalamityFireMinInterval = 0.05f;
+        const float CalamityImpactMinInterval = 0.06f;
+        static float lastCalamityFireTime = -10f;
+        static float lastCalamityImpactTime = -10f;
+
         internal static void PlayAxeSwing(Vector3 position) => Play(AxeSwingEvents, position);
         internal static void PlayAxeImpact(Vector3 position) => Play(AxeImpactEvents, position);
-        internal static void PlayCalamityFire(Vector3 position) => Play(CalamityFireEvents, position);
-        internal static void PlayCalamityImpact(Vector3 position) => Play(CalamityImpactEvents, position);
+        internal static void PlayCalamityFire(Vector3 position)
+        {
+            if (Time.time - lastCalamityFireTime < CalamityFireMinInterval)
+                return;
+            lastCalamityFireTime = Time.time;
+            Play(CalamityFireEvents, position, CalamityFireVolume);
+        }
+        internal static void PlayCalamityImpact(Vector3 position)
+        {
+            if (Time.time - lastCalamityImpactTime < CalamityImpactMinInterval)
+                return;
+            lastCalamityImpactTime = Time.time;
+            Play(CalamityImpactEvents, position, CalamityImpactVolume);
+        }
         internal static void PlayCalamityTail(Vector3 position) => Play(CalamityTailEvents, position);
         internal static void PlaySiphonActivate(Vector3 position) => Play(SiphonActivateEvents, position);
         internal static void PlaySiphonEnd(Vector3 position) => Play(SiphonEndEvents, position);

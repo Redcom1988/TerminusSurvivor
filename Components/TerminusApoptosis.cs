@@ -164,6 +164,29 @@ namespace TerminusSurvivor.Components
             teamComponent = GetComponent<TeamComponent>();
         }
 
+        void Start()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            // Restore Apoptosis saved on the master by the previous body.
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (!state)
+                return;
+            apoptosis = Mathf.Clamp(state.apoptosis, 0f, MaxApoptosis);
+            displayed = -1;
+            SyncBuff();
+            body.MarkAllStatsDirty();
+        }
+
+        void SaveState()
+        {
+            if (!NetworkServer.active)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (state)
+                state.apoptosis = Mathf.Clamp(apoptosis, 0f, MaxApoptosis);
+        }
+
         void Update()
         {
             // Clients mirror Apoptosis from the networked buff stack so size,
@@ -208,6 +231,7 @@ namespace TerminusSurvivor.Components
             amount /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
             amount *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + amount);
+            SaveState();
             SyncBuff();
         }
 
@@ -237,6 +261,7 @@ namespace TerminusSurvivor.Components
             gain *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + gain);
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
+            SaveState();
             SyncBuff();
         }
 
@@ -411,6 +436,7 @@ namespace TerminusSurvivor.Components
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
             // Reset the bar only now, so he keeps his size through the collapse.
             apoptosis = 0f;
+            SaveState();
             SyncBuff();
             // With Seething Rage, the eruption's own hits seed the new bar at a
             // lower rate. Do this before the post-eruption lock starts; the lock

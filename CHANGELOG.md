@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 - Persistent stacks across stages and Calamity Blast audio
+
+- Version 0.9.0.
+- Apoptosis and Undying Vitality stacks are now saved on a `TerminusPersistentState` component on the CharacterMaster. RoR2 respawns a new CharacterBody on every stage change, so body fields were lost before. New bodies restore Apoptosis and Undying buffers from the master, and the stage-start roll now reads master state.
+- Undying keeps 75% of stage stacks as permanent at a new stage as before; plain permanent and current-stage stacks now survive stage transitions too.
+- Calamity Blast fire and impact sounds now have a short per-machine throttle and lower output volume. This stops overlapping volley/Decimation samples from stacking into very loud hits.
+
 ## 0.8.6 - Fix doppelganger death pose during Shatterfall
 
 - Version 0.8.6.

@@ -144,6 +144,20 @@ namespace TerminusSurvivor.Modules
 
         static void OnStageStart(Stage stage)
         {
+            // Masters survive stage changes even though bodies are respawned.
+            // Roll each master's Undying stage stacks before/independently of
+            // any new body, so a body spawned after this event still sees the
+            // converted permanent stacks.
+            var masters = CharacterMaster.readOnlyInstancesList;
+            for (int i = 0; i < masters.Count; i++)
+            {
+                CharacterMaster master = masters[i];
+                if (!master)
+                    continue;
+                TerminusPersistentState persistent = master.GetComponent<TerminusPersistentState>();
+                if (persistent)
+                    persistent.RollStageStacks();
+            }
             TerminusApoptosis[] all = UnityEngine.Object.FindObjectsOfType<TerminusApoptosis>();
             for (int i = 0; i < all.Length; i++)
                 all[i].ResetForStage();

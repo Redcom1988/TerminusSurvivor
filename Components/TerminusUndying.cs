@@ -7,22 +7,35 @@ namespace TerminusSurvivor.Components
 {
     /// <summary>
     /// Undying kill stacks. Kills during a stage give temporary max health
-    /// stacks. At the start of the next stage, half of the stage stacks become
-    /// permanent run stacks. Stacks persist through Reanimate.
+    /// stacks. At the start of the next stage, 75% of the stage stacks become
+    /// permanent run stacks. State is stored on the CharacterMaster so it
+    /// survives the body respawn on every stage change.
     /// </summary>
     public class TerminusUndying : MonoBehaviour
     {
         CharacterBody body;
-        int permanentStacks;
-        int stageStacks;
+        TerminusPersistentState state;
         int cachedBuffStacks = -1;
+
+        TerminusPersistentState State
+        {
+            get
+            {
+                if (!state && NetworkServer.active)
+                    state = TerminusPersistentState.Ensure(body ? body : GetComponent<CharacterBody>());
+                return state;
+            }
+        }
 
         public int TotalStacks
         {
             get
             {
                 if (NetworkServer.active)
-                    return permanentStacks + stageStacks;
+                {
+                    TerminusPersistentState persistent = State;
+                    return persistent ? persistent.UndyingTotalStacks : 0;
+                }
                 if (body && TerminusBuffs.Undying != null)
                     return body.GetBuffCount(TerminusBuffs.Undying.buffIndex);
                 return 0;
@@ -34,18 +47,33 @@ namespace TerminusSurvivor.Components
             body = GetComponent<CharacterBody>();
         }
 
+        void Start()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            // New body on a new stage: restore the stacks saved on the master.
+            if (State)
+            {
+                SyncBuff();
+                body.MarkAllStatsDirty();
+            }
+        }
+
         public void AddKill(CharacterBody victim)
         {
             if (!NetworkServer.active || !body || !victim)
                 return;
             if (!TerminusTalent.Has(body, TerminusTalent.Talent.Undying))
                 return;
+            TerminusPersistentState persistent = State;
+            if (!persistent)
+                return;
             int gain = victim.isBoss ? TerminusTuning.UndyingBossKillStacks
                 : (victim.isElite ? TerminusTuning.UndyingEliteKillStacks : 1);
-            int room = Mathf.Max(0, TerminusTuning.UndyingHealthStackCap - permanentStacks - stageStacks);
-            if (room <= 0)
+            int before = persistent.UndyingTotalStacks;
+            persistent.AddUndyingStacks(gain);
+            if (persistent.UndyingTotalStacks == before)
                 return;
-            stageStacks += Mathf.Min(room, gain);
             SyncBuff();
             body.MarkAllStatsDirty();
         }
@@ -54,10 +82,10 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body)
                 return;
-            int keep = Mathf.FloorToInt(stageStacks *
-                Mathf.Clamp01(TerminusTuning.UndyingStageStackKeepFraction));
-            permanentStacks = Mathf.Min(TerminusTuning.UndyingHealthStackCap, permanentStacks + keep);
-            stageStacks = 0;
+            TerminusPersistentState persistent = State;
+            if (!persistent)
+                return;
+            persistent.RollStageStacks();
             SyncBuff();
             body.MarkAllStatsDirty();
         }
@@ -66,8 +94,8 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body || TerminusBuffs.Undying == null)
                 return;
-            int total = Mathf.Clamp(permanentStacks + stageStacks, 0,
-                TerminusTuning.UndyingHealthStackCap);
+            TerminusPersistentState persistent = State;
+            int total = persistent ? persistent.UndyingTotalStacks : 0;
             body.SetBuffCount(TerminusBuffs.Undying.buffIndex, total);
         }
 
