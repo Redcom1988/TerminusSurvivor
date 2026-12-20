@@ -57,11 +57,13 @@ namespace TerminusSurvivor.Networking
                 case 3: // FaultLine
                     w.Write(position); w.Write(forward); w.Write(f1);
                     break;
-                case 5: // SpendSiphon
-                    w.Write(f1);
+                case 5: // SpendAllSiphon (no payload)
+                    break;
+                case 7: // SpendAllCharges (no payload)
                     break;
                 case 6: // OathRise
                     w.Write(b1);
+                    w.Write(f1);
                     break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
@@ -92,10 +94,12 @@ namespace TerminusSurvivor.Networking
                     i1 = r.ReadInt32();
                     break;
                 case 5:
-                    f1 = r.ReadSingle();
+                    break;
+                case 7:
                     break;
                 case 6:
                     b1 = r.ReadBoolean();
+                    f1 = r.ReadSingle();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -128,20 +132,26 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendSpendSiphon(CharacterBody body, float amount)
+        public static void SendSpendSiphon(CharacterBody body)
         {
-            if (amount <= 0f) return;
             NetServerActions msg = Make(5, body);
             if (msg == null) return;
-            msg.f1 = amount;
             msg.SendOrApply();
         }
 
-        public static void SendOathRise(CharacterBody body, bool crush)
+        public static void SendSpendAllCharges(CharacterBody body)
+        {
+            NetServerActions msg = Make(7, body);
+            if (msg == null) return;
+            msg.SendOrApply();
+        }
+
+        public static void SendOathRise(CharacterBody body, bool crush, float kneelTime)
         {
             NetServerActions msg = Make(6, body);
             if (msg == null) return;
             msg.b1 = crush;
+            msg.f1 = Mathf.Max(0f, kneelTime);
             msg.SendOrApply();
         }
 
@@ -329,20 +339,31 @@ namespace TerminusSurvivor.Networking
                 }
                 case 5:
                 {
+                    // Spend all true Abyssal Energy on the server, not a client estimate.
                     TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
                     if (siphon)
-                        siphon.SpendMeter(f1);
+                        siphon.SpendMeter(siphon.meter);
                     break;
                 }
                 case 6:
                 {
-                    // Undying Oath rise: heal, gain a charge, and pulse.
-                    if (body.healthComponent)
-                        TerminusHealth.HealFraction(body.healthComponent,
-                            TerminusTuning.UndyingOathHealFraction);
-                    TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
-                    if (oathCharges)
-                        oathCharges.AddCharge(TerminusTuning.UndyingOathChargeGain);
+                    // Undying Oath rise: rewards scale with completed seconds knelt.
+                    float interval = Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval);
+                    int maxTicks = Mathf.Max(0, Mathf.FloorToInt(
+                        TerminusTuning.UndyingOathMaxDuration / interval + 0.0001f));
+                    int ticks = Mathf.Clamp(
+                        Mathf.FloorToInt(Mathf.Max(0f, f1) / interval + 0.0001f),
+                        0, maxTicks);
+                    if (ticks > 0)
+                    {
+                        if (body.healthComponent)
+                            TerminusHealth.HealFraction(body.healthComponent,
+                                ticks * TerminusTuning.UndyingOathHealPerInterval);
+                        TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
+                        if (oathCharges)
+                            oathCharges.AddCharge(ticks * TerminusTuning.UndyingOathChargesPerInterval);
+                    }
+                    Log.Debug("Abilities", $"Undying Oath rise ticks={ticks} hold={f1:0.##}s crush={b1}");
 
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
@@ -407,6 +428,13 @@ namespace TerminusSurvivor.Networking
                             grounding.remaining = TerminusTuning.UndyingOathPulseGroundDuration;
                         }
                     }
+                    break;
+                }
+                case 7:
+                {
+                    TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
+                    if (charges)
+                        charges.SpendAll();
                     break;
                 }
             }

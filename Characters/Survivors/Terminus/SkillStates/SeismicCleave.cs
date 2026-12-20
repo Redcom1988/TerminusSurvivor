@@ -266,6 +266,18 @@ namespace TerminusSurvivor.SkillStates
             slamHit.AddModdedDamageType(TerminusDamageTypes.AxeHit);
             slamHit.AddModdedDamageType(TerminusDamageTypes.AxeSlamHit);
             slamHit.Fire();
+            if (!NetworkServer.active)
+            {
+                // Owner HUD preview only; the server damage event owns the real charge.
+                TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
+                if (charges)
+                {
+                    int previewHits = Mathf.Min(CountSlamHits(position, radius, team),
+                        TerminusTuning.AxeChargeHitsPerSwingCap);
+                    for (int i = 0; i < previewHits; i++)
+                        charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
+                }
+            }
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position,
                 Quaternion.identity, radius);
             TerminusEffects.SpawnShake(position, 1.2f, 0.25f, 60f);
@@ -274,6 +286,27 @@ namespace TerminusSurvivor.SkillStates
                 Quaternion.identity, Vector3.one);
             Log.Debug("Abilities", $"Seismic Cleave slam radius={radius:0.##} " +
                 $"server={NetworkServer.active} authority={isAuthority}");
+        }
+
+        int CountSlamHits(Vector3 position, float radius, TeamIndex team)
+        {
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            HashSet<HealthComponent> seen = new HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == healthComponent ||
+                    seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+            }
+            return seen.Count;
         }
 
         public override void OnExit()

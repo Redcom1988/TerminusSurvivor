@@ -16,10 +16,9 @@ namespace TerminusSurvivor.Components
     {
         public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
-        // Siphon Blast uses a short absorb window without draining the meter.
+        // Siphon Parry uses a short absorb window without draining the meter.
         bool drainSuppressed;
         bool parryWindow;
-        bool parryBonusGranted;
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -160,7 +159,6 @@ namespace TerminusSurvivor.Components
         public void BeginParryWindow()
         {
             parryWindow = true;
-            parryBonusGranted = false;
             drainSuppressed = true;
         }
 
@@ -170,7 +168,7 @@ namespace TerminusSurvivor.Components
             drainSuppressed = false;
         }
 
-        /// <summary>Spends meter up front for Siphon Blast.</summary>
+        /// <summary>Spends meter up front for Siphon Parry.</summary>
         public void SpendMeter(float amount)
         {
             if (amount <= 0f)
@@ -184,12 +182,11 @@ namespace TerminusSurvivor.Components
 
         void GrantParryBonus()
         {
-            if (!NetworkServer.active || !parryWindow || parryBonusGranted)
+            if (!NetworkServer.active || !parryWindow)
                 return;
-            parryBonusGranted = true;
-            if (charges && TerminusTuning.SiphonBlastParryBonusCharges > 0f)
-                charges.AddCharge(TerminusTuning.SiphonBlastParryBonusCharges);
-            Log.Debug("Abilities", "Siphon Blast parry bonus charge granted.");
+            if (charges && TerminusTuning.SiphonParryBonusChargeFraction > 0f)
+                charges.AddCharge(TerminusTuning.SiphonParryBonusChargeFraction);
+            Log.Debug("Abilities", "Siphon Parry bonus charge granted.");
         }
 
         public void AddMeter(float amount)
@@ -382,6 +379,8 @@ namespace TerminusSurvivor.Components
             if (charges)
             {
                 float gainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonChargeGainMultiplier : 1f;
+                if (parryWindow)
+                    gainMultiplier *= TerminusTuning.SiphonParryChargeGainMultiplier;
                 charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier * gainMultiplier);
             }
 

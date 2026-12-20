@@ -10,11 +10,12 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// Alternate Special: raise the Siphon funnel for a short parry window,
-    /// blocking frontal ranged attacks, then release a blast scaled by the
-    /// Calamity Charges held at release.
+    /// Alternate Special: spend all Abyssal Energy to raise the Siphon funnel
+    /// for a short parry window. Extra energy spent above the raise cost
+    /// lengthens the window. Blocks frontal ranged attacks for boosted charge
+    /// gain, then releases a blast scaled by the Calamity Charges held.
     /// </summary>
-    public class SiphonBlast : BaseSkillState
+    public class SiphonParry : BaseSkillState
     {
         const float IntroDuration = 0.13f;
         const float OutroDuration = 0.17f;
@@ -82,12 +83,12 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.ResetCombo(characterBody);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
 
+            float spent = meter ? Mathf.Max(0f, meter.meter) : 0f;
             if (isAuthority && meter)
             {
-                float cost = Mathf.Min(TerminusTuning.SiphonMinToRaisePoints, meter.meter);
                 if (!NetworkServer.active)
-                    meter.SpendMeter(cost);
-                Networking.NetServerActions.SendSpendSiphon(characterBody, cost);
+                    meter.SpendMeter(spent);
+                Networking.NetServerActions.SendSpendSiphon(characterBody);
             }
             if (meter)
                 meter.BeginParryWindow();
@@ -99,8 +100,12 @@ namespace TerminusSurvivor.SkillStates
             SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
 
-            windowEnd = IntroDuration + TerminusTuning.SiphonBlastWindow;
-            exitTime = windowEnd + OutroDuration + TerminusTuning.SiphonBlastRecover;
+            float window = TerminusTuning.SiphonParryBaseWindow + Mathf.Max(0f,
+                spent - TerminusTuning.SiphonMinToRaisePoints) *
+                TerminusTuning.SiphonParryWindowPerExtraMeter;
+            windowEnd = IntroDuration + window;
+            exitTime = windowEnd + OutroDuration + TerminusTuning.SiphonParryRecover;
+            Log.Debug("Abilities", $"Siphon Parry window={window:0.##}s spentMeter={spent:0.#}");
         }
 
         public void RefreshAnimation()
@@ -159,18 +164,16 @@ namespace TerminusSurvivor.SkillStates
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             int stored = charges ? charges.Charges : 0;
-            if (charges && stored > 0)
-            {
-                if (!NetworkServer.active)
-                    charges.SpendAll();
-                Networking.NetServerActions.SendConsumeCharge(characterBody, stored);
-            }
+            if (charges && stored > 0 && !NetworkServer.active)
+                charges.SpendAll();
+            // Spend all server charges even if the owner preview is a frame behind.
+            Networking.NetServerActions.SendSpendAllCharges(characterBody);
 
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            float coefficient = TerminusTuning.SiphonBlastBaseDamageCoefficient +
-                stored * TerminusTuning.SiphonBlastDamagePerCharge;
-            float radius = (TerminusTuning.SiphonBlastBaseRadius +
-                stored * TerminusTuning.SiphonBlastRadiusPerCharge) * sizeScale;
+            float coefficient = TerminusTuning.SiphonParryBaseDamageCoefficient +
+                stored * TerminusTuning.SiphonParryDamagePerCharge;
+            float radius = (TerminusTuning.SiphonParryBaseRadius +
+                stored * TerminusTuning.SiphonParryRadiusPerCharge) * sizeScale;
 
             Vector3 flatForward = inputBank ? inputBank.aimDirection : transform.forward;
             flatForward.y = 0f;
@@ -183,7 +186,7 @@ namespace TerminusSurvivor.SkillStates
                 ? characterBody.corePosition
                 : transform.position + Vector3.up * (1.5f * sizeScale);
             Vector3 center = bodyCenter + flatForward *
-                (TerminusTuning.SiphonBlastForwardOffset * sizeScale);
+                (TerminusTuning.SiphonParryForwardOffset * sizeScale);
             TeamIndex team = characterBody && characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
 
@@ -195,7 +198,7 @@ namespace TerminusSurvivor.SkillStates
                 baseForce = 0f,
                 radius = radius,
                 position = center,
-                procCoefficient = TerminusTuning.SiphonBlastProcCoefficient,
+                procCoefficient = TerminusTuning.SiphonParryProcCoefficient,
                 teamIndex = team,
                 falloffModel = BlastAttack.FalloffModel.None,
                 crit = RollCrit(),
@@ -210,7 +213,7 @@ namespace TerminusSurvivor.SkillStates
             bool raging = rage && rage.RageBonus > 0f;
             GameObject explosion = TerminusEffects.BlastExplosionFor(characterBody, raging);
             float explosionScale = Mathf.Max(1f,
-                radius / (TerminusTuning.SiphonBlastBaseRadius *
+                radius / (TerminusTuning.SiphonParryBaseRadius *
                           TerminusSeethingRage.BaseSizeMultiplier));
             TerminusEffects.Spawn(explosion, center, Quaternion.identity, explosionScale);
             TerminusEffects.SpawnShake(center, TerminusTuning.BlastShakeAmplitude * 2f, 0.2f, 30f);
@@ -219,7 +222,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayCalamityImpact(characterBody, center, 1);
             Networking.NetVfxSpawn.Send(characterBody, 7, 1, center,
                 Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", $"Siphon Blast release charges={stored} coefficient={coefficient:0.##} " +
+            Log.Debug("Abilities", $"Siphon Parry release charges={stored} coefficient={coefficient:0.##} " +
                 $"radius={radius:0.##} center={center} server={NetworkServer.active} authority={isAuthority}");
         }
 

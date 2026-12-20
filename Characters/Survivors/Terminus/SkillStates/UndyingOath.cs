@@ -8,15 +8,16 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// Alternate Utility: kneel in place, endure attacks, then rise with a
-    /// heal, a Calamity Charge, and a grounding pulse. With Crush the rise
-    /// becomes a damaging slam that stuns and sends shockwaves.
+    /// Alternate Utility: hold Utility to kneel for up to UndyingOathMaxDuration.
+    /// Kneeling roots Terminus, cuts damage taken, and blocks stuns and
+    /// knockback. Each completed second knelt heals and grants a Calamity
+    /// Charge on rising. Rising also sends a grounding pulse, or a damaging
+    /// stun slam with Crush.
     /// </summary>
     public class UndyingOath : BaseSkillState
     {
         const float RiseRecoverDuration = 0.35f;
 
-        float riseTime;
         float exitTime;
         bool rose;
 
@@ -44,9 +45,8 @@ namespace TerminusSurvivor.SkillStates
                 velocity.z = 0f;
                 characterMotor.velocity = velocity;
             }
-            riseTime = TerminusTuning.UndyingOathKneelDuration;
-            exitTime = riseTime + RiseRecoverDuration;
-            Log.Debug("Abilities", $"Undying Oath kneel duration={riseTime:0.##}");
+            exitTime = float.MaxValue;
+            Log.Debug("Abilities", $"Undying Oath kneel started max={TerminusTuning.UndyingOathMaxDuration:0.##}s");
         }
 
         public void RefreshAnimation()
@@ -67,24 +67,42 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.velocity = velocity;
             }
 
-            if (!rose && fixedAge >= riseTime)
+            if (!rose)
             {
-                rose = true;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
-                TerminusSounds.PlaySiphonEnd(characterBody,
-                    characterBody ? characterBody.corePosition : transform.position);
-                if (isAuthority)
-                    Rise();
+                bool holding = inputBank && inputBank.skill3.down;
+                bool canRelease = fixedAge >= TerminusTuning.UndyingOathMinDuration && !holding;
+                bool maxed = fixedAge >= TerminusTuning.UndyingOathMaxDuration;
+                if (!isAuthority)
+                {
+                    if (maxed)
+                        BeginRise(TerminusTuning.UndyingOathMaxDuration);
+                    return;
+                }
+                if (canRelease || maxed)
+                {
+                    float held = Mathf.Min(fixedAge, TerminusTuning.UndyingOathMaxDuration);
+                    BeginRise(held);
+                    Rise(held);
+                }
             }
 
             if (isAuthority && rose && fixedAge >= exitTime)
                 outer.SetNextStateToMain();
         }
 
-        void Rise()
+        void BeginRise(float heldTime)
+        {
+            rose = true;
+            exitTime = fixedAge + RiseRecoverDuration;
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
+            TerminusSounds.PlaySiphonEnd(characterBody,
+                characterBody ? characterBody.corePosition : transform.position);
+        }
+
+        void Rise(float heldTime)
         {
             bool crush = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Crush);
-            Networking.NetServerActions.SendOathRise(characterBody, crush);
+            Networking.NetServerActions.SendOathRise(characterBody, crush, heldTime);
 
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Vector3 position = transform.position;
@@ -111,7 +129,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayAxeImpact(characterBody, position);
             Networking.NetVfxSpawn.Send(characterBody, 4, 0, position,
                 Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", $"Undying Oath rise crush={crush} radius={radius:0.##} " +
+            Log.Debug("Abilities", $"Undying Oath rise held={heldTime:0.##}s crush={crush} radius={radius:0.##} " +
                 $"server={NetworkServer.active} authority={isAuthority}");
         }
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.1 - Siphon Parry energy window and Undying Oath channel
+
+- Version 0.13.1.
+- Renamed **Siphon Blast** to **Siphon Parry** (display name, tokens, state class, and tuning keys).
+- Siphon Parry now spends all Abyssal Energy on cast (needs 20 meter). The parry window is 0.35s plus 0.005s for each energy point above 20 (0.75s at 100 energy, longer with bonus Special stock), replacing the fixed 0.55s window and the 20-point cost.
+- Attacks absorbed during the parry window build Calamity Charges at 2.5x Power Siphon's rate. Each blocked hit adds +30% of a Calamity Charge (`SiphonParryBonusChargeFraction = 0.3`), replacing the one-time +1 charge, so multiple blocked attacks scale.
+- Undying still helps Siphon Parry: its +50% Siphon charge gain applies on top of the parry multiplier, and its +10% refill per held charge (plus Special stock refill) shortens the wait to refill energy for the next parry.
+
+- **Undying Oath** reworked into a hold channel. Hold Utility to kneel between 0.5s and 3s; release early to rise, or hold to auto-rise at 3s. Every completed second knelt heals 10% max health and grants 1 Calamity Charge on rising (max 3 ticks, 30% and 3 charges). Damage reduction, stun and knockback immunity, grounding pulse, and the Crush upgrade are unchanged. The `ability_kneel` clip now loops while kneeling and the bundle was rebuilt.
+
 ## 0.13.0 - Seismic Cleave, Siphon Blast and Undying Oath alternate skills
 
 - Version 0.13.0.

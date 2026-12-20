@@ -1,10 +1,10 @@
 # Terminus ability ideas
 
-Design notes. These three skills were implemented in version 0.13.0. The sections below keep the design record and the decisions made before implementation.
+Design notes. These three skills were implemented in versions 0.13.0 and 0.13.1. The sections below keep the design record and the decisions made before implementation.
 
 This file covers three planned alternate skills:
 
-1. **Siphon Blast** - alternate Special.
+1. **Siphon Parry** - alternate Special.
 2. **Undying Oath** - alternate Utility.
 3. **Three-hit combo with slam finisher** - alternate Primary.
 
@@ -50,9 +50,9 @@ Source: Paladins `as_pc_terminus_skin00a.psa`, 30 fps, 69 clips. Full details ar
 
 | Clip | Frames | Duration | Layer / state today | Used by idea |
 | --- | --- | --- | --- | --- |
-| `ability_q_intro` | 4 | 0.133s | Special / `QIntro` | Siphon Blast raise. |
-| `ability_q_idle` | 69 | 2.300s | Special / `QIdle` | Siphon Blast parry window (short loop). |
-| `ability_q_outro` | 5 | 0.167s | Special / `QOutro` | Siphon Blast release and lower. |
+| `ability_q_intro` | 4 | 0.133s | Special / `QIntro` | Siphon Parry raise. |
+| `ability_q_idle` | 69 | 2.300s | Special / `QIdle` | Siphon Parry parry window (short loop). |
+| `ability_q_outro` | 5 | 0.167s | Special / `QOutro` | Siphon Parry release and lower. |
 | `stunned` | 174 | 5.800s | Not wired | Undying Oath kneel. Frames 0-84 are about 2.8s of kneeling. Needs a split clip or timed exit. |
 | `fire_01` | 98 | 3.267s | Gesture, Override / `Shoot` | Three-hit combo swing 1. Split into `fire_01_waitloop` and `fire_01_return` in the controller. |
 | `fire_02` | 48 | 1.600s | Gesture, Override / `Shoot2` | Three-hit combo swing 2. |
@@ -76,13 +76,13 @@ All of these clips except `stunned` are already wired in `TerminusAssetBuilder.C
 - The Special layer (`QIntro`, `QIdle`, `QOutro`, Siphon aim and movement blend trees) is already built. The `Siphoning` animator bool controls the aim pose transition.
 - Any new animator state (the kneel clip) needs a Unity asset bundle rebuild with the editor batch command.
 
-## 4. Siphon Blast: Alternate Special
+## 4. Siphon Parry: Alternate Special
 
 Formerly named "Siphon Release".
 
 ### 4.1 Pitch
 
-A short parry-style version of Power Siphon. Terminus raises the funnel for a brief window, blocks frontal ranged attacks during it, then fires the stored energy back out as a blast scaled by Calamity Charges.
+A short parry-style version of Power Siphon. Terminus spends all Abyssal Energy to raise the funnel for a brief window. The window is 0.35s plus 0.005s per energy point above 20. He blocks frontal ranged attacks for boosted charge gain, then fires a blast scaled by Calamity Charges.
 
 ### 4.2 Why it fits
 
@@ -108,7 +108,7 @@ Total cast is about 1.05s. The player can aim while casting if the state keeps a
 
 - Reuse the same absorb shape as Power Siphon: `SiphonAbsorbRadius` (6m times size) and `SiphonConeHalfAngle` (50 degrees). Attacks from inside the cone are blocked.
 - Absorbed frontal attacks still feed Calamity Charges at the normal rate: 1 charge per 10% of level max health absorbed. Undying's 50% Siphon charge gain bonus applies. The damage threshold and grant interval must be shared with Power Siphon, not duplicated.
-- A successful block during the window sets a parry flag. The flag adds +1 Calamity Charge to the release, once per cast and capped at max charges. A clean parry always pays off.
+- Each blocked hit adds +0.3 of a Calamity Charge (`SiphonParryBonusChargeFraction`), so multiple blocked attacks in the same window scale the reward. Absorbed damage also builds charges at the 2.5x parry rate (`SiphonParryChargeGainMultiplier`), and Undying's +50% applies on top.
 - Blocking a hit does not stop the window early. The blast fires when the window ends.
 - If the state is interrupted before release (stun, death, Reanimate), no blast fires, and no charges are spent.
 - The raise cost is paid once on cast. The meter does not drain during the window. The meter refills normally after the cast. `SiphonMinToRaisePoints` (20) gates the cast.
@@ -129,16 +129,16 @@ Proposed `TerminusTuning` fields, all bound automatically by `TerminusConfig.Bin
 
 | Proposed field | Starting value | Meaning |
 | --- | --- | --- |
-| `SiphonBlastCooldown` | 7s | Skill recharge. Keeps it from spamming. |
-| `SiphonBlastWindow` | 0.55s | Parry window. |
-| `SiphonBlastRecover` | 0.2s | Recovery after release. |
-| `SiphonBlastBaseDamageCoefficient` | 1.5 | 150% base damage at 0 charges. |
-| `SiphonBlastDamagePerCharge` | 0.75 | +75% damage per spent charge. |
-| `SiphonBlastBaseRadius` | 3.5m | Base radius before size. |
-| `SiphonBlastRadiusPerCharge` | 1.0m | +1m radius per spent charge. |
-| `SiphonBlastProcCoefficient` | 0.7 | Blast proc. |
-| `SiphonBlastParryBonusCharges` | 1 | Bonus charge from a successful block. |
-| `SiphonBlastForwardOffset` | 1.5m | Blast center offset in front of Terminus. |
+| `SiphonParryCooldown` | 7s | Skill recharge. Keeps it from spamming. |
+| `SiphonParryWindow` | 0.55s | Parry window. |
+| `SiphonParryRecover` | 0.2s | Recovery after release. |
+| `SiphonParryBaseDamageCoefficient` | 1.5 | 150% base damage at 0 charges. |
+| `SiphonParryDamagePerCharge` | 0.75 | +75% damage per spent charge. |
+| `SiphonParryBaseRadius` | 3.5m | Base radius before size. |
+| `SiphonParryRadiusPerCharge` | 1.0m | +1m radius per spent charge. |
+| `SiphonParryProcCoefficient` | 0.7 | Blast proc. |
+| `SiphonParryParryBonusCharges` | 1 | Bonus charge from a successful block. |
+| `SiphonParryForwardOffset` | 1.5m | Blast center offset in front of Terminus. |
 
 Reused values: `SiphonMinToRaisePoints` = 20. No meter drain during the window.
 
@@ -148,20 +148,20 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 
 | Source | Interaction |
 | --- | --- |
-| Undying | Holds charges and armor as normal. Siphon charge gain +50% applies to absorbed hits. Drain reduction does nothing because Siphon Blast does not drain. The refill per charge bonus speeds meter recovery between casts. |
+| Undying | Holds charges and armor as normal. Siphon charge gain +50% applies to absorbed hits. Drain reduction does nothing because Siphon Parry does not drain. The refill per charge bonus speeds meter recovery between casts. |
 | Decimation | The low-charge gain multiplier lives in `TerminusCalamityCharge.AddCharge`, so it applies to charges gained during the window. Decimation does not change the blast damage. |
-| Seething Rage | Decide whether Siphon Blast pays the Secondary cost (`RageCostSecondary`, 0.6) or gets a new Special cost. Rage damage bonus applies to the blast. Size scales the absorb cone and blast radius. |
+| Seething Rage | Decide whether Siphon Parry pays the Secondary cost (`RageCostSecondary`, 0.6) or gets a new Special cost. Rage damage bonus applies to the blast. Size scales the absorb cone and blast radius. |
 | Fleeting | No effect on the blast. Attack speed should not shorten the parry window; keep the window fixed. |
 | Transcendence | Heals from the blast use the `TerminusHealth` helpers as normal. |
 | Crush | Utility only. No effect. |
 
 ### 4.8 Implementation notes
 
-- Skill def: add `SiphonBlastDef` in `TerminusSurvivor.cs`. Register with `Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, SiphonBlastDef)`. Set slot to `SkillSlot.Special`. Add `keywordTokens = { KEYWORD_SIPHON, KEYWORD_CALAMITY }`. Icon: reuse `Ability_Power_Siphon.png` unless new art is made.
-- State: new `SkillStates/SiphonBlast : BaseSkillState`, or refactor the shared absorb code out of `PowerSiphon.cs` and `TerminusSiphonMeter.cs`. The absorb and block logic lives around the meter component; extract a helper that does not depend on the long channel.
+- Skill def: add `SiphonParryDef` in `TerminusSurvivor.cs`. Register with `Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, SiphonParryDef)`. Set slot to `SkillSlot.Special`. Add `keywordTokens = { KEYWORD_SIPHON, KEYWORD_CALAMITY }`. Icon: reuse `Ability_Power_Siphon.png` unless new art is made.
+- State: new `SkillStates/SiphonParry : BaseSkillState`, or refactor the shared absorb code out of `PowerSiphon.cs` and `TerminusSiphonMeter.cs`. The absorb and block logic lives around the meter component; extract a helper that does not depend on the long channel.
 - Blocking still feeds charge gain through the existing Siphon damage path. Do not duplicate it, or absorbed hits grant double charges.
 - Charge spend: read `charges.Charges` at release, then on a client owner call `charges.SpendAll()` locally and `NetServerActions.SendConsumeCharge(characterBody, stored)`. On the host, `SendConsumeCharge` applies to the server. Same pattern as Calamity Supernova. Use `stockSyncSuppressedUntil` and `mirrorSuppressedUntil` like Calamity Blast.
-- Animation: `TerminusModelAnimator` with the Special layer clips. Existing Power Siphon uses the `Siphoning` bool for aim. Siphon Blast can use the same bool or only intro, idle, and outro.
+- Animation: `TerminusModelAnimator` with the Special layer clips. Existing Power Siphon uses the `Siphoning` bool for aim. Siphon Parry can use the same bool or only intro, idle, and outro.
 - VFX and audio: reuse Siphon activation VFX, Siphon loop, and a normal blast fire plus impact sound. Keep the loop short and per body.
 - Interrupt behavior: `GetMinimumInterruptPriority()` must allow death and Reanimate interruption. If interrupted before release, clear VFX and do not spend charges.
 
@@ -174,6 +174,14 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 - Release visual uses the skin/Rage colour blast explosion plus Blast fire and impact sounds.
 
 ## 5. Undying Oath: Alternate Utility
+
+### Implemented final behavior (0.13.1)
+
+- Hold Utility to kneel from 0.5s up to 3s. Releasing after 0.5s rises early; holding to 3s auto-rises. The `ability_kneel` clip loops while kneeling.
+- While kneeling: rooted, 50% less damage taken, cannot be stunned or knocked back.
+- Every completed second knelt (1s interval, max 3 ticks): on rising heal 10% max health and gain 1 Calamity Charge.
+- On rising: grounding pulse in 6m (scaled) for 1.5s. With Crush, the rise becomes a 12m damaging slam (360%) that stuns 1.5s, slows, and sends two Crush shockwaves.
+- 10s cooldown. Pays Utility Rage cost like Shatterfall. Kept as a stationary, non-movement Utility so it stays a deliberate risk/reward alternative to Shatterfall's mobility.
 
 ### 5.1 Pitch
 
@@ -409,13 +417,13 @@ The hop slam **always happens on the third press**. There is no optional hop and
 
 ## 8. Suggested build order
 
-1. **Siphon Blast** (alternate Special). Reuses wired Special clips. Refactor shared Power Siphon absorb logic. Tests charge spend and parry timing.
+1. **Siphon Parry** (alternate Special). Reuses wired Special clips. Refactor shared Power Siphon absorb logic. Tests charge spend and parry timing.
 2. **Three-hit combo with slam finisher** (alternate Primary). Reuses wired FullBody slam clips. Tests layer clearing, movement lock, combo state changes, and high-damage AoE.
 3. **Undying Oath** (alternate Utility). Needs the `stunned` 0-84 split in the asset builder and a movement and damage lock. Resolve the Crush interaction first.
 
 ## 9. Open decisions summary
 
-- Siphon Blast blast shape, heal marker, activation push, Rage cost type, and whether a parry adds a cooldown refund.
+- Siphon Parry blast shape, heal marker, activation push, Rage cost type, and whether a parry adds a cooldown refund.
 - Whether Crush upgrades or is disabled with Undying Oath.
 - Whether Undying Oath is grounded-only, and whether it costs Rage health.
 - Final name for the three-hit combo Primary.

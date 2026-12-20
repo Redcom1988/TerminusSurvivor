@@ -187,7 +187,7 @@ public static class TerminusAssetBuilder
             if (clip.name.EndsWith("stunned"))
             {
                 // Frames 0-84 are the kneeling part of the stun clip.
-                result.Add(CreateRange(clip, "ability_kneel", 0, 84, false));
+                result.Add(CreateRange(clip, "ability_kneel", 0, 84, true));
                 continue;
             }
             if (clip.name.EndsWith("ability_rmb"))
@@ -381,7 +381,6 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "Death", FindClip(clips, "death"));
         // One-shot states must hand control back, or the layer holds their last frame.
         AddExitTimeTransition(fallLand, fullBodyEmpty, 1f);
-        AddExitTimeTransition(kneel, fullBodyEmpty, 1f);
         AddExitTimeTransition(ultExplode, fullBodyEmpty, 1f);
 
         // ---- Special layer: Power Siphon, with its own run and jump set ----

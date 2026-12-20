@@ -89,8 +89,8 @@ namespace TerminusSurvivor.SkillStates
             machine = EntityStateMachine.FindByCustomName(gameObject, "Special");
             if (machine && machine.state is PowerSiphon siphon)
                 siphon.RefreshAnimation();
-            if (machine && machine.state is SiphonBlast siphonBlast)
-                siphonBlast.RefreshAnimation();
+            if (machine && machine.state is SiphonParry siphonParry)
+                siphonParry.RefreshAnimation();
         }
 
         void UpdateLocomotionParams()

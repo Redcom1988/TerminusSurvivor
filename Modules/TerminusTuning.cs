@@ -195,24 +195,30 @@ namespace TerminusSurvivor.Modules
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
-        // Siphon Blast: alternate Special. Short parry window, then a charge-scaled blast.
-        public static float SiphonBlastCooldown = 7f;
-        public static float SiphonBlastWindow = 0.55f;
-        public static float SiphonBlastRecover = 0.2f;
-        public static float SiphonBlastBaseDamageCoefficient = 1.5f;
-        public static float SiphonBlastDamagePerCharge = 0.75f;
-        public static float SiphonBlastBaseRadius = 3.5f;
-        public static float SiphonBlastRadiusPerCharge = 1f;
-        public static float SiphonBlastProcCoefficient = 0.7f;
-        public static float SiphonBlastParryBonusCharges = 1f;
-        public static float SiphonBlastForwardOffset = 1.5f;
+        // Siphon Parry: alternate Special. Spends all Abyssal Energy on a
+        // parry window whose length grows with the energy spent, then fires a
+        // charge-scaled blast.
+        public static float SiphonParryCooldown = 7f;
+        public static float SiphonParryBaseWindow = 0.35f;
+        public static float SiphonParryWindowPerExtraMeter = 0.005f;
+        public static float SiphonParryRecover = 0.2f;
+        public static float SiphonParryChargeGainMultiplier = 2.5f;
+        public static float SiphonParryBaseDamageCoefficient = 1.5f;
+        public static float SiphonParryDamagePerCharge = 0.75f;
+        public static float SiphonParryBaseRadius = 3.5f;
+        public static float SiphonParryRadiusPerCharge = 1f;
+        public static float SiphonParryProcCoefficient = 0.7f;
+        public static float SiphonParryBonusChargeFraction = 0.3f;
+        public static float SiphonParryForwardOffset = 1.5f;
         // Undying Oath: alternate Utility. Kneel, then rise with a heal, a
         // charge, and a grounding pulse. Crush upgrades the rise to a slam.
         public static float UndyingOathCooldown = 10f;
-        public static float UndyingOathKneelDuration = 1.8f;
+        public static float UndyingOathMinDuration = 0.5f;
+        public static float UndyingOathMaxDuration = 3f;
+        public static float UndyingOathRewardInterval = 1f;
+        public static float UndyingOathHealPerInterval = 0.1f;
+        public static float UndyingOathChargesPerInterval = 1f;
         public static float UndyingOathDamageReduction = 0.5f;
-        public static float UndyingOathHealFraction = 0.2f;
-        public static float UndyingOathChargeGain = 1f;
         public static float UndyingOathPulseRadius = 6f;
         public static float UndyingOathPulseGroundDuration = 1.5f;
         public static float UndyingOathCrushDamageCoefficient = 3f;
