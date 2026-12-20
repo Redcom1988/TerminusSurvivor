@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.4 - Slam hop physics and Oath threshold rewards
+
+- Version 0.13.4.
+- Fixed Seismic Cleave slam barely moving. The short hop was being decelerated by CharacterMotor air control toward the live move input. The slam now locks movement input through `TerminusMainState.HandleMovements` while `SeismicCleave.LockMovement` is true and sets `characterMotor.disableAirControlUntilCollision = true` during the hop. Vertical launch is now at least 8.5 m/s and air time is 0.48s, so the ~3m times size hop is visible. Landing and exit reset the air-control flag and velocity.
+- Fixed the slam animation getting stuck uphill. Ground contact is only accepted after 0.12s of air time, with a 1.6x air-time fail-safe landing. Recovery always runs and exits to main.
+- Undying Oath heal and charge now apply at each completed second while kneeling, not only at the end. New `NetServerActions` kind 8 `OathTick` applies +10% max health and +50% of a Calamity Charge per threshold tick. The rise message (kind 6) now only handles the grounding pulse or Crush slam. The charge bar tick marks match the real reward moments.
+
 ## 0.13.3 - Oath rotation lock and faster Seismic Cleave
 
 - Version 0.13.3.

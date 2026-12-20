@@ -20,6 +20,7 @@ namespace TerminusSurvivor.SkillStates
 
         float exitTime;
         bool rose;
+        int ticksApplied;
         TerminusOathChargeBar chargeBar;
 
         /// <summary>True while the kneel protection is active.</summary>
@@ -77,6 +78,20 @@ namespace TerminusSurvivor.SkillStates
                 if (chargeBar)
                     chargeBar.SetCharge(fixedAge / Mathf.Max(0.05f, TerminusTuning.UndyingOathMaxDuration),
                         TerminusTuning.UndyingOathMaxDuration, TerminusTuning.UndyingOathRewardInterval);
+                if (isAuthority)
+                {
+                    float interval = Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval);
+                    int maxTicks = Mathf.Max(0, Mathf.FloorToInt(
+                        TerminusTuning.UndyingOathMaxDuration / interval + 0.0001f));
+                    int dueTicks = Mathf.Min(maxTicks,
+                        Mathf.FloorToInt(Mathf.Min(fixedAge, TerminusTuning.UndyingOathMaxDuration) /
+                            interval + 0.0001f));
+                    while (ticksApplied < dueTicks)
+                    {
+                        ticksApplied++;
+                        Networking.NetServerActions.SendOathTick(characterBody);
+                    }
+                }
                 bool holding = IsKeyDownAuthority();
                 bool canRelease = fixedAge >= TerminusTuning.UndyingOathMinDuration && !holding;
                 bool maxed = fixedAge >= TerminusTuning.UndyingOathMaxDuration;
@@ -112,7 +127,7 @@ namespace TerminusSurvivor.SkillStates
         void Rise(float heldTime)
         {
             bool crush = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Crush);
-            Networking.NetServerActions.SendOathRise(characterBody, crush, heldTime);
+            Networking.NetServerActions.SendOathRise(characterBody, crush);
 
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Vector3 position = transform.position;
@@ -139,8 +154,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayAxeImpact(characterBody, position);
             Networking.NetVfxSpawn.Send(characterBody, 4, 0, position,
                 Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", $"Undying Oath rise held={heldTime:0.##}s crush={crush} radius={radius:0.##} " +
-                $"server={NetworkServer.active} authority={isAuthority}");
+            Log.Debug("Abilities", $"Undying Oath rise held={heldTime:0.##}s ticks={ticksApplied} crush={crush} " +
+                $"radius={radius:0.##} server={NetworkServer.active} authority={isAuthority}");
         }
 
         void InterruptOtherActions()

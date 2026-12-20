@@ -41,6 +41,14 @@ namespace TerminusSurvivor.SkillStates
                 }
                 return;
             }
+            EntityStateMachine weaponMachine = EntityStateMachine.FindByCustomName(gameObject, "Weapon");
+            SeismicCleave cleave = weaponMachine ? weaponMachine.state as SeismicCleave : null;
+            if (cleave != null && cleave.LockMovement)
+            {
+                if (characterMotor)
+                    characterMotor.moveDirection = Vector3.zero;
+                return;
+            }
             EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
             UndyingOath oath = utilityMachine ? utilityMachine.state as UndyingOath : null;
             if (oath != null && oath.IsKneeling)

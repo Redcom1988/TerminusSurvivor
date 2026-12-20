@@ -179,7 +179,7 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 
 - Hold Utility to kneel from 0.5s up to 3s. Releasing after 0.5s rises early; holding to 3s auto-rises. The `ability_kneel` clip loops while kneeling.
 - While kneeling: rooted, 50% less damage taken, cannot be stunned or knocked back.
-- Every completed second knelt (1s interval, max 3 ticks): on rising heal 10% max health and gain 50% of a Calamity Charge (percentage-based, max 150%).
+- Every completed second knelt (1s interval, max 3 ticks) applies immediately while still kneeling: heal 10% max health and gain 50% of a Calamity Charge (percentage-based, max 150%). The charge bar ticks match those thresholds.
 - On rising: grounding pulse in 6m (scaled) for 1.5s. With Crush, the rise becomes a 12m damaging slam (360%) that stuns 1.5s, slows, and sends two Crush shockwaves.
 - 10s cooldown starting after the kneel ends (`beginSkillCooldownOnSkillEnd`). Shows a charge bar while kneeling with tick marks at each reward second. Pays Utility Rage cost like Shatterfall. Kept as a stationary, non-movement Utility so it stays a deliberate risk/reward alternative to Shatterfall's mobility.
 
@@ -363,7 +363,7 @@ The hop slam **always happens on the third press**. There is no optional hop and
 - Resolved: named Seismic Cleave.
 - Slam uses the shared `AxeHit` caps (heal 1.5% and 0.2 charge per unique hit, capped at 4 hits), plus `AxeSlamHit` for the 2s slow.
 - Combo resets after landing.
-- Hop distance starts at 3.0m, scaled by size and capped by walls and ledges; air time starts at 0.5s with a low arc.
+- Hop distance starts at 3.0m, scaled by size and capped by walls and ledges; air time starts at 0.48s. Air control is disabled during the hop and movement input is locked, so the full hop lands. Landing has a time fail-safe for slopes and uphill terrain.
 - Fully committed once the hop starts; no cancel into Secondary or Special during the slam.
 
 ## 7. Cross-cutting implementation guidance

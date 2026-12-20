@@ -61,9 +61,10 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 7: // SpendAllCharges (no payload)
                     break;
-                case 6: // OathRise
+                case 6: // OathRise (crush flag only)
                     w.Write(b1);
-                    w.Write(f1);
+                    break;
+                case 8: // OathTick (no payload)
                     break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
@@ -99,7 +100,8 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 6:
                     b1 = r.ReadBoolean();
-                    f1 = r.ReadSingle();
+                    break;
+                case 8:
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -146,12 +148,18 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendOathRise(CharacterBody body, bool crush, float kneelTime)
+        public static void SendOathRise(CharacterBody body, bool crush)
         {
             NetServerActions msg = Make(6, body);
             if (msg == null) return;
             msg.b1 = crush;
-            msg.f1 = Mathf.Max(0f, kneelTime);
+            msg.SendOrApply();
+        }
+
+        public static void SendOathTick(CharacterBody body)
+        {
+            NetServerActions msg = Make(8, body);
+            if (msg == null) return;
             msg.SendOrApply();
         }
 
@@ -347,24 +355,8 @@ namespace TerminusSurvivor.Networking
                 }
                 case 6:
                 {
-                    // Undying Oath rise: rewards scale with completed seconds knelt.
-                    float interval = Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval);
-                    int maxTicks = Mathf.Max(0, Mathf.FloorToInt(
-                        TerminusTuning.UndyingOathMaxDuration / interval + 0.0001f));
-                    int ticks = Mathf.Clamp(
-                        Mathf.FloorToInt(Mathf.Max(0f, f1) / interval + 0.0001f),
-                        0, maxTicks);
-                    if (ticks > 0)
-                    {
-                        if (body.healthComponent)
-                            TerminusHealth.HealFraction(body.healthComponent,
-                                ticks * TerminusTuning.UndyingOathHealPerInterval);
-                        TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
-                        if (oathCharges)
-                            oathCharges.AddCharge(ticks * TerminusTuning.UndyingOathChargeFractionPerInterval);
-                    }
-                    Log.Debug("Abilities", $"Undying Oath rise ticks={ticks} hold={f1:0.##}s crush={b1}");
-
+                    // Undying Oath rise: only the pulse or Crush slam. Heal and
+                    // charge rewards were already applied at each threshold tick.
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
                     Vector3 pulsePosition = body.gameObject.transform.position;
@@ -435,6 +427,17 @@ namespace TerminusSurvivor.Networking
                     TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
                     if (charges)
                         charges.SpendAll();
+                    break;
+                }
+                case 8:
+                {
+                    // One completed second of Undying Oath: apply immediately.
+                    if (body.healthComponent)
+                        TerminusHealth.HealFraction(body.healthComponent,
+                            TerminusTuning.UndyingOathHealPerInterval);
+                    TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
+                    if (oathCharges)
+                        oathCharges.AddCharge(TerminusTuning.UndyingOathChargeFractionPerInterval);
                     break;
                 }
             }

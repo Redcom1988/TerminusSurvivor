@@ -33,6 +33,12 @@ namespace TerminusSurvivor.SkillStates
         bool landed;
         int animPhase;
 
+        /// <summary>True from slam windup through recovery: movement input is locked.</summary>
+        public bool LockMovement
+        {
+            get { return slam; }
+        }
+
         public override void OnEnter()
         {
             base.OnEnter();
@@ -119,9 +125,12 @@ namespace TerminusSurvivor.SkillStates
             {
                 if (characterMotor && characterMotor.velocity.y < 0f)
                     characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
-                bool touchedGround = characterMotor && characterMotor.isGrounded &&
-                    fixedAge > launchTime + 0.05f && characterMotor.velocity.y <= 0.5f;
-                if (touchedGround || fixedAge > launchTime + 2f)
+                float elapsed = fixedAge - launchTime;
+                bool touchedGround = elapsed >= 0.12f && characterMotor &&
+                    characterMotor.isGrounded && characterMotor.velocity.y <= 0.5f;
+                // Fail-safe: never let the slam hang on a steep slope or uphill.
+                bool airTimeUp = elapsed >= TerminusTuning.AxeSlamAirDuration * 1.6f;
+                if (touchedGround || airTimeUp)
                     Land();
             }
             if (landed)
@@ -220,9 +229,11 @@ namespace TerminusSurvivor.SkillStates
             Vector3 flat = target - feet;
             flat.y = 0f;
             Vector3 horizontal = flat / air;
-            float vertical = Mathf.Max(8f,
+            float vertical = Mathf.Max(8.5f,
                 (target.y - feet.y + 0.5f * 30f * air * air) / air);
             characterMotor.moveDirection = Vector3.zero;
+            // Keep the hop velocity away from air-control deceleration.
+            characterMotor.disableAirControlUntilCollision = true;
             characterMotor.velocity = horizontal + Vector3.up * vertical;
             characterMotor.Motor?.ForceUnground();
             Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} air={air:0.##} forward={forward}");
@@ -233,6 +244,12 @@ namespace TerminusSurvivor.SkillStates
             if (landed)
                 return;
             landed = true;
+            if (characterMotor)
+            {
+                characterMotor.disableAirControlUntilCollision = false;
+                characterMotor.moveDirection = Vector3.zero;
+                characterMotor.velocity = Vector3.zero;
+            }
             float attackSpeed = Mathf.Max(0.01f, attackSpeedStat);
             recoveryTimer = TerminusTuning.AxeSlamRecoveryDuration / attackSpeed;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
@@ -312,6 +329,8 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            if (characterMotor && slam)
+                characterMotor.disableAirControlUntilCollision = false;
             if (isAuthority && (slam || !completed))
                 TerminusModelAnimator.ResetCombo(characterBody);
             if (slam)
