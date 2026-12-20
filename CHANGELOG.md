@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2 - Shatterfall and Crush AoE radius visuals
+
+- Version 0.10.2.
+- Shatterfall and Crush now pass the actual slam radius in meters to `LoaderGroundSlam`'s `EffectData.scale` instead of a small size multiplier, so the shockwave ring matches the real AoE. Crush also keeps its close `BrotherSlamImpact` burst.
+- Crush delayed shockwaves now spawn the raw `LoaderGroundSlam` prefab at their real wave radius; the old 2x prefab scale and ratio scale made the ring much smaller than the damage area.
+
 ## 0.10.1 - Reanimate guard, snapshot sync and meter precision fixes
 
 - Version 0.10.1.

@@ -172,11 +172,9 @@ namespace TerminusSurvivor.Modules
                 CrushSlam = CreateScaledEffect(CrushSlam, "fxTerminusCrushSlam",
                     new Vector3(1f, 0.5f, 1f));
             // Crush follow-up waves: LoaderGroundSlam has a clear bright ring
-            // and flash. ExplosionGolemClap was unreliable/invisible in game.
+            // and flash. Its EffectData.scale is the radius in meters, so keep
+            // the raw prefab and pass each wave's real radius.
             GolemShockwave = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
-            if (GolemShockwave)
-                GolemShockwave = CreateScaledEffect(GolemShockwave, "fxTerminusCrushWave",
-                    new Vector3(2f, 2f, 2f));
             if (SiphonRaise)
             {
                 SiphonRaise = CreateTintedEffect(SiphonRaise, "fxTerminusSiphon",

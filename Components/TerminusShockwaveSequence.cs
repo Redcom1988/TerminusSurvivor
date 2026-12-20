@@ -52,15 +52,16 @@ namespace TerminusSurvivor.Components
 
         void Fire(float radiusScale, float damageScale)
         {
-            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, position, Quaternion.identity,
-                Mathf.Max(0.5f, slamRadius / TerminusTuning.CrushRadius));
+            float radius = slamRadius * radiusScale;
+            // GolemShockwave is LoaderGroundSlam, which uses scale as radius.
+            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, position, Quaternion.identity, radius);
             new BlastAttack
             {
                 attacker = body.gameObject,
                 inflictor = body.gameObject,
                 baseDamage = slamDamage * damageScale,
                 baseForce = 1200f,
-                radius = slamRadius * radiusScale,
+                radius = radius,
                 position = position,
                 procCoefficient = TerminusTuning.CrushShockwaveProcCoefficient,
                 teamIndex = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player,

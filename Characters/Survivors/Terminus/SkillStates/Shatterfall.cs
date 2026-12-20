@@ -236,8 +236,14 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayShatterfallImpact(characterBody, position, verticalMomentum);
             Networking.NetVfxSpawn.Send(characterBody, 5, 0, position, Quaternion.identity,
                 new Vector3(verticalMomentum, 1f, 1f));
-            TerminusEffects.Spawn(crush ? TerminusEffects.CrushSlam : TerminusEffects.ShatterfallImpact,
-                position, Quaternion.identity, sizeScale * radiusScale);
+            // LoaderGroundSlam expects EffectData.scale to be the blast radius
+            // in meters, not a multiplier. Pass the real radius so the ring
+            // shows the actual AoE (important for Crush and speed-scaled slams).
+            TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact,
+                position, Quaternion.identity, radius);
+            if (crush)
+                TerminusEffects.Spawn(TerminusEffects.CrushSlam,
+                    position, Quaternion.identity, sizeScale);
             TerminusEffects.SpawnShake(position, (0.3f + 0.6f * airBonus) * 0.8f, 0.25f + 0.3f * airBonus, 25f + 20f * airBonus);
             float groundRadius = Mathf.Max(radius, TerminusTuning.FleetingRadius * sizeScale);
             TerminusFleeting.Apply(characterBody, groundRadius, sizeScale);
