@@ -58,6 +58,11 @@ namespace TerminusSurvivor.Modules
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 6f;
+        // Hit reach is a sphere of AxeRadius around the aim origin, cut to
+        // the front half by the aim direction. The rounded front is generous
+        // near the body and above/below, so close and vertical targets are
+        // easier to hit. The swing VFX is the visual guide, not the hit test.
+        // (No extra angle tuning: the front half-space is the widest cone.)
         public static float FleetingRadius = 20f;
         // Grounding reaches upward this far (scaled by size) and pulls for this long.
         public static float FleetingHeight = 36f;
@@ -92,10 +97,6 @@ namespace TerminusSurvivor.Modules
         // Effective attack speed floor for the shot interval, so slow debuffs cannot drag it below this.
         public static float BlastMinAttackSpeed = 0.75f;
         public static float DecimationStagger = 0.04f;
-        // Vanilla Blight applied by Decimation blast hits.
-        public static float DecimationBlightDuration = 4f;
-        public static float DecimationBlightDamageMultiplier = 0.5f;
-        public static int DecimationBlightMaxStacks = 5;
         public static int BlastBaseTracers = 1;
         // Decimation: two orbs per shot, each weaker.
         public static int DecimationTracersPerShot = 2;
@@ -106,6 +107,20 @@ namespace TerminusSurvivor.Modules
         public static float DecimationBlastRadius = 4f;
         public static float DecimationProjectileSpeed = 180f;
         public static float DecimationProjectileLifetime = 2.5f;
+        // Calamity Supernova (alternate Secondary): one big AoE projectile.
+        // It spends all stored charges; each charge adds damage and radius.
+        public static float SupernovaDamageCoefficient = 1.8f;
+        public static float SupernovaDamagePerCharge = 0.9f;
+        public static float SupernovaBaseRadius = 3.5f;
+        public static float SupernovaRadiusPerCharge = 1.2f;
+        public static float SupernovaProcCoefficient = 0.7f;
+        public static float SupernovaCooldown = 2.5f;
+        public static float SupernovaProjectileSpeed = 150f;
+        public static float SupernovaProjectileLifetime = 2.5f;
+        public static float SupernovaHomingTurnRate = 15f;
+        // Decimation also boosts Supernova.
+        public static float SupernovaDecimationDamageMultiplier = 1.25f;
+        public static float SupernovaDecimationRadiusMultiplier = 1.25f;
         // Abyssal Energy meter points refunded on a blast hit.
         public static float BlastMeterRefundPoints = 8f;
 

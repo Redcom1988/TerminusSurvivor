@@ -244,7 +244,7 @@ namespace TerminusSurvivor.SkillStates
 
         // Decimation: fire a MageLightningbolt-style projectile. It explodes
         // on both enemy and terrain hits through ProjectileImpactExplosion and
-        // carries BlastHit + DecimationBlight on its ProjectileDamage.
+        // carries BlastHit + DecimationHit on its ProjectileDamage.
         void FireDecimationProjectile(Vector3 origin, Ray aimRay, float coefficient, float proc)
         {
             Vector3 aimPoint = AimPoint(aimRay);
@@ -257,8 +257,7 @@ namespace TerminusSurvivor.SkillStates
                 return;
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
             bool raging = rage != null && rage.RageBonus > 0f;
-            byte projectileFlags = (byte)((characterBody && characterBody.skinIndex >= 1 ? 1 : 0) |
-                (raging ? 2 : 0));
+            byte projectileFlags = Projectiles.PackCombo(characterBody, raging, 0, false);
             ProjectileManager.instance.FireProjectile(new FireProjectileInfo
             {
                 projectilePrefab = prefab,

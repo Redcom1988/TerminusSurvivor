@@ -8,12 +8,46 @@ using UnityEngine.AddressableAssets;
 
 namespace TerminusSurvivor.Modules
 {
+    internal enum OrbKind
+    {
+        Blast,
+        Decimation,
+        Supernova
+    }
+
     internal static class Projectiles
     {
         internal static GameObject BlastOrbPrefab;
         internal static GameObject DecimationOrbPrefab;
+        internal static GameObject SupernovaOrbPrefab;
         internal static GameObject BlastOrbAbominablePrefab;
         internal static GameObject DecimationOrbAbominablePrefab;
+        internal static GameObject SupernovaOrbAbominablePrefab;
+
+        // ProjectileController.comboNumber carries the shot flags to the
+        // server-spawned projectile: low bits are colour flags, the next five
+        // bits are the Supernova charge count, and the top bit is Decimation.
+        internal const int ComboAbominableBit = 1 << 0;
+        internal const int ComboRageBit = 1 << 1;
+        internal const int ComboChargeShift = 2;
+        internal const int ComboChargeMask = 0x1F;
+        internal const int ComboDecimationBit = 1 << 7;
+
+        internal static byte PackCombo(CharacterBody body, bool raging, int charges, bool decimation)
+        {
+            int flags = body && body.skinIndex >= 1 ? ComboAbominableBit : 0;
+            if (raging)
+                flags |= ComboRageBit;
+            flags |= Mathf.Clamp(charges, 0, ComboChargeMask) << ComboChargeShift;
+            if (decimation)
+                flags |= ComboDecimationBit;
+            return (byte)flags;
+        }
+
+        internal static bool ComboHasAbominable(int combo) => (combo & ComboAbominableBit) != 0;
+        internal static bool ComboHasRage(int combo) => (combo & ComboRageBit) != 0;
+        internal static int ComboCharges(int combo) => (combo >> ComboChargeShift) & ComboChargeMask;
+        internal static bool ComboHasDecimation(int combo) => (combo & ComboDecimationBit) != 0;
 
         internal static void Init()
         {
@@ -28,24 +62,27 @@ namespace TerminusSurvivor.Modules
                 return;
             }
 
-            // Decimation follows Artificer's Plasma Bolt handling: a networked
-            // MageLightningbolt projectile with ProjectileImpactExplosion, so
-            // it explodes on terrain and enemies with a real blast radius.
+            // Decimation and Supernova follow Artificer's Plasma Bolt handling:
+            // a networked MageLightningbolt projectile with
+            // ProjectileImpactExplosion, so it explodes on terrain and enemies
+            // with a real blast radius.
             GameObject mageSource = Addressables.LoadAssetAsync<GameObject>(
                 "RoR2/Base/Mage/MageLightningboltBasic.prefab").WaitForCompletion();
             if (!mageSource)
             {
-                Log.Warning("MageLightningboltBasic not found; using the grenade projectile for Decimation.");
+                Log.Warning("MageLightningboltBasic not found; using the grenade projectile for Decimation and Supernova.");
                 mageSource = source;
             }
 
-            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null, false);
-            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, null, true);
+            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null, OrbKind.Blast);
+            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, null, OrbKind.Decimation);
+            SupernovaOrbPrefab = CreateOrb(mageSource, "TerminusSupernovaOrb", TerminusTuning.SupernovaBaseRadius, TerminusTuning.SupernovaProcCoefficient, TerminusTuning.SupernovaHomingTurnRate, null, OrbKind.Supernova);
             // Abominable skin: white "snowball" orbs.
             Color abominableTint = new Color(0.9f, 0.95f, 1f);
-            BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, false);
-            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, abominableTint, true);
-            Log.Message("Created the Terminus Calamity Blast projectiles.");
+            BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, OrbKind.Blast);
+            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, abominableTint, OrbKind.Decimation);
+            SupernovaOrbAbominablePrefab = CreateOrb(mageSource, "TerminusSupernovaOrbAbominable", TerminusTuning.SupernovaBaseRadius, TerminusTuning.SupernovaProcCoefficient, TerminusTuning.SupernovaHomingTurnRate, abominableTint, OrbKind.Supernova);
+            Log.Message("Created the Terminus Calamity Blast and Supernova projectiles.");
         }
 
         internal static GameObject DecimationOrbFor(CharacterBody body)
@@ -54,8 +91,21 @@ namespace TerminusSurvivor.Modules
                 ? DecimationOrbAbominablePrefab : DecimationOrbPrefab;
         }
 
-        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, float homingTurnRate, Color? ghostTint, bool decimation)
+        internal static GameObject SupernovaOrbFor(CharacterBody body)
         {
+            return body && body.skinIndex >= 1 && SupernovaOrbAbominablePrefab
+                ? SupernovaOrbAbominablePrefab : SupernovaOrbPrefab;
+        }
+
+        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, float homingTurnRate, Color? ghostTint, OrbKind kind)
+        {
+            bool decimation = kind == OrbKind.Decimation;
+            bool supernova = kind == OrbKind.Supernova;
+            bool plasma = decimation || supernova;
+            float visualLifetime = supernova
+                ? TerminusTuning.SupernovaProjectileLifetime
+                : TerminusTuning.DecimationProjectileLifetime;
+
             GameObject orb = PrefabAPI.InstantiateClone(source, name, true);
 
             ProjectileController controller = orb.GetComponent<ProjectileController>();
@@ -64,16 +114,18 @@ namespace TerminusSurvivor.Modules
                 controller.procCoefficient = procCoefficient;
                 controller.startSound = string.Empty;
 
-                // Purple void orb look, 25% smaller than the vanilla ghost.
+                // Decimation uses the Mage plasma-bolt ghost, 25% smaller than
+                // the vanilla ghost. Supernova uses a bigger, full-size ghost.
+                // Blast keeps the Nullifier void orb look.
                 GameObject voidGhost = Addressables.LoadAssetAsync<GameObject>(
-                    decimation ? "RoR2/Base/Mage/MageLightningboltGhost.prefab"
-                               : "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
+                    plasma ? "RoR2/Base/Mage/MageLightningboltGhost.prefab"
+                           : "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
                 if (voidGhost)
                 {
                     GameObject scaledGhost = PrefabAPI.InstantiateClone(voidGhost,
                         voidGhost.name + "TerminusOrb", false);
-                    scaledGhost.transform.localScale *= 0.75f;
-                    if (decimation)
+                    scaledGhost.transform.localScale *= supernova ? 1.2f : 0.75f;
+                    if (plasma)
                     {
                         // Keep the projectile visual alive for the full flight
                         // lifetime instead of stopping at the stock 1s particle
@@ -83,7 +135,7 @@ namespace TerminusSurvivor.Modules
                         for (int i = 0; i < ghostParticles.Length; i++)
                         {
                             ParticleSystem.MainModule main = ghostParticles[i].main;
-                            main.duration = TerminusTuning.DecimationProjectileLifetime;
+                            main.duration = visualLifetime;
                         }
                     }
                     if (ghostTint.HasValue)
@@ -111,10 +163,11 @@ namespace TerminusSurvivor.Modules
             {
                 DamageTypeCombo combo = new DamageTypeCombo(DamageType.Generic,
                     DamageTypeExtended.Generic, DamageSource.Secondary);
-                if (decimation)
+                if (plasma)
                 {
                     combo.AddModdedDamageType(TerminusDamageTypes.BlastHit);
-                    combo.AddModdedDamageType(TerminusDamageTypes.DecimationBlight);
+                    if (decimation)
+                        combo.AddModdedDamageType(TerminusDamageTypes.DecimationHit);
                 }
                 damage.damageType = combo;
             }
@@ -122,10 +175,12 @@ namespace TerminusSurvivor.Modules
             ProjectileSimple simple = orb.GetComponent<ProjectileSimple>();
             if (simple)
             {
-                simple.desiredForwardSpeed = decimation
-                    ? TerminusTuning.DecimationProjectileSpeed : TerminusTuning.BlastSpeed;
-                simple.lifetime = decimation
-                    ? TerminusTuning.DecimationProjectileLifetime + 0.25f : 12f;
+                simple.desiredForwardSpeed = supernova
+                    ? TerminusTuning.SupernovaProjectileSpeed
+                    : decimation ? TerminusTuning.DecimationProjectileSpeed : TerminusTuning.BlastSpeed;
+                simple.lifetime = supernova
+                    ? TerminusTuning.SupernovaProjectileLifetime + 0.25f
+                    : decimation ? TerminusTuning.DecimationProjectileLifetime + 0.25f : 12f;
                 simple.updateAfterFiring = false;
                 simple.enableVelocityOverLifetime = false;
                 simple.oscillate = false;
@@ -151,15 +206,15 @@ namespace TerminusSurvivor.Modules
                 explosion.destroyOnEnemy = true;
                 explosion.destroyOnWorld = true;
                 explosion.impactOnWorld = true;
-                explosion.lifetime = decimation
-                    ? TerminusTuning.DecimationProjectileLifetime : 12f;
+                explosion.lifetime = supernova ? TerminusTuning.SupernovaProjectileLifetime
+                    : decimation ? TerminusTuning.DecimationProjectileLifetime : 12f;
                 explosion.lifetimeAfterImpact = 0f;
                 explosion.childrenCount = 0;
                 explosion.fireChildren = false;
                 explosion.applyDot = false;
                 explosion.impactEffect = null;
                 explosion.explosionEffect = TerminusEffects.BlastExplosion;
-                if (decimation)
+                if (plasma)
                 {
                     // Fallback skin colour even before the owner body is known.
                     GameObject skinExplosion = ghostTint.HasValue
@@ -170,7 +225,12 @@ namespace TerminusSurvivor.Modules
                 }
             }
 
-            if (decimation)
+            if (supernova)
+            {
+                if (!orb.GetComponent<TerminusSupernovaProjectile>())
+                    orb.AddComponent<TerminusSupernovaProjectile>();
+            }
+            else if (decimation)
             {
                 if (!orb.GetComponent<TerminusDecimationProjectile>())
                     orb.AddComponent<TerminusDecimationProjectile>();

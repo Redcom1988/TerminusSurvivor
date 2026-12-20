@@ -201,10 +201,14 @@ namespace TerminusSurvivor.SkillStates
             TeamIndex team = characterBody && characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
 
+            // Front hemisphere of AxeRadius around the aim origin. A cone or
+            // horn narrows near the body and above/below; this rounded front
+            // keeps nearby and vertical targets easy to hit while still
+            // rejecting enemies behind the aim direction.
             float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             float reach = TerminusTuning.AxeRadius * seethingScale;
-            Vector3 areaCenter = origin + aimForward * (reach * 0.25f);
-            Collider[] overlaps = Physics.OverlapSphere(areaCenter, reach * 0.8f,
+            Vector3 aimAxis = aimForward.normalized;
+            Collider[] overlaps = Physics.OverlapSphere(origin, reach,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
             HashSet<HealthComponent> damaged = new HashSet<HealthComponent>();
             int swingHits = 0;
@@ -220,9 +224,10 @@ namespace TerminusSurvivor.SkillStates
                     continue;
 
                 Vector3 to = health.body.corePosition - origin;
-                if (to.sqrMagnitude > 0.01f && Vector3.Dot(to.normalized, aimForward) < 0f)
+                float toDistance = to.magnitude;
+                if (toDistance > reach)
                     continue;
-                if (to.magnitude > reach * 1.05f)
+                if (toDistance > 0.01f && Vector3.Dot(to / toDistance, aimAxis) < 0f)
                     continue;
 
                 if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)

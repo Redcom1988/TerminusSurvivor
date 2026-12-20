@@ -16,7 +16,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType AxeHit;
         internal static DamageAPI.ModdedDamageType AxeComboHit;
         internal static DamageAPI.ModdedDamageType BlastHit;
-        internal static DamageAPI.ModdedDamageType DecimationBlight;
+        internal static DamageAPI.ModdedDamageType DecimationHit;
 
         static bool initialized;
 
@@ -28,7 +28,7 @@ namespace TerminusSurvivor.Modules
             AxeHit = DamageAPI.ReserveDamageType();
             AxeComboHit = DamageAPI.ReserveDamageType();
             BlastHit = DamageAPI.ReserveDamageType();
-            DecimationBlight = DamageAPI.ReserveDamageType();
+            DecimationHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -87,7 +87,7 @@ namespace TerminusSurvivor.Modules
                     if (attacker.healthComponent)
                     {
                         // Decimation uses its own smaller heal fraction.
-                        bool decimation = info.HasModdedDamageType(DecimationBlight);
+                        bool decimation = info.HasModdedDamageType(DecimationHit);
                         TerminusHealth.HealFraction(attacker.healthComponent,
                             decimation ? TerminusTuning.DecimationBlastHealFraction
                                        : TerminusTuning.BlastHealFraction);
@@ -98,14 +98,6 @@ namespace TerminusSurvivor.Modules
                 }
             }
 
-            if (info.HasModdedDamageType(DecimationBlight))
-            {
-                DotController.InflictDot(victim.gameObject, attacker.gameObject, null,
-                    default(ProcChainMask), DotController.DotIndex.Blight,
-                    TerminusTuning.DecimationBlightDuration,
-                    TerminusTuning.DecimationBlightDamageMultiplier,
-                    (uint)Mathf.Max(1, TerminusTuning.DecimationBlightMaxStacks));
-            }
         }
     }
 }

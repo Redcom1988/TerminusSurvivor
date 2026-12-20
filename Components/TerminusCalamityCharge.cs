@@ -6,11 +6,11 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Calamity Charges. Each charge is one extra Calamity Blast orb and is
-    /// mirrored into the Secondary skill's stock, so the vanilla HUD shows the
-    /// charges as pips instead of a custom UI.
-    /// <para>Base cap is 4 (5 with Decimation). Each Backup Magazine adds 2 to
-    /// the cap. Armor is +10 per charge up to the base cap, and +4 beyond it.</para>
+    /// Calamity Charges. Each charge is one extra Calamity Blast shot or adds
+    /// damage and radius to Calamity Supernova, and is mirrored into the
+    /// Secondary skill's stock, so the vanilla HUD shows the charges as pips
+    /// instead of a custom UI.
+    /// <para>Base cap is 4. Each Backup Magazine adds 2 to the cap.</para>
     /// </summary>
     public class TerminusCalamityCharge : MonoBehaviour
     {
@@ -128,7 +128,7 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
-            // Decimation: +100% charge gain at 0 charges, fading to normal at full.
+            // Decimation: +50% charge gain at 0 charges, fading to normal at full.
             if (TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
             {
                 float filled = Mathf.Clamp01(progress / Mathf.Max(1, MaxCharges));
@@ -227,6 +227,8 @@ namespace TerminusSurvivor.Components
             // Only fully charged pips are consumed; the partial one carries over.
             progress -= spent;
             SaveState();
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
             if (body)
                 body.MarkAllStatsDirty();
             SyncBuff();

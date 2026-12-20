@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.0 - Calamity Supernova alternate Secondary, Decimation changes, axe horn
+
+- Version 0.14.0.
+- New alternate Secondary: **Calamity Supernova**. One big plasma projectile that explodes on enemy or terrain impact. It spends all stored Calamity Charges. Each spent charge adds +90% damage and +1.2m blast radius (base 180% in 3.5m), and the radius also scales with body size. Enemy hits heal 1.2% max health and restore 8 Abyssal Energy once per explosion. 2.5s cooldown, `TerminusSupernovaProjectile` handles radius and colour.
+- Decimation no longer applies Blight. The `DecimationBlight` damage marker was renamed `DecimationHit` and only marks the smaller heal fraction. Removed the unused `NetServerActions` Blight case and tuning fields.
+- Decimation now also boosts Calamity Supernova: +25% damage and +25% blast radius. Charge gain multiplier still applies to both Secondaries.
+- AI secondary driver no longer requires Calamity Blast, so it can use Supernova too.
+- Massacre Axe hit area is a 6m front hemisphere around the aim origin (sphere of `AxeRadius`, cut to the front by the aim direction). This replaces the older forward-shifted sphere plus reach multiplier. The rounded shape keeps nearby targets and targets above or under the aim easy to hit, following full 3D aim. Enemies behind the aim direction are not hit.
+- Fixed the Seething keyword showing `+0 scale` per Apoptosis percent. Number formatting now uses two decimals, so +0.01 scale displays correctly.
+
 ## 0.13.1 - Axe reach, Decimation visual lifetime and Shatterfall scaling
 
 - Version 0.13.1.

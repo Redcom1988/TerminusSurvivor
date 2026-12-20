@@ -44,8 +44,6 @@ namespace TerminusSurvivor.Modules
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.PressOnce,
                 requireReady: true, requiresLoS: true);
-            if (survivor != null && survivor.CalamityBlastDef != null)
-                blast.requiredSkill = survivor.CalamityBlastDef;
 
             // Defensive channel: hold Siphon only when Terminus is hurt and an
             // enemy is in mid range. Do not gate it on the target's health.

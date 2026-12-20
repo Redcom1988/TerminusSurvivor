@@ -57,9 +57,6 @@ namespace TerminusSurvivor.Networking
                 case 3: // FaultLine
                     w.Write(position); w.Write(forward); w.Write(f1);
                     break;
-                case 5: // Blight
-                    w.Write(targetNetId);
-                    break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
                     w.Write(f1); w.Write(f2); w.Write(f3); w.Write(i1); w.Write(i2); w.Write(b1);
@@ -87,9 +84,6 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 4:
                     i1 = r.ReadInt32();
-                    break;
-                case 5:
-                    targetNetId = r.ReadNetworkId();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -301,19 +295,6 @@ namespace TerminusSurvivor.Networking
                         int consume = Mathf.Clamp(i1, 1, TerminusTuning.MaxCharges + 8);
                         for (int i = 0; i < consume; i++)
                             charges.ConsumeOne();
-                    }
-                    break;
-                }
-                case 5:
-                {
-                    GameObject victim = Util.FindNetworkObject(targetNetId);
-                    if (victim)
-                    {
-                        DotController.InflictDot(victim, body.gameObject, null,
-                            default(ProcChainMask), DotController.DotIndex.Blight,
-                            TerminusTuning.DecimationBlightDuration,
-                            TerminusTuning.DecimationBlightDamageMultiplier,
-                            (uint)Mathf.Max(1, TerminusTuning.DecimationBlightMaxStacks));
                     }
                     break;
                 }

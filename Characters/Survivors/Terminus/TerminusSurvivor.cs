@@ -28,6 +28,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
         public SkillDef MassacreAxeDef;
         public SkillDef CalamityBlastDef;
+        public SkillDef CalamitySupernovaDef;
         public SkillDef ShatterfallDef;
         public SkillDef PowerSiphonDef;
 
@@ -111,7 +112,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits). " +
                 $"Axe hits drag nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
-                "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot. " +
+                "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot " +
+                "or adds damage and blast radius to Calamity Supernova. " +
                 "Built by Axe hits, Shatterfall hits, and Power Siphon absorbing attacks.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
@@ -128,6 +130,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Each direct hit restores {Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style> " +
                 $"and heals <style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style>. " +
                 $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
+            Modules.Language.Add(TokenPrefix + "SUPERNOVA_NAME", "Calamity Supernova");
+            Modules.Language.Add(TokenPrefix + "SUPERNOVA_DESCRIPTION",
+                $"Fire one huge plasma orb that explodes on impact for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style> " +
+                $"in a <style=cIsDamage>{Number(TerminusTuning.SupernovaBaseRadius)}m blast</style>. " +
+                $"Spends all stored <style=cIsUtility>Calamity Charges</style>. Each charge adds " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamagePerCharge)} damage</style> and " +
+                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m blast radius</style>. " +
+                $"The blast radius also scales with size. Enemy hits heal " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style> and restore " +
+                $"{Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style>. " +
+                $"{Number(TerminusTuning.SupernovaCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
@@ -185,10 +199,10 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} projectiles per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
-                $"They explode on enemies or terrain in a <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m base radius</style> (scaled by size), " +
-                $"apply <style=cIsDamage>Blight</style> for {Number(TerminusTuning.DecimationBlightDuration)}s, " +
+                $"They explode on enemies or terrain in a <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m base radius</style> (scaled by size) " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} max health</style> on hit. " +
-                $"Blight stacks up to {TerminusTuning.DecimationBlightMaxStacks} times. " +
+                $"Supernova deals <style=cIsDamage>{Percent(TerminusTuning.SupernovaDecimationDamageMultiplier - 1f)} more damage</style> " +
+                $"with a <style=cIsDamage>{Percent(TerminusTuning.SupernovaDecimationRadiusMultiplier - 1f)} larger blast</style>. " +
                 $"At 0 charges, Calamity Charge gain is <style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} higher</style>, " +
                 $"fading to normal as charges fill.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
@@ -214,7 +228,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
         static string Number(float value)
         {
-            return value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            // Two decimals so small tuning values such as +0.01 scale read correctly.
+            return value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         void RegisterStates()
@@ -223,6 +238,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(TerminusSpawnState));
             Modules.Content.AddEntityState(typeof(MassacreAxe));
             Modules.Content.AddEntityState(typeof(CalamityBlast));
+            Modules.Content.AddEntityState(typeof(CalamitySupernova));
             Modules.Content.AddEntityState(typeof(Shatterfall));
             Modules.Content.AddEntityState(typeof(PowerSiphon));
             Modules.Content.AddEntityState(typeof(TalentState));
@@ -897,6 +913,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFirePistol.asset");
             Sprite secondaryIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Calamity_Blast.png")
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFireShotgunBlast.asset");
+            Sprite supernovaIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png")
+                ?? secondaryIcon;
             Sprite utilityIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png")
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyRoll.asset");
             Sprite specialIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png")
@@ -914,6 +932,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
             CalamityBlastDef.cancelSprintingOnActivation = true;
             CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
+
+            CalamitySupernovaDef = CreateSkill("TerminusCalamitySupernova",
+                TokenPrefix + "SUPERNOVA_NAME", TokenPrefix + "SUPERNOVA_DESCRIPTION",
+                typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, supernovaIcon);
+            CalamitySupernovaDef.cancelSprintingOnActivation = true;
+            CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
@@ -938,12 +962,13 @@ namespace TerminusSurvivor.Survivors.Terminus
             PowerSiphonDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
             Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef);
-            Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef);
+            Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef, CalamitySupernovaDef);
             Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef);
             Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef);
 
             ((TerminusSkillDef)MassacreAxeDef).slot = SkillSlot.Primary;
             ((TerminusSkillDef)CalamityBlastDef).slot = SkillSlot.Secondary;
+            ((TerminusSkillDef)CalamitySupernovaDef).slot = SkillSlot.Secondary;
             ((TerminusSkillDef)ShatterfallDef).slot = SkillSlot.Utility;
             ((TerminusSkillDef)PowerSiphonDef).slot = SkillSlot.Special;
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;

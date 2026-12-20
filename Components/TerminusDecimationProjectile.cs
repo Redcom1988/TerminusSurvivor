@@ -8,7 +8,7 @@ namespace TerminusSurvivor.Components
 {
     /// <summary>
     /// Marks a Decimation Calamity Blast projectile. The prefab carries the
-    /// BlastHit and DecimationBlight modded damage types on its ProjectileDamage,
+    /// BlastHit and DecimationHit modded damage types on its ProjectileDamage,
     /// and ProjectileImpactExplosion handles terrain and enemy hits. This
     /// component scales the blast radius with Terminus size and relays the
     /// impact sound.
@@ -29,8 +29,8 @@ namespace TerminusSurvivor.Components
             {
                 // comboNumber carries the skin/rage colour flags from firing.
                 int flags = controller ? controller.Networkcombo : 0;
-                bool abominable = (flags & 1) != 0;
-                bool raging = (flags & 2) != 0;
+                bool abominable = Projectiles.ComboHasAbominable(flags);
+                bool raging = Projectiles.ComboHasRage(flags);
                 if (ownerBody && ownerBody.skinIndex >= 1)
                     abominable = true;
                 if (ownerBody)
