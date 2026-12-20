@@ -968,6 +968,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
             UndyingOathDef.mustKeyPress = true;
             UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_GROUNDING" };
+            // Oath stacks use the same Shatterfall skill icon as Undying Oath.
+            if (Modules.TerminusBuffs.Oath)
+                Modules.TerminusBuffs.Oath.iconSprite = utilityIcon;
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",

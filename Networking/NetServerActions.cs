@@ -406,6 +406,8 @@ namespace TerminusSurvivor.Networking
                         if (oathState)
                             oathState.lastBuffDuration = duration;
                         body.AddTimedBuff(TerminusBuffs.Oath, duration);
+                        // Refresh every existing Oath stack to the new full duration.
+                        body.SetTimedBuffDurationIfPresent(TerminusBuffs.Oath, duration, true);
                     }
                     bool crush = TerminusTalent.Has(body, TerminusTalent.Talent.Crush);
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);

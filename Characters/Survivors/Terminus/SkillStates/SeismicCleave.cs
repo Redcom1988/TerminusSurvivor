@@ -31,6 +31,7 @@ namespace TerminusSurvivor.SkillStates
         float maxFallSpeed;
         float launchFallSpeed;
         float hopHangTime;
+        Vector3 launchPosition;
         Vector3 hopHorizontal;
         float hopVertical;
         bool launched;
@@ -240,6 +241,7 @@ namespace TerminusSurvivor.SkillStates
             characterMotor.velocity = horizontal + Vector3.up * vertical;
             characterMotor.Motor?.ForceUnground();
             launchTime = fixedAge;
+            launchPosition = transform.position;
             maxFallSpeed = 0f;
             launchFallSpeed = vertical;
             Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} hang={hopHangTime:0.##} " +
@@ -251,6 +253,11 @@ namespace TerminusSurvivor.SkillStates
             if (landed)
                 return;
             landed = true;
+            Vector3 landedPosition = transform.position;
+            float movedXZ = new Vector2(landedPosition.x - launchPosition.x,
+                landedPosition.z - launchPosition.z).magnitude;
+            Log.Debug("Abilities", $"Seismic Cleave landed movedXZ={movedXZ:0.##} " +
+                $"deltaY={landedPosition.y - launchPosition.y:0.##} maxFall={maxFallSpeed:0.##}");
             if (characterMotor)
             {
                 characterMotor.disableAirControlUntilCollision = false;

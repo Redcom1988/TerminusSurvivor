@@ -176,7 +176,8 @@ namespace TerminusSurvivor.Modules
                         current + TerminusTuning.UndyingOathKillBuffExtension);
                     if (oathState)
                         oathState.lastBuffDuration = extended;
-                    attacker.AddTimedBuff(TerminusBuffs.Oath, extended);
+                    // Extend existing stacks without adding a new stack.
+                    attacker.SetTimedBuffDurationIfPresent(TerminusBuffs.Oath, extended, true);
                     Log.Debug("Abilities", $"Oath kill extension duration={extended:0.##}");
                 }
             }

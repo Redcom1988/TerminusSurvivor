@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.18 - Oath stacks refresh duration and use skill icon; slam landing log
+
+- Version 0.13.18.
+- Each new Oath stack now calls `SetTimedBuffDurationIfPresent(Oath, duration, true)` after `AddTimedBuff`, refreshing all existing stacks to the new full duration.
+- Oath kill extension now uses `SetTimedBuffDurationIfPresent` instead of `AddTimedBuff`, so kills extend duration without adding extra stacks.
+- Oath buff icon explicitly copies the Undying Oath skill icon (Shatterfall sprite) after skill setup.
+- Seismic Cleave logs `movedXZ`, `deltaY`, and `maxFall` at landing so the jump distance and Heavy fall speed can be verified in the log.
+
 ## 0.13.17 - Oath kneel keeps gravity
 
 - Version 0.13.17.
