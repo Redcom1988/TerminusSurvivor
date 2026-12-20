@@ -129,13 +129,12 @@ namespace TerminusSurvivor.SkillStates
             {
                 float elapsed = fixedAge - launchTime;
                 // Same downward kick at the apex as Shatterfall. The slam AoE
-                // triggers here, while airborne, not on ground contact.
+                // waits for ground contact and fires in Land().
                 if (!fallImpulseApplied && hopVertical <= 0f)
                 {
                     fallImpulseApplied = true;
                     hopVertical -= TerminusTuning.AxeSlamDownImpulse;
                     maxFallSpeed = Mathf.Max(maxFallSpeed, -hopVertical);
-                    DoSlamHit();
                 }
                 float gravity = hopVertical > 0f ? 30f : 60f;
                 hopVertical -= gravity * Time.fixedDeltaTime;
@@ -144,9 +143,9 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.disableAirControlUntilCollision = true;
                 characterMotor.moveDirection = Vector3.zero;
                 characterMotor.velocity = hopHorizontal + Vector3.up * hopVertical;
-                if (!slamHitDone)
+                if (!fallImpulseApplied)
                     characterMotor.Motor?.ForceUnground();
-                bool groundedLand = slamHitDone && hopVertical < 0f && characterMotor.isGrounded;
+                bool groundedLand = fallImpulseApplied && hopVertical < 0f && characterMotor.isGrounded;
                 if (groundedLand || elapsed >= 2f ||
                     (hopHangTime > 0f && elapsed >= hopHangTime * 1.35f))
                     Land();

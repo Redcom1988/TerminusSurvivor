@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.22 - Slam AoE fires on landing
+
+- Version 0.13.22.
+- Seismic Cleave slam no longer fires its AoE at the apex. The shared downward impulse still starts at the apex, but the AoE, impact effect, and sound now fire in `Land()` on ground contact, or via the time fail-safe if terrain blocks the descent. Landing detection no longer depends on the hit having fired.
+
 ## 0.13.21 - Oath stack effects inactive while kneeling
 
 - Version 0.13.21.
