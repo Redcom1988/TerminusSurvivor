@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.7 - Short descriptions and slam hop physics v2
+
+- Version 0.13.7.
+- Trimmed all in-game descriptions (passive, seven abilities, five talents, and keywords) to short Drogoz-style blurbs with only the key numbers. Character select description shortened too.
+- Seismic Cleave slam hop now integrates its own arc every physics step: vertical launch at least 10.5 m/s, 30 rising gravity, 60 falling gravity, hang time about 0.6s, and horizontal speed set to cover the full ~3m times size hop over that hang time.
+- Hop velocity and `disableAirControlUntilCollision` are re-asserted every FixedUpdate while airborne, so CharacterMotor air control or ground contact cannot kill the jump. Landing happens at hang-time end or after 0.12s if grounded while falling.
+
 ## 0.13.6 - Grounding keyword
 
 - Version 0.13.6.

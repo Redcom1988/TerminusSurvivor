@@ -32,6 +32,8 @@ namespace TerminusSurvivor.SkillStates
         bool launched;
         bool landed;
         int animPhase;
+        Vector3 hopVelocity;
+        float hangTime;
 
         /// <summary>True from slam windup through recovery: movement input is locked.</summary>
         public bool LockMovement
@@ -123,14 +125,20 @@ namespace TerminusSurvivor.SkillStates
             }
             if (launched && !landed)
             {
-                if (characterMotor && characterMotor.velocity.y < 0f)
-                    characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
                 float elapsed = fixedAge - launchTime;
+                float gravity = hopVelocity.y > 0f ? 30f : 60f;
+                hopVelocity.y -= gravity * Time.fixedDeltaTime;
+                if (characterMotor)
+                {
+                    // Re-assert our own hop velocity every physics step so
+                    // CharacterMotor air control and ground stick cannot kill it.
+                    characterMotor.disableAirControlUntilCollision = true;
+                    characterMotor.moveDirection = Vector3.zero;
+                    characterMotor.velocity = hopVelocity;
+                }
                 bool touchedGround = elapsed >= 0.12f && characterMotor &&
-                    characterMotor.isGrounded && characterMotor.velocity.y <= 0.5f;
-                // Fail-safe: never let the slam hang on a steep slope or uphill.
-                bool airTimeUp = elapsed >= TerminusTuning.AxeSlamAirDuration * 1.6f;
-                if (touchedGround || airTimeUp)
+                    characterMotor.isGrounded && hopVelocity.y < 0f;
+                if (touchedGround || elapsed >= hangTime)
                     Land();
             }
             if (landed)
@@ -228,15 +236,19 @@ namespace TerminusSurvivor.SkillStates
             float air = Mathf.Max(0.2f, TerminusTuning.AxeSlamAirDuration);
             Vector3 flat = target - feet;
             flat.y = 0f;
-            Vector3 horizontal = flat / air;
-            float vertical = Mathf.Max(8.5f,
+            float vertical = Mathf.Max(10.5f,
                 (target.y - feet.y + 0.5f * 30f * air * air) / air);
+            // Integrate the short arc ourselves: 30 gravity rising, 60 falling.
+            float riseHeight = vertical * vertical / 60f;
+            hangTime = vertical / 30f + Mathf.Sqrt(2f * riseHeight / 60f);
+            Vector3 horizontal = flat / Mathf.Max(0.1f, hangTime);
+            hopVelocity = horizontal + Vector3.up * vertical;
             characterMotor.moveDirection = Vector3.zero;
-            // Keep the hop velocity away from air-control deceleration.
             characterMotor.disableAirControlUntilCollision = true;
-            characterMotor.velocity = horizontal + Vector3.up * vertical;
+            characterMotor.velocity = hopVelocity;
             characterMotor.Motor?.ForceUnground();
-            Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} air={air:0.##} forward={forward}");
+            Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} hang={hangTime:0.##} " +
+                $"vertical={vertical:0.##} forward={forward}");
         }
 
         void Land()
