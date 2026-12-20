@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.2 - Network apply fix, Oath charge bar, slam hop and sprint fixes
+
+- Version 0.13.2.
+- Fixed `NetServerActions.Apply` throwing `FieldAccessException` on `CharacterBody.transform`. This broke every server action in 0.13.1: charge spending for Calamity Blast and Supernova, Undying Oath heal and charge rewards and pulse, Siphon Parry energy spend, and Siphon Parry charge spend. The pulse now reads `body.gameObject.transform.position`.
+- Seismic Cleave slam hop distance raised from 2m to 3m (times size, capped by walls and ledges).
+- Undying Oath now shows a Drogoz-style charge bar while kneeling, with tick marks at each reward second. The cooldown now starts after the kneel ends (`beginSkillCooldownOnSkillEnd`) instead of on activation.
+- Calamity Blast and Calamity Supernova explicitly have `canceledFromSprinting = false` and keep sprint off during the cast, so sprinting cannot cancel a volley or leftover projectiles.
+- Oath charge gain remains percentage-based: 50% of a Calamity Charge per completed second knelt.
+
 ## 0.13.1 - Siphon Parry energy window and Undying Oath channel
 
 - Version 0.13.1.

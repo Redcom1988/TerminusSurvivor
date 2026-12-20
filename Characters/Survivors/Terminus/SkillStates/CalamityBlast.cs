@@ -54,6 +54,8 @@ namespace TerminusSurvivor.SkillStates
             }
             if (!isAuthority)
                 return;
+            if (characterBody && characterBody.isSprinting)
+                characterBody.isSprinting = false;
 
             if (!spentCharges)
             {

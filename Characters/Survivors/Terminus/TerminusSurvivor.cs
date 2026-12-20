@@ -346,6 +346,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusUndying>();
             if (!bodyPrefab.GetComponent<TerminusSizeController>())
                 bodyPrefab.AddComponent<TerminusSizeController>();
+            if (!bodyPrefab.GetComponent<TerminusOathChargeBar>())
+                bodyPrefab.AddComponent<TerminusOathChargeBar>();
             if (!bodyPrefab.GetComponent<TerminusCameraFacing>())
                 bodyPrefab.AddComponent<TerminusCameraFacing>();
 
@@ -981,12 +983,14 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
             CalamityBlastDef.cancelSprintingOnActivation = true;
+            CalamityBlastDef.canceledFromSprinting = false;
             CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
 
             CalamitySupernovaDef = CreateSkill("TerminusCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_NAME", TokenPrefix + "SUPERNOVA_DESCRIPTION",
                 typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, secondaryIcon);
             CalamitySupernovaDef.cancelSprintingOnActivation = true;
+            CalamitySupernovaDef.canceledFromSprinting = false;
             CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
@@ -1004,6 +1008,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(UndyingOath), "Utility", 1, TerminusTuning.UndyingOathCooldown, 1, 1, true, utilityIcon);
             UndyingOathDef.cancelSprintingOnActivation = false;
             UndyingOathDef.resetCooldownTimerOnUse = false;
+            // Cooldown starts after the kneel ends, like Drogoz Salvo overcharge.
+            UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
             UndyingOathDef.mustKeyPress = true;
             UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY" };
 

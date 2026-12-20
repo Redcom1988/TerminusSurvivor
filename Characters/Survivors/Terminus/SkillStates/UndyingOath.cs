@@ -20,6 +20,7 @@ namespace TerminusSurvivor.SkillStates
 
         float exitTime;
         bool rose;
+        TerminusOathChargeBar chargeBar;
 
         /// <summary>True while the kneel protection is active.</summary>
         public bool IsKneeling
@@ -46,6 +47,10 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.velocity = velocity;
             }
             exitTime = float.MaxValue;
+            chargeBar = GetComponent<TerminusOathChargeBar>();
+            if (chargeBar)
+                chargeBar.SetCharge(0f, TerminusTuning.UndyingOathMaxDuration,
+                    TerminusTuning.UndyingOathRewardInterval);
             Log.Debug("Abilities", $"Undying Oath kneel started max={TerminusTuning.UndyingOathMaxDuration:0.##}s");
         }
 
@@ -69,6 +74,9 @@ namespace TerminusSurvivor.SkillStates
 
             if (!rose)
             {
+                if (chargeBar)
+                    chargeBar.SetCharge(fixedAge / Mathf.Max(0.05f, TerminusTuning.UndyingOathMaxDuration),
+                        TerminusTuning.UndyingOathMaxDuration, TerminusTuning.UndyingOathRewardInterval);
                 bool holding = IsKeyDownAuthority();
                 bool canRelease = fixedAge >= TerminusTuning.UndyingOathMinDuration && !holding;
                 bool maxed = fixedAge >= TerminusTuning.UndyingOathMaxDuration;
@@ -94,6 +102,8 @@ namespace TerminusSurvivor.SkillStates
         {
             rose = true;
             exitTime = fixedAge + RiseRecoverDuration;
+            if (chargeBar)
+                chargeBar.Clear();
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
             TerminusSounds.PlaySiphonEnd(characterBody,
                 characterBody ? characterBody.corePosition : transform.position);
@@ -152,6 +162,8 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            if (chargeBar)
+                chargeBar.Clear();
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Utility);
             base.OnExit();

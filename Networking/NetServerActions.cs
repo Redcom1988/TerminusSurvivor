@@ -367,7 +367,7 @@ namespace TerminusSurvivor.Networking
 
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
-                    Vector3 pulsePosition = body.transform.position;
+                    Vector3 pulsePosition = body.gameObject.transform.position;
                     float radius = (crush ? TerminusTuning.CrushRadius
                         : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
                     TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
