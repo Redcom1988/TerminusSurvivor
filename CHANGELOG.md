@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.14.0 - Calamity Supernova alternate Secondary, Decimation changes, axe horn
+## 0.12.0 - Calamity Supernova alternate Secondary, Decimation changes, axe hit shape
 
-- Version 0.14.0.
+- Version 0.12.0.
 - New alternate Secondary: **Calamity Supernova**. One big plasma projectile that explodes on enemy or terrain impact. It spends all stored Calamity Charges. Each spent charge adds +90% damage and +1.2m blast radius (base 180% in 3.5m), and the radius also scales with body size. Enemy hits heal 1.2% max health and restore 8 Abyssal Energy once per explosion. 2.5s cooldown, `TerminusSupernovaProjectile` handles radius and colour.
 - Decimation no longer applies Blight. The `DecimationBlight` damage marker was renamed `DecimationHit` and only marks the smaller heal fraction. Removed the unused `NetServerActions` Blight case and tuning fields.
 - Decimation now also boosts Calamity Supernova: +25% damage and +25% blast radius. Charge gain multiplier still applies to both Secondaries.
@@ -10,24 +10,24 @@
 - Massacre Axe hit area is a 6m front hemisphere around the aim origin (sphere of `AxeRadius`, cut to the front by the aim direction). This replaces the older forward-shifted sphere plus reach multiplier. The rounded shape keeps nearby targets and targets above or under the aim easy to hit, following full 3D aim. Enemies behind the aim direction are not hit.
 - Fixed the Seething keyword showing `+0 scale` per Apoptosis percent. Number formatting now uses two decimals, so +0.01 scale displays correctly.
 
-## 0.13.1 - Axe reach, Decimation visual lifetime and Shatterfall scaling
+## 0.11.3 - Axe reach, Decimation visual lifetime and Shatterfall scaling
 
-- Version 0.13.1.
+- Version 0.11.3.
 - Massacre Axe range raised slightly from 5.5m to 6m so enemies sitting under the outer edge of the Loader swing VFX are hit.
 - Decimation projectile uses the Mage plasma-bolt ghost now (no extra Nullifier side particles). All of its particle systems use the full 2.5s projectile lifetime, and the projectile object outlives the explosion timer by 0.25s so the explosion always fires at max range.
 - Decimation projectile homing turn rate lowered 33% from 45 to 30.
 - Shatterfall leap reach now scales with move speed and leap height scales with jump power, both relative to Terminus base stats and capped at 2x. Aiming at nearby ground still shortens the leap. Size-only jump power is excluded so size is not counted twice.
 
-## 0.13.0 - Decimation speed/colours and podless spawn
+## 0.11.2 - Decimation speed/colours and podless spawn
 
-- Version 0.13.0.
+- Version 0.11.2.
 - Decimation projectile speed raised 80% from 100 m/s to 180 m/s. Gravity, drag, oscillation and homing are disabled so it flies straight. The visible drop was the slow projectile and homing turn, not falling damage.
 - Decimation explosion keeps the skin/rage colour: the firing shot stores skin/rage flags in `ProjectileController.combo` and the projectile picks the default purple, white/light-blue Abominable, red Rage, or Abominable Rage explosion.
 - Removed the spawn capsule: `preferredPodPrefab` is null and the body uses a short podless `TerminusSpawnState` with hidden invincibility.
 
-## 0.12.0 - Baked model scale, camera, dot crosshair and fitted physical capsule
+## 0.11.1 - Baked model scale, camera, dot crosshair and fitted physical capsule
 
-- Version 0.12.0.
+- Version 0.11.1.
 - Rebuilt `mdlTerminus` and `mdlTerminusAbominable` with the final model scale baked in (0.01 Paladins-to-meters × 2.99) instead of multiplying by `ModelScale` at runtime. Display preview scale adjusted to keep its old size.
 - ModelBase moved to the body root and the model is centered on the root. The hurtbox fit now reads the main hurtbox from the model's `HurtBoxGroup` (the prefab `CharacterBody.mainHurtBox` is null before Awake).
 - The physical `KinematicCharacterMotor` capsule is fitted to the model bounds (height 5.3m, radius 1.3m at default scale, centered on the root) instead of scaling the short Commando capsule by 1.3. `footPosition`, `corePosition`, and the collision capsule now line up with the visible model. `TerminusSizeController` scales the fitted capsule by live `body.currentScale`.
