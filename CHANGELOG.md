@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.10 - Longer slam recovery lockout
+
+- Version 0.13.10.
+- Seismic Cleave slam recovery lockout raised from 0.18s to **0.45s** (`AxeSlamRecoveryDuration`). The combo resets to swing 1 only after this recovery, so fire_01 cannot start immediately after landing.
+
 ## 0.13.9 - Turn animation toggle
 
 - Version 0.13.9.

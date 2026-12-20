@@ -66,7 +66,7 @@ namespace TerminusSurvivor.Modules
         public static float AxeSlamHopHeight = 2.75f;
         public static float AxeSlamWindupDuration = 0.10f;
         public static float AxeSlamAirDuration = 0.48f;
-        public static float AxeSlamRecoveryDuration = 0.18f;
+        public static float AxeSlamRecoveryDuration = 0.45f;
         public static float AxeSlamSlowDuration = 2f;
         // Seismic Cleave swings are 15% faster than the default axe swings.
         public static float SeismicCleaveSwingDurationMultiplier = 0.85f;
