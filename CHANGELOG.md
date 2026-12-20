@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.16 - Slam hop re-applies velocity and ForceUnground every step
+
+- Version 0.13.16.
+- Seismic Cleave slam hop now stores its launch horizontal/vertical velocity and re-applies it every FixedUpdate, calling `Motor.ForceUnground()` every rising step. This prevents CharacterMotor ground stick or air control from cancelling the short arc. Gravity is integrated manually (30 rising, 60 falling) and landing waits 0.15s before accepting ground contact, with time fail-safes.
+- Heavy impact still uses max fall speed with launch vertical speed as the floor. Check the slam debug log for `impact`, `coefficient`, and `radiusScale`.
+
 ## 0.13.15 - Heavy keyword wording and slam scaling fallback
 
 - Version 0.13.15.

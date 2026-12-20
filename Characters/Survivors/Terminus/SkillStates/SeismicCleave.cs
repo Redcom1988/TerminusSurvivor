@@ -31,6 +31,8 @@ namespace TerminusSurvivor.SkillStates
         float maxFallSpeed;
         float launchFallSpeed;
         float hopHangTime;
+        Vector3 hopHorizontal;
+        float hopVertical;
         bool launched;
         bool landed;
         int animPhase;
@@ -121,17 +123,22 @@ namespace TerminusSurvivor.SkillStates
 
             if (launched && !landed && characterMotor)
             {
-                if (characterMotor.velocity.y < 0f)
-                {
-                    // Same extra fall gravity as Shatterfall.
-                    characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
-                    maxFallSpeed = Mathf.Max(maxFallSpeed, -characterMotor.velocity.y);
-                }
-                characterMotor.disableAirControlUntilCollision = true;
                 float elapsed = fixedAge - launchTime;
-                if (elapsed >= 0.10f && characterMotor.isGrounded)
-                    Land();
-                else if (elapsed >= 2f || (hopHangTime > 0f && elapsed >= hopHangTime * 1.35f))
+                // Re-apply the hop velocity every physics step and keep the
+                // capsule ungrounded while rising, so CharacterMotor ground
+                // stick or air control cannot swallow the short arc.
+                float gravity = hopVertical > 0f ? 30f : 60f;
+                hopVertical -= gravity * Time.fixedDeltaTime;
+                if (hopVertical < 0f)
+                    maxFallSpeed = Mathf.Max(maxFallSpeed, -hopVertical);
+                characterMotor.disableAirControlUntilCollision = true;
+                characterMotor.moveDirection = Vector3.zero;
+                characterMotor.velocity = hopHorizontal + Vector3.up * hopVertical;
+                if (hopVertical > 0f)
+                    characterMotor.Motor?.ForceUnground();
+                bool groundedLand = elapsed >= 0.15f && hopVertical < 0f && characterMotor.isGrounded;
+                if (groundedLand || elapsed >= 2f ||
+                    (hopHangTime > 0f && elapsed >= hopHangTime * 1.25f))
                     Land();
             }
             if (landed)
@@ -226,6 +233,8 @@ namespace TerminusSurvivor.SkillStates
             hopHangTime = vertical / 30f + Mathf.Sqrt(2f * riseHeight / 60f);
             Vector3 horizontal = flat / Mathf.Max(0.1f, hopHangTime);
             // Same launch method as Shatterfall: set velocity and unground.
+            hopHorizontal = horizontal;
+            hopVertical = vertical;
             characterMotor.moveDirection = Vector3.zero;
             characterMotor.disableAirControlUntilCollision = true;
             characterMotor.velocity = horizontal + Vector3.up * vertical;
