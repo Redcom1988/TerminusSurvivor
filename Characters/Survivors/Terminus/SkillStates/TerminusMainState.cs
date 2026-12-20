@@ -254,6 +254,12 @@ namespace TerminusSurvivor.SkillStates
 
         void UpdateTurnAnimation(float moveAmount)
         {
+            if (TerminusConfig.TurnAnimations == null || !TerminusConfig.TurnAnimations.Value)
+            {
+                animator.SetBool("TurnLeft", false);
+                animator.SetBool("TurnRight", false);
+                return;
+            }
             float yaw = GetFacingTransform().eulerAngles.y;
             if (!turnYawInitialized)
             {

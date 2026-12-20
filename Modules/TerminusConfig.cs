@@ -24,6 +24,7 @@ namespace TerminusSurvivor.Modules
 
         internal static ConfigEntry<bool> UseHudElement;
         internal static ConfigEntry<bool> SiphonDebugOverlay;
+        internal static ConfigEntry<bool> TurnAnimations;
         internal static ConfigEntry<float> HudOffsetX;
         internal static ConfigEntry<float> HudOffsetY;
         internal static ConfigEntry<float> HudPipOffsetX;
@@ -47,6 +48,8 @@ namespace TerminusSurvivor.Modules
                 "Show the custom Siphon and charge HUD. When false, the indicators use buff icons only.");
             SiphonDebugOverlay = File.Bind("Debug", "SiphonDebugOverlay", DevBuild,
                 "Show a solid yellow sphere and cone lines for the real Power Siphon absorb area while active.");
+            TurnAnimations = File.Bind("Anim", "TurnAnimations", false,
+                "Play the turn_com_l90/r90 in-place turn animations when rotating while standing still. Off by default because the clip looks odd.");
             HudOffsetX = File.Bind("UI", "HudOffsetX", 0f, "Root HUD offset from its default position.");
             HudOffsetY = File.Bind("UI", "HudOffsetY", 0f, "Root HUD offset from its default position.");
             HudPipOffsetX = File.Bind("UI", "HudPipOffsetX", 0f, "Charge pip offset.");

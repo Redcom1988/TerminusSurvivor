@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.9 - Turn animation toggle
+
+- Version 0.13.9.
+- Added config toggle `Anim -> TurnAnimations` (default **false**) to control the in-place `turn_com_l90` / `turn_com_r90` turn clips. When false, TurnLeft and TurnRight animator bools stay off. Turn animations are off by default.
+
 ## 0.13.8 - Slam hop driven directly through the kinematic motor
 
 - Version 0.13.8.
