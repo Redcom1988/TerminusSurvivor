@@ -93,7 +93,13 @@ namespace TerminusSurvivor.Modules
                 if (oathKneeling)
                 {
                     damageInfo.force = Vector3.zero;
-                    damageInfo.damage *= 1f - Mathf.Clamp01(TerminusTuning.UndyingOathDamageReduction);
+                    int channelStacks = TerminusBuffs.Oath
+                        ? self.body.GetBuffCount(TerminusBuffs.Oath.buffIndex) : 0;
+                    float channelReduction = Mathf.Max(
+                        TerminusTuning.UndyingOathMinChannelDamageReduction,
+                        TerminusTuning.UndyingOathDamageReduction -
+                        channelStacks * TerminusTuning.UndyingOathChannelDamageReductionLossPerThreshold);
+                    damageInfo.damage *= 1f - Mathf.Clamp01(channelReduction);
                 }
                 if (TerminusBuffs.Oath)
                 {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.20 - Oath channel protection drops per threshold
+
+- Version 0.13.20.
+- Undying Oath kneeling damage reduction now starts at 50% and drops 8% per Oath stack reached during the channel, down to a minimum of 10%. Going for higher stacks is riskier.
+
 ## 0.13.19 - Shared apex downward impulse, airborne slam hit
 
 - Version 0.13.19.

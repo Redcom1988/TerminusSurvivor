@@ -153,7 +153,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "OATH_NAME", "Undying Oath");
             Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
                 $"Hold to kneel for up to <style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
-                $"Cannot move, turn, or attack, takes {Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage, " +
+                $"Cannot move, turn, or attack, takes up to {Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage while kneeling (less per stack), " +
                 "and cannot be stunned or knocked back. Each second heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, grants " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +

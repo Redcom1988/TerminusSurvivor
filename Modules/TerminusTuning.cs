@@ -228,6 +228,10 @@ namespace TerminusSurvivor.Modules
         public static float UndyingOathHealPerInterval = 0.1f;
         public static float UndyingOathChargeFractionPerInterval = 0.5f;
         public static float UndyingOathDamageReduction = 0.5f;
+        // Channel protection drops as thresholds are reached, so pushing to
+        // higher Oath stacks is riskier.
+        public static float UndyingOathChannelDamageReductionLossPerThreshold = 0.08f;
+        public static float UndyingOathMinChannelDamageReduction = 0.10f;
         // Lingering Oath per completed second: damage and damage reduction.
         // Duration scales from min at 1 tick to max at full hold; kills extend it.
         public static float UndyingOathMinBuffDuration = 4f;
