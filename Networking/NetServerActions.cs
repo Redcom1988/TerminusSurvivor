@@ -361,7 +361,7 @@ namespace TerminusSurvivor.Networking
                                 ticks * TerminusTuning.UndyingOathHealPerInterval);
                         TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
                         if (oathCharges)
-                            oathCharges.AddCharge(ticks * TerminusTuning.UndyingOathChargesPerInterval);
+                            oathCharges.AddCharge(ticks * TerminusTuning.UndyingOathChargeFractionPerInterval);
                     }
                     Log.Debug("Abilities", $"Undying Oath rise ticks={ticks} hold={f1:0.##}s crush={b1}");
 

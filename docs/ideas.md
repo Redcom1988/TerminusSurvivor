@@ -179,7 +179,7 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 
 - Hold Utility to kneel from 0.5s up to 3s. Releasing after 0.5s rises early; holding to 3s auto-rises. The `ability_kneel` clip loops while kneeling.
 - While kneeling: rooted, 50% less damage taken, cannot be stunned or knocked back.
-- Every completed second knelt (1s interval, max 3 ticks): on rising heal 10% max health and gain 1 Calamity Charge.
+- Every completed second knelt (1s interval, max 3 ticks): on rising heal 10% max health and gain 50% of a Calamity Charge (percentage-based, max 150%).
 - On rising: grounding pulse in 6m (scaled) for 1.5s. With Crush, the rise becomes a 12m damaging slam (360%) that stuns 1.5s, slows, and sends two Crush shockwaves.
 - 10s cooldown. Pays Utility Rage cost like Shatterfall. Kept as a stationary, non-movement Utility so it stays a deliberate risk/reward alternative to Shatterfall's mobility.
 

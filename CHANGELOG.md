@@ -8,7 +8,7 @@
 - Attacks absorbed during the parry window build Calamity Charges at 2.5x Power Siphon's rate. Each blocked hit adds +30% of a Calamity Charge (`SiphonParryBonusChargeFraction = 0.3`), replacing the one-time +1 charge, so multiple blocked attacks scale.
 - Undying still helps Siphon Parry: its +50% Siphon charge gain applies on top of the parry multiplier, and its +10% refill per held charge (plus Special stock refill) shortens the wait to refill energy for the next parry.
 
-- **Undying Oath** reworked into a hold channel. Hold Utility to kneel between 0.5s and 3s; release early to rise, or hold to auto-rise at 3s. Every completed second knelt heals 10% max health and grants 1 Calamity Charge on rising (max 3 ticks, 30% and 3 charges). Damage reduction, stun and knockback immunity, grounding pulse, and the Crush upgrade are unchanged. The `ability_kneel` clip now loops while kneeling and the bundle was rebuilt.
+- **Undying Oath** reworked into a hold channel. Hold Utility to kneel between 0.5s and 3s; release early to rise, or hold to auto-rise at 3s. Every completed second knelt heals 10% max health and grants 50% of a Calamity Charge on rising (max 3 ticks, 30% heal and 150% charge), using `IsKeyDownAuthority()` for the hold check like Drogoz Salvo. Damage reduction, stun and knockback immunity, grounding pulse, and the Crush upgrade are unchanged. The `ability_kneel` clip now loops while kneeling and the bundle was rebuilt.
 
 ## 0.13.0 - Seismic Cleave, Siphon Blast and Undying Oath alternate skills
 

@@ -173,8 +173,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"and cannot be stunned or knocked back. Release early to rise. Every " +
                 $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathRewardInterval)}s</style> knelt heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style> and grants " +
-                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathChargesPerInterval)} Calamity Charge</style> " +
-                $"(up to {Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval))}). " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style> " +
+                $"(up to {Percent(TerminusTuning.UndyingOathChargeFractionPerInterval * Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval)))} at full hold). " +
                 $"On rising, ground enemies within <style=cIsDamage>{Number(TerminusTuning.UndyingOathPulseRadius)}m</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathPulseGroundDuration)}s</style>. " +
                 $"With Crush, the rise becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m damaging slam</style> that " +

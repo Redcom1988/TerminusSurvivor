@@ -69,7 +69,7 @@ namespace TerminusSurvivor.SkillStates
 
             if (!rose)
             {
-                bool holding = inputBank && inputBank.skill3.down;
+                bool holding = IsKeyDownAuthority();
                 bool canRelease = fixedAge >= TerminusTuning.UndyingOathMinDuration && !holding;
                 bool maxed = fixedAge >= TerminusTuning.UndyingOathMaxDuration;
                 if (!isAuthority)

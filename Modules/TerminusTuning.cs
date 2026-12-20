@@ -217,7 +217,7 @@ namespace TerminusSurvivor.Modules
         public static float UndyingOathMaxDuration = 3f;
         public static float UndyingOathRewardInterval = 1f;
         public static float UndyingOathHealPerInterval = 0.1f;
-        public static float UndyingOathChargesPerInterval = 1f;
+        public static float UndyingOathChargeFractionPerInterval = 0.5f;
         public static float UndyingOathDamageReduction = 0.5f;
         public static float UndyingOathPulseRadius = 6f;
         public static float UndyingOathPulseGroundDuration = 1.5f;
