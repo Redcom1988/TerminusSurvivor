@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.15 - Heavy keyword wording and slam scaling fallback
+
+- Version 0.13.15.
+- Heavy keyword now reads: "The skill deals more damage and has a bigger radius based on vertical speed."
+- Seismic Cleave slam Heavy scaling: impact speed uses the larger of measured max fall speed and launch vertical speed, so the slam always scales with vertical speed even if the arc is cut short. Slam log prints impact, coefficient, and radiusScale.
+
 ## 0.13.14 - Sprint is blocked during blast volleys
 
 - Version 0.13.14.

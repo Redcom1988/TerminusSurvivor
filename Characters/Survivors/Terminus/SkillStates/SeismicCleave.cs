@@ -29,6 +29,7 @@ namespace TerminusSurvivor.SkillStates
         float launchTime;
         float recoveryTimer;
         float maxFallSpeed;
+        float launchFallSpeed;
         float hopHangTime;
         bool launched;
         bool landed;
@@ -231,6 +232,7 @@ namespace TerminusSurvivor.SkillStates
             characterMotor.Motor?.ForceUnground();
             launchTime = fixedAge;
             maxFallSpeed = 0f;
+            launchFallSpeed = vertical;
             Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} hang={hopHangTime:0.##} " +
                 $"vertical={vertical:0.##} forward={forward}");
         }
@@ -257,7 +259,9 @@ namespace TerminusSurvivor.SkillStates
             if (!characterBody)
                 return;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            float impactSpeed = Mathf.Max(0f, maxFallSpeed);
+            // Fall speed drives Heavy scaling. Fall back to launch vertical
+            // speed so the slam still scales if the arc is cut short.
+            float impactSpeed = Mathf.Max(maxFallSpeed, launchFallSpeed);
             float coefficient = TerminusTuning.AxeSlamDamageCoefficient +
                 impactSpeed * TerminusTuning.AxeSlamSpeedDamageCoefficient;
             float radiusScale = Mathf.Clamp(

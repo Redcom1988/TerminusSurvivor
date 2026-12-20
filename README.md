@@ -27,7 +27,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.13.14.**
+- **Version 0.13.15.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
 - **Base kit.** 160 health (+44 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.2), 6.5 m/s move speed, 15 base jump power (+0.3 per level), 1 jump. Default model is 30% larger than the original 2.3 scale, and the 2.99x model scale is baked into the asset bundle. The physical collision capsule is fitted to the actual model bounds and the model is centered on the body root, so the model does not clip through terrain. Ability radii, Fleeting, Siphon, VFX, camera, physical capsule, and jump power follow size. Uses the vanilla `SimpleDotCrosshair` dot crosshair.

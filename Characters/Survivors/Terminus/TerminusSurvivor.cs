@@ -123,7 +123,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.GroundingDuration)}s ({Number(TerminusTuning.UndyingOathPulseGroundDuration)}s for Undying Oath). " +
                 "Bosses are pulled down more slowly.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
-                "<style=cKeywordName>Heavy</style><style=cSub>Deals more damage and has a bigger radius based on vertical speed.</style>");
+                "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Siphon Parry. " +
                 "Special stock increases capacity and recharge.</style>");
