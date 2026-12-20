@@ -76,7 +76,7 @@ namespace TerminusSurvivor.Components
             {
                 attacker = body.gameObject,
                 inflictor = body.gameObject,
-                damage = health.fullHealth * fraction,
+                damage = TerminusHealth.EffectiveMaxHealth(health) * fraction,
                 position = body.corePosition,
                 force = Vector3.zero,
                 procCoefficient = 0f,

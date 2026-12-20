@@ -182,9 +182,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Two shockwaves follow the slam, dealing extra damage and knockback.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} hits per shot at " +
+                $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} projectiles per shot at " +
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
-                $"They explode in <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m</style>, " +
+                $"They explode on enemies or terrain in a <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m base radius</style> (scaled by size), " +
                 $"apply <style=cIsDamage>Blight</style> for {Number(TerminusTuning.DecimationBlightDuration)}s, " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} max health</style> on hit. " +
                 $"Blight stacks up to {TerminusTuning.DecimationBlightMaxStacks} times. " +

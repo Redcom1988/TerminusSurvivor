@@ -174,7 +174,7 @@ namespace TerminusSurvivor.Networking
                     {
                         int healHits = Mathf.Min(hits, TerminusTuning.AxeHealHitsPerSwingCap);
                         float per = b1 ? TerminusTuning.ComboHealFractionPerHit : TerminusTuning.AxeHealFractionPerHit;
-                        body.healthComponent.Heal(body.healthComponent.fullHealth * per * healHits, default);
+                        TerminusHealth.HealFraction(body.healthComponent, per * healHits);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
@@ -185,7 +185,7 @@ namespace TerminusSurvivor.Networking
                 {
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain);
                     if (body.healthComponent)
-                        body.healthComponent.Heal(body.maxHealth * TerminusTuning.BlastHealFraction, default);
+                        TerminusHealth.HealFraction(body.healthComponent, TerminusTuning.BlastHealFraction);
                     TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
                     if (siphon && !siphon.active)
                         siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
@@ -249,8 +249,8 @@ namespace TerminusSurvivor.Networking
                     if (body.healthComponent && i1 > 0)
                     {
                         int healHits = Mathf.Min(i1, TerminusTuning.ShatterfallHealHitCap);
-                        body.healthComponent.Heal(body.healthComponent.fullHealth *
-                            TerminusTuning.ShatterfallHealFractionPerHit * healHits, default);
+                        TerminusHealth.HealFraction(body.healthComponent,
+                            TerminusTuning.ShatterfallHealFractionPerHit * healHits);
                     }
                     TerminusCalamityCharge shatterCharges = body.GetComponent<TerminusCalamityCharge>();
                     if (shatterCharges && i1 > 0)

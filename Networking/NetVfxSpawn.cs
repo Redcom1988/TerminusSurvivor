@@ -94,7 +94,10 @@ namespace TerminusSurvivor.Networking
                 // Client-relayed events have hostOriginated = false and still run.
                 return;
             }
-            if (!NetworkServer.active && ownerAlreadyPlayed)
+            // A server-originated event (hostOriginated) was played locally
+            // only on the host, not on the owner client, so the owner must play
+            // its relayed copy. Client-originated relays still skip the owner.
+            if (!NetworkServer.active && ownerAlreadyPlayed && !hostOriginated)
             {
                 LocalUser localUser = LocalUserManager.GetFirstLocalUser();
                 CharacterBody localBody = localUser != null ? localUser.cachedBody : null;

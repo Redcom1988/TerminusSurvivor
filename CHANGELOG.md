@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0 - Decimation projectile AoE and Transcendence support
+
+- Version 0.11.0.
+- Decimation Calamity Blast now fires two networked projectiles per shot, built from `MageLightningboltBasic` with `ProjectileImpactExplosion`, like Artificer's Plasma Bolt. Each projectile explodes on enemy or terrain hits, applies `BlastHit` + `DecimationBlight` through its `ProjectileDamage`, and uses a 4m base radius scaled by body size (5.2m at default size, up to 10.4m at max Seething Rage). Projectile speed is 100 m/s and lifetime is 2.5s.
+- Fixed Decimation heal using the normal 1.2% Blast fraction from the shared `BlastHit` handler; it now uses 0.5% (`DecimationBlastHealFraction`).
+- Decimation charge gain lowered from +100% at 0 charges to +50% at 0 charges, still fading to normal at full charge.
+- Transcendence support: when max health is 1 and shields hold the rest of the pool, heals and Rage costs use health + shield as the effective pool. Heals fill health first, then recharge shield. Reanimate heals to 50% of that pool.
+- Server-originated Calamity Blast impact sound relay now plays on the owner client as well as observers.
+
 ## 0.10.2 - Shatterfall and Crush AoE radius visuals
 
 - Version 0.10.2.

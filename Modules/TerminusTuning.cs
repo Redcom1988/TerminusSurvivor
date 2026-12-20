@@ -103,6 +103,8 @@ namespace TerminusSurvivor.Modules
         public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
+        public static float DecimationProjectileSpeed = 100f;
+        public static float DecimationProjectileLifetime = 2.5f;
         // Abyssal Energy meter points refunded on a blast hit.
         public static float BlastMeterRefundPoints = 8f;
 
@@ -213,7 +215,7 @@ namespace TerminusSurvivor.Modules
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
         // Decimation: max charge gain multiplier at 0 charges; fades to 1x at full charges.
-        public static float DecimationChargeGainMultiplier = 2.0f;
+        public static float DecimationChargeGainMultiplier = 1.5f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         // Apoptosis points per enemy hit by the eruption, with Seething Rage.

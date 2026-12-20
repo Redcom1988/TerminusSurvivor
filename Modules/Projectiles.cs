@@ -28,16 +28,33 @@ namespace TerminusSurvivor.Modules
                 return;
             }
 
-            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null);
-            DecimationOrbPrefab = CreateOrb(source, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, null);
+            // Decimation follows Artificer's Plasma Bolt handling: a networked
+            // MageLightningbolt projectile with ProjectileImpactExplosion, so
+            // it explodes on terrain and enemies with a real blast radius.
+            GameObject mageSource = Addressables.LoadAssetAsync<GameObject>(
+                "RoR2/Base/Mage/MageLightningboltBasic.prefab").WaitForCompletion();
+            if (!mageSource)
+            {
+                Log.Warning("MageLightningboltBasic not found; using the grenade projectile for Decimation.");
+                mageSource = source;
+            }
+
+            BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null, false);
+            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, null, true);
             // Abominable skin: white "snowball" orbs.
             Color abominableTint = new Color(0.9f, 0.95f, 1f);
-            BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint);
-            DecimationOrbAbominablePrefab = CreateOrb(source, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, abominableTint);
+            BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, false);
+            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, abominableTint, true);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 
-        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, float homingTurnRate, Color? ghostTint)
+        internal static GameObject DecimationOrbFor(CharacterBody body)
+        {
+            return body && body.skinIndex >= 1 && DecimationOrbAbominablePrefab
+                ? DecimationOrbAbominablePrefab : DecimationOrbPrefab;
+        }
+
+        static GameObject CreateOrb(GameObject source, string name, float radius, float procCoefficient, float homingTurnRate, Color? ghostTint, bool decimation)
         {
             GameObject orb = PrefabAPI.InstantiateClone(source, name, true);
 
@@ -77,14 +94,24 @@ namespace TerminusSurvivor.Modules
 
             ProjectileDamage damage = orb.GetComponent<ProjectileDamage>();
             if (damage)
-                damage.damageType = new DamageTypeCombo(DamageType.Generic,
+            {
+                DamageTypeCombo combo = new DamageTypeCombo(DamageType.Generic,
                     DamageTypeExtended.Generic, DamageSource.Secondary);
+                if (decimation)
+                {
+                    combo.AddModdedDamageType(TerminusDamageTypes.BlastHit);
+                    combo.AddModdedDamageType(TerminusDamageTypes.DecimationBlight);
+                }
+                damage.damageType = combo;
+            }
 
             ProjectileSimple simple = orb.GetComponent<ProjectileSimple>();
             if (simple)
             {
-                simple.desiredForwardSpeed = TerminusTuning.BlastSpeed;
-                simple.lifetime = 12f;
+                simple.desiredForwardSpeed = decimation
+                    ? TerminusTuning.DecimationProjectileSpeed : TerminusTuning.BlastSpeed;
+                simple.lifetime = decimation
+                    ? TerminusTuning.DecimationProjectileLifetime : 12f;
                 simple.updateAfterFiring = false;
             }
 
@@ -96,13 +123,17 @@ namespace TerminusSurvivor.Modules
             if (explosion)
             {
                 explosion.blastDamageCoefficient = 1f;
-                explosion.blastProcCoefficient = procCoefficient;
+                // ProjectileController.procCoefficient already holds the
+                // projectile proc; this field multiplies it, so keep it at 1.
+                explosion.blastProcCoefficient = 1f;
                 explosion.blastRadius = radius;
+                explosion.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
                 explosion.falloffModel = BlastAttack.FalloffModel.None;
                 explosion.destroyOnEnemy = true;
                 explosion.destroyOnWorld = true;
                 explosion.impactOnWorld = true;
-                explosion.lifetime = 12f;
+                explosion.lifetime = decimation
+                    ? TerminusTuning.DecimationProjectileLifetime : 12f;
                 explosion.lifetimeAfterImpact = 0f;
                 explosion.childrenCount = 0;
                 explosion.fireChildren = false;
@@ -111,8 +142,15 @@ namespace TerminusSurvivor.Modules
                 explosion.explosionEffect = TerminusEffects.BlastExplosion;
             }
 
-            if (!orb.GetComponent<TerminusBlastOrb>())
+            if (decimation)
+            {
+                if (!orb.GetComponent<TerminusDecimationProjectile>())
+                    orb.AddComponent<TerminusDecimationProjectile>();
+            }
+            else if (!orb.GetComponent<TerminusBlastOrb>())
+            {
                 orb.AddComponent<TerminusBlastOrb>();
+            }
             if (homingTurnRate > 0f && !orb.GetComponent<TerminusHomingProjectile>())
             {
                 TerminusHomingProjectile homing = orb.AddComponent<TerminusHomingProjectile>();

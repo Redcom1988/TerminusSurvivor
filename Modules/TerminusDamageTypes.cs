@@ -66,7 +66,7 @@ namespace TerminusSurvivor.Modules
                 {
                     float per = combo ? TerminusTuning.ComboHealFractionPerHit
                         : TerminusTuning.AxeHealFractionPerHit;
-                    health.Heal(health.fullHealth * per, default);
+                    TerminusHealth.HealFraction(health, per);
                 }
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
                 if (hitIndex == 0)
@@ -85,8 +85,13 @@ namespace TerminusSurvivor.Modules
                     tracker.lastBlastEffectTime = Time.time;
                     TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
                     if (attacker.healthComponent)
-                        attacker.healthComponent.Heal(attacker.maxHealth *
-                            TerminusTuning.BlastHealFraction, default);
+                    {
+                        // Decimation uses its own smaller heal fraction.
+                        bool decimation = info.HasModdedDamageType(DecimationBlight);
+                        TerminusHealth.HealFraction(attacker.healthComponent,
+                            decimation ? TerminusTuning.DecimationBlastHealFraction
+                                       : TerminusTuning.BlastHealFraction);
+                    }
                     TerminusSiphonMeter siphon = attacker.GetComponent<TerminusSiphonMeter>();
                     if (siphon && !siphon.active)
                         siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);

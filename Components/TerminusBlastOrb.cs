@@ -53,7 +53,7 @@ namespace TerminusSurvivor.Components
                     float heal = TerminusTalent.Has(ownerBody, TerminusTalent.Talent.Decimation)
                         ? TerminusTuning.DecimationBlastHealFraction
                         : TerminusTuning.BlastHealFraction;
-                    ownerBody.healthComponent.Heal(ownerBody.maxHealth * heal, default);
+                    TerminusHealth.HealFraction(ownerBody.healthComponent, heal);
                 }
                 TerminusSounds.PlayCalamityImpact(ownerBody, transform.position, 1);
                 TerminusSiphonMeter siphon = controller.owner.GetComponent<TerminusSiphonMeter>();
