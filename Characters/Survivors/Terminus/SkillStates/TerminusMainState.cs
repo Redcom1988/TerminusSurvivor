@@ -61,6 +61,13 @@ namespace TerminusSurvivor.SkillStates
                 return;
             }
             base.HandleMovements();
+            // Firing a Calamity Blast or Supernova volley holds Terminus out of
+            // sprint. GenericCharacterMain may re-enable sprint from held input
+            // each frame, so clear it after base handling.
+            EntityStateMachine secondaryMachine = EntityStateMachine.FindByCustomName(gameObject, "Secondary");
+            if (secondaryMachine && characterBody &&
+                (secondaryMachine.state is CalamityBlast || secondaryMachine.state is CalamitySupernova))
+                characterBody.isSprinting = false;
             if (!characterDirection || !inputBank)
                 return;
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.14 - Sprint is blocked during blast volleys
+
+- Version 0.13.14.
+- While Calamity Blast or Calamity Supernova is firing, `TerminusMainState.HandleMovements` clears `isSprinting` after `GenericCharacterMain.HandleMovements` every FixedUpdate. Held sprint input can no longer re-enable sprint mid-volley or interrupt the payload.
+
 ## 0.13.13 - Custom Heavy keyword
 
 - Version 0.13.13.
