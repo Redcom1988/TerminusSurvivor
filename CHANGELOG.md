@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.6 - Grounding keyword
+
+- Version 0.13.6.
+- Added a custom **Grounding** keyword (`KEYWORD_GROUNDING`). It explains the downward pull, 5s Axe/Shatterfall duration, 1.5s Undying Oath pulse duration, 20m x 36m vs 6m areas, 45 m/s normal and 22 m/s boss pull speeds, and size scaling.
+- Added Grounding to keyword tokens for Massacre Axe, Seismic Cleave, Shatterfall, Undying Oath, and Crush.
+- Removed the repeated grounding explanation from Massacre Axe, Seismic Cleave, Shatterfall, and Fleeting descriptions; the keyword now holds that info. Undying Oath keeps its pulse sentence but also carries the keyword.
+
 ## 0.13.5 - Undying Oath 5 segments, lingering Oath buff, distorted Siphon audio
 
 - Version 0.13.5.

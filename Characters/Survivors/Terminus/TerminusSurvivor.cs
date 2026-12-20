@@ -112,13 +112,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"(up to {TerminusTuning.AxeChargeHitsPerSwingCap} hits per swing) and heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style> per hit " +
                 $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the faster combo finisher, " +
-                $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits). " +
-                $"Axe hits drag nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s.");
+                $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits).");
             Modules.Language.Add(TokenPrefix + "CLEAVE_NAME", "Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_DESCRIPTION",
                 $"<style=cIsDamage>Fleeting</style>. Swing the axe twice. The third press always hops forward and slams for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style>, grounding and slowing enemies. " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style>, slowing enemies. " +
                 $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit)} of a Calamity Charge</style> " +
                 $"and heals <style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style> per hit. " +
                 $"Movement is locked during the hop. Same Fleeting rule as Massacre Axe.");
@@ -130,6 +129,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
                 $"<style=cIsDamage>skill damage</style> instead, at " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.FleetingAttackSpeedToDamageFraction)}</style> effectiveness.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
+                $"<style=cKeywordName>Grounding</style><style=cSub>Drags enemies toward the ground. Axe hits and Shatterfall Ground for " +
+                $"{Number(TerminusTuning.GroundingDuration)}s in a tall {Number(TerminusTuning.FleetingRadius)}m x {Number(TerminusTuning.FleetingHeight)}m area; " +
+                $"Undying Oath's rise Grounds for {Number(TerminusTuning.UndyingOathPulseGroundDuration)}s in {Number(TerminusTuning.UndyingOathPulseRadius)}m. " +
+                $"Normal enemies are pulled down quickly (up to {Number(TerminusTuning.GroundingNormalDownSpeed)} m/s); bosses more slowly " +
+                $"(up to {Number(TerminusTuning.GroundingBossDownSpeed)} m/s). Grounded enemies are unaffected unless they jump or fly. " +
+                "All areas scale with size.</style>");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Finite resource used for certain abilities. " +
@@ -158,8 +164,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
                 $"<style=cIsDamage>Fleeting</style>. <style=cIsDamage>Heavy</style>. Leap along your aim and slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style> " +
-                $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies " +
-                $"and dragging nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s. " +
+                $"in {Number(TerminusTuning.ShatterfallImpactRadius)}m, <style=cIsUtility>slowing</style> enemies. " +
                 $"A fault line extends forward, dealing 50% damage and slowing enemies. " +
                 $"Heals <style=cIsHealing>{Percent(TerminusTuning.ShatterfallHealFractionPerHit)} max health</style> " +
                 $"per enemy hit by the slam or fault line, up to {TerminusTuning.ShatterfallHealHitCap} hits. " +
@@ -979,13 +984,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY" };
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING" };
 
             SeismicCleaveDef = CreateSkill("TerminusSeismicCleave",
                 TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
                 typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             SeismicCleaveDef.cancelSprintingOnActivation = true;
-            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY" };
+            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
@@ -1009,7 +1014,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
 
             UndyingOathDef = CreateSkill("TerminusUndyingOath",
                 TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
@@ -1019,7 +1024,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             // Cooldown starts after the kneel ends, like Drogoz Salvo overcharge.
             UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
             UndyingOathDef.mustKeyPress = true;
-            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_OATH" };
+            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_GROUNDING" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -1070,7 +1075,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
-            CrushDef.keywordTokens = new[] { "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK" };
+            CrushDef.keywordTokens = new[] { "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK", TokenPrefix + "KEYWORD_GROUNDING" };
             SeethingRageDef.keywordTokens = new[]
             {
                 TokenPrefix + "KEYWORD_RAGE", TokenPrefix + "KEYWORD_SEETHING"
