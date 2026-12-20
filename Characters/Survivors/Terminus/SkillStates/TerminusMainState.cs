@@ -56,7 +56,12 @@ namespace TerminusSurvivor.SkillStates
                 if (characterMotor)
                 {
                     characterMotor.moveDirection = Vector3.zero;
-                    characterMotor.velocity = Vector3.zero;
+                    // Root only horizontal movement. Keep vertical velocity so
+                    // gravity still works if Oath is used while airborne.
+                    Vector3 velocity = characterMotor.velocity;
+                    velocity.x = 0f;
+                    velocity.z = 0f;
+                    characterMotor.velocity = velocity;
                 }
                 return;
             }

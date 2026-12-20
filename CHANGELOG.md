@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.17 - Oath kneel keeps gravity
+
+- Version 0.13.17.
+- Undying Oath root in `TerminusMainState.HandleMovements` now zeroes only horizontal X/Z velocity instead of all velocity. Vertical velocity and gravity still apply while kneeling, so casting Oath in midair falls normally. Existing horizontal momentum is still stopped by design because the kneel roots him in place and blocks knockback.
+
 ## 0.13.16 - Slam hop re-applies velocity and ForceUnground every step
 
 - Version 0.13.16.
