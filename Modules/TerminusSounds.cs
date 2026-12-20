@@ -121,7 +121,8 @@ namespace TerminusSurvivor.Modules
         }
 
         static void Play(CharacterBody body, string[] events, Vector3 position,
-            float volumeMultiplier = 1f, float? verticalMomentum = null, int? consecutiveShot = null)
+            float volumeMultiplier = 1f, float? verticalMomentum = null, int? consecutiveShot = null,
+            bool distorted = false)
         {
             if (!UseWwise || events == null || events.Length == 0)
                 return;
@@ -135,6 +136,8 @@ namespace TerminusSurvivor.Modules
             sourceObject.transform.position = position;
             sourceObject.AddComponent<AkGameObj>();
             ApplyObjectRtpc(sourceObject, body, verticalMomentum, consecutiveShot);
+            if (distorted)
+                AkSoundEngine.SetRTPCValue("OathDistort", 100f, sourceObject);
             ApplyOutputVolume(sourceObject, volumeMultiplier);
             uint playingId = Util.PlaySound(eventName, sourceObject);
             if (playingId != 0)
@@ -254,10 +257,10 @@ namespace TerminusSurvivor.Modules
         }
         internal static void PlayCalamityTail(CharacterBody body, Vector3 position, int consecutiveShot = 1) =>
             Play(body, CalamityTailEvents, position, 1f, null, Mathf.Max(1, consecutiveShot));
-        internal static void PlaySiphonActivate(CharacterBody body, Vector3 position) =>
-            Play(body, SiphonActivateEvents, position);
-        internal static void PlaySiphonEnd(CharacterBody body, Vector3 position) =>
-            Play(body, SiphonEndEvents, position);
+        internal static void PlaySiphonActivate(CharacterBody body, Vector3 position, bool distorted = false) =>
+            Play(body, SiphonActivateEvents, position, 1f, null, null, distorted);
+        internal static void PlaySiphonEnd(CharacterBody body, Vector3 position, bool distorted = false) =>
+            Play(body, SiphonEndEvents, position, 1f, null, null, distorted);
         internal static void PlaySiphonImpact(CharacterBody body, Vector3 position) =>
             Play(body, SiphonImpactEvents, position);
         internal static void PlaySiphonCharge(CharacterBody body, Vector3 position) =>
@@ -281,7 +284,7 @@ namespace TerminusSurvivor.Modules
         internal static void PlayArmorHeavy(CharacterBody body, Vector3 position, float volumeMultiplier = 1f) =>
             Play(body, ArmorHeavyEvents, position, volumeMultiplier);
 
-        internal static GameObject StartSiphonLoop(GameObject owner)
+        internal static GameObject StartSiphonLoop(GameObject owner, bool distorted = false)
         {
             if (!owner || !UseWwise || SiphonLoopEvents.Length == 0)
                 return null;
@@ -291,6 +294,8 @@ namespace TerminusSurvivor.Modules
             loopObject.transform.localPosition = Vector3.zero;
             loopObject.AddComponent<AkGameObj>();
             ApplyObjectRtpc(loopObject, owner.GetComponent<CharacterBody>());
+            if (distorted)
+                AkSoundEngine.SetRTPCValue("OathDistort", 100f, loopObject);
             ApplyOutputVolume(loopObject, 1f);
 
             uint playingId = Util.PlaySound(SiphonLoopEvents[0], loopObject);

@@ -177,9 +177,10 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 
 ### Implemented final behavior (0.13.1)
 
-- Hold Utility to kneel from 0.5s up to 3s. Releasing after 0.5s rises early; holding to 3s auto-rises. The `ability_kneel` clip loops while kneeling.
-- While kneeling: rooted, 50% less damage taken, cannot be stunned or knocked back.
-- Every completed second knelt (1s interval, max 3 ticks) applies immediately while still kneeling: heal 10% max health and gain 50% of a Calamity Charge (percentage-based, max 150%). The charge bar ticks match those thresholds.
+- Hold Utility to kneel from 0.5s up to 5s (5 segments). Releasing after 0.5s rises early; holding to 5s auto-rises. The `ability_kneel` clip loops while kneeling.
+- While kneeling: rooted, 50% less damage taken, cannot be stunned or knocked back, and rotation is locked.
+- Every completed second knelt (1s interval, max 5 ticks) applies immediately while still kneeling: heal 10% max health, gain 50% of a Calamity Charge, and grant one Oath stack for 6s. Each Oath stack gives +8% real attack speed (exempt from Fleeting) and 5% damage reduction (max 5 stacks). Charge bar ticks match the 5 segments.
+- Oath audio uses the Siphon activate, loop, and end sounds pitched down 700 cents via the Wwise `OathDistort` RTPC. No axe impact sound on rise.
 - On rising: grounding pulse in 6m (scaled) for 1.5s. With Crush, the rise becomes a 12m damaging slam (360%) that stuns 1.5s, slows, and sends two Crush shockwaves.
 - 10s cooldown starting after the kneel ends (`beginSkillCooldownOnSkillEnd`). Shows a charge bar while kneeling with tick marks at each reward second. Pays Utility Rage cost like Shatterfall. Kept as a stationary, non-movement Utility so it stays a deliberate risk/reward alternative to Shatterfall's mobility.
 

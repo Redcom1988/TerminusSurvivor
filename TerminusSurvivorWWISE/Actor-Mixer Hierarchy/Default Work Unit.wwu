@@ -472,6 +472,46 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{A5D810D4-69CF-4031-8446-82E5DB1E3158}" ShortID="795717399">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="OathDistort" ID="{C795DA98-DD11-4B51-B0C0-00861ABB2080}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{239B089B-E1D9-4D0B-BE0D-DAEBF883D608}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-700</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_powersiphon_activate_play" ID="{F833E7C2-D65D-483F-94B8-A3FEB42BDBDE}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -509,6 +549,46 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{FDC53974-607F-409B-850F-0FDBA6E60E25}" ShortID="243988123">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="OathDistort" ID="{C795DA98-DD11-4B51-B0C0-00861ABB2080}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{A6C3EF3E-62DF-4588-917B-CF67E4A265BA}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-700</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_powersiphon_loop_play" ID="{B29141DA-2BF8-4E18-8BC3-4589A6DD3223}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -545,6 +625,46 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<Reference>
+												<Local>
+													<RTPC Name="" ID="{23ECADD7-0A83-460C-8528-4FA40D1EF1F0}" ShortID="930132755">
+														<PropertyList>
+															<Property Name="PropertyName" Type="string" Value="Pitch"/>
+														</PropertyList>
+														<ReferenceList>
+															<Reference Name="ControlInput">
+																<ObjectRef Name="OathDistort" ID="{C795DA98-DD11-4B51-B0C0-00861ABB2080}" WorkUnitID="{84877B46-88FB-4043-A98B-FA57370DC9EC}"/>
+															</Reference>
+															<Reference Name="Curve">
+																<Custom>
+																	<Curve Name="" ID="{239AC76C-09DF-46CA-B03E-AB7C9496AFC1}">
+																		<PropertyList>
+																			<Property Name="Flags" Type="int32" Value="65537"/>
+																		</PropertyList>
+																		<PointList>
+																			<Point>
+																				<XPos>0</XPos>
+																				<YPos>0</YPos>
+																				<Flags>5</Flags>
+																			</Point>
+																			<Point>
+																				<XPos>100</XPos>
+																				<YPos>-700</YPos>
+																				<Flags>37</Flags>
+																			</Point>
+																		</PointList>
+																	</Curve>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</RTPC>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+
 									<ActiveSourceList>
 										<ActiveSource Name="lazarus_sp_powersiphon_end_play" ID="{DFBEACCD-ADF0-4FF8-9526-A598726D5711}" Platform="Linked"/>
 									</ActiveSourceList>

@@ -438,6 +438,8 @@ namespace TerminusSurvivor.Networking
                     TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
                     if (oathCharges)
                         oathCharges.AddCharge(TerminusTuning.UndyingOathChargeFractionPerInterval);
+                    if (TerminusBuffs.Oath)
+                        body.AddTimedBuff(TerminusBuffs.Oath, TerminusTuning.UndyingOathBuffDuration);
                     break;
                 }
             }

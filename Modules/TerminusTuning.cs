@@ -216,11 +216,15 @@ namespace TerminusSurvivor.Modules
         // charge, and a grounding pulse. Crush upgrades the rise to a slam.
         public static float UndyingOathCooldown = 10f;
         public static float UndyingOathMinDuration = 0.5f;
-        public static float UndyingOathMaxDuration = 3f;
+        public static float UndyingOathMaxDuration = 5f;
         public static float UndyingOathRewardInterval = 1f;
         public static float UndyingOathHealPerInterval = 0.1f;
         public static float UndyingOathChargeFractionPerInterval = 0.5f;
         public static float UndyingOathDamageReduction = 0.5f;
+        // Lingering Oath per completed second: real attack speed and damage reduction.
+        public static float UndyingOathBuffDuration = 6f;
+        public static float UndyingOathAttackSpeedPerStack = 0.08f;
+        public static float UndyingOathDamageReductionPerStack = 0.05f;
         public static float UndyingOathPulseRadius = 6f;
         public static float UndyingOathPulseGroundDuration = 1.5f;
         public static float UndyingOathCrushDamageCoefficient = 3f;

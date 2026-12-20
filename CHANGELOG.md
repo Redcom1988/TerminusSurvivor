@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.5 - Undying Oath 5 segments, lingering Oath buff, distorted Siphon audio
+
+- Version 0.13.5.
+- Undying Oath channel extended from 3s to **5s in 5 one-second segments**. Each threshold tick still heals 10% max health and grants 50% of a Calamity Charge immediately; full hold is 50% heal and 250% charge progress.
+- Each completed Oath segment also grants one **Oath** stack for 6s. Each stack gives **+8% real attack speed** (exempt from Fleeting conversion, max +40% at 5 stacks) and **5% damage reduction** (max 25%). Oath stacks show as a stacking buff icon.
+- Oath audio now uses the Siphon channel activate, loop, and end sounds pitched down 700 cents through a new `OathDistort` Wwise game parameter and RTPC. The axe impact hit sound at rise is removed.
+- Rebuilt `TerminusSoundbank.bnk` via WwiseConsole with `OathDistort`; copied to `Assets/Audio`.
+- `TerminusHooks` Fleeting conversion now excludes the Oath attack speed bonus (like Seething Rage), and `OnTakeDamage` applies the lingering Oath damage reduction.
+
 ## 0.13.4 - Slam hop physics and Oath threshold rewards
 
 - Version 0.13.4.

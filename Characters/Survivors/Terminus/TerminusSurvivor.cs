@@ -168,18 +168,26 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "OATH_NAME", "Undying Oath");
             Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
-                $"Hold Utility to kneel for up to <style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
-                $"You cannot move or attack, take <style=cIsHealing>{Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage</style>, " +
-                $"and cannot be stunned or knocked back. Release early to rise. Every " +
-                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathRewardInterval)}s</style> knelt heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style> and grants " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style> " +
-                $"(up to {Percent(TerminusTuning.UndyingOathChargeFractionPerInterval * Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval)))} at full hold). " +
+                $"Hold Utility to kneel for up to <style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style> " +
+                $"in {Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval))} segments. " +
+                $"You cannot move, turn, or attack, take <style=cIsHealing>{Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage</style>, " +
+                $"and cannot be stunned or knocked back. Release after " +
+                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMinDuration)}s</style> to rise early. Each completed second knelt instantly heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, grants " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, and grants one " +
+                $"<style=cIsUtility>Oath</style> stack for {Number(TerminusTuning.UndyingOathBuffDuration)}s. " +
                 $"On rising, ground enemies within <style=cIsDamage>{Number(TerminusTuning.UndyingOathPulseRadius)}m</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathPulseGroundDuration)}s</style>. " +
                 $"With Crush, the rise becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m damaging slam</style> that " +
                 $"<style=cIsDamage>Stuns</style> enemies and sends shockwaves. " +
-                $"{Number(TerminusTuning.UndyingOathCooldown)}s cooldown.");
+                $"{Number(TerminusTuning.UndyingOathCooldown)}s cooldown starting after the kneel.");
+
+            Modules.Language.Add(TokenPrefix + "KEYWORD_OATH",
+                $"<style=cKeywordName>Oath</style><style=cSub>Each Oath stack grants " +
+                $"<style=cIsUtility>+{Percent(TerminusTuning.UndyingOathAttackSpeedPerStack)} attack speed</style> " +
+                $"(not converted by Fleeting) and <style=cIsHealing>{Percent(TerminusTuning.UndyingOathDamageReductionPerStack)} damage reduction</style> " +
+                $"for {Number(TerminusTuning.UndyingOathBuffDuration)}s. Stacks up to " +
+                $"{Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval))} times.</style>");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -1011,7 +1019,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             // Cooldown starts after the kneel ends, like Drogoz Salvo overcharge.
             UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
             UndyingOathDef.mustKeyPress = true;
-            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY" };
+            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_OATH" };
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",

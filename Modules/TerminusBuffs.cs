@@ -14,6 +14,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef Apoptosis;
         public static BuffDef ChargeArmor;
         public static BuffDef Undying;
+        public static BuffDef Oath;
 
         static Sprite whiteSprite;
 
@@ -47,6 +48,8 @@ namespace TerminusSurvivor.Modules
             // Fallback icon until RoR2Content is loaded; ApplyVanillaBuffIcons
             // swaps in the vanilla Medkit heal icon for Undying stacks.
             Undying = Create("TerminusUndying", Color.white, true, false,
+                TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
+            Oath = Create("TerminusOath", new Color(1f, 0.8f, 0.2f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
             RoR2Application.onLoad += ApplyVanillaBuffIcons;
             ApplyVanillaBuffIcons();

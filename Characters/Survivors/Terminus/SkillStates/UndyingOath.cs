@@ -21,6 +21,7 @@ namespace TerminusSurvivor.SkillStates
         float exitTime;
         bool rose;
         int ticksApplied;
+        GameObject siphonLoop;
         TerminusOathChargeBar chargeBar;
 
         /// <summary>True while the kneel protection is active.</summary>
@@ -38,7 +39,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.ResetCombo(characterBody);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Kneel", 0.1f);
             TerminusSounds.PlaySiphonActivate(characterBody,
-                characterBody ? characterBody.corePosition : transform.position);
+                characterBody ? characterBody.corePosition : transform.position, true);
+            siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
@@ -64,6 +66,8 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            if (siphonLoop && characterBody && !rose)
+                TerminusSounds.UpdateBodyRtpc(siphonLoop, characterBody);
             if (!rose && characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
@@ -119,9 +123,11 @@ namespace TerminusSurvivor.SkillStates
             exitTime = fixedAge + RiseRecoverDuration;
             if (chargeBar)
                 chargeBar.Clear();
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = null;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
             TerminusSounds.PlaySiphonEnd(characterBody,
-                characterBody ? characterBody.corePosition : transform.position);
+                characterBody ? characterBody.corePosition : transform.position, true);
         }
 
         void Rise(float heldTime)
@@ -151,9 +157,6 @@ namespace TerminusSurvivor.SkillStates
                         (TerminusTuning.UndyingOathPulseRadius * TerminusSeethingRage.BaseSizeMultiplier)));
             }
             TerminusEffects.SpawnShake(position, 0.8f, 0.25f, 45f);
-            TerminusSounds.PlayAxeImpact(characterBody, position);
-            Networking.NetVfxSpawn.Send(characterBody, 4, 0, position,
-                Quaternion.identity, Vector3.one);
             Log.Debug("Abilities", $"Undying Oath rise held={heldTime:0.##}s ticks={ticksApplied} crush={crush} " +
                 $"radius={radius:0.##} server={NetworkServer.active} authority={isAuthority}");
         }
@@ -177,6 +180,8 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = null;
             if (chargeBar)
                 chargeBar.Clear();
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);

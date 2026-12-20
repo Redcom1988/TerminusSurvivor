@@ -95,6 +95,13 @@ namespace TerminusSurvivor.Modules
                     damageInfo.force = Vector3.zero;
                     damageInfo.damage *= 1f - Mathf.Clamp01(TerminusTuning.UndyingOathDamageReduction);
                 }
+                if (TerminusBuffs.Oath)
+                {
+                    int oathStacks = self.body.GetBuffCount(TerminusBuffs.Oath.buffIndex);
+                    if (oathStacks > 0)
+                        damageInfo.damage *= 1f - Mathf.Clamp01(oathStacks *
+                            TerminusTuning.UndyingOathDamageReductionPerStack);
+                }
                 // Heavy body: only a fraction of knockback lands, and none during
                 // Shatterfall or the Undying Oath kneel.
                 if (self.body.GetComponent<TerminusActionLock>())
@@ -276,6 +283,10 @@ namespace TerminusSurvivor.Modules
             // Rage's own attack speed curve is exempt from Fleeting.
             float undyingBonus = 0f;
             float seethingBonus = 0f;
+            float oathBonus = TerminusBuffs.Oath
+                ? self.GetBuffCount(TerminusBuffs.Oath.buffIndex) *
+                  TerminusTuning.UndyingOathAttackSpeedPerStack
+                : 0f;
             if (talent.Active == TerminusTalent.Talent.SeethingRage)
             {
                 TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
@@ -291,11 +302,11 @@ namespace TerminusSurvivor.Modules
             if (baseSpeed <= 0.0001f)
                 return;
             float totalMultiplier = self.attackSpeed / baseSpeed;
-            float externalBonus = totalMultiplier - 1f - undyingBonus - seethingBonus;
+            float externalBonus = totalMultiplier - 1f - undyingBonus - seethingBonus - oathBonus;
             if (externalBonus <= 0.001f)
                 return;
 
-            float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus);
+            float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus + oathBonus);
             try
             {
                 float ratio = Mathf.Max(0f, TerminusTuning.FleetingAttackSpeedToDamageFraction);
@@ -337,6 +348,12 @@ namespace TerminusSurvivor.Modules
             {
                 // No movement at all during the reanimate sequence.
                 args.moveSpeedRootCount++;
+            }
+            if (TerminusBuffs.Oath)
+            {
+                int oathStacks = self.GetBuffCount(TerminusBuffs.Oath.buffIndex);
+                if (oathStacks > 0)
+                    args.attackSpeedMultAdd += oathStacks * TerminusTuning.UndyingOathAttackSpeedPerStack;
             }
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {
