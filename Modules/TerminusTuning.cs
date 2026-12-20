@@ -222,10 +222,15 @@ namespace TerminusSurvivor.Modules
         public static float UndyingOathHealPerInterval = 0.1f;
         public static float UndyingOathChargeFractionPerInterval = 0.5f;
         public static float UndyingOathDamageReduction = 0.5f;
-        // Lingering Oath per completed second: real attack speed and damage reduction.
-        public static float UndyingOathBuffDuration = 6f;
-        public static float UndyingOathAttackSpeedPerStack = 0.08f;
+        // Lingering Oath per completed second: damage and damage reduction.
+        // Duration scales from min at 1 tick to max at full hold; kills extend it.
+        public static float UndyingOathMinBuffDuration = 4f;
+        public static float UndyingOathMaxBuffDuration = 10f;
+        public static float UndyingOathKillBuffExtension = 1f;
+        public static float UndyingOathDamageBonusPerStack = 0.08f;
         public static float UndyingOathDamageReductionPerStack = 0.05f;
+        // Crush Oath thresholds: each tick deals more damage and adds shockwaves.
+        public static float UndyingOathCrushTickDamageGrowth = 0.5f;
         public static float UndyingOathPulseRadius = 6f;
         public static float UndyingOathPulseGroundDuration = 1.5f;
         public static float UndyingOathCrushDamageCoefficient = 3f;

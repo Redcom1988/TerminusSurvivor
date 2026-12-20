@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.11 - Oath duration scaling, damage buff, Crush threshold pulses and grounding ticks
+
+- Version 0.13.11.
+- Undying Oath buff duration now scales with channel length: 4s at 1 segment up to 10s at 5 segments (`UndyingOathMinBuffDuration` / `UndyingOathMaxBuffDuration`). Kills while Oath is active extend duration by 1s, capped at 10s (`UndyingOathKillBuffExtension`).
+- Oath stacks now grant +8% damage instead of attack speed, plus 5% damage reduction. Damage bonus is in `damageMultAdd`; the old Fleeting attack-speed exemption was removed.
+- Oath stack icon changed from the Undying talent icon to the Shatterfall skill icon (`Ability_Shatterfall.png`).
+- Every non-Crush Oath threshold now also grounds enemies within 6m (scaled) for 1.5s.
+- With Crush, every Oath threshold triggers an Oath Crush pulse (6m scaled): BlastAttack, two `TerminusShockwaveSequence` shockwaves, stun or Weaken on stun-immune enemies, and 3s slow. Damage scales from 360% at threshold 1 by +0.5x per threshold, max 3x at threshold 5. The rise still triggers the 12m Crush slam.
+- Crush description now mentions that stun-immune enemies are Weakened instead.
+
 ## 0.13.10 - Longer slam recovery lockout
 
 - Version 0.13.10.

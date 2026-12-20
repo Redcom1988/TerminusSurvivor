@@ -153,13 +153,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "and cannot be stunned or knocked back. Each second heals " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, grants " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +
-                $"and grants an Oath stack for {Number(TerminusTuning.UndyingOathBuffDuration)}s. " +
-                $"Rising grounds enemies. {Number(TerminusTuning.UndyingOathCooldown)}s cooldown after kneeling.");
+                $"grants an Oath stack for {Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
+                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxBuffDuration)}s</style> based on channel length, " +
+                "and grounds enemies. " +
+                $"{Number(TerminusTuning.UndyingOathCooldown)}s cooldown after kneeling.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OATH",
                 $"<style=cKeywordName>Oath</style><style=cSub>Each stack grants " +
-                $"<style=cIsUtility>+{Percent(TerminusTuning.UndyingOathAttackSpeedPerStack)} attack speed</style> " +
-                $"(not converted by Fleeting) and <style=cIsHealing>{Percent(TerminusTuning.UndyingOathDamageReductionPerStack)} damage reduction</style> " +
-                $"for {Number(TerminusTuning.UndyingOathBuffDuration)}s. Max " +
+                $"<style=cIsDamage>+{Percent(TerminusTuning.UndyingOathDamageBonusPerStack)} damage</style> and " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathDamageReductionPerStack)} damage reduction</style>. " +
+                $"Duration scales from {Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
+                $"{Number(TerminusTuning.UndyingOathMaxBuffDuration)}s with channel time; kills extend it by " +
+                $"{Number(TerminusTuning.UndyingOathKillBuffExtension)}s up to {Number(TerminusTuning.UndyingOathMaxBuffDuration)}s. Max " +
                 $"{Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval))} stacks.</style>");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
@@ -196,8 +200,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> that " +
-                $"<style=cIsDamage>Stuns</style>, pulls enemies in, and sends two shockwaves. " +
-                "Also upgrades Undying Oath's rise into a damaging slam.");
+                $"<style=cIsDamage>Stuns</style> (Weaken on stun-immune enemies), pulls enemies in, and sends two shockwaves. " +
+                "Undying Oath thresholds and rise also trigger damaging Crush pulses.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Blast fires {TerminusTuning.DecimationTracersPerShot} projectiles per shot; " +

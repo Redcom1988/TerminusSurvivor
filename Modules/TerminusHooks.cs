@@ -166,6 +166,19 @@ namespace TerminusSurvivor.Modules
                 TerminusUndying undying = attacker.GetComponent<TerminusUndying>();
                 if (undying)
                     undying.AddKill(victim);
+                if (attacker.GetComponent<TerminusTalent>() && TerminusBuffs.Oath &&
+                    attacker.GetBuffCount(TerminusBuffs.Oath.buffIndex) > 0)
+                {
+                    TerminusOathChargeBar oathState = attacker.GetComponent<TerminusOathChargeBar>();
+                    float current = oathState ? oathState.lastBuffDuration
+                        : TerminusTuning.UndyingOathMaxBuffDuration;
+                    float extended = Mathf.Min(TerminusTuning.UndyingOathMaxBuffDuration,
+                        current + TerminusTuning.UndyingOathKillBuffExtension);
+                    if (oathState)
+                        oathState.lastBuffDuration = extended;
+                    attacker.AddTimedBuff(TerminusBuffs.Oath, extended);
+                    Log.Debug("Abilities", $"Oath kill extension duration={extended:0.##}");
+                }
             }
 
             // Any other Terminus that damaged the victim recently gets the
@@ -283,10 +296,6 @@ namespace TerminusSurvivor.Modules
             // Rage's own attack speed curve is exempt from Fleeting.
             float undyingBonus = 0f;
             float seethingBonus = 0f;
-            float oathBonus = TerminusBuffs.Oath
-                ? self.GetBuffCount(TerminusBuffs.Oath.buffIndex) *
-                  TerminusTuning.UndyingOathAttackSpeedPerStack
-                : 0f;
             if (talent.Active == TerminusTalent.Talent.SeethingRage)
             {
                 TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
@@ -302,11 +311,11 @@ namespace TerminusSurvivor.Modules
             if (baseSpeed <= 0.0001f)
                 return;
             float totalMultiplier = self.attackSpeed / baseSpeed;
-            float externalBonus = totalMultiplier - 1f - undyingBonus - seethingBonus - oathBonus;
+            float externalBonus = totalMultiplier - 1f - undyingBonus - seethingBonus;
             if (externalBonus <= 0.001f)
                 return;
 
-            float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus + oathBonus);
+            float allowedMultiplier = Mathf.Max(0.1f, 1f + undyingBonus + seethingBonus);
             try
             {
                 float ratio = Mathf.Max(0f, TerminusTuning.FleetingAttackSpeedToDamageFraction);
@@ -353,7 +362,7 @@ namespace TerminusSurvivor.Modules
             {
                 int oathStacks = self.GetBuffCount(TerminusBuffs.Oath.buffIndex);
                 if (oathStacks > 0)
-                    args.attackSpeedMultAdd += oathStacks * TerminusTuning.UndyingOathAttackSpeedPerStack;
+                    args.damageMultAdd += oathStacks * TerminusTuning.UndyingOathDamageBonusPerStack;
             }
             if (talent && talent.Active == TerminusTalent.Talent.SeethingRage && apoptosis)
             {

@@ -9,6 +9,9 @@ namespace TerminusSurvivor.Components
     /// </summary>
     public class TerminusOathChargeBar : MonoBehaviour
     {
+        /// <summary>Server-side last granted Oath buff duration, for kill extensions.</summary>
+        public float lastBuffDuration;
+
         CharacterBody body;
         float charge01;
         bool charging;

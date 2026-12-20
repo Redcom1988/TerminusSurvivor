@@ -50,7 +50,7 @@ namespace TerminusSurvivor.Modules
             Undying = Create("TerminusUndying", Color.white, true, false,
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
             Oath = Create("TerminusOath", new Color(1f, 0.8f, 0.2f), true, false,
-                TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
+                TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png"));
             RoR2Application.onLoad += ApplyVanillaBuffIcons;
             ApplyVanillaBuffIcons();
             // One stack per percent, drawn as a percentage like Hex of Leaping.

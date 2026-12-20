@@ -355,70 +355,23 @@ namespace TerminusSurvivor.Networking
                 }
                 case 6:
                 {
-                    // Undying Oath rise: only the pulse or Crush slam. Heal and
-                    // charge rewards were already applied at each threshold tick.
+                    // Undying Oath rise: only the pulse or Crush slam.
                     bool crush = b1;
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
                     Vector3 pulsePosition = body.gameObject.transform.position;
                     float radius = (crush ? TerminusTuning.CrushRadius
                         : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
-                    TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
                     if (crush)
                     {
                         float slamDamage = body.damage *
                             TerminusTuning.UndyingOathCrushDamageCoefficient *
                             TerminusTuning.CrushDamageMultiplier;
-                        new BlastAttack
-                        {
-                            attacker = body.gameObject,
-                            inflictor = body.gameObject,
-                            baseDamage = slamDamage,
-                            radius = radius,
-                            position = pulsePosition,
-                            procCoefficient = TerminusTuning.UndyingOathCrushProcCoefficient,
-                            teamIndex = team,
-                            falloffModel = BlastAttack.FalloffModel.None,
-                            damageType = new DamageTypeCombo(DamageType.Generic,
-                                DamageTypeExtended.Generic, DamageSource.Utility),
-                            crit = false
-                        }.Fire();
-                        TerminusShockwaveSequence.Spawn(body, pulsePosition, slamDamage, radius);
+                        ApplyOathCrushPulse(body, pulsePosition, radius, slamDamage);
                     }
-
-                    Collider[] overlaps = Physics.OverlapSphere(pulsePosition, radius,
-                        LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
-                    System.Collections.Generic.HashSet<HealthComponent> seen =
-                        new System.Collections.Generic.HashSet<HealthComponent>();
-                    for (int i = 0; i < overlaps.Length; i++)
+                    else
                     {
-                        HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
-                        HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
-                        if (!health || !health.body || !health.alive ||
-                            health == body.healthComponent || seen.Contains(health))
-                            continue;
-                        if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
-                            continue;
-                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
-                            continue;
-                        seen.Add(health);
-                        if (crush)
-                        {
-                            SetStateOnHurt hurt = health.body.GetComponent<SetStateOnHurt>();
-                            if (hurt && hurt.canBeStunned)
-                                hurt.SetStun(TerminusTuning.CrushStun);
-                            else
-                                health.body.AddTimedBuff(RoR2Content.Buffs.Weak,
-                                    TerminusTuning.CrushWeakenDuration);
-                            health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
-                        }
-                        else
-                        {
-                            TerminusGroundingController grounding =
-                                health.body.GetComponent<TerminusGroundingController>();
-                            if (!grounding)
-                                grounding = health.body.gameObject.AddComponent<TerminusGroundingController>();
-                            grounding.remaining = TerminusTuning.UndyingOathPulseGroundDuration;
-                        }
+                        ApplyOathGrounding(body, pulsePosition, radius,
+                            TerminusTuning.UndyingOathPulseGroundDuration);
                     }
                     break;
                 }
@@ -438,10 +391,114 @@ namespace TerminusSurvivor.Networking
                     TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
                     if (oathCharges)
                         oathCharges.AddCharge(TerminusTuning.UndyingOathChargeFractionPerInterval);
+                    int maxTicks = Mathf.Max(1, Mathf.FloorToInt(
+                        TerminusTuning.UndyingOathMaxDuration /
+                        Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval)));
+                    int tickIndex = 1;
                     if (TerminusBuffs.Oath)
-                        body.AddTimedBuff(TerminusBuffs.Oath, TerminusTuning.UndyingOathBuffDuration);
+                    {
+                        int currentStacks = body.GetBuffCount(TerminusBuffs.Oath.buffIndex);
+                        tickIndex = Mathf.Clamp(currentStacks + 1, 1, maxTicks);
+                        float t = maxTicks <= 1 ? 1f : (tickIndex - 1) / (float)(maxTicks - 1);
+                        float duration = Mathf.Lerp(TerminusTuning.UndyingOathMinBuffDuration,
+                            TerminusTuning.UndyingOathMaxBuffDuration, t);
+                        TerminusOathChargeBar oathState = body.GetComponent<TerminusOathChargeBar>();
+                        if (oathState)
+                            oathState.lastBuffDuration = duration;
+                        body.AddTimedBuff(TerminusBuffs.Oath, duration);
+                    }
+                    bool crush = TerminusTalent.Has(body, TerminusTalent.Talent.Crush);
+                    float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
+                    Vector3 pulsePosition = body.gameObject.transform.position;
+                    float radius = TerminusTuning.UndyingOathPulseRadius * sizeScale;
+                    if (crush)
+                    {
+                        float growth = 1f + (tickIndex - 1) *
+                            TerminusTuning.UndyingOathCrushTickDamageGrowth;
+                        float slamDamage = body.damage *
+                            TerminusTuning.UndyingOathCrushDamageCoefficient *
+                            TerminusTuning.CrushDamageMultiplier * growth;
+                        ApplyOathCrushPulse(body, pulsePosition, radius, slamDamage);
+                    }
+                    else
+                    {
+                        ApplyOathGrounding(body, pulsePosition, radius,
+                            TerminusTuning.UndyingOathPulseGroundDuration);
+                    }
+                    Log.Debug("Abilities", $"Oath threshold tick={tickIndex} crush={crush}");
                     break;
                 }
+
+        void ApplyOathCrushPulse(CharacterBody oathBody, Vector3 position, float radius, float slamDamage)
+        {
+            TeamIndex team = oathBody.teamComponent ? oathBody.teamComponent.teamIndex : TeamIndex.Player;
+            new BlastAttack
+            {
+                attacker = oathBody.gameObject,
+                inflictor = oathBody.gameObject,
+                baseDamage = slamDamage,
+                radius = radius,
+                position = position,
+                procCoefficient = TerminusTuning.UndyingOathCrushProcCoefficient,
+                teamIndex = team,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Utility),
+                crit = false
+            }.Fire();
+            TerminusShockwaveSequence.Spawn(oathBody, position, slamDamage, radius);
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive ||
+                    health == oathBody.healthComponent || seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                SetStateOnHurt hurt = health.body.GetComponent<SetStateOnHurt>();
+                if (hurt && hurt.canBeStunned)
+                    hurt.SetStun(TerminusTuning.CrushStun);
+                else
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Weak,
+                        TerminusTuning.CrushWeakenDuration);
+                health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+            }
+        }
+
+        void ApplyOathGrounding(CharacterBody oathBody, Vector3 position, float radius, float duration)
+        {
+            TeamIndex team = oathBody.teamComponent ? oathBody.teamComponent.teamIndex : TeamIndex.Player;
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive ||
+                    health == oathBody.healthComponent || seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                TerminusGroundingController grounding =
+                    health.body.GetComponent<TerminusGroundingController>();
+                if (!grounding)
+                    grounding = health.body.gameObject.AddComponent<TerminusGroundingController>();
+                grounding.remaining = duration;
+            }
+        }
             }
         }
     }
