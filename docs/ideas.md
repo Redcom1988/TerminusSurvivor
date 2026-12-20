@@ -270,7 +270,7 @@ A new alternate Primary, separate from the default Massacre Axe. The default Mas
 - It reuses `fire_01`, `fire_02`, and the already wired Shatterfall FullBody clips. No new animation clip is needed.
 - It gives the Primary slot a committed finisher that rewards landing the full combo.
 - It spends no new resources and reuses the existing charge and heal systems.
-- It gives Terminus an AoE control finisher on Primary.
+- It gives Terminus an AoE control finisher on Primary. The slam always includes a small forward hop, about 2m, so the slam does not look static.
 
 ### 6.3 Combo flow and timings
 
@@ -297,10 +297,11 @@ The hop slam **always happens on the third press**. There is no optional hop and
 ### 6.5 Movement and aim during the slam
 
 - On starting the slam, zero horizontal movement input and use `TerminusActionLock` to block other skills. The player cannot move by walking.
-- Camera aim still works. Aim selects the landing direction and a fixed short hop, starting at about 3.5m. The player cannot steer in the air.
+- Camera aim still works. Aim selects the landing direction. The slam always makes a small fixed hop forward along aim, starting at 2.0m (tune between 1.5m and 2m). An in-place slam was rejected because it looks static. The player cannot steer in the air.
 - Cap the hop with a ground or world ray so Terminus does not hop off a cliff or into a wall. If the landing point is blocked, land at the last safe point.
 - Reuse the Shatterfall fall handling: extra gravity, no floatiness, and cancel fall damage during the slam.
 - Only start the slam while grounded. If airborne, reject the third press or wait until grounded; decide in implementation.
+- Hop height and arc: short and fast. Keep the hop low so the slam still reads as an axe finisher, not a second Shatterfall.
 - Landing snaps to ground height and plays `FallLand`.
 
 ### 6.6 Slam hit rules (high-damage AoE)
@@ -323,7 +324,7 @@ The hop slam **always happens on the third press**. There is no optional hop and
 | `AxeSlamRadius` | 4.5m | Slam hit radius before size. |
 | `AxeSlamDamageCoefficient` | 6.0 | 600% high-damage slam. |
 | `AxeSlamProcCoefficient` | 1.0 | Proc coefficient. |
-| `AxeSlamHopDistance` | 3.5m | Fixed forward hop along aim, capped by ray. |
+| `AxeSlamHopDistance` | 2.0m | Small fixed forward hop along aim, capped by ray. Tune between 1.5m and 2m. |
 | `AxeSlamWindupDuration` | 0.12s | `PreJump` crouch. |
 | `AxeSlamAirDuration` | 0.5s | Target hop and fall time. |
 | `AxeSlamRecoveryDuration` | 0.25s | Recovery after landing. |
@@ -358,7 +359,7 @@ The hop slam **always happens on the third press**. There is no optional hop and
 - Final name for the alternate Primary.
 - Should the slam share the normal Massacre Axe heal and charge caps per cast, or use its own caps?
 - Does the combo reset after landing, or is there a short combo grace after recovery?
-- What is the exact hop arc: fixed height and fixed distance, or a fixed time target like Shatterfall?
+- What is the exact hop arc: fixed height and fixed distance, or a fixed time target like Shatterfall? Distance is locked to a small 1.5-2m forward hop; height and air time are still open.
 - Should the slam cancel window be none (fully committed), or can Secondary or Special cancel the recovery after landing only?
 
 ## 7. Cross-cutting implementation guidance
