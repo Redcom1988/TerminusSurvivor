@@ -11,15 +11,15 @@ Rules for these ideas:
 | Clip | Frames | Duration | Current use | Idea |
 | --- | --- | --- | --- | --- |
 | `axeblades_spin` | 28 | 0.933s | unused | Axeblade Spin alternate Primary |
-| `ability_f_prejump`, `ability_f_upstate`, `ability_f_apex`, `ability_f_downstate`, `ability_f_land` | 3 / 27 / 16 / 62 / 20 | 0.100 / 0.900 / 0.533 / 2.067 / 0.667s | Shatterfall (FullBody, Override: `PreJump`, `Roll`, `Apex`, `Slam`, `FallLand`) | Aftershock alternate Utility, or third-hit slam combo finisher |
+| `ability_f_prejump`, `ability_f_upstate`, `ability_f_apex`, `ability_f_downstate`, `ability_f_land` | 3 / 27 / 16 / 62 / 20 | 0.100 / 0.900 / 0.533 / 2.067 / 0.667s | Shatterfall (FullBody, Override: `PreJump`, `Roll`, `Apex`, `Slam`, `FallLand`) | Aftershock alternate Utility, or third-hit slam finisher of the alternate Primary |
 | `ability_rmb_fire`, `ability_rmb_return` | split from 13 | 0.433s total | Calamity Blast and Calamity Supernova | any Secondary, e.g. Calamity Spread |
-| `ability_q_intro`, `ability_q_idle`, `ability_q_outro` | 4 / 69 / 5 | 0.133 / 2.300 / 0.167s | Power Siphon | Siphon Release, Calamity Ward |
+| `ability_q_intro`, `ability_q_idle`, `ability_q_outro` | 4 / 69 / 5 | 0.133 / 2.300 / 0.167s | Power Siphon | Siphon Blast, Calamity Ward |
 | `stunned` | 174 | 5.800s | unused | Undying Oath alternate Utility; frames 0-84 are about 2.8s of kneeling |
-| `fire_01`, `fire_02` | 98 / 48 | 3.267 / 1.600s | Massacre Axe swing 1 and 2 | Heavy Cleave could reuse `fire_02` alone |
+| `fire_01`, `fire_02` | 98 / 48 | 3.267 / 1.600s | Massacre Axe swing 1 and 2 | Three-hit combo alternate Primary, or Heavy Cleave using `fire_02` alone |
 
-## Siphon Release (Alternate Special)
+## Siphon Blast (Alternate Special)
 
-A short parry-style version of Power Siphon.
+A short parry-style version of Power Siphon. (Renamed from Siphon Release.)
 
 - Press Special: raise the funnel for a short window, about 0.55s. Play `ability_q_intro`, hold `ability_q_idle` briefly, then `ability_q_outro`.
 - It still siphons during the short raise. Frontal ranged attacks are blocked and build Calamity Charges the same way Power Siphon does. So it works like a parry with a funnel.
@@ -33,9 +33,9 @@ A short parry-style version of Power Siphon.
 
 Open values: base burst damage, damage and radius per charge, release shape (AoE around Terminus or frontal cone), raise cost, cooldown.
 
-## Three-hit Massacre Axe combo with slam finisher
+## Three-hit combo with slam finisher (Alternate Primary)
 
-Add a third combo hit after `fire_01` and `fire_02`.
+A new alternate Primary, separate from the default Massacre Axe. The default Massacre Axe keeps its two-hit combo. This alternate uses `fire_01` and `fire_02`, then adds a third combo hit.
 
 - Swing 1: `fire_01`. Swing 2: `fire_02`.
 - Third press: short hop slam. Clear the gesture layer. Play the existing FullBody Override states from Shatterfall: `PreJump` quickly, `Roll` up, fall in `Slam`, land in `FallLand`.
@@ -44,6 +44,7 @@ Add a third combo hit after `fire_01` and `fire_02`.
 - Once the hop starts it cannot be cancelled. It is a combo finisher, not a replacement for Shatterfall.
 - After landing, reset the combo to `fire_01`.
 - Animation caveat: verify the Gesture Override layer clears before the FullBody clip plays, and restore layers after landing. Observers need the same pose.
+- Competes with Axeblade Spin and Heavy Cleave as an alternate Primary.
 - Overlaps with Aftershock. Pick one: the slam is either a Primary combo finisher or an alternate Utility, not both.
 
 Open values: hop distance, air time, hit radius, damage, hit timing, charge cap, recovery after landing.
@@ -104,6 +105,6 @@ Open values: kneel duration, damage reduction, barrier size, charge gain, pulse 
 
 ## Suggested build order
 
-1. Siphon Release
-2. Three-hit combo slam finisher
-3. Undying Oath
+1. Siphon Blast
+2. Three-hit combo alternate Primary with slam finisher
+3. Undying Oath alternate Utility
