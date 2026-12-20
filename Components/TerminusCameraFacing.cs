@@ -130,6 +130,14 @@ namespace TerminusSurvivor.Components
             }
             TerminusApoptosis apoptosis = body.GetComponent<TerminusApoptosis>();
             bool frozen = apoptosis && apoptosis.IsReanimating;
+            if (!frozen)
+            {
+                EntityStateMachine utility = EntityStateMachine.FindByCustomName(body.gameObject, "Utility");
+                TerminusSurvivor.SkillStates.UndyingOath oath = utility
+                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                if (oath != null && oath.IsKneeling)
+                    frozen = true;
+            }
             if (inputBank)
             {
                 Vector3 aim = inputBank.aimDirection;

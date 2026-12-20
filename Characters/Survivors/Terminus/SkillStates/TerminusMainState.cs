@@ -41,6 +41,17 @@ namespace TerminusSurvivor.SkillStates
                 }
                 return;
             }
+            EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
+            UndyingOath oath = utilityMachine ? utilityMachine.state as UndyingOath : null;
+            if (oath != null && oath.IsKneeling)
+            {
+                if (characterMotor)
+                {
+                    characterMotor.moveDirection = Vector3.zero;
+                    characterMotor.velocity = Vector3.zero;
+                }
+                return;
+            }
             base.HandleMovements();
             if (!characterDirection || !inputBank)
                 return;

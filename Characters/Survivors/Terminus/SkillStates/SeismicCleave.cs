@@ -162,7 +162,8 @@ namespace TerminusSurvivor.SkillStates
             duration = (TerminusTuning.AxeDuration *
                 (comboFinisher ? TerminusTuning.ComboFinisherDurationMultiplier : 1f) +
                 TerminusTuning.AxeGrace *
-                (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f)) / attackSpeed;
+                (comboFinisher ? TerminusTuning.ComboFinisherGraceMultiplier : 1f)) /
+                attackSpeed * TerminusTuning.SeismicCleaveSwingDurationMultiplier;
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary,
                 duration * TerminusTuning.AxeCancelWindowFraction);
             swingEnd = TerminusTuning.AxeSwingFraction * duration;

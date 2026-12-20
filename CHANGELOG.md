@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.3 - Oath rotation lock and faster Seismic Cleave
+
+- Version 0.13.3.
+- Undying Oath now locks body rotation while kneeling (`TerminusMainState.HandleMovements` and `TerminusCameraFacing` freeze facing and movement like Reanimate). Camera aim still works, but the body stays fixed until rising.
+- Seismic Cleave swing 1 and swing 2 are 15% faster (`SeismicCleaveSwingDurationMultiplier = 0.85`).
+- Seismic Cleave slam timings sped up: windup 0.12s to 0.10s, air time 0.5s to 0.40s, recovery 0.25s to 0.18s.
+- Test2 log check: the session loaded 0.13.1 and showed only the `CharacterBody.transform` `FieldAccessException` from `NetServerActions.Apply` that 0.13.2 fixed. No other Terminus exceptions appeared. Relaunch the game to load 0.13.2 or newer.
+
 ## 0.13.2 - Network apply fix, Oath charge bar, slam hop and sprint fixes
 
 - Version 0.13.2.
