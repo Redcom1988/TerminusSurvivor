@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 - Decimation speed/colours and podless spawn
+
+- Version 0.13.0.
+- Decimation projectile speed raised 80% from 100 m/s to 180 m/s. Gravity, drag, oscillation and homing are disabled so it flies straight. The visible drop was the slow projectile and homing turn, not falling damage.
+- Decimation explosion keeps the skin/rage colour: the firing shot stores skin/rage flags in `ProjectileController.combo` and the projectile picks the default purple, white/light-blue Abominable, red Rage, or Abominable Rage explosion.
+- Removed the spawn capsule: `preferredPodPrefab` is null and the body uses a short podless `TerminusSpawnState` with hidden invincibility.
+
 ## 0.12.0 - Baked model scale, camera, dot crosshair and fitted physical capsule
 
 - Version 0.12.0.

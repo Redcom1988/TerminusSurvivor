@@ -25,13 +25,29 @@ namespace TerminusSurvivor.Components
             explosion = GetComponent<ProjectileImpactExplosion>();
             ownerBody = controller && controller.owner
                 ? controller.owner.GetComponent<CharacterBody>() : null;
-            if (ownerBody && explosion)
+            if (explosion)
             {
-                float sizeScale = TerminusSeethingRage.RangeScaleFactor(ownerBody);
-                explosion.blastRadius = TerminusTuning.DecimationBlastRadius * sizeScale;
-                TerminusSeethingRage rage = ownerBody.GetComponent<TerminusSeethingRage>();
-                GameObject variant = TerminusEffects.BlastExplosionFor(ownerBody,
-                    rage && rage.RageBonus > 0f);
+                // comboNumber carries the skin/rage colour flags from firing.
+                int flags = controller ? controller.Networkcombo : 0;
+                bool abominable = (flags & 1) != 0;
+                bool raging = (flags & 2) != 0;
+                if (ownerBody && ownerBody.skinIndex >= 1)
+                    abominable = true;
+                if (ownerBody)
+                {
+                    float sizeScale = TerminusSeethingRage.RangeScaleFactor(ownerBody);
+                    explosion.blastRadius = TerminusTuning.DecimationBlastRadius * sizeScale;
+                    TerminusSeethingRage rage = ownerBody.GetComponent<TerminusSeethingRage>();
+                    if (rage && rage.RageBonus > 0f)
+                        raging = true;
+                }
+                GameObject variant = raging
+                    ? (abominable ? TerminusEffects.BlastExplosionAbominableRage
+                                  : TerminusEffects.BlastExplosionDefaultRage)
+                    : (abominable ? TerminusEffects.BlastExplosionAbominable
+                                  : TerminusEffects.BlastExplosionDefault);
+                if (!variant)
+                    variant = TerminusEffects.BlastExplosion;
                 if (variant)
                     explosion.explosionEffect = variant;
             }

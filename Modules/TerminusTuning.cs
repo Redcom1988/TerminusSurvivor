@@ -104,7 +104,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
         public static float DecimationBlastRadius = 4f;
-        public static float DecimationProjectileSpeed = 100f;
+        public static float DecimationProjectileSpeed = 180f;
         public static float DecimationProjectileLifetime = 2.5f;
         // Abyssal Energy meter points refunded on a blast hit.
         public static float BlastMeterRefundPoints = 8f;

@@ -40,11 +40,11 @@ namespace TerminusSurvivor.Modules
             }
 
             BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null, false);
-            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, null, true);
+            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 0f, null, true);
             // Abominable skin: white "snowball" orbs.
             Color abominableTint = new Color(0.9f, 0.95f, 1f);
             BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, false);
-            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 45f, abominableTint, true);
+            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 0f, abominableTint, true);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 
@@ -113,11 +113,16 @@ namespace TerminusSurvivor.Modules
                 simple.lifetime = decimation
                     ? TerminusTuning.DecimationProjectileLifetime : 12f;
                 simple.updateAfterFiring = false;
+                simple.enableVelocityOverLifetime = false;
+                simple.oscillate = false;
             }
 
             Rigidbody rigidbody = orb.GetComponent<Rigidbody>();
             if (rigidbody)
+            {
                 rigidbody.useGravity = false;
+                rigidbody.drag = 0f;
+            }
 
             ProjectileImpactExplosion explosion = orb.GetComponent<ProjectileImpactExplosion>();
             if (explosion)
@@ -140,6 +145,15 @@ namespace TerminusSurvivor.Modules
                 explosion.applyDot = false;
                 explosion.impactEffect = null;
                 explosion.explosionEffect = TerminusEffects.BlastExplosion;
+                if (decimation)
+                {
+                    // Fallback skin colour even before the owner body is known.
+                    GameObject skinExplosion = ghostTint.HasValue
+                        ? TerminusEffects.BlastExplosionAbominable
+                        : TerminusEffects.BlastExplosionDefault;
+                    if (skinExplosion)
+                        explosion.explosionEffect = skinExplosion;
+                }
             }
 
             if (decimation)

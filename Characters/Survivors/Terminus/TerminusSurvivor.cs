@@ -220,6 +220,7 @@ namespace TerminusSurvivor.Survivors.Terminus
         void RegisterStates()
         {
             Modules.Content.AddEntityState(typeof(TerminusMainState));
+            Modules.Content.AddEntityState(typeof(TerminusSpawnState));
             Modules.Content.AddEntityState(typeof(MassacreAxe));
             Modules.Content.AddEntityState(typeof(CalamityBlast));
             Modules.Content.AddEntityState(typeof(Shatterfall));
@@ -258,6 +259,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             prefabCharacterBody.levelJumpPower = TerminusTuning.JumpPowerPerLevel;
             prefabCharacterBody.baseJumpCount = 1;
             prefabCharacterBody.sprintingSpeedMultiplier = 1.45f;
+            prefabCharacterBody.preferredPodPrefab = null;
+            prefabCharacterBody.preferredInitialStateType =
+                new EntityStates.SerializableEntityStateType(typeof(TerminusSpawnState));
             GameObject dotCrosshair = LegacyResourcesAPI.Load<GameObject>("Prefabs/Crosshair/SimpleDotCrosshair");
             if (dotCrosshair)
                 prefabCharacterBody.defaultCrosshairPrefab = dotCrosshair;
@@ -866,7 +870,7 @@ namespace TerminusSurvivor.Survivors.Terminus
         {
             Modules.Prefabs.ClearEntityStateMachines(bodyPrefab);
             Modules.Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body",
-                typeof(TerminusMainState), typeof(EntityStates.SpawnTeleporterState));
+                typeof(TerminusMainState), typeof(TerminusSpawnState));
             Modules.Prefabs.AddEntityStateMachine(bodyPrefab, "Weapon");
             // Each slot gets its own machine so the axe and the blast never
             // interrupt each other, and Siphon keeps running while attacking.

@@ -255,6 +255,10 @@ namespace TerminusSurvivor.SkillStates
             GameObject prefab = Projectiles.DecimationOrbFor(characterBody);
             if (!prefab)
                 return;
+            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
+            bool raging = rage != null && rage.RageBonus > 0f;
+            byte projectileFlags = (byte)((characterBody && characterBody.skinIndex >= 1 ? 1 : 0) |
+                (raging ? 2 : 0));
             ProjectileManager.instance.FireProjectile(new FireProjectileInfo
             {
                 projectilePrefab = prefab,
@@ -264,7 +268,8 @@ namespace TerminusSurvivor.SkillStates
                 damage = damageStat * coefficient,
                 force = 0f,
                 crit = RollCrit(),
-                damageColorIndex = DamageColorIndex.Default
+                damageColorIndex = DamageColorIndex.Default,
+                comboNumber = projectileFlags
             });
             Log.Debug("Abilities", $"Decimation projectile origin={origin} dir={direction} " +
                 $"speed={TerminusTuning.DecimationProjectileSpeed} radius={TerminusTuning.DecimationBlastRadius:0.##} " +
