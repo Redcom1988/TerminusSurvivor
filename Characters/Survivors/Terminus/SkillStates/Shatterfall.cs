@@ -41,7 +41,26 @@ namespace TerminusSurvivor.SkillStates
                 flatDirection = transform.forward;
             flatDirection.y = 0f;
             flatDirection.Normalize();
-            float leapDistance = 20f;
+            // Leap reach follows move speed, and leap height follows jump
+            // power. Both are relative to Terminus base stats, so the stock
+            // feel stays the same. The size-only jump power bonus is removed
+            // first because the size scale is applied to the leap separately.
+            float speedScale = 1f;
+            float jumpScale = 1f;
+            if (characterBody)
+            {
+                speedScale = Mathf.Clamp(characterBody.moveSpeed / TerminusTuning.BaseMoveSpeed,
+                    0.5f, TerminusTuning.ShatterfallMaxSpeedScale);
+                float bodySizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+                float sizeJumpPower = TerminusTuning.BaseJumpPower *
+                    (1f + (bodySizeScale - 1f) * TerminusTuning.JumpPowerScalePerSize);
+                if (sizeJumpPower > 0.01f && characterBody.jumpPower > 0.01f)
+                {
+                    jumpScale = Mathf.Clamp(characterBody.jumpPower / sizeJumpPower,
+                        0.5f, TerminusTuning.ShatterfallMaxJumpScale);
+                }
+            }
+            float leapDistance = 20f * speedScale;
             float targetHeight = 0f;
             RaycastHit hitInfo;
             if (Physics.Raycast(aimRay, out hitInfo, 40f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
@@ -50,7 +69,7 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 flatHit = new Vector3(toHit.x, 0f, toHit.z);
                 if (flatHit.sqrMagnitude > 0.01f)
                 {
-                    leapDistance = Mathf.Min(flatHit.magnitude, 20f);
+                    leapDistance = Mathf.Min(flatHit.magnitude, leapDistance);
                     flatDirection = flatHit.normalized;
                 }
                 targetHeight = hitInfo.point.y - transform.position.y;
@@ -69,7 +88,8 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 flat = new Vector3(to.x, 0f, to.z);
                 float t = Mathf.Max(0.2f, duration);
                 // Mostly upward by default, with a shorter forward hop.
-                float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t);
+                // Jump power scales the leap height.
+                float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t) * jumpScale;
                 float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
                 float forwardFactor = TerminusTuning.ShatterfallForwardFactor *
                     (characterBody && characterBody.isSprinting ? TerminusTuning.ShatterfallSprintMultiplier : 1f);

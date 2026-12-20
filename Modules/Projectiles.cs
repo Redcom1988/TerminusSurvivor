@@ -40,11 +40,11 @@ namespace TerminusSurvivor.Modules
             }
 
             BlastOrbPrefab = CreateOrb(source, "TerminusCalamityBlastOrb", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, null, false);
-            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 0f, null, true);
+            DecimationOrbPrefab = CreateOrb(mageSource, "TerminusDecimationOrb", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, null, true);
             // Abominable skin: white "snowball" orbs.
             Color abominableTint = new Color(0.9f, 0.95f, 1f);
             BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, false);
-            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 0f, abominableTint, true);
+            DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, abominableTint, true);
             Log.Message("Created the Terminus Calamity Blast projectiles.");
         }
 
@@ -66,12 +66,26 @@ namespace TerminusSurvivor.Modules
 
                 // Purple void orb look, 25% smaller than the vanilla ghost.
                 GameObject voidGhost = Addressables.LoadAssetAsync<GameObject>(
-                    "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
+                    decimation ? "RoR2/Base/Mage/MageLightningboltGhost.prefab"
+                               : "RoR2/Base/Nullifier/NullifierPreBombGhost.prefab").WaitForCompletion();
                 if (voidGhost)
                 {
                     GameObject scaledGhost = PrefabAPI.InstantiateClone(voidGhost,
                         voidGhost.name + "TerminusOrb", false);
                     scaledGhost.transform.localScale *= 0.75f;
+                    if (decimation)
+                    {
+                        // Keep the projectile visual alive for the full flight
+                        // lifetime instead of stopping at the stock 1s particle
+                        // duration and leaving an invisible projectile.
+                        ParticleSystem[] ghostParticles =
+                            scaledGhost.GetComponentsInChildren<ParticleSystem>(true);
+                        for (int i = 0; i < ghostParticles.Length; i++)
+                        {
+                            ParticleSystem.MainModule main = ghostParticles[i].main;
+                            main.duration = TerminusTuning.DecimationProjectileLifetime;
+                        }
+                    }
                     if (ghostTint.HasValue)
                     {
                         Renderer[] ghostRenderers = scaledGhost.GetComponentsInChildren<Renderer>(true);
@@ -111,7 +125,7 @@ namespace TerminusSurvivor.Modules
                 simple.desiredForwardSpeed = decimation
                     ? TerminusTuning.DecimationProjectileSpeed : TerminusTuning.BlastSpeed;
                 simple.lifetime = decimation
-                    ? TerminusTuning.DecimationProjectileLifetime : 12f;
+                    ? TerminusTuning.DecimationProjectileLifetime + 0.25f : 12f;
                 simple.updateAfterFiring = false;
                 simple.enableVelocityOverLifetime = false;
                 simple.oscillate = false;

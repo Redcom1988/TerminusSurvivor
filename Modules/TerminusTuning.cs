@@ -57,7 +57,7 @@ namespace TerminusSurvivor.Modules
         // The swing itself ends at frame 20 of fire_01; the rest is hold and return.
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
-        public static float AxeRadius = 5.5f;
+        public static float AxeRadius = 6f;
         public static float FleetingRadius = 20f;
         // Grounding reaches upward this far (scaled by size) and pulls for this long.
         public static float FleetingHeight = 36f;
@@ -133,6 +133,10 @@ namespace TerminusSurvivor.Modules
         public static float CrushWeakenDuration = 6f;
         public static float ShatterfallRecovery = 0.25f;
         public static float ShatterfallForwardFactor = 0.65f;
+        // Leap reach scales with move speed and leap height with jump power,
+        // relative to Terminus base stats, capped at these multipliers.
+        public static float ShatterfallMaxSpeedScale = 2f;
+        public static float ShatterfallMaxJumpScale = 2f;
         public static float ShatterfallSprintMultiplier = 1.6f;
         public static float ShatterfallMomentumCarry = 0.25f;
         public static float ShatterfallMaxHorizontalSpeed = 40f;

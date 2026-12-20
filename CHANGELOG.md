@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.1 - Axe reach, Decimation visual lifetime and Shatterfall scaling
+
+- Version 0.13.1.
+- Massacre Axe range raised slightly from 5.5m to 6m so enemies sitting under the outer edge of the Loader swing VFX are hit.
+- Decimation projectile uses the Mage plasma-bolt ghost now (no extra Nullifier side particles). All of its particle systems use the full 2.5s projectile lifetime, and the projectile object outlives the explosion timer by 0.25s so the explosion always fires at max range.
+- Decimation projectile homing turn rate lowered 33% from 45 to 30.
+- Shatterfall leap reach now scales with move speed and leap height scales with jump power, both relative to Terminus base stats and capped at 2x. Aiming at nearby ground still shortens the leap. Size-only jump power is excluded so size is not counted twice.
+
 ## 0.13.0 - Decimation speed/colours and podless spawn
 
 - Version 0.13.0.
