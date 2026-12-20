@@ -18,6 +18,7 @@ namespace TerminusSurvivor.SkillStates
         Vector3 leapPoint;
         Vector3 leapDirection;
         float maxFallSpeed;
+        bool fallImpulseApplied;
 
         public override void OnEnter()
         {
@@ -28,6 +29,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.ResetCombo(characterBody);
             duration = TerminusTuning.ShatterfallLeapDuration;
             maxFallSpeed = 0f;
+            fallImpulseApplied = false;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
             TerminusSounds.PlayShatterfallLeap(characterBody, characterBody ? characterBody.corePosition : transform.position);
 
@@ -160,6 +162,12 @@ namespace TerminusSurvivor.SkillStates
                 float extraGravity = 30f * (scale - 1f);
                 if (extraGravity > 0f)
                     characterMotor.velocity += Vector3.down * extraGravity * Time.fixedDeltaTime;
+                // Shared downward kick at the apex, same as Seismic Cleave.
+                if (!fallImpulseApplied && characterMotor.velocity.y <= 0f)
+                {
+                    fallImpulseApplied = true;
+                    characterMotor.velocity += Vector3.down * TerminusTuning.AxeSlamDownImpulse;
+                }
                 if (characterMotor.velocity.y < 0f)
                     characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
             }

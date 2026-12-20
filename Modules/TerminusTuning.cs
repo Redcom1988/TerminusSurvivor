@@ -64,6 +64,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeSlamProcCoefficient = 1f;
         public static float AxeSlamHopDistance = 4.5f;
         public static float AxeSlamHopHeight = 2.75f;
+        // Shared downward kick when Shatterfall or Seismic Cleave reaches its apex.
+        public static float AxeSlamDownImpulse = 8f;
         public static float AxeSlamWindupDuration = 0.10f;
         public static float AxeSlamAirDuration = 0.48f;
         public static float AxeSlamRecoveryDuration = 0.45f;

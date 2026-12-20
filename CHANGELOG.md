@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.19 - Shared apex downward impulse, airborne slam hit
+
+- Version 0.13.19.
+- Added shared `AxeSlamDownImpulse = 8` m/s downward velocity kick applied once at the apex. Both Shatterfall and Seismic Cleave use it. It is a small kick, not a huge downward snap.
+- Seismic Cleave slam now triggers its AoE while airborne at the apex downward impulse, projected to the ground point below by raycast. It no longer waits for ground contact, so ledges and edges cannot swallow the hit. `DoSlamHit` is guarded to fire once.
+- Slam animation plays Apex before the apex and Slam at the apex; after the air hit, 60 fall gravity brings Terminus down and landing starts the 0.45s recovery. Existing time fail-safes still end the state.
+
 ## 0.13.18 - Oath stacks refresh duration and use skill icon; slam landing log
 
 - Version 0.13.18.
