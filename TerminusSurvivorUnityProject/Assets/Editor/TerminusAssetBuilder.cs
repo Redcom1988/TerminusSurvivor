@@ -660,8 +660,11 @@ public static class TerminusAssetBuilder
 
         GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
         instance.name = prefabName;
-        // Paladins units are not RoR2 meters. Normalize, then scale at runtime.
-        instance.transform.localScale = Vector3.one * 0.01f;
+        // Normalize Paladins units to RoR2 meters and bake the final body scale
+        // here. Runtime no longer multiplies the model root by 2.99.
+        const float paladinsToMeters = 0.01f;
+        const float bakedModelScale = 2.3f * 1.3f;
+        instance.transform.localScale = Vector3.one * (paladinsToMeters * bakedModelScale);
 
         SkinnedMeshRenderer[] renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         if (renderers.Length == 0)

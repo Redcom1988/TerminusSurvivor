@@ -79,11 +79,9 @@ namespace TerminusSurvivor.Modules
                 CharacterBody body = camRig.targetBody;
                 if (!body || !body.healthComponent || !body.healthComponent.alive)
                     return vertical;
-                float currentScale = body.currentScale;
-                float halfHeight = Mathf.Abs(body.corePosition.y - body.footPosition.y);
-                float originalHalfHeight = halfHeight / currentScale;
-                float heightVerticalOffset = originalHalfHeight * (currentScale - 1f);
-                return vertical * currentScale + heightVerticalOffset;
+                // The model and fitted capsule are centered on the body root
+                // and scale around that center, so the pivot offset just scales.
+                return vertical * Mathf.Max(0.01f, body.currentScale);
             });
         }
     }

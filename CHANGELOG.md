@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 - Baked model scale, camera, dot crosshair and fitted physical capsule
+
+- Version 0.12.0.
+- Rebuilt `mdlTerminus` and `mdlTerminusAbominable` with the final model scale baked in (0.01 Paladins-to-meters × 2.99) instead of multiplying by `ModelScale` at runtime. Display preview scale adjusted to keep its old size.
+- ModelBase moved to the body root and the model is centered on the root. The hurtbox fit now reads the main hurtbox from the model's `HurtBoxGroup` (the prefab `CharacterBody.mainHurtBox` is null before Awake).
+- The physical `KinematicCharacterMotor` capsule is fitted to the model bounds (height 5.3m, radius 1.3m at default scale, centered on the root) instead of scaling the short Commando capsule by 1.3. `footPosition`, `corePosition`, and the collision capsule now line up with the visible model. `TerminusSizeController` scales the fitted capsule by live `body.currentScale`.
+- Camera pivot lift raised from 1.17 to 1.6; pivot scaling now uses `currentScale` only because the model and capsule are centered. The crosshair now sits above the head instead of on his head. `ModelGroundOffset` default is now 0.
+- Crosshair changed to the vanilla `Prefabs/Crosshair/SimpleDotCrosshair` dot.
+- Rebuilt `terminusassetbundle`.
+
 ## 0.11.0 - Decimation projectile AoE and Transcendence support
 
 - Version 0.11.0.

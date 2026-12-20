@@ -6,8 +6,9 @@ using UnityEngine;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Scales the physical player capsule with Terminus size so the body
-    /// cannot enter gaps narrower than the model.
+    /// Scales the fitted physical player capsule with Seething Rage size.
+    /// The prefab capsule is already fitted to the default model, so only the
+    /// live body scale multiplies it.
     /// </summary>
     public class TerminusSizeController : MonoBehaviour
     {
@@ -45,7 +46,7 @@ namespace TerminusSurvivor.Components
         {
             if (!body || !motor)
                 return;
-            float scale = TerminusSeethingRage.RangeScaleFactor(body);
+            float scale = Mathf.Max(0.01f, body.currentScale);
             if (!force && Mathf.Abs(scale - appliedScale) < 0.01f)
                 return;
             appliedScale = scale;

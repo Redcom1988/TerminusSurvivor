@@ -1,3 +1,4 @@
+using KinematicCharacterController;
 using R2API;
 using RoR2;
 using RoR2.Skills;
@@ -257,6 +258,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             prefabCharacterBody.levelJumpPower = TerminusTuning.JumpPowerPerLevel;
             prefabCharacterBody.baseJumpCount = 1;
             prefabCharacterBody.sprintingSpeedMultiplier = 1.45f;
+            GameObject dotCrosshair = LegacyResourcesAPI.Load<GameObject>("Prefabs/Crosshair/SimpleDotCrosshair");
+            if (dotCrosshair)
+                prefabCharacterBody.defaultCrosshairPrefab = dotCrosshair;
 
             if (!bodyPrefab.GetComponent<TerminusCalamityCharge>())
                 bodyPrefab.AddComponent<TerminusCalamityCharge>();
@@ -303,11 +307,17 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             // Parent under the CharacterModel root, not ModelBase: SkinDef baking
             // resolves renderer paths relative to the CharacterModel.
+            // The model prefab already carries its final scale (2.99x the
+            // normalized Paladins model). ModelBase is moved to the body root
+            // so the model is centered on the physical capsule and scales around
+            // its center during Seething Rage.
+            modelBase.localPosition = Vector3.zero;
+            modelBase.localRotation = Quaternion.identity;
             GameObject instance = UnityEngine.Object.Instantiate(bundledModel, commandoModel, false);
             instance.name = "mdlTerminus";
             instance.transform.localPosition = Vector3.zero;
             instance.transform.localRotation = Quaternion.identity;
-            instance.transform.localScale = bundledModel.transform.localScale * ModelScale;
+            instance.transform.localScale = bundledModel.transform.localScale;
 
             Renderer[] renderers = instance.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < renderers.Length; i++)
@@ -409,8 +419,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             SetupBodySkins(commandoModel, characterModel, skinnedRenderers);
             SetupItemDisplays(characterModel);
             GroundModel(instance, modelBase, skinnedRenderers);
-
             FitHurtboxToModel(skinnedRenderers);
+            FitPhysicalCapsuleToModel(skinnedRenderers);
             DumpModelDebug(instance, modelBase, skinnedRenderers);
             SetupCamera();
 
@@ -703,6 +713,17 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!prefabCharacterBody)
                 return;
             HurtBox mainHurtbox = prefabCharacterBody.mainHurtBox;
+            if (!mainHurtbox && prefabCharacterBody.modelLocator &&
+                prefabCharacterBody.modelLocator.modelTransform)
+            {
+                HurtBoxGroup group = prefabCharacterBody.modelLocator.modelTransform
+                    .GetComponent<HurtBoxGroup>();
+                if (!group)
+                    group = prefabCharacterBody.modelLocator.modelTransform
+                        .GetComponentInChildren<HurtBoxGroup>(true);
+                if (group)
+                    mainHurtbox = group.mainHurtBox;
+            }
             if (!mainHurtbox)
             {
                 Log.Warning("Terminus: no main hurtbox to fit.");
@@ -755,6 +776,55 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"model height={bounds.size.y:0.##}, body scale={prefabCharacterBody.gameObject.transform.lossyScale.y:0.##}.");
         }
 
+        void FitPhysicalCapsuleToModel(SkinnedMeshRenderer[] renderers)
+        {
+            KinematicCharacterMotor motor = bodyPrefab.GetComponent<KinematicCharacterMotor>();
+            if (!motor)
+            {
+                Log.Warning("Terminus: no KinematicCharacterMotor to fit.");
+                return;
+            }
+            Physics.SyncTransforms();
+            Bounds bounds = new Bounds();
+            bool hasBounds = false;
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                string name = renderers[i].gameObject.name.ToLowerInvariant();
+                string material = renderers[i].sharedMaterial ?
+                    renderers[i].sharedMaterial.name.ToLowerInvariant() : string.Empty;
+                if (name.Contains("axe") || name.Contains("wep") || material.Contains("_wep_"))
+                    continue;
+                if (!hasBounds)
+                {
+                    bounds = renderers[i].bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
+            }
+            if (!hasBounds)
+                return;
+            Transform root = bodyPrefab.transform;
+            Vector3 rootScale = root.lossyScale;
+            float height = bounds.size.y / Mathf.Max(0.0001f, Mathf.Abs(rootScale.y));
+            float width = Mathf.Min(bounds.size.x / Mathf.Max(0.0001f, Mathf.Abs(rootScale.x)),
+                bounds.size.z / Mathf.Max(0.0001f, Mathf.Abs(rootScale.z)));
+            // Physical capsule tracks the visible body. The root is the model
+            // center, so the capsule offset stays zero and footPosition matches.
+            float radius = Mathf.Max(0.1f, width * 0.4f);
+            motor.SetCapsuleDimensions(radius, height, 0f);
+            CapsuleCollider capsule = root.GetComponent<CapsuleCollider>();
+            if (capsule)
+            {
+                capsule.direction = 1;
+                capsule.isTrigger = false;
+            }
+            Log.Message($"Terminus physical capsule fitted: height={height:0.##}, radius={radius:0.##}, " +
+                $"model height={bounds.size.y:0.##}.");
+        }
+
         static void GroundModel(GameObject instance, Transform modelBase, SkinnedMeshRenderer[] renderers)
         {
             if (renderers.Length == 0)
@@ -784,12 +854,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             if (!hasBounds)
                 return;
 
-            Vector3 position = instance.transform.localPosition;
-            position.y += (modelBase.position.y - bounds.min.y) /
-                Mathf.Max(0.01f, modelBase.lossyScale.y) + TerminusTuning.ModelGroundOffset;
-            instance.transform.localPosition = position;
-            Log.Debug("Model", $"Grounded: boundsMinY={bounds.min.y:0.##} baseY={modelBase.position.y:0.##} " +
-                $"offset={TerminusTuning.ModelGroundOffset:0.##} localPos={position}");
+            // Center the model on the body root, matching the physical capsule.
+            Vector3 target = modelBase.position + Vector3.up * TerminusTuning.ModelGroundOffset;
+            instance.transform.position += target - bounds.center;
+            Log.Debug("Model", $"Centered: boundsCenterY={bounds.center.y:0.##} baseY={modelBase.position.y:0.##} " +
+                $"offset={TerminusTuning.ModelGroundOffset:0.##} localPos={instance.transform.localPosition}");
             Physics.SyncTransforms();
         }
 
@@ -998,7 +1067,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             }
             // The loadout display uses the original 2.3 scale, then 30%
             // smaller, so the giant body does not fill the character select.
-            model.localScale *= (ModelScale / TerminusSeethingRage.BaseSizeMultiplier) * 0.7f;
+            // The model prefab is already at body scale. Match the old preview
+            // size by multiplying by 0.7 / 1.3.
+            model.localScale *= 0.7f / TerminusSeethingRage.BaseSizeMultiplier;
 
             CharacterModel characterModel = displayPrefab.GetComponentInChildren<CharacterModel>();
             if (!characterModel)

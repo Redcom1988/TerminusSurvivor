@@ -27,10 +27,10 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.11.0.**
+- **Version 0.12.0.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
-- **Base kit.** 160 health (+44 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.2), 6.5 m/s move speed, 15 base jump power (+0.3 per level), 1 jump. Default model is 30% larger than the original 2.3 scale; ability radii, Fleeting, Siphon, VFX, camera, physical collision capsule, and jump power use the same size scaling.
+- **Base kit.** 160 health (+44 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.2), 6.5 m/s move speed, 15 base jump power (+0.3 per level), 1 jump. Default model is 30% larger than the original 2.3 scale, and the 2.99x model scale is baked into the asset bundle. The physical collision capsule is fitted to the actual model bounds and the model is centered on the body root, so the model does not clip through terrain. Ability radii, Fleeting, Siphon, VFX, camera, physical capsule, and jump power follow size. Uses the vanilla `SimpleDotCrosshair` dot crosshair.
 - **Calamity Charges.** Up to 4 charges by default, more from bonus Secondary stock. Each charge fuels one extra Calamity Blast shot. Base charges give no armor or other stat. Built by Axe hits, Shatterfall hits, and Power Siphon absorbs. Charge progress is saved on the character master and carries between stages and body respawns.
 - **Reanimate.** Kills and assists build 4 Apoptosis for normal enemies, 12 for elites, and 45 for bosses. Any Terminus who damaged a victim within 10 seconds gets the Apoptosis gain as an assist, even if another player or the environment gets the final blow. With Seething Rage, hits also build 1.5 Apoptosis. At 100% the next lethal hit is delayed by 2 seconds, then Terminus collapses for 1.8 seconds, charges for 0.7 seconds, erupts for 1500% damage in 15m, heals to 50% health, and gains 2 seconds of invulnerability. Each revival per stage makes later gains slower, and that count is saved on the master so a mid-stage revive cannot reset it. Apoptosis is saved on the character master and carries between stages and body respawns. Starting Reanimate interrupts active skills and freezes movement on the owner and observers. With Seething Rage, enemies hit by the eruption seed the new bar for 0.5 Apoptosis per enemy; normal Apoptosis gain is still locked for 2 seconds after the eruption.
 - **Massacre Axe (Primary).** 320% damage in a 5.5m aimable front arc every 1.1 seconds. The hit area follows the camera crosshair aim point and full 3D aim, so aiming up hits flying targets. The combo finisher is faster. Secondary or Special can cancel a swing only after 75% of its duration; a cancelled swing resets the combo to the first swing. Each swing heals 1.5% max health per unique enemy hit (2.5% on the finisher, capped per swing), builds Calamity Charges, and applies Fleeting. 0.1 second feedback delay on the first swing only.
@@ -116,9 +116,9 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | BaseMoveSpeed | 6.5 |
 | BaseJumpPower | 15 |
 | JumpPowerPerLevel | 0.3 (+0.3 jump power per level) |
-| ModelGroundOffset | -0.2 |
+| ModelGroundOffset | 0 (model centered on body root) |
 | FootstepContactHeight | 0.15 |
-| CameraPivotLift | 1.17 |
+| CameraPivotLift | 1.6 |
 | JumpPowerScalePerSize | 0.25 (+25% jump power per +1.0 size above base) |
 
 ### Calamity Charges and Massacre Axe

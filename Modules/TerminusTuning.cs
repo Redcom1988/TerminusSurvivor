@@ -36,8 +36,8 @@ namespace TerminusSurvivor.Modules
         // Charges past the base cap are worth less armor (diminishing returns).
         public static float ChargeBeyondCapFactor = 0.4f;
 
-        // Nudges the model up (+) or down (-) after grounding.
-        public static float ModelGroundOffset = -0.2f;
+        // Model is centered on the body root to match the fitted capsule.
+        public static float ModelGroundOffset = 0f;
         public static float FootstepContactHeight = 0.15f;
 
         // Massacre Axe.
@@ -70,8 +70,9 @@ namespace TerminusSurvivor.Modules
         // into damage at this rate. Undying and Seething Rage attack speed stays real.
         public static float FleetingAttackSpeedToDamageFraction = 0.66f;
 
-        // Camera pivot lift above the vanilla Commando pivot (model is 2.3x tall).
-        public static float CameraPivotLift = 1.17f;
+        // Camera pivot lift above the vanilla Commando pivot. With the model
+        // centered on the body root, this puts the crosshair just above his head.
+        public static float CameraPivotLift = 1.6f;
         // Extra jump power per +1.0 of RangeScaleFactor above 1.
         public static float JumpPowerScalePerSize = 0.25f;
 
