@@ -62,7 +62,8 @@ namespace TerminusSurvivor.Modules
         public static float AxeSlamRadius = 4.5f;
         public static float AxeSlamDamageCoefficient = 6f;
         public static float AxeSlamProcCoefficient = 1f;
-        public static float AxeSlamHopDistance = 3f;
+        public static float AxeSlamHopDistance = 4.5f;
+        public static float AxeSlamHopHeight = 2.75f;
         public static float AxeSlamWindupDuration = 0.10f;
         public static float AxeSlamAirDuration = 0.48f;
         public static float AxeSlamRecoveryDuration = 0.18f;

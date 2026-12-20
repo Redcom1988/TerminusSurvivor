@@ -364,7 +364,7 @@ The hop slam **always happens on the third press**. There is no optional hop and
 - Resolved: named Seismic Cleave.
 - Slam uses the shared `AxeHit` caps (heal 1.5% and 0.2 charge per unique hit, capped at 4 hits), plus `AxeSlamHit` for the 2s slow.
 - Combo resets after landing.
-- Hop distance starts at 3.0m, scaled by size and capped by walls and ledges; air time starts at 0.48s. Air control is disabled during the hop and movement input is locked, so the full hop lands. Landing has a time fail-safe for slopes and uphill terrain.
+- Hop distance starts at 4.5m and hop height at 2.75m, scaled by size and capped by walls and ledges; air time is 0.48s. The hop is driven by KinematicCharacterMotor.SetPosition along a parabola, movement input is locked, and landing snaps to the planned target.
 - Fully committed once the hop starts; no cancel into Secondary or Special during the slam.
 
 ## 7. Cross-cutting implementation guidance

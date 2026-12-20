@@ -1,6 +1,6 @@
 {
   "name": "TerminusSurvivor",
-  "version_number": "0.13.7",
+  "version_number": "0.13.8",
   "website_url": "https://github.com/Redcom1988/TerminusSurvivor",
   "description": "Terminus, a heavy undead bruiser survivor for Risk of Rain 2: Massacre Axe, Calamity Blast, Shatterfall, Power Siphon, Calamity Charges and the Unfinished Death passive.",
   "dependencies": [

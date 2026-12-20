@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.8 - Slam hop driven directly through the kinematic motor
+
+- Version 0.13.8.
+- Slam hop is now driven by `KinematicCharacterMotor.SetPosition` along a fixed parabola every FixedUpdate, so CharacterMotor air control and ground stick cannot cancel or shrink it.
+- Hop distance raised 50% from 3m to **4.5m** (times size, about 5.85m at default size 1.3). New `AxeSlamHopHeight = 2.75m` (times size) gives a clearly visible rise. Air time stays 0.48s.
+- Landing snaps to the planned target position, resets velocity and clears the air-control flag. Slam recovery before the combo resets to swing 1 stays 0.18s.
+
 ## 0.13.7 - Short descriptions and slam hop physics v2
 
 - Version 0.13.7.
