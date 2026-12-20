@@ -57,6 +57,12 @@ namespace TerminusSurvivor.Networking
                 case 3: // FaultLine
                     w.Write(position); w.Write(forward); w.Write(f1);
                     break;
+                case 5: // SpendSiphon
+                    w.Write(f1);
+                    break;
+                case 6: // OathRise
+                    w.Write(b1);
+                    break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
                     w.Write(f1); w.Write(f2); w.Write(f3); w.Write(i1); w.Write(i2); w.Write(b1);
@@ -84,6 +90,12 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 4:
                     i1 = r.ReadInt32();
+                    break;
+                case 5:
+                    f1 = r.ReadSingle();
+                    break;
+                case 6:
+                    b1 = r.ReadBoolean();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -113,6 +125,23 @@ namespace TerminusSurvivor.Networking
             NetServerActions msg = Make(4, body);
             if (msg == null) return;
             msg.i1 = Mathf.Max(1, count);
+            msg.SendOrApply();
+        }
+
+        public static void SendSpendSiphon(CharacterBody body, float amount)
+        {
+            if (amount <= 0f) return;
+            NetServerActions msg = Make(5, body);
+            if (msg == null) return;
+            msg.f1 = amount;
+            msg.SendOrApply();
+        }
+
+        public static void SendOathRise(CharacterBody body, bool crush)
+        {
+            NetServerActions msg = Make(6, body);
+            if (msg == null) return;
+            msg.b1 = crush;
             msg.SendOrApply();
         }
 
@@ -295,6 +324,88 @@ namespace TerminusSurvivor.Networking
                         int consume = Mathf.Clamp(i1, 1, TerminusTuning.MaxCharges + 8);
                         for (int i = 0; i < consume; i++)
                             charges.ConsumeOne();
+                    }
+                    break;
+                }
+                case 5:
+                {
+                    TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+                    if (siphon)
+                        siphon.SpendMeter(f1);
+                    break;
+                }
+                case 6:
+                {
+                    // Undying Oath rise: heal, gain a charge, and pulse.
+                    if (body.healthComponent)
+                        TerminusHealth.HealFraction(body.healthComponent,
+                            TerminusTuning.UndyingOathHealFraction);
+                    TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
+                    if (oathCharges)
+                        oathCharges.AddCharge(TerminusTuning.UndyingOathChargeGain);
+
+                    bool crush = b1;
+                    float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
+                    Vector3 pulsePosition = body.transform.position;
+                    float radius = (crush ? TerminusTuning.CrushRadius
+                        : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
+                    TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
+                    if (crush)
+                    {
+                        float slamDamage = body.damage *
+                            TerminusTuning.UndyingOathCrushDamageCoefficient *
+                            TerminusTuning.CrushDamageMultiplier;
+                        new BlastAttack
+                        {
+                            attacker = body.gameObject,
+                            inflictor = body.gameObject,
+                            baseDamage = slamDamage,
+                            radius = radius,
+                            position = pulsePosition,
+                            procCoefficient = TerminusTuning.UndyingOathCrushProcCoefficient,
+                            teamIndex = team,
+                            falloffModel = BlastAttack.FalloffModel.None,
+                            damageType = new DamageTypeCombo(DamageType.Generic,
+                                DamageTypeExtended.Generic, DamageSource.Utility),
+                            crit = false
+                        }.Fire();
+                        TerminusShockwaveSequence.Spawn(body, pulsePosition, slamDamage, radius);
+                    }
+
+                    Collider[] overlaps = Physics.OverlapSphere(pulsePosition, radius,
+                        LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+                    System.Collections.Generic.HashSet<HealthComponent> seen =
+                        new System.Collections.Generic.HashSet<HealthComponent>();
+                    for (int i = 0; i < overlaps.Length; i++)
+                    {
+                        HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                        HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                        if (!health || !health.body || !health.alive ||
+                            health == body.healthComponent || seen.Contains(health))
+                            continue;
+                        if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                            continue;
+                        if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                            continue;
+                        seen.Add(health);
+                        if (crush)
+                        {
+                            SetStateOnHurt hurt = health.body.GetComponent<SetStateOnHurt>();
+                            if (hurt && hurt.canBeStunned)
+                                hurt.SetStun(TerminusTuning.CrushStun);
+                            else
+                                health.body.AddTimedBuff(RoR2Content.Buffs.Weak,
+                                    TerminusTuning.CrushWeakenDuration);
+                            health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
+                        }
+                        else
+                        {
+                            TerminusGroundingController grounding =
+                                health.body.GetComponent<TerminusGroundingController>();
+                            if (!grounding)
+                                grounding = health.body.gameObject.AddComponent<TerminusGroundingController>();
+                            grounding.remaining = TerminusTuning.UndyingOathPulseGroundDuration;
+                        }
                     }
                     break;
                 }

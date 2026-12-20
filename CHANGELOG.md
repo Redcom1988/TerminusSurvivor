@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0 - Seismic Cleave, Siphon Blast and Undying Oath alternate skills
+
+- Version 0.13.0.
+- **Seismic Cleave** alternate Primary: three-hit combo. Same first two swings as Massacre Axe (`fire_01`, `fire_02`). Third press always hops about 2m forward and slams for 600% in a 4.5m radius (scaled by size), no falloff, slows 2s, grounds. Movement is locked during the windup and hop; walls and ledges cap the hop. Reuses the existing Shatterfall `PreJump`/`Roll`/`Apex`/`Slam`/`FallLand` full-body states. Slam hits use `AxeHit` plus new `AxeSlamHit` marker for the slow. Combo resets after landing; no cancel once the hop starts. Same Fleeting rule as Massacre Axe.
+- **Siphon Blast** alternate Special: pays 20 Abyssal Energy, raises the funnel for a 0.55s parry window with no drain, blocks frontal ranged attacks and builds charges as normal. A blocked hit adds +1 charge once per cast. At window end, releases a forward-offset sphere blast spending all charges: 150% base in 3.5m, +75% damage and +1m radius per charge, scaled by size, 0.7 proc, `BlastHit` rewards. 7s cooldown. Added meter support for parry windows, drain suppression, and `NetServerActions` kinds 5 (spend meter) and 6 (Oath rise).
+- **Undying Oath** alternate Utility: kneel 1.8s (new `ability_kneel` clip split from `stunned` frames 0-84 and wired as FullBody `Kneel`). Rooted, 50% less damage, cannot be stunned or knocked back. On rising: heal 20% max health, gain 1 Calamity Charge, and ground enemies in 6m (scaled) for 1.5s. 10s cooldown. With Crush, the rise becomes a 12m (scaled) damaging slam for 360%, stuns 1.5s (stun-immune get Weaken), slows, and sends two Crush shockwaves.
+- AI utility and special drivers no longer require the default skills, so they can use the alternates.
+- Rebuilt `terminusassetbundle` with the new kneel clip and animator state.
+
 ## 0.12.1 - Decimation double Supernova and viability buff
 
 - Version 0.12.1.

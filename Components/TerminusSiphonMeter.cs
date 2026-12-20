@@ -16,6 +16,10 @@ namespace TerminusSurvivor.Components
     {
         public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
+        // Siphon Blast uses a short absorb window without draining the meter.
+        bool drainSuppressed;
+        bool parryWindow;
+        bool parryBonusGranted;
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -153,6 +157,41 @@ namespace TerminusSurvivor.Components
                 refillDelay = TerminusTuning.SiphonRefillDelay;
         }
 
+        public void BeginParryWindow()
+        {
+            parryWindow = true;
+            parryBonusGranted = false;
+            drainSuppressed = true;
+        }
+
+        public void EndParryWindow()
+        {
+            parryWindow = false;
+            drainSuppressed = false;
+        }
+
+        /// <summary>Spends meter up front for Siphon Blast.</summary>
+        public void SpendMeter(float amount)
+        {
+            if (amount <= 0f)
+                return;
+            meter = Mathf.Max(0f, meter - amount);
+            SaveMeter();
+            if (!NetworkServer.active)
+                localChangeUntil = Time.time + MirrorDelay;
+            SyncBuff();
+        }
+
+        void GrantParryBonus()
+        {
+            if (!NetworkServer.active || !parryWindow || parryBonusGranted)
+                return;
+            parryBonusGranted = true;
+            if (charges && TerminusTuning.SiphonBlastParryBonusCharges > 0f)
+                charges.AddCharge(TerminusTuning.SiphonBlastParryBonusCharges);
+            Log.Debug("Abilities", "Siphon Blast parry bonus charge granted.");
+        }
+
         public void AddMeter(float amount)
         {
             if (amount <= 0f)
@@ -198,18 +237,24 @@ namespace TerminusSurvivor.Components
             float dt = Time.fixedDeltaTime;
             MirrorServerMeter();
 
-            if (active)
+            if (active || parryWindow)
             {
-                float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
-                meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
+                if (active && !drainSuppressed)
+                {
+                    float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
+                    meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
+                }
                 if (NetworkServer.active)
                 {
                     AbsorbProjectiles();
-                    tauntTimer -= dt;
-                    if (tauntTimer <= 0f)
+                    if (active)
                     {
-                        tauntTimer = Mathf.Max(0.05f, TerminusTuning.SiphonTauntInterval);
-                        TauntEnemies();
+                        tauntTimer -= dt;
+                        if (tauntTimer <= 0f)
+                        {
+                            tauntTimer = Mathf.Max(0.05f, TerminusTuning.SiphonTauntInterval);
+                            TauntEnemies();
+                        }
                     }
                 }
             }
@@ -222,7 +267,7 @@ namespace TerminusSurvivor.Components
             }
 
             meter = Mathf.Clamp(meter, 0f, MaxMeter);
-            if (active && meter <= 0f)
+            if (active && !drainSuppressed && meter <= 0f)
                 active = false;
 
             if (grantTimer > 0f)
@@ -324,6 +369,7 @@ namespace TerminusSurvivor.Components
 
                 NetworkServer.Destroy(projectile.gameObject);
                 AbsorbAmount(absorbed);
+                GrantParryBonus();
             }
         }
 
@@ -358,7 +404,7 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active)
                 return false;
-            if (!active || !body || damageInfo == null || damageInfo.damage <= 0f)
+            if ((!active && !parryWindow) || !body || damageInfo == null || damageInfo.damage <= 0f)
                 return false;
 
             DamageType flags = damageInfo.damageType.damageType;
@@ -394,6 +440,7 @@ namespace TerminusSurvivor.Components
 
             damageInfo.damage = 0f;
             AbsorbAmount(amount);
+            GrantParryBonus();
             Log.Debug("Buffs", $"Siphon absorbed {amount:0.#} damage from {distance:0.#}m.");
             return true;
         }

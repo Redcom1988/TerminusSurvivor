@@ -184,6 +184,12 @@ public static class TerminusAssetBuilder
         int spliced = 0;
         foreach (ModelImporterClipAnimation clip in defaults)
         {
+            if (clip.name.EndsWith("stunned"))
+            {
+                // Frames 0-84 are the kneeling part of the stun clip.
+                result.Add(CreateRange(clip, "ability_kneel", 0, 84, false));
+                continue;
+            }
             if (clip.name.EndsWith("ability_rmb"))
             {
                 // Frames 0-2 are the shoot pose (held while firing); the rest
@@ -368,12 +374,14 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "Apex", FindClip(clips, "ability_f_apex"));
         AddState(fullBody, "Slam", FindClip(clips, "ability_f_downstate"));
         AnimatorState fallLand = AddState(fullBody, "FallLand", FindClip(clips, "ability_f_land"));
+        AnimatorState kneel = AddState(fullBody, "Kneel", FindClip(clips, "ability_kneel"));
         AddState(fullBody, "UltAssemble", FindClip(clips, "ability_ult_assemble"));
         AddState(fullBody, "UltCharge", FindClip(clips, "ability_ult_charge"));
         AnimatorState ultExplode = AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
         AddState(fullBody, "Death", FindClip(clips, "death"));
         // One-shot states must hand control back, or the layer holds their last frame.
         AddExitTimeTransition(fallLand, fullBodyEmpty, 1f);
+        AddExitTimeTransition(kneel, fullBodyEmpty, 1f);
         AddExitTimeTransition(ultExplode, fullBodyEmpty, 1f);
 
         // ---- Special layer: Power Siphon, with its own run and jump set ----

@@ -76,15 +76,21 @@ namespace TerminusSurvivor.SkillStates
             EntityStateMachine machine = EntityStateMachine.FindByCustomName(gameObject, "Weapon");
             if (machine && machine.state is MassacreAxe axe)
                 axe.RefreshAnimation();
+            if (machine && machine.state is SeismicCleave cleave)
+                cleave.RefreshAnimation();
             machine = EntityStateMachine.FindByCustomName(gameObject, "Secondary");
             if (machine && machine.state is CalamityBlast blast)
                 blast.RefreshAnimation();
             machine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
             if (machine && machine.state is Shatterfall shatterfall)
                 shatterfall.RefreshAnimation();
+            if (machine && machine.state is UndyingOath oath)
+                oath.RefreshAnimation();
             machine = EntityStateMachine.FindByCustomName(gameObject, "Special");
             if (machine && machine.state is PowerSiphon siphon)
                 siphon.RefreshAnimation();
+            if (machine && machine.state is SiphonBlast siphonBlast)
+                siphonBlast.RefreshAnimation();
         }
 
         void UpdateLocomotionParams()

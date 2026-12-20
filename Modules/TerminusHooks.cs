@@ -19,6 +19,7 @@ namespace TerminusSurvivor.Modules
                 return;
 
             On.RoR2.HealthComponent.TakeDamage += OnTakeDamage;
+            On.RoR2.SetStateOnHurt.SetStun += OnSetStun;
 #pragma warning disable CS0618 // Global death event still carries the full DamageReport.
             GlobalEventManager.onCharacterDeathGlobal += OnCharacterDeath;
 #pragma warning restore CS0618
@@ -84,19 +85,28 @@ namespace TerminusSurvivor.Modules
                         return;
                     }
                 }
+                EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
+                bool shatterfall = utility && utility.state is TerminusSurvivor.SkillStates.Shatterfall;
+                TerminusSurvivor.SkillStates.UndyingOath oath = utility
+                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                bool oathKneeling = oath != null && oath.IsKneeling;
+                if (oathKneeling)
+                {
+                    damageInfo.force = Vector3.zero;
+                    damageInfo.damage *= 1f - Mathf.Clamp01(TerminusTuning.UndyingOathDamageReduction);
+                }
                 // Heavy body: only a fraction of knockback lands, and none during
-                // Shatterfall.
+                // Shatterfall or the Undying Oath kneel.
                 if (self.body.GetComponent<TerminusActionLock>())
                 {
-                    EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
-                    if (utility && utility.state is TerminusSurvivor.SkillStates.Shatterfall)
+                    if (shatterfall)
                     {
                         damageInfo.force = Vector3.zero;
                         // Shatterfall cancels fall damage.
                         if ((damageInfo.damageType.damageType & DamageType.FallDamage) != 0)
                             damageInfo.damage = 0f;
                     }
-                    else
+                    else if (!oathKneeling)
                         damageInfo.force *= 0.15f;
                 }
 
@@ -115,6 +125,20 @@ namespace TerminusSurvivor.Modules
             // Undying is health-conditional, so refresh stats after damage.
             if (self && self.body && self.body.GetComponent<TerminusTalent>())
                 self.body.MarkAllStatsDirty();
+        }
+
+        static void OnSetStun(On.RoR2.SetStateOnHurt.orig_SetStun orig,
+            SetStateOnHurt self, float duration)
+        {
+            if (self)
+            {
+                EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
+                TerminusSurvivor.SkillStates.UndyingOath oath = utility
+                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                if (oath != null && oath.IsKneeling)
+                    return;
+            }
+            orig(self, duration);
         }
 
         static void OnCharacterDeath(DamageReport report)

@@ -27,10 +27,13 @@ namespace TerminusSurvivor.Survivors.Terminus
         public AssetBundle assetBundle;
 
         public SkillDef MassacreAxeDef;
+        public SkillDef SeismicCleaveDef;
         public SkillDef CalamityBlastDef;
         public SkillDef CalamitySupernovaDef;
         public SkillDef ShatterfallDef;
+        public SkillDef UndyingOathDef;
         public SkillDef PowerSiphonDef;
+        public SkillDef SiphonBlastDef;
 
         public SkillDef UndyingDef;
         public SkillDef CrushDef;
@@ -111,9 +114,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"({Percent(TerminusTuning.ComboHealFractionPerHit)} on the faster combo finisher, " +
                 $"up to {TerminusTuning.AxeHealHitsPerSwingCap} hits). " +
                 $"Axe hits drag nearby enemies to the ground for {Number(TerminusTuning.GroundingDuration)}s.");
+            Modules.Language.Add(TokenPrefix + "CLEAVE_NAME", "Seismic Cleave");
+            Modules.Language.Add(TokenPrefix + "CLEAVE_DESCRIPTION",
+                $"<style=cIsDamage>Fleeting</style>. Swing the axe twice. The third press always hops forward and slams for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style>, grounding and slowing enemies. " +
+                $"Each enemy hit builds <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit)} of a Calamity Charge</style> " +
+                $"and heals <style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style> per hit. " +
+                $"Movement is locked during the hop. Same Fleeting rule as Massacre Axe.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
-                "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot " +
-                "or adds damage and blast radius to Calamity Supernova. " +
+                "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels one extra Calamity Blast shot, " +
+                "adds damage and blast radius to Calamity Supernova and Siphon Blast, or becomes a charge for Undying Oath. " +
                 "Built by Axe hits, Shatterfall hits, and Power Siphon absorbing attacks.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
@@ -155,6 +166,19 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Builds a Calamity Charge per enemy hit, up to {TerminusTuning.ShatterfallChargeHitsPerCastCap} per cast. " +
                 $"The slam hits harder and wider the faster you fall, with no damage cap.");
 
+            Modules.Language.Add(TokenPrefix + "OATH_NAME", "Undying Oath");
+            Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
+                $"Kneel for <style=cIsUtility>{Number(TerminusTuning.UndyingOathKneelDuration)}s</style>. " +
+                $"You cannot move or attack, take <style=cIsHealing>{Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage</style>, " +
+                $"and cannot be stunned or knocked back. On rising: heal " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealFraction)} max health</style>, gain " +
+                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathChargeGain)} Calamity Charge</style>, and ground nearby enemies " +
+                $"within <style=cIsDamage>{Number(TerminusTuning.UndyingOathPulseRadius)}m</style> for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathPulseGroundDuration)}s</style>. " +
+                $"With Crush, the rise becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m damaging slam</style> that " +
+                $"<style=cIsDamage>Stuns</style> enemies and sends shockwaves. " +
+                $"{Number(TerminusTuning.UndyingOathCooldown)}s cooldown.");
+
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Raise a funnel that absorbs attacks from the front while draining " +
@@ -162,6 +186,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Pushes nearby enemies back on activation and taunts nearby enemies in front to attack you. " +
                 $"Absorbed damage builds <style=cIsUtility>Calamity Charges</style>. " +
                 $"Requires at least <style=cIsUtility>{Number(TerminusTuning.SiphonMinToRaisePoints)}</style> Abyssal Energy to raise.");
+            Modules.Language.Add(TokenPrefix + "SIPHONBLAST_NAME", "Siphon Blast");
+            Modules.Language.Add(TokenPrefix + "SIPHONBLAST_DESCRIPTION",
+                $"Raise the Siphon funnel for <style=cIsUtility>{Number(TerminusTuning.SiphonBlastWindow)}s</style>. " +
+                $"Frontal ranged attacks are blocked and build <style=cIsUtility>Calamity Charges</style>. " +
+                $"When the window ends, release a blast that spends all charges for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonBlastBaseDamageCoefficient)} damage</style> in " +
+                $"<style=cIsDamage>{Number(TerminusTuning.SiphonBlastBaseRadius)}m</style>, plus " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonBlastDamagePerCharge)} damage</style> and " +
+                $"<style=cIsDamage>{Number(TerminusTuning.SiphonBlastRadiusPerCharge)}m radius</style> per charge. " +
+                $"A blocked hit adds +{Number(TerminusTuning.SiphonBlastParryBonusCharges)} Calamity Charge. " +
+                $"Costs {Number(TerminusTuning.SiphonMinToRaisePoints)} <style=cIsUtility>Abyssal Energy</style>. " +
+                $"{Number(TerminusTuning.SiphonBlastCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",
@@ -194,7 +230,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushStun)} seconds</style>. " +
                 $"Enemies immune to stun are <style=cIsUtility>Weakened</style> for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.CrushWeakenDuration)} seconds</style> instead. " +
-                $"Two shockwaves follow the slam, dealing extra damage and knockback.");
+                $"Two shockwaves follow the slam, dealing extra damage and knockback. " +
+                $"Undying Oath's rise also becomes a damaging slam that Stuns and sends shockwaves.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Blast fires <style=cIsDamage>{TerminusTuning.DecimationTracersPerShot} projectiles per shot at " +
@@ -237,10 +274,13 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(TerminusMainState));
             Modules.Content.AddEntityState(typeof(TerminusSpawnState));
             Modules.Content.AddEntityState(typeof(MassacreAxe));
+            Modules.Content.AddEntityState(typeof(SeismicCleave));
             Modules.Content.AddEntityState(typeof(CalamityBlast));
             Modules.Content.AddEntityState(typeof(CalamitySupernova));
             Modules.Content.AddEntityState(typeof(Shatterfall));
             Modules.Content.AddEntityState(typeof(PowerSiphon));
+            Modules.Content.AddEntityState(typeof(SiphonBlast));
+            Modules.Content.AddEntityState(typeof(UndyingOath));
             Modules.Content.AddEntityState(typeof(TalentState));
             Modules.Content.AddEntityState(typeof(TerminusDeathState));
         }
@@ -925,6 +965,12 @@ namespace TerminusSurvivor.Survivors.Terminus
             MassacreAxeDef.cancelSprintingOnActivation = true;
             MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY" };
 
+            SeismicCleaveDef = CreateSkill("TerminusSeismicCleave",
+                TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
+                typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
+            SeismicCleaveDef.cancelSprintingOnActivation = true;
+            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY" };
+
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
@@ -947,6 +993,14 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.mustKeyPress = true;
             ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING" };
 
+            UndyingOathDef = CreateSkill("TerminusUndyingOath",
+                TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
+                typeof(UndyingOath), "Utility", 1, TerminusTuning.UndyingOathCooldown, 1, 1, true, utilityIcon);
+            UndyingOathDef.cancelSprintingOnActivation = false;
+            UndyingOathDef.resetCooldownTimerOnUse = false;
+            UndyingOathDef.mustKeyPress = true;
+            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY" };
+
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
                 typeof(PowerSiphon), "Special", 1, 1f, 0, 0, true, specialIcon);
@@ -959,16 +1013,27 @@ namespace TerminusSurvivor.Survivors.Terminus
             PowerSiphonDef.mustKeyPress = true;
             PowerSiphonDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
-            Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef);
+            SiphonBlastDef = CreateSkill("TerminusSiphonBlast",
+                TokenPrefix + "SIPHONBLAST_NAME", TokenPrefix + "SIPHONBLAST_DESCRIPTION",
+                typeof(SiphonBlast), "Special", 1, TerminusTuning.SiphonBlastCooldown, 1, 1, true, specialIcon);
+            SiphonBlastDef.cancelSprintingOnActivation = true;
+            SiphonBlastDef.canceledFromSprinting = true;
+            SiphonBlastDef.mustKeyPress = true;
+            SiphonBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON", TokenPrefix + "KEYWORD_CALAMITY" };
+
+            Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef, SeismicCleaveDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef, CalamitySupernovaDef);
-            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef);
-            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef);
+            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef, UndyingOathDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, SiphonBlastDef);
 
             ((TerminusSkillDef)MassacreAxeDef).slot = SkillSlot.Primary;
+            ((TerminusSkillDef)SeismicCleaveDef).slot = SkillSlot.Primary;
             ((TerminusSkillDef)CalamityBlastDef).slot = SkillSlot.Secondary;
             ((TerminusSkillDef)CalamitySupernovaDef).slot = SkillSlot.Secondary;
             ((TerminusSkillDef)ShatterfallDef).slot = SkillSlot.Utility;
+            ((TerminusSkillDef)UndyingOathDef).slot = SkillSlot.Utility;
             ((TerminusSkillDef)PowerSiphonDef).slot = SkillSlot.Special;
+            ((TerminusSkillDef)SiphonBlastDef).slot = SkillSlot.Special;
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
 
             UndyingDef = CreateSkill("TerminusUndying",

@@ -2034,11 +2034,11 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: stunned
+      name: ability_kneel
       takeName: stunned
       internalID: -3649224233829801637
       firstFrame: 0
-      lastFrame: 174
+      lastFrame: 84
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

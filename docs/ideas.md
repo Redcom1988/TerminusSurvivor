@@ -1,6 +1,6 @@
 # Terminus ability ideas
 
-Design notes for future work. **Nothing in this file is implemented yet** unless a section says so.
+Design notes. These three skills were implemented in version 0.13.0. The sections below keep the design record and the decisions made before implementation.
 
 This file covers three planned alternate skills:
 
@@ -97,7 +97,7 @@ Press Special once. One press, one cast. Use `mustKeyPress` and a cooldown to st
 
 | Phase | Time (starting value) | Animation | Rules |
 | --- | --- | --- | --- |
-| Raise | 0.13s | `ability_q_intro` | Pays 20 Abyssal Energy from the meter. No meter drain during the window. Push nearby enemies like Power Siphon activation, or skip the push; see open questions. |
+| Raise | 0.13s | `ability_q_intro` | Pays 20 Abyssal Energy from the meter. No meter drain during the window. No activation push. |
 | Parry window | 0.55s | `ability_q_idle` looped | Frontal ranged attacks are blocked and converted. The Siphon VFX is visible. |
 | Release | 0.17s | `ability_q_outro` | The blast fires at the end of the window. |
 | Recover | 0.20s | Return to idle | Movement locked briefly. |
@@ -167,18 +167,17 @@ At 4 charges: 150% + 300% = 450% damage in a 7.5m radius, times size. If the pla
 
 ### 4.9 Open questions
 
-- Blast shape: forward-offset sphere, sphere around Terminus, or frontal cone?
-- Should the activation push stay or be removed to keep the cast light?
-- Should a successful parry also shorten the cooldown or only add a charge?
-- Should the blast heal through `BlastHit`, or use a new marker with no heal?
-- Does Siphon Blast count as "Power Siphon absorbing attacks" for Apoptosis or other systems?
-- Release visual: existing blast explosion, Siphon funnel collapse, or both?
+- Resolved: forward-offset sphere (1.5m in front of Terminus, scaled by size).
+- Resolved: no activation push.
+- Resolved: a successful block adds +1 Calamity Charge only, once per cast.
+- Uses `BlastHit` for the release blast (heals and refunds meter once per burst).
+- Release visual uses the skin/Rage colour blast explosion plus Blast fire and impact sounds.
 
 ## 5. Undying Oath: Alternate Utility
 
 ### 5.1 Pitch
 
-Terminus plants himself and kneels for a short time, enduring attacks, then rises with a barrier, a Calamity Charge, and a pulse that grounds nearby enemies.
+Terminus plants himself and kneels for a short time, enduring attacks, then rises with a heal, a Calamity Charge, and a pulse that grounds nearby enemies.
 
 ### 5.2 Animation source
 
@@ -198,7 +197,7 @@ Press Utility once. Terminus kneels in place. The ability finishes by itself.
 | --- | --- | --- | --- |
 | Kneel down | 0.15s | First part of the kneel clip | Movement stops, velocity is zeroed, and the action lock blocks other skills. |
 | Kneel | 1.65s | Kneel clip held or looped | Rooted. Cannot move or attack. Takes 50% less damage. Cannot be stunned or knocked back. |
-| Rise | 0.20s | End of the kneel clip or blend to idle | Triggers the barrier, charge, and pulse. |
+| Rise | 0.20s | Blend from the kneel clip to idle | Triggers the heal, charge, and pulse. |
 | Recover | 0.15s | Idle | Return control. |
 
 Total is about 2.15s. If the clip plays at normal speed, the kneel portion is about 1.8s. Play at a suitable speed or trim in the asset builder.
@@ -209,7 +208,7 @@ Total is about 2.15s. If the clip plays at normal speed, the kneel portion is ab
 - **Cannot be cancelled** by the player. Stun immunity while kneeling means the scripted duration ends normally.
 - **Damage taken** is reduced by 50% while kneeling. Terminus is still targetable and can still die. Death cancels the reward.
 - **On standing:**
-  - Barrier of about 20% max health (starting value: `UndyingOathBarrierFraction = 0.2`). Use the RoR2 barrier on `HealthComponent` (verify the exact `AddBarrier` API in the current game version).
+  - Heal 20% max health (`UndyingOathHealFraction = 0.2`) through `TerminusHealth.HealFraction`, so Transcendence works. A barrier was considered and rejected in favor of a heal.
   - Gain 1 Calamity Charge through `TerminusCalamityCharge.AddCharge(1f)`.
   - Grounding pulse: enemies within 6m times size are pulled to the ground for 1.5s. Reuse `TerminusFleeting.Apply` or the grounding helper. No damage unless a later pass says so.
 - **Cooldown:** 10s starting value. One stock base. Use `resetCooldownTimerOnUse = false` and `mustKeyPress = true` like Shatterfall if stocks are possible.
@@ -224,7 +223,7 @@ Total is about 2.15s. If the clip plays at normal speed, the kneel portion is ab
 | `UndyingOathCooldown` | 10s | Recharge. |
 | `UndyingOathKneelDuration` | 1.8s | Kneeling time. |
 | `UndyingOathDamageReduction` | 0.5 | 50% less damage taken while kneeling. |
-| `UndyingOathBarrierFraction` | 0.2 | 20% max health barrier on rise. |
+| `UndyingOathHealFraction` | 0.2 | 20% max health heal on rise. |
 | `UndyingOathChargeGain` | 1 | Whole Calamity Charge on rise. |
 | `UndyingOathPulseRadius` | 6m | Grounding pulse radius before size. |
 | `UndyingOathPulseGroundDuration` | 1.5s | Grounding duration. |
@@ -233,12 +232,12 @@ Total is about 2.15s. If the clip plays at normal speed, the kneel portion is ab
 
 | Source | Interaction |
 | --- | --- |
-| Crush | **Design conflict.** Crush currently rewrites Shatterfall only. With Undying Oath equipped, Crush would do nothing. Options: (a) Crush also upgrades Oath (for example, the pulse stuns or adds a damaging shockwave), (b) disable or warn on Crush when Oath is equipped, or (c) accept that Crush is inactive with this Utility. Decide before shipping. |
-| Undying | Barrier, armor from held charges, and the new charge from Oath all stack. Undying is a strong pairing. |
+| Crush | Chosen: Crush also upgrades Oath. The rise pulse becomes a 12m (scaled) damaging slam for 360%, stuns for 1.5s (stun-immune enemies get Weaken), slows 3s, and sends two Crush shockwaves. |
+| Undying | Heal, armor from held charges, and the new charge from Oath all stack. Undying is a strong pairing. |
 | Seething Rage | Size scales the pulse radius. Rage health cost applies to the cast like Shatterfall if selected. Apoptosis hit gain does not apply because Oath deals no damage. |
 | Decimation | No effect. |
 | Fleeting | No effect. |
-| Transcendence | Barrier is added on top of health, shield, and existing barrier. The effective health helpers in `TerminusHealth` already count barrier. |
+| Transcendence | The heal uses `TerminusHealth`, which fills health first and then recharges shield when shields hold most of the pool. |
 
 ### 5.7 Implementation notes
 
@@ -247,16 +246,13 @@ Total is about 2.15s. If the clip plays at normal speed, the kneel portion is ab
 - Movement lock: reuse the Reanimate freeze pattern from `TerminusMainState` and `TerminusCameraFacing`, or add a small `TerminusMovementLock` helper. Zero velocity each fixed frame while kneeling.
 - Damage reduction: server-authoritative multiplier on incoming damage while kneeling. Check how `TerminusHealth`, R2API `RecalculateStatsAPI`, or the damage hook can apply a temporary reduction. Verify the final damage path before implementing.
 - Stun and knockback immunity while kneeling: `HiddenInvincibility` is too strong because it blocks all damage. A custom status flag checked in `TerminusStunHandler` or the game's stun handling is safer.
-- Pulse: server-authoritative grounding call; visuals through `NetVfxSpawn`.
-- Barrier: add once at rise, server-side, then let it decay normally.
+- Pulse: server-authoritative in the OathRise case; Crush version deals a BlastAttack, stuns, slows, and spawns TerminusShockwaveSequence.
+- Heal: applied once at rise inside the `NetServerActions` OathRise case.
 - If a new persistent resource is added later, save it on `TerminusPersistentState` and sync it in `NetPersistentSnapshot`.
 
-### 5.8 Open questions
+### 5.8 Resolved choices
 
-- Should Oath grant a barrier, a flat heal, or temporary invulnerability after rising?
-- Should the pulse deal damage or only ground and slow?
-- How does Crush work with Oath equipped?
-- Should Oath cost Rage health like Shatterfall?
+- Resolved: heal 20% max health instead of barrier. No damage pulse without Crush (grounds only). Crush upgrades the rise to a damaging stun slam with shockwaves. Pays the same Rage cost as Shatterfall.
 - Does the kneel use exactly frames 0-84, and is the stand-up inside frame 84 or after it? Verify in Blender or the editor first.
 
 ## 6. Three-hit combo with slam finisher: Alternate Primary
@@ -356,11 +352,11 @@ The hop slam **always happens on the third press**. There is no optional hop and
 
 ### 6.10 Open questions
 
-- Final name for the alternate Primary.
-- Should the slam share the normal Massacre Axe heal and charge caps per cast, or use its own caps?
-- Does the combo reset after landing, or is there a short combo grace after recovery?
-- What is the exact hop arc: fixed height and fixed distance, or a fixed time target like Shatterfall? Distance is locked to a small 1.5-2m forward hop; height and air time are still open.
-- Should the slam cancel window be none (fully committed), or can Secondary or Special cancel the recovery after landing only?
+- Resolved: named Seismic Cleave.
+- Slam uses the shared `AxeHit` caps (heal 1.5% and 0.2 charge per unique hit, capped at 4 hits), plus `AxeSlamHit` for the 2s slow.
+- Combo resets after landing.
+- Hop distance starts at 2.0m, scaled by size and capped by walls and ledges; air time starts at 0.5s with a low arc.
+- Fully committed once the hop starts; no cancel into Secondary or Special during the slam.
 
 ## 7. Cross-cutting implementation guidance
 
@@ -425,4 +421,4 @@ The hop slam **always happens on the third press**. There is no optional hop and
 - Final name for the three-hit combo Primary.
 - Slam caps: shared with Massacre Axe or separate per cast.
 - Whether alternate skills are unlocked by default like the current skills and talents. If new unlock conditions are wanted, add them in `TerminusUnlockables` and language tokens.
-- Tuning pass after first playtest.
+- Tuning pass after first playtest (values are implemented starting points).

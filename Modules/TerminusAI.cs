@@ -27,16 +27,12 @@ namespace TerminusSurvivor.Modules
             baseAI.aimVectorMaxSpeed = 360f;
 
             // Highest priority first. A driver that cannot run falls through to the next.
-            Survivors.Terminus.TerminusSurvivor survivor = Survivors.Terminus.TerminusSurvivor.instance;
-
             AISkillDriver shatterfall = AddDriver(masterPrefab, "TerminusShatterfall", SkillSlot.Utility,
                 minDistance: 5f, maxDistance: 22f,
                 movement: AISkillDriver.MovementType.ChaseMoveTarget,
                 aim: AISkillDriver.AimType.AtCurrentEnemy,
                 button: AISkillDriver.ButtonPressType.PressOnce,
                 requireReady: true, requiresLoS: true);
-            if (survivor != null && survivor.ShatterfallDef != null)
-                shatterfall.requiredSkill = survivor.ShatterfallDef;
 
             AISkillDriver blast = AddDriver(masterPrefab, "TerminusCalamityBlast", SkillSlot.Secondary,
                 minDistance: 5f, maxDistance: 45f,
@@ -54,8 +50,6 @@ namespace TerminusSurvivor.Modules
                 button: AISkillDriver.ButtonPressType.Hold,
                 requireReady: true, requiresLoS: true,
                 maxHealthFraction: 0.8f);
-            if (survivor != null && survivor.PowerSiphonDef != null)
-                siphon.requiredSkill = survivor.PowerSiphonDef;
 
             // Melee only. If the enemy is farther away, the chase driver runs.
             AISkillDriver primary = AddDriver(masterPrefab, "TerminusPrimary", SkillSlot.Primary,

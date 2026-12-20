@@ -58,6 +58,15 @@ namespace TerminusSurvivor.Modules
         public static float AxeSwingFraction = 0.6f;
         public static float AxeProcCoefficient = 1f;
         public static float AxeRadius = 6f;
+        // Seismic Cleave: third-hit hop slam finisher.
+        public static float AxeSlamRadius = 4.5f;
+        public static float AxeSlamDamageCoefficient = 6f;
+        public static float AxeSlamProcCoefficient = 1f;
+        public static float AxeSlamHopDistance = 2f;
+        public static float AxeSlamWindupDuration = 0.12f;
+        public static float AxeSlamAirDuration = 0.5f;
+        public static float AxeSlamRecoveryDuration = 0.25f;
+        public static float AxeSlamSlowDuration = 2f;
         // Hit reach is a sphere of AxeRadius around the aim origin, cut to
         // the front half by the aim direction. The rounded front is generous
         // near the body and above/below, so close and vertical targets are
@@ -186,6 +195,28 @@ namespace TerminusSurvivor.Modules
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
+        // Siphon Blast: alternate Special. Short parry window, then a charge-scaled blast.
+        public static float SiphonBlastCooldown = 7f;
+        public static float SiphonBlastWindow = 0.55f;
+        public static float SiphonBlastRecover = 0.2f;
+        public static float SiphonBlastBaseDamageCoefficient = 1.5f;
+        public static float SiphonBlastDamagePerCharge = 0.75f;
+        public static float SiphonBlastBaseRadius = 3.5f;
+        public static float SiphonBlastRadiusPerCharge = 1f;
+        public static float SiphonBlastProcCoefficient = 0.7f;
+        public static float SiphonBlastParryBonusCharges = 1f;
+        public static float SiphonBlastForwardOffset = 1.5f;
+        // Undying Oath: alternate Utility. Kneel, then rise with a heal, a
+        // charge, and a grounding pulse. Crush upgrades the rise to a slam.
+        public static float UndyingOathCooldown = 10f;
+        public static float UndyingOathKneelDuration = 1.8f;
+        public static float UndyingOathDamageReduction = 0.5f;
+        public static float UndyingOathHealFraction = 0.2f;
+        public static float UndyingOathChargeGain = 1f;
+        public static float UndyingOathPulseRadius = 6f;
+        public static float UndyingOathPulseGroundDuration = 1.5f;
+        public static float UndyingOathCrushDamageCoefficient = 3f;
+        public static float UndyingOathCrushProcCoefficient = 0.7f;
         // Siphon taunt: enemies in front are forced to attack Terminus.
         public static float SiphonTauntRadius = 20f;
         public static float SiphonTauntHalfAngle = 75f;

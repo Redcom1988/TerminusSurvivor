@@ -13,8 +13,11 @@ namespace TerminusSurvivor.Modules
     /// </summary>
     internal static class TerminusFleeting
     {
-        internal static void Apply(CharacterBody source, float radius, float sizeScale = 1f)
+        internal static void Apply(CharacterBody source, float radius, float sizeScale = 1f,
+            float duration = -1f)
         {
+            if (duration <= 0f)
+                duration = TerminusTuning.GroundingDuration;
             if (!NetworkServer.active || !source)
                 return;
 
@@ -41,7 +44,7 @@ namespace TerminusSurvivor.Modules
                 TerminusGroundingController grounding = body.GetComponent<TerminusGroundingController>();
                 if (!grounding)
                     grounding = body.gameObject.AddComponent<TerminusGroundingController>();
-                grounding.remaining = TerminusTuning.GroundingDuration;
+                grounding.remaining = duration;
             }
         }
     }

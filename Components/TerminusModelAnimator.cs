@@ -30,11 +30,37 @@ namespace TerminusSurvivor.Components
             return clip;
         }
 
+        int cleaveIndex;
+        float lastCleaveTime;
+
+        /// <summary>
+        /// Seismic Cleave steps: Shoot (fire_01), Shoot2 (fire_02), then
+        /// Slam (the third press always starts the hop slam). Resets after
+        /// the same combo window as the default axe combo.
+        /// </summary>
+        public string NextCleaveClip()
+        {
+            if (Time.time - lastCleaveTime > ComboWindowEnd)
+                cleaveIndex = 0;
+            lastCleaveTime = Time.time;
+            string clip = cleaveIndex == 0 ? "Shoot" : (cleaveIndex == 1 ? "Shoot2" : "Slam");
+            Log.Debug("Anim", $"Cleave step {cleaveIndex + 1}: {clip}");
+            cleaveIndex = (cleaveIndex + 1) % 3;
+            return clip;
+        }
+
+        public static string NextCleave(CharacterBody body)
+        {
+            TerminusModelAnimator holder = body ? body.GetComponent<TerminusModelAnimator>() : null;
+            return holder ? holder.NextCleaveClip() : "Shoot";
+        }
+
         public void ResetCombo()
         {
-            if (comboIndex != 0)
+            if (comboIndex != 0 || cleaveIndex != 0)
                 Log.Debug("Anim", "Combo reset.");
             comboIndex = 0;
+            cleaveIndex = 0;
         }
 
         public static void ResetCombo(CharacterBody body)

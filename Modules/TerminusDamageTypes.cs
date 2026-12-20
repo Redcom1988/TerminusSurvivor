@@ -17,6 +17,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType AxeComboHit;
         internal static DamageAPI.ModdedDamageType BlastHit;
         internal static DamageAPI.ModdedDamageType DecimationHit;
+        internal static DamageAPI.ModdedDamageType AxeSlamHit;
 
         static bool initialized;
 
@@ -29,6 +30,7 @@ namespace TerminusSurvivor.Modules
             AxeComboHit = DamageAPI.ReserveDamageType();
             BlastHit = DamageAPI.ReserveDamageType();
             DecimationHit = DamageAPI.ReserveDamageType();
+            AxeSlamHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -74,6 +76,11 @@ namespace TerminusSurvivor.Modules
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
                     TerminusFleeting.Apply(attacker, TerminusTuning.FleetingRadius * sizeScale, sizeScale);
                 }
+            }
+
+            if (info.HasModdedDamageType(AxeSlamHit))
+            {
+                victim.AddTimedBuff(RoR2Content.Buffs.Slow50, TerminusTuning.AxeSlamSlowDuration);
             }
 
             if (info.HasModdedDamageType(BlastHit))
