@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.13 - Custom Heavy keyword
+
+- Version 0.13.13.
+- Added custom `KEYWORD_HEAVY` (Terminus namespace): "Deals more damage and has a bigger radius based on vertical speed." Replaces the vanilla Heavy keyword on Seismic Cleave, Shatterfall, and Crush so the description matches Terminus's own fall-speed scaling.
+
 ## 0.13.12 - Slam uses Shatterfall launch and Heavy scaling; axe descriptions
 
 - Version 0.13.12.

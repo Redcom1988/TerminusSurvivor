@@ -122,6 +122,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cKeywordName>Grounding</style><style=cSub>Drags enemies toward the ground for " +
                 $"{Number(TerminusTuning.GroundingDuration)}s ({Number(TerminusTuning.UndyingOathPulseGroundDuration)}s for Undying Oath). " +
                 "Bosses are pulled down more slowly.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
+                "<style=cKeywordName>Heavy</style><style=cSub>Deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Siphon Parry. " +
                 "Special stock increases capacity and recharge.</style>");
@@ -931,7 +933,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
                 typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             SeismicCleaveDef.cancelSprintingOnActivation = true;
-            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING", "KEYWORD_HEAVY" };
+            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_HEAVY" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
@@ -955,7 +957,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
+            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
 
             UndyingOathDef = CreateSkill("TerminusUndyingOath",
                 TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
@@ -1016,7 +1018,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
-            CrushDef.keywordTokens = new[] { "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK", TokenPrefix + "KEYWORD_GROUNDING" };
+            CrushDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK", TokenPrefix + "KEYWORD_GROUNDING" };
             SeethingRageDef.keywordTokens = new[]
             {
                 TokenPrefix + "KEYWORD_RAGE", TokenPrefix + "KEYWORD_SEETHING"
