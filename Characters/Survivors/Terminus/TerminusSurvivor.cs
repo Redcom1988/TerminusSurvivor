@@ -99,16 +99,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"for extra damage for {Number(TerminusTuning.RageDuration)}s. The sacrifice cannot kill you.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                $"<style=cIsDamage>Fleeting</style>. Swing the axe in a {Number(TerminusTuning.AxeRadius)}m arc for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style>. " +
+                $"<style=cIsDamage>Fleeting</style>. 2 hit combo dealing " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> each in a " +
+                $"{Number(TerminusTuning.AxeRadius)}m arc. The finisher swing is faster and heals more. " +
                 $"Each enemy hit builds Calamity Charges and heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>. " +
-                "The finisher swing is faster and heals more.");
+                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_NAME", "Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_DESCRIPTION",
-                $"<style=cIsDamage>Fleeting</style>. Swing twice, then press again to hop forward and slam for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in " +
-                $"{Number(TerminusTuning.AxeSlamRadius)}m. Each hit builds Calamity Charges and heals health.");
+                $"<style=cIsDamage>Fleeting</style>. <style=cIsDamage>Heavy</style>. 3 hit combo dealing " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, then a leap slam for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> plus fall-speed bonus in a " +
+                $"{Number(TerminusTuning.AxeSlamRadius)}m area. Each hit builds Calamity Charges and heals health.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels Calamity Blast, " +
                 "Calamity Supernova, Siphon Parry, or Undying Oath. Built by Axe hits, Shatterfall, and Siphon absorbs.</style>");
@@ -929,7 +931,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
                 typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             SeismicCleaveDef.cancelSprintingOnActivation = true;
-            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING" };
+            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING", "KEYWORD_HEAVY" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",

@@ -68,6 +68,10 @@ namespace TerminusSurvivor.Modules
         public static float AxeSlamAirDuration = 0.48f;
         public static float AxeSlamRecoveryDuration = 0.45f;
         public static float AxeSlamSlowDuration = 2f;
+        // Heavy slam: more fall speed adds damage and blast radius.
+        public static float AxeSlamSpeedDamageCoefficient = 0.3f;
+        public static float AxeSlamRadiusPerSpeed = 0.015f;
+        public static float AxeSlamMaxRadiusScale = 2.5f;
         // Seismic Cleave swings are 15% faster than the default axe swings.
         public static float SeismicCleaveSwingDurationMultiplier = 0.85f;
         // Hit reach is a sphere of AxeRadius around the aim origin, cut to

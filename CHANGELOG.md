@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.12 - Slam uses Shatterfall launch and Heavy scaling; axe descriptions
+
+- Version 0.13.12.
+- Seismic Cleave slam now uses the same velocity launch method as Shatterfall: set `characterMotor.velocity` upward and forward in BeginSlam, call `Motor.ForceUnground()`, add the extra 30 falling gravity, and land on ground contact. Removes the `SetPosition` parabola that bypassed collision and could push Terminus through the ground.
+- Slam is now **Heavy**: base 600% damage plus 0.3 coefficient per m/s of fall speed (no cap), and blast radius grows 1.5% per m/s of fall speed up to 2.5x, then scales by size. Tracks max fall speed during the hop. Added `KEYWORD_HEAVY` to Seismic Cleave.
+- Massacre Axe description now says "2 hit combo dealing 320% damage each; finisher is faster and heals more." Seismic Cleave description now lists 320%, 320%, then the leap slam for 600% plus fall-speed bonus in the 4.5m area.
+
 ## 0.13.11 - Oath duration scaling, damage buff, Crush threshold pulses and grounding ticks
 
 - Version 0.13.11.

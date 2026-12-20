@@ -26,16 +26,13 @@ namespace TerminusSurvivor.SkillStates
         bool slam;
         string clipName;
 
-        float windup;
         float launchTime;
         float recoveryTimer;
+        float maxFallSpeed;
+        float hopHangTime;
         bool launched;
         bool landed;
         int animPhase;
-        Vector3 hopStart;
-        Vector3 hopTarget;
-        float hopDuration;
-        float hopHeight;
 
         /// <summary>True from slam windup through recovery: movement input is locked.</summary>
         public bool LockMovement
@@ -101,47 +98,39 @@ namespace TerminusSurvivor.SkillStates
             }
 
             // Slam animation phases run on every copy.
-            if (animPhase == 0 && fixedAge >= windup)
-            {
-                animPhase = 1;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
-            }
-            if (animPhase == 1 && fixedAge >= windup + TerminusTuning.AxeSlamAirDuration * 0.5f)
+            if (animPhase == 1 && fixedAge >= TerminusTuning.AxeSlamAirDuration * 0.45f)
             {
                 animPhase = 2;
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.05f);
             }
-            if (animPhase == 2 && fixedAge >= windup + TerminusTuning.AxeSlamAirDuration * 0.8f)
+            if (animPhase == 2 && fixedAge >= TerminusTuning.AxeSlamAirDuration * 0.75f)
             {
                 animPhase = 3;
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.08f);
             }
             if (!isAuthority)
-                return;
-
-            if (!launched && fixedAge >= windup)
             {
-                launched = true;
-                launchTime = fixedAge;
-                LaunchHop();
-            }
-            if (launched && !landed)
-            {
-                float elapsed = fixedAge - launchTime;
-                float t01 = Mathf.Clamp01(elapsed / Mathf.Max(0.05f, hopDuration));
-                if (characterMotor)
+                if (!landed && fixedAge >= TerminusTuning.AxeSlamAirDuration * 1.5f)
                 {
-                    // Drive the hop directly through the kinematic motor so
-                    // CharacterMotor air control, gravity and ground stick
-                    // cannot shrink or cancel it.
-                    Vector3 position = Vector3.Lerp(hopStart, hopTarget, t01);
-                    position.y += hopHeight * 4f * t01 * (1f - t01);
-                    characterMotor.disableAirControlUntilCollision = true;
-                    characterMotor.moveDirection = Vector3.zero;
-                    characterMotor.velocity = Vector3.zero;
-                    characterMotor.Motor?.SetPosition(position, true);
+                    landed = true;
+                    TerminusModelAnimator.Play(characterBody, "FullBody, Override", "FallLand", 0.1f);
                 }
-                if (t01 >= 1f)
+                return;
+            }
+
+            if (launched && !landed && characterMotor)
+            {
+                if (characterMotor.velocity.y < 0f)
+                {
+                    // Same extra fall gravity as Shatterfall.
+                    characterMotor.velocity += Vector3.down * 30f * Time.fixedDeltaTime;
+                    maxFallSpeed = Mathf.Max(maxFallSpeed, -characterMotor.velocity.y);
+                }
+                characterMotor.disableAirControlUntilCollision = true;
+                float elapsed = fixedAge - launchTime;
+                if (elapsed >= 0.10f && characterMotor.isGrounded)
+                    Land();
+                else if (elapsed >= 2f || (hopHangTime > 0f && elapsed >= hopHangTime * 1.35f))
                     Land();
             }
             if (landed)
@@ -173,7 +162,7 @@ namespace TerminusSurvivor.SkillStates
             else if (animPhase == 1)
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
             else
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
         }
 
         void BeginSwing()
@@ -196,23 +185,14 @@ namespace TerminusSurvivor.SkillStates
 
         void BeginSlam()
         {
-            float attackSpeed = Mathf.Max(0.01f, attackSpeedStat);
-            windup = TerminusTuning.AxeSlamWindupDuration / attackSpeed;
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Primary, 999f);
             TerminusModelAnimator.Play(characterBody, "Gesture, Override", "Empty", 0.05f);
-            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "PreJump", 0.05f);
-            if (characterMotor)
-            {
-                characterMotor.moveDirection = Vector3.zero;
-                characterMotor.velocity = Vector3.zero;
-            }
-            Log.Debug("Abilities", $"Seismic Cleave slam windup={windup:0.##}");
-        }
-
-        void LaunchHop()
-        {
-            if (!characterMotor)
+            TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.05f);
+            animPhase = 1;
+            launched = isAuthority;
+            if (!isAuthority || !characterMotor)
                 return;
+
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Vector3 feet = transform.position;
             Vector3 forward = inputBank ? inputBank.aimDirection : transform.forward;
@@ -238,16 +218,21 @@ namespace TerminusSurvivor.SkillStates
 
             Vector3 flat = target - feet;
             flat.y = 0f;
-            hopStart = feet;
-            hopTarget = target;
-            hopDuration = Mathf.Max(0.2f, TerminusTuning.AxeSlamAirDuration);
-            hopHeight = Mathf.Max(0.5f, TerminusTuning.AxeSlamHopHeight);
+            float t = Mathf.Max(0.2f, TerminusTuning.AxeSlamAirDuration);
+            float vertical = Mathf.Max(Mathf.Sqrt(60f * TerminusTuning.AxeSlamHopHeight * sizeScale),
+                (target.y - feet.y + 0.5f * 30f * t * t) / t);
+            float riseHeight = vertical * vertical / 60f;
+            hopHangTime = vertical / 30f + Mathf.Sqrt(2f * riseHeight / 60f);
+            Vector3 horizontal = flat / Mathf.Max(0.1f, hopHangTime);
+            // Same launch method as Shatterfall: set velocity and unground.
             characterMotor.moveDirection = Vector3.zero;
             characterMotor.disableAirControlUntilCollision = true;
-            characterMotor.velocity = Vector3.zero;
+            characterMotor.velocity = horizontal + Vector3.up * vertical;
             characterMotor.Motor?.ForceUnground();
-            Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} height={hopHeight:0.##} " +
-                $"time={hopDuration:0.##} forward={forward}");
+            launchTime = fixedAge;
+            maxFallSpeed = 0f;
+            Log.Debug("Abilities", $"Seismic Cleave hop distance={flat.magnitude:0.##} hang={hopHangTime:0.##} " +
+                $"vertical={vertical:0.##} forward={forward}");
         }
 
         void Land()
@@ -257,7 +242,6 @@ namespace TerminusSurvivor.SkillStates
             landed = true;
             if (characterMotor)
             {
-                characterMotor.Motor?.SetPosition(hopTarget, true);
                 characterMotor.disableAirControlUntilCollision = false;
                 characterMotor.moveDirection = Vector3.zero;
                 characterMotor.velocity = Vector3.zero;
@@ -273,7 +257,13 @@ namespace TerminusSurvivor.SkillStates
             if (!characterBody)
                 return;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            float radius = TerminusTuning.AxeSlamRadius * sizeScale;
+            float impactSpeed = Mathf.Max(0f, maxFallSpeed);
+            float coefficient = TerminusTuning.AxeSlamDamageCoefficient +
+                impactSpeed * TerminusTuning.AxeSlamSpeedDamageCoefficient;
+            float radiusScale = Mathf.Clamp(
+                1f + impactSpeed * TerminusTuning.AxeSlamRadiusPerSpeed,
+                1f, TerminusTuning.AxeSlamMaxRadiusScale);
+            float radius = TerminusTuning.AxeSlamRadius * radiusScale * sizeScale;
             Vector3 position = transform.position;
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
@@ -281,7 +271,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = damageStat * TerminusTuning.AxeSlamDamageCoefficient,
+                baseDamage = damageStat * coefficient,
                 baseForce = 0f,
                 radius = radius,
                 position = position,
@@ -314,7 +304,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayAxeImpact(characterBody, position);
             Networking.NetVfxSpawn.Send(characterBody, 4, 0, position,
                 Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", $"Seismic Cleave slam radius={radius:0.##} " +
+            Log.Debug("Abilities", $"Seismic Cleave slam impact={impactSpeed:0.##} coefficient={coefficient:0.##} " +
+                $"radiusScale={radiusScale:0.##} radius={radius:0.##} " +
                 $"server={NetworkServer.active} authority={isAuthority}");
         }
 
