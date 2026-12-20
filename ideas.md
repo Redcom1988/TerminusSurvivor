@@ -14,7 +14,7 @@ Rules for these ideas:
 | `ability_f_prejump`, `ability_f_upstate`, `ability_f_apex`, `ability_f_downstate`, `ability_f_land` | 3 / 27 / 16 / 62 / 20 | 0.100 / 0.900 / 0.533 / 2.067 / 0.667s | Shatterfall (FullBody, Override: `PreJump`, `Roll`, `Apex`, `Slam`, `FallLand`) | Aftershock alternate Utility, or third-hit slam combo finisher |
 | `ability_rmb_fire`, `ability_rmb_return` | split from 13 | 0.433s total | Calamity Blast and Calamity Supernova | any Secondary, e.g. Calamity Spread |
 | `ability_q_intro`, `ability_q_idle`, `ability_q_outro` | 4 / 69 / 5 | 0.133 / 2.300 / 0.167s | Power Siphon | Siphon Release, Calamity Ward |
-| `stunned` | 174 | 5.800s | unused | Undying Oath or another kneeling Special; frames 0-84 are about 2.8s of kneeling |
+| `stunned` | 174 | 5.800s | unused | Undying Oath alternate Utility; frames 0-84 are about 2.8s of kneeling |
 | `fire_01`, `fire_02` | 98 / 48 | 3.267 / 1.600s | Massacre Axe swing 1 and 2 | Heavy Cleave could reuse `fire_02` alone |
 
 ## Siphon Release (Alternate Special)
@@ -48,14 +48,15 @@ Add a third combo hit after `fire_01` and `fire_02`.
 
 Open values: hop distance, air time, hit radius, damage, hit timing, charge cap, recovery after landing.
 
-## Undying Oath (Alternate Special, uses `stunned` kneel pose)
+## Undying Oath (Alternate Utility, uses `stunned` kneel pose)
 
 Use `stunned` frames 0-84 (about 2.8s of kneeling).
 
-- Press Special: Terminus kneels for about 1.8s. He cannot move or attack.
+- Press Utility: Terminus kneels for about 1.8s. He cannot move or attack.
 - While kneeling he takes 50% less damage and cannot be stunned or knocked back.
 - When he stands: gain a barrier of about 20% max health, gain 1 Calamity Charge, and release a small pulse that grounds nearby enemies.
 - 10s cooldown.
+- This is the Utility slot, so it competes with Shatterfall and Aftershock.
 - The pose looks vulnerable, so pair it with damage reduction and a clear reward on standing.
 - Animation caveat: exit the clip around frame 84. Options are a small timing change in the asset builder, or a timed state exit that cuts the clip after the kneel.
 
