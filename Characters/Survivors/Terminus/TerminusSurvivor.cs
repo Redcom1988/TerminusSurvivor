@@ -201,8 +201,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Percent(TerminusTuning.DecimationBlastDamageCoefficient)} damage</style> each, staggered. " +
                 $"They explode on enemies or terrain in a <style=cIsDamage>{Number(TerminusTuning.DecimationBlastRadius)}m base radius</style> (scaled by size) " +
                 $"and heal <style=cIsHealing>{Percent(TerminusTuning.DecimationBlastHealFraction)} max health</style> on hit. " +
-                $"Supernova deals <style=cIsDamage>{Percent(TerminusTuning.SupernovaDecimationDamageMultiplier - 1f)} more damage</style> " +
-                $"with a <style=cIsDamage>{Percent(TerminusTuning.SupernovaDecimationRadiusMultiplier - 1f)} larger blast</style>. " +
+                $"Supernova fires <style=cIsDamage>{TerminusTuning.SupernovaDecimationProjectiles} projectiles</style> per cast at " +
+                $"{Percent(TerminusTuning.SupernovaDecimationProjectileScale)} damage</style> each, staggered. " +
                 $"At 0 charges, Calamity Charge gain is <style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} higher</style>, " +
                 $"fading to normal as charges fill.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
@@ -913,8 +913,6 @@ namespace TerminusSurvivor.Survivors.Terminus
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFirePistol.asset");
             Sprite secondaryIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Calamity_Blast.png")
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyFireShotgunBlast.asset");
-            Sprite supernovaIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png")
-                ?? secondaryIcon;
             Sprite utilityIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png")
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyRoll.asset");
             Sprite specialIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png")
@@ -935,7 +933,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             CalamitySupernovaDef = CreateSkill("TerminusCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_NAME", TokenPrefix + "SUPERNOVA_DESCRIPTION",
-                typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, supernovaIcon);
+                typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, secondaryIcon);
             CalamitySupernovaDef.cancelSprintingOnActivation = true;
             CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
 

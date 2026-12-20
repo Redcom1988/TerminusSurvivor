@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.1 - Decimation double Supernova and viability buff
+
+- Version 0.12.1.
+- Decimation now makes Calamity Supernova fire 2 projectiles per cast at 85% damage each, staggered by 0.04 seconds. Replaces the flat +25% damage and +25% radius bonus. Both orbs share the same spent charge count and full charge-scaled radius.
+- Decimation Calamity Blast projectiles raised from 85% to 100% damage each (200% total per shot), proc coefficient from 0.3 to 0.4, and blast heal from 0.5% to 0.8%. No DoT added.
+- Calamity Supernova uses the same icon asset as Calamity Blast.
+
 ## 0.12.0 - Calamity Supernova alternate Secondary, Decimation changes, axe hit shape
 
 - Version 0.12.0.

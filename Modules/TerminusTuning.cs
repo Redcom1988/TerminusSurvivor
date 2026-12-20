@@ -84,8 +84,8 @@ namespace TerminusSurvivor.Modules
         // Calamity Blast.
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
-        public static float DecimationTracerProcCoefficient = 0.3f;
-        public static float DecimationBlastHealFraction = 0.005f;
+        public static float DecimationTracerProcCoefficient = 0.4f;
+        public static float DecimationBlastHealFraction = 0.008f;
         public static float BlastHealFraction = 0.012f;
         public static float BlastCooldown = 2.5f;
         public static float BlastSpeed = 400f;
@@ -98,9 +98,9 @@ namespace TerminusSurvivor.Modules
         public static float BlastMinAttackSpeed = 0.75f;
         public static float DecimationStagger = 0.04f;
         public static int BlastBaseTracers = 1;
-        // Decimation: two orbs per shot, each weaker.
+        // Decimation: two orbs per shot, each at normal Blast damage.
         public static int DecimationTracersPerShot = 2;
-        public static float DecimationBlastDamageCoefficient = 0.85f;
+        public static float DecimationBlastDamageCoefficient = 1f;
         // Sphere-cast radius for the hitscan projectile (forgiving hitbox).
         public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
@@ -118,9 +118,10 @@ namespace TerminusSurvivor.Modules
         public static float SupernovaProjectileSpeed = 150f;
         public static float SupernovaProjectileLifetime = 2.5f;
         public static float SupernovaHomingTurnRate = 15f;
-        // Decimation also boosts Supernova.
-        public static float SupernovaDecimationDamageMultiplier = 1.25f;
-        public static float SupernovaDecimationRadiusMultiplier = 1.25f;
+        // Decimation also makes Supernova fire two weaker orbs, staggered.
+        public static int SupernovaDecimationProjectiles = 2;
+        public static float SupernovaDecimationProjectileScale = 0.85f;
+        public static float SupernovaDecimationStagger = 0.04f;
         // Abyssal Energy meter points refunded on a blast hit.
         public static float BlastMeterRefundPoints = 8f;
 

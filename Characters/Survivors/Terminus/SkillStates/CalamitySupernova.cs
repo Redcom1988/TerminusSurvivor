@@ -9,8 +9,8 @@ namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
     /// Alternate M2: fire one big plasma orb. Spends every stored Calamity
-    /// Charge; each spent charge adds damage and blast radius. Decimation
-    /// raises its damage and blast radius further.
+    /// Charge; each spent charge adds damage and blast radius. With the
+    /// Decimation talent, it fires two weaker orbs in a short stagger.
     /// </summary>
     public class CalamitySupernova : BaseSkillState
     {
@@ -19,7 +19,12 @@ namespace TerminusSurvivor.SkillStates
 
         float fireTime;
         float recoverTime;
-        bool fired;
+        float nextOrbTime;
+        int pendingOrbs;
+        int storedCharges;
+        bool decimation;
+        bool raging;
+        bool volleyStarted;
         bool loopStarted;
         bool returning;
 
@@ -32,6 +37,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostSecondary);
             float effectiveAttackSpeed = Mathf.Max(TerminusTuning.BlastMinAttackSpeed, attackSpeedStat);
             fireTime = FirstShotDelay / Mathf.Max(0.01f, effectiveAttackSpeed);
+            recoverTime = float.MaxValue;
             StartAimMode(GetAimRay(), 1f);
             TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
         }
@@ -48,13 +54,20 @@ namespace TerminusSurvivor.SkillStates
             if (!isAuthority)
                 return;
 
-            if (!fired && fixedAge >= fireTime)
+            if (!volleyStarted && fixedAge >= fireTime)
             {
-                fired = true;
-                recoverTime = fixedAge + RecoverDuration;
-                Fire();
+                volleyStarted = true;
+                StartVolley();
             }
-            if (fired && fixedAge >= recoverTime)
+            if (pendingOrbs > 0 && fixedAge >= nextOrbTime)
+            {
+                FireOrb();
+                pendingOrbs--;
+                nextOrbTime = fixedAge + TerminusTuning.SupernovaDecimationStagger;
+                if (pendingOrbs <= 0)
+                    recoverTime = fixedAge + RecoverDuration;
+            }
+            if (volleyStarted && pendingOrbs <= 0 && fixedAge >= recoverTime)
             {
                 returning = true;
                 TerminusModelAnimator.Play(characterBody, "Gesture, Override", "BlastReturn", 0.1f);
@@ -72,7 +85,30 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
         }
 
-        void Fire()
+        void StartVolley()
+        {
+            decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
+            pendingOrbs = decimation
+                ? Mathf.Max(1, TerminusTuning.SupernovaDecimationProjectiles) : 1;
+            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
+            raging = rage != null && rage.RageBonus > 0f;
+
+            // Read the charges before spending them. The whole volley shares
+            // the stored charge count; the server consumes the authoritative copy.
+            TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
+            storedCharges = charges ? charges.Charges : 0;
+            if (charges && storedCharges > 0)
+            {
+                if (!UnityEngine.Networking.NetworkServer.active)
+                    charges.SpendAll();
+                Networking.NetServerActions.SendConsumeCharge(characterBody, storedCharges);
+            }
+            nextOrbTime = fixedAge;
+            Log.Debug("Abilities", $"Supernova volley orbs={pendingOrbs} charges={storedCharges} " +
+                $"decimation={decimation} server={UnityEngine.Networking.NetworkServer.active}");
+        }
+
+        void FireOrb()
         {
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
@@ -90,24 +126,10 @@ namespace TerminusSurvivor.SkillStates
                 ? toTarget.normalized
                 : aimRay.direction;
 
-            // Read the charges before spending them. Each spent charge raises
-            // damage and radius. The server consumes the authoritative copy.
-            TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
-            int stored = charges ? charges.Charges : 0;
-            if (charges && stored > 0)
-            {
-                if (!UnityEngine.Networking.NetworkServer.active)
-                    charges.SpendAll();
-                Networking.NetServerActions.SendConsumeCharge(characterBody, stored);
-            }
-
-            bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
             float coefficient = TerminusTuning.SupernovaDamageCoefficient +
-                stored * TerminusTuning.SupernovaDamagePerCharge;
+                storedCharges * TerminusTuning.SupernovaDamagePerCharge;
             if (decimation)
-                coefficient *= TerminusTuning.SupernovaDecimationDamageMultiplier;
-            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
-            bool raging = rage != null && rage.RageBonus > 0f;
+                coefficient *= TerminusTuning.SupernovaDecimationProjectileScale;
             int consecutiveShot = TerminusModelAnimator.NextConsecutiveShot(characterBody);
 
             TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
@@ -131,9 +153,9 @@ namespace TerminusSurvivor.SkillStates
                 force = 0f,
                 crit = RollCrit(),
                 damageColorIndex = DamageColorIndex.Default,
-                comboNumber = Projectiles.PackCombo(characterBody, raging, stored, decimation)
+                comboNumber = Projectiles.PackCombo(characterBody, raging, storedCharges, false)
             });
-            Log.Debug("Abilities", $"Supernova fired charges={stored} decimation={decimation} " +
+            Log.Debug("Abilities", $"Supernova orb charges={storedCharges} decimation={decimation} " +
                 $"coefficient={coefficient:0.##} origin={origin} dir={direction} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
         }

@@ -8,9 +8,9 @@ namespace TerminusSurvivor.Components
 {
     /// <summary>
     /// Marks a Calamity Supernova projectile. comboNumber carries the fired
-    /// charge count, Decimation flag, and skin/rage colour flags. This
-    /// component scales the blast radius with charges, Decimation, and body
-    /// size, picks the colour-matched explosion, and relays the impact sound.
+    /// charge count and skin/rage colour flags. This component scales the
+    /// blast radius with charges and body size, picks the colour-matched
+    /// explosion, and relays the impact sound.
     /// </summary>
     public class TerminusSupernovaProjectile : MonoBehaviour
     {
@@ -30,13 +30,10 @@ namespace TerminusSurvivor.Components
             int flags = controller ? controller.Networkcombo : 0;
             bool abominable = Projectiles.ComboHasAbominable(flags);
             bool raging = Projectiles.ComboHasRage(flags);
-            bool decimation = Projectiles.ComboHasDecimation(flags);
             int charges = Projectiles.ComboCharges(flags);
 
             float radius = TerminusTuning.SupernovaBaseRadius +
                 charges * TerminusTuning.SupernovaRadiusPerCharge;
-            if (decimation)
-                radius *= TerminusTuning.SupernovaDecimationRadiusMultiplier;
 
             if (ownerBody)
             {
@@ -64,7 +61,7 @@ namespace TerminusSurvivor.Components
                 subscribed = true;
                 explosion.OnProjectileExplosion += OnExploded;
             }
-            Log.Debug("Abilities", $"Supernova explosion charges={charges} decimation={decimation} " +
+            Log.Debug("Abilities", $"Supernova explosion charges={charges} " +
                 $"radius={radius:0.##} abominable={abominable} rage={raging}");
         }
 
