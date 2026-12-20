@@ -101,7 +101,7 @@ namespace TerminusSurvivor.Modules
                         channelStacks * TerminusTuning.UndyingOathChannelDamageReductionLossPerThreshold);
                     damageInfo.damage *= 1f - Mathf.Clamp01(channelReduction);
                 }
-                if (TerminusBuffs.Oath)
+                if (!oathKneeling && TerminusBuffs.Oath)
                 {
                     int oathStacks = self.body.GetBuffCount(TerminusBuffs.Oath.buffIndex);
                     if (oathStacks > 0)
@@ -340,6 +340,16 @@ namespace TerminusSurvivor.Modules
             }
         }
 
+        static bool IsOathKneeling(CharacterBody body)
+        {
+            if (!body)
+                return false;
+            EntityStateMachine utility = EntityStateMachine.FindByCustomName(body.gameObject, "Utility");
+            TerminusSurvivor.SkillStates.UndyingOath oath = utility
+                ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+            return oath != null && oath.IsKneeling;
+        }
+
         static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)        {
             if (!self)
                 return;
@@ -365,7 +375,7 @@ namespace TerminusSurvivor.Modules
                 // No movement at all during the reanimate sequence.
                 args.moveSpeedRootCount++;
             }
-            if (TerminusBuffs.Oath)
+            if (TerminusBuffs.Oath && !IsOathKneeling(self))
             {
                 int oathStacks = self.GetBuffCount(TerminusBuffs.Oath.buffIndex);
                 if (oathStacks > 0)

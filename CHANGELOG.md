@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.21 - Oath stack effects inactive while kneeling
+
+- Version 0.13.21.
+- Oath stack +8% damage and +5% damage reduction per stack no longer apply while Terminus is kneeling in Undying Oath. They activate after rising and last for the buff duration. This prevents the lingering stacks from offsetting the shrinking channel damage reduction.
+
 ## 0.13.20 - Oath channel protection drops per threshold
 
 - Version 0.13.20.
