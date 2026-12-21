@@ -66,7 +66,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cSub>\r\n\r\n" +
                 "< ! > Reanimate: kills build Apoptosis. At full, lethal damage makes him collapse, erupt, and rise.\r\n\r\n" +
                 "< ! > Massacre Axe: wide axe swings that build Calamity Charges.\r\n\r\n" +
-                "< ! > Calamity Blast: spend charges for extra shots.\r\n\r\n" +
+                "< ! > Calamity Bullet: spend charges for extra shots.\r\n\r\n" +
                 "< ! > Shatterfall: leap and slam.\r\n\r\n" +
                 "< ! > Power Siphon: absorb attacks to build charges.</style>");
             Modules.Language.Add(TokenPrefix + "OUTRO_FLAVOR", "Death is only a delay.");
@@ -128,13 +128,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Siphon Parry. " +
                 "Special stock increases capacity and recharge.</style>");
 
-            Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
+            Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Bullet");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
                 $"Fire a <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> hitscan blast. " +
                 "Fires one extra shot per <style=cIsUtility>Calamity Charge</style>. Direct hits heal " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style> and restore " +
                 $"{Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style>.");
-            Modules.Language.Add(TokenPrefix + "SUPERNOVA_NAME", "Calamity Supernova");
+            Modules.Language.Add(TokenPrefix + "SUPERNOVA_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_DESCRIPTION",
                 $"Fire a mass of calamity that explodes in a <style=cIsDamage>{Number(TerminusTuning.SupernovaBaseRadius)}m</style> area for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style>. Spends all " +
@@ -209,8 +209,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Undying Oath sends pulses of aftershocks, increasing in size and damage the longer you channel.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Calamity Blast and Calamity Supernova fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
-                "Calamity Blast becomes a homing AOE. Gain " +
+                $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
+                "Calamity Bullet becomes a homing AOE. Gain " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} more Calamity Charge</style> at low charges.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
                 "<style=cKeywordName>Seething</style><style=cSub>Each Apoptosis percent grants armor, damage, " +

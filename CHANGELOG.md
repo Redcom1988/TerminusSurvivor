@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.27 - Secondary renamed to Calamity Bullet and Calamity Blast
+
+- Version 0.13.27.
+- Renamed the default Secondary from **Calamity Blast** to **Calamity Bullet**, so players do not expect area damage from a single-target shot.
+- Renamed the alternate Secondary from **Calamity Supernova** to **Calamity Blast**, matching its real area explosion.
+- Updated the character description, Decimation description, manifest, and README with the new names. Internal class names are unchanged.
+
 ## 0.13.26 - Tooltip rewrites, Calamity Blast single-target fix, Shatterfall defaults
 
 - Version 0.13.26.
