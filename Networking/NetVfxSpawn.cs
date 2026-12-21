@@ -12,7 +12,8 @@ namespace TerminusSurvivor.Networking
     /// Relays local-only effects and one-shot events to the other machines.
     /// Kinds: 0 axe swing VFX, 1 muzzle flash + blast fire sound, 2 Siphon layer,
     /// 3 client Reanimate visual start, 4 axe impact sound, 5 Shatterfall impact
-    /// sound, 6 Siphon charge sound, 7 Calamity Blast impact sound.
+    /// sound, 6 Siphon charge sound, 7 Calamity Blast impact sound, 8 Siphon
+    /// Parry success flag + charge sound.
     /// Direct Instantiate effects and local Wwise sounds are not replicated by RoR2.
     /// </summary>
     public class NetVfxSpawn : INetMessage
@@ -171,6 +172,16 @@ namespace TerminusSurvivor.Networking
                 case 7:
                     TerminusSounds.PlayCalamityImpact(body, position, Mathf.Max(1, (int)variant));
                     break;
+                case 8:
+                {
+                    EntityStateMachine special = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
+                    TerminusSurvivor.SkillStates.SiphonParry parry = special
+                        ? special.state as TerminusSurvivor.SkillStates.SiphonParry : null;
+                    if (parry != null)
+                        parry.NotifyParried();
+                    TerminusSounds.PlaySiphonCharge(body, position);
+                    break;
+                }
             }
         }
 

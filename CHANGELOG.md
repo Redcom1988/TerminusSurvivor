@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.25 - Siphon Parry reworked to Abyssal Energy scaling and charge rewards
+
+- Version 0.13.25.
+- Siphon Parry window is now fixed 0.35s; extra Abyssal Energy no longer lengthens it.
+- Siphon Parry no longer spends Calamity Charges. Its blast damage and radius scale with Abyssal Energy spent: 150% in 3.5m at 20 energy, +2% damage and +0.02m radius per energy above 20.
+- A successful block adds +30% damage and +25% radius to the release. `NetVfxSpawn` kind 8 plus `SiphonParry.NotifyParried()` sync the parry flag to the owner client.
+- Life steal was dropped. Instead, a successful parry blast converts damage dealt into Calamity Charges (0.5 charge per 10% level max health damage, capped at +2 per cast). Failed parry gets no bonus and no charge gain from the blast. Absorbed hits still build charges at 2.5x during the window, so the Special feeds Secondary.
+
 ## 0.13.24 - Seismic Cleave heals only on slam; Supernova double-cast and size fixes
 
 - Version 0.13.24.

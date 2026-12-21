@@ -43,6 +43,11 @@ namespace TerminusSurvivor.Modules
             HealAmount(health, Mathf.Max(0f, target - current));
         }
 
+        internal static void HealFlat(HealthComponent health, float amount)
+        {
+            HealAmount(health, amount);
+        }
+
         static void HealAmount(HealthComponent health, float amount)
         {
             if (!NetworkServer.active || !health || amount <= 0f)

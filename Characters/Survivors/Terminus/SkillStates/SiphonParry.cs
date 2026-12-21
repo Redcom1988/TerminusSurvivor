@@ -11,9 +11,10 @@ namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
     /// Alternate Special: spend all Abyssal Energy to raise the Siphon funnel
-    /// for a short parry window. Extra energy spent above the raise cost
-    /// lengthens the window. Blocks frontal ranged attacks for boosted charge
-    /// gain, then releases a blast scaled by the Calamity Charges held.
+    /// for a fixed short parry window. Blocks frontal ranged attacks for
+    /// boosted charge gain. When it ends, fire a blast scaled by the energy
+    /// spent; a successful block adds bonus damage and radius. Blast damage
+    /// builds Calamity Charges, so it feeds the other abilities.
     /// </summary>
     public class SiphonParry : BaseSkillState
     {
@@ -28,9 +29,16 @@ namespace TerminusSurvivor.SkillStates
         bool idleStarted;
         bool outroStarted;
         bool released;
+        bool parried;
+        float spentMeter;
         float windowEnd;
         float exitTime;
         float vfxTimer;
+
+        public void NotifyParried()
+        {
+            parried = true;
+        }
 
         void SpawnSiphonVfx(float scale)
         {
@@ -79,11 +87,13 @@ namespace TerminusSurvivor.SkillStates
             }
 
             raised = true;
+            parried = false;
             TerminusActionLock.TryCancelPrimary(gameObject);
             TerminusModelAnimator.ResetCombo(characterBody);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
 
             float spent = meter ? Mathf.Max(0f, meter.meter) : 0f;
+            spentMeter = spent;
             if (isAuthority && meter)
             {
                 if (!NetworkServer.active)
@@ -100,9 +110,8 @@ namespace TerminusSurvivor.SkillStates
             SpawnSiphonVfx(0.35f);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
 
-            float window = TerminusTuning.SiphonParryBaseWindow + Mathf.Max(0f,
-                spent - TerminusTuning.SiphonMinToRaisePoints) *
-                TerminusTuning.SiphonParryWindowPerExtraMeter;
+            // Fixed parry window; spent energy scales the release blast instead.
+            float window = TerminusTuning.SiphonParryWindow;
             windowEnd = IntroDuration + window;
             exitTime = windowEnd + OutroDuration + TerminusTuning.SiphonParryRecover;
             Log.Debug("Abilities", $"Siphon Parry window={window:0.##}s spentMeter={spent:0.#}");
@@ -162,18 +171,18 @@ namespace TerminusSurvivor.SkillStates
             if (meter)
                 meter.EndParryWindow();
 
-            TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
-            int stored = charges ? charges.Charges : 0;
-            if (charges && stored > 0 && !NetworkServer.active)
-                charges.SpendAll();
-            // Spend all server charges even if the owner preview is a frame behind.
-            Networking.NetServerActions.SendSpendAllCharges(characterBody);
-
+            float extraMeter = Mathf.Max(0f,
+                spentMeter - TerminusTuning.SiphonMinToRaisePoints);
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             float coefficient = TerminusTuning.SiphonParryBaseDamageCoefficient +
-                stored * TerminusTuning.SiphonParryDamagePerCharge;
+                extraMeter * TerminusTuning.SiphonParryDamagePerMeter;
             float radius = (TerminusTuning.SiphonParryBaseRadius +
-                stored * TerminusTuning.SiphonParryRadiusPerCharge) * sizeScale;
+                extraMeter * TerminusTuning.SiphonParryRadiusPerMeter) * sizeScale;
+            if (parried)
+            {
+                coefficient *= TerminusTuning.SiphonParryParryDamageMultiplier;
+                radius *= TerminusTuning.SiphonParryParryRadiusMultiplier;
+            }
 
             Vector3 flatForward = inputBank ? inputBank.aimDirection : transform.forward;
             flatForward.y = 0f;
@@ -206,7 +215,10 @@ namespace TerminusSurvivor.SkillStates
                     DamageTypeExtended.Generic, DamageSource.Secondary),
                 attackerFiltering = AttackerFiltering.NeverHitSelf
             };
-            blast.AddModdedDamageType(TerminusDamageTypes.BlastHit);
+            if (parried)
+            {
+                blast.AddModdedDamageType(TerminusDamageTypes.SiphonParryHit);
+            }
             blast.Fire();
 
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
@@ -222,8 +234,9 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlayCalamityImpact(characterBody, center, 1);
             Networking.NetVfxSpawn.Send(characterBody, 7, 1, center,
                 Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", $"Siphon Parry release charges={stored} coefficient={coefficient:0.##} " +
-                $"radius={radius:0.##} center={center} server={NetworkServer.active} authority={isAuthority}");
+            Log.Debug("Abilities", $"Siphon Parry release spentMeter={spentMeter:0.#} parried={parried} " +
+                $"coefficient={coefficient:0.##} radius={radius:0.##} center={center} " +
+                $"server={NetworkServer.active} authority={isAuthority}");
         }
 
         public override void OnExit()

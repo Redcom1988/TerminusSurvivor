@@ -10,5 +10,7 @@ namespace TerminusSurvivor.Components
         public float lastAxeHitTime = -10f;
         public int axeHits;
         public float lastBlastEffectTime = -10f;
+        public float lastParryChargeTime = -10f;
+        public float parryChargeUsed;
     }
 }

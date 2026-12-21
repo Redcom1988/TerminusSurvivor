@@ -113,7 +113,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m area. Each hit builds Calamity Charges; only the slam heals health.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels Calamity Blast, " +
-                "Calamity Supernova, Siphon Parry, or Undying Oath. Built by Axe hits, Shatterfall, and Siphon absorbs.</style>");
+                "Calamity Supernova, or Undying Oath. Built by Axe hits, Shatterfall, Siphon absorbs, and a successful Siphon Parry blast.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
                 $"<style=cIsDamage>skill damage</style> instead, at " +
@@ -177,16 +177,18 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.SiphonMinToRaisePoints)} to raise.");
             Modules.Language.Add(TokenPrefix + "SIPHONPARRY_NAME", "Siphon Parry");
             Modules.Language.Add(TokenPrefix + "SIPHONPARRY_DESCRIPTION",
-                $"Spend all <style=cIsUtility>Abyssal Energy</style> to raise the Siphon for " +
-                $"<style=cIsUtility>{Number(TerminusTuning.SiphonParryBaseWindow)}s</style>, plus " +
-                $"{Number(TerminusTuning.SiphonParryWindowPerExtraMeter)}s per energy above " +
-                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}. Blocked hits build extra charges. " +
-                $"When it ends, fire a blast that spends all Calamity Charges for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryBaseDamageCoefficient)} damage</style> in " +
-                $"{Number(TerminusTuning.SiphonParryBaseRadius)}m, plus " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryDamagePerCharge)} damage</style> and " +
-                $"{Number(TerminusTuning.SiphonParryRadiusPerCharge)}m radius per charge. " +
-                $"{Number(TerminusTuning.SiphonParryCooldown)}s cooldown.");
+                $"Spend all <style=cIsUtility>Abyssal Energy</style> (needs " +
+                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}) to raise the Siphon for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.SiphonParryWindow)}s</style>. Frontal ranged attacks are blocked " +
+                $"and build Calamity Charges at <style=cIsUtility>{Number(TerminusTuning.SiphonParryChargeGainMultiplier)}x</style> rate. " +
+                $"When it ends, fire a blast for <style=cIsDamage>{Percent(TerminusTuning.SiphonParryBaseDamageCoefficient)} damage</style> in " +
+                $"<style=cIsDamage>{Number(TerminusTuning.SiphonParryBaseRadius)}m</style>, plus " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryDamagePerMeter)} damage</style> and " +
+                $"<style=cIsDamage>{Number(TerminusTuning.SiphonParryRadiusPerMeter)}m radius</style> per energy above " +
+                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}. " +
+                $"A successful block adds <style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryDamageMultiplier - 1f)} damage</style> and " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryRadiusMultiplier - 1f)} radius</style>, " +
+                $"and lets the blast build Calamity Charges. {Number(TerminusTuning.SiphonParryCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",

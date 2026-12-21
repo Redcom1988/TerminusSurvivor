@@ -205,20 +205,22 @@ namespace TerminusSurvivor.Modules
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
-        // Siphon Parry: alternate Special. Spends all Abyssal Energy on a
-        // parry window whose length grows with the energy spent, then fires a
-        // charge-scaled blast.
+        // Siphon Parry: alternate Special. Spends all Abyssal Energy for a
+        // fixed short parry window, then a blast scaled by energy spent.
         public static float SiphonParryCooldown = 7f;
-        public static float SiphonParryBaseWindow = 0.35f;
-        public static float SiphonParryWindowPerExtraMeter = 0.005f;
+        public static float SiphonParryWindow = 0.35f;
         public static float SiphonParryRecover = 0.2f;
         public static float SiphonParryChargeGainMultiplier = 2.5f;
         public static float SiphonParryBaseDamageCoefficient = 1.5f;
-        public static float SiphonParryDamagePerCharge = 0.75f;
+        public static float SiphonParryDamagePerMeter = 0.02f;
         public static float SiphonParryBaseRadius = 3.5f;
-        public static float SiphonParryRadiusPerCharge = 1f;
+        public static float SiphonParryRadiusPerMeter = 0.02f;
         public static float SiphonParryProcCoefficient = 0.7f;
-        public static float SiphonParryBonusChargeFraction = 0.3f;
+        public static float SiphonParryParryDamageMultiplier = 1.3f;
+        public static float SiphonParryParryRadiusMultiplier = 1.25f;
+        // Blast damage builds Calamity Charges (capped per cast) instead of healing.
+        public static float SiphonParryChargePerThreshold = 0.5f;
+        public static float SiphonParryMaxChargeFromBlast = 2f;
         public static float SiphonParryForwardOffset = 1.5f;
         // Undying Oath: alternate Utility. Kneel, then rise with a heal, a
         // charge, and a grounding pulse. Crush upgrades the rise to a slam.

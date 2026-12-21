@@ -19,6 +19,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType DecimationHit;
         internal static DamageAPI.ModdedDamageType AxeSlamHit;
         internal static DamageAPI.ModdedDamageType SeismicSwingHit;
+        internal static DamageAPI.ModdedDamageType SiphonParryHit;
 
         static bool initialized;
 
@@ -33,6 +34,7 @@ namespace TerminusSurvivor.Modules
             DecimationHit = DamageAPI.ReserveDamageType();
             AxeSlamHit = DamageAPI.ReserveDamageType();
             SeismicSwingHit = DamageAPI.ReserveDamageType();
+            SiphonParryHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -80,6 +82,38 @@ namespace TerminusSurvivor.Modules
                 {
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
                     TerminusFleeting.Apply(attacker, TerminusTuning.FleetingRadius * sizeScale, sizeScale);
+                }
+            }
+
+            if (info.HasModdedDamageType(SiphonParryHit))
+            {
+                // Siphon Parry converts part of its blast damage into Calamity
+                // Charges, capped per cast, instead of healing.
+                if (Time.time - tracker.lastParryChargeTime > 0.5f)
+                {
+                    tracker.lastParryChargeTime = Time.time;
+                    tracker.parryChargeUsed = 0f;
+                }
+                TerminusCalamityCharge parryCharges = attacker.GetComponent<TerminusCalamityCharge>();
+                if (parryCharges && report.damageDealt > 0f)
+                {
+                    float levelHealth = Mathf.Max(1f,
+                        attacker.baseMaxHealth + attacker.levelMaxHealth * Mathf.Max(0f, attacker.level - 1f));
+                    float threshold = Mathf.Max(1f, levelHealth * TerminusTuning.SiphonChargeThresholdFraction);
+                    float gain = report.damageDealt / threshold * TerminusTuning.SiphonParryChargePerThreshold;
+                    float remaining = Mathf.Max(0f,
+                        TerminusTuning.SiphonParryMaxChargeFromBlast - tracker.parryChargeUsed);
+                    gain = Mathf.Min(remaining, gain);
+                    if (gain > 0f)
+                    {
+                        tracker.parryChargeUsed += gain;
+                        parryCharges.AddCharge(gain);
+                    }
+                }
+                if (Time.time - tracker.lastBlastEffectTime > 0.02f)
+                {
+                    tracker.lastBlastEffectTime = Time.time;
+                    TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
                 }
             }
 

@@ -19,6 +19,7 @@ namespace TerminusSurvivor.Components
         // Siphon Parry uses a short absorb window without draining the meter.
         bool drainSuppressed;
         bool parryWindow;
+        bool parrySuccessSent;
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -159,6 +160,7 @@ namespace TerminusSurvivor.Components
         public void BeginParryWindow()
         {
             parryWindow = true;
+            parrySuccessSent = false;
             drainSuppressed = true;
         }
 
@@ -182,11 +184,19 @@ namespace TerminusSurvivor.Components
 
         void GrantParryBonus()
         {
-            if (!NetworkServer.active || !parryWindow)
+            if (!NetworkServer.active || !parryWindow || parrySuccessSent || !body)
                 return;
-            if (charges && TerminusTuning.SiphonParryBonusChargeFraction > 0f)
-                charges.AddCharge(TerminusTuning.SiphonParryBonusChargeFraction);
-            Log.Debug("Abilities", "Siphon Parry bonus charge granted.");
+            parrySuccessSent = true;
+            // Host/server copy sets its own parry state; the relay flags the
+            // owner client and observers so the release gets the parry bonus.
+            EntityStateMachine special = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
+            TerminusSurvivor.SkillStates.SiphonParry parry = special
+                ? special.state as TerminusSurvivor.SkillStates.SiphonParry : null;
+            if (parry != null)
+                parry.NotifyParried();
+            Networking.NetVfxSpawn.Send(body, 8, 0, body.transform.position,
+                Quaternion.identity, Vector3.one);
+            Log.Debug("Abilities", "Siphon Parry parry success granted.");
         }
 
         public void AddMeter(float amount)
