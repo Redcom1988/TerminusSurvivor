@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.31 - Fix Seething Rage interaction at large sizes
+
+- Version 0.13.31.
+- Hooked `InteractionDriver.FindBestInteractableObject`. The vanilla check runs first. If it finds nothing while Seething Rage is active at large scale, a ground-level overlap around the feet, scaled with body size, finds nearby pickups and low interactables again.
+- This covers the high aim-origin overlap issue from the enlarged model without changing interaction for other characters or normal-size checks.
+
 ## 0.13.30 - Fix Undying stage conversion timing
 
 - Version 0.13.30.

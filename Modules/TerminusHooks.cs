@@ -30,6 +30,7 @@ namespace TerminusSurvivor.Modules
             On.RoR2.CharacterBody.RecalculateStats += OnRecalculateStats;
             On.RoR2.UI.HUD.Awake += OnHudAwake;
             On.RoR2.CharacterAI.BaseAI.ManagedFixedUpdate += OnBaseAIManagedFixedUpdate;
+            On.RoR2.InteractionDriver.FindBestInteractableObject += OnFindBestInteractableObject;
             TerminusCamera.Init();
 
             hooked = true;
@@ -61,6 +62,33 @@ namespace TerminusSurvivor.Modules
             if (self.currentEnemy.gameObject != target)
                 self.currentEnemy.gameObject = target;
             self.enemyAttention = self.enemyAttentionDuration;
+        }
+
+        // Seething Rage moves the aim origin up with the enlarged model. The
+        // vanilla interaction overlap sphere stays at that high aim origin, so
+        // ground pickups and low interactables fall outside it when the body is
+        // large. Keep the vanilla result, then fall back to a ground-level
+        // overlap scaled with the body.
+        static GameObject OnFindBestInteractableObject(
+            On.RoR2.InteractionDriver.orig_FindBestInteractableObject orig,
+            InteractionDriver self)
+        {
+            GameObject result = orig(self);
+            if (result || !self)
+                return result;
+            CharacterBody body = self.GetComponent<CharacterBody>();
+            if (!body || body.currentScale <= 1.05f ||
+                !TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
+                return result;
+            Interactor interactor = self.GetComponent<Interactor>();
+            InputBankTest input = self.GetComponent<InputBankTest>();
+            if (!interactor || !input)
+                return result;
+            Vector3 center = body.footPosition + Vector3.up * 1.2f;
+            float radius = Mathf.Max(2.5f, interactor.maxInteractionDistance) *
+                Mathf.Max(1f, body.currentScale);
+            return interactor.FindBestInteractableObject(
+                new Ray(center, input.aimDirection), 0f, center, radius);
         }
 
         static void OnTakeDamage(On.RoR2.HealthComponent.orig_TakeDamage orig,
