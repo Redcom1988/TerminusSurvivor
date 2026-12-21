@@ -113,8 +113,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in a " +
                 $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style> area, " +
                 "<style=cIsUtility>grounding</style> nearby enemies. Each hit builds " +
-                "<style=cIsUtility>Calamity Charges</style>; only slam hits heal " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>.");
+                "<style=cIsUtility>Calamity Charges</style>. Each swing heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.SeismicCleaveSwingHealFractionPerHit)} max health</style>; " +
+                "the slam heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.AxeSlamHealFractionPerHit)} max health</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
                 $"<style=cIsDamage>skill damage</style> instead, at " +

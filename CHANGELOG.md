@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.28 - Seismic Cleave heals on every hit; Shatterfall Heavy scaling halved
+
+- Version 0.13.28.
+- Seismic Cleave swings now heal **0.5% max health** per enemy hit (capped at 4 hits per swing), less than half of Massacre Axe's 1.5% base heal. Its slam hit heals **3% max health** (capped at 4 hits), double the previous 1.5% slam heal.
+- Added `SeismicCleaveSwingHealFractionPerHit = 0.005` and `AxeSlamHealFractionPerHit = 0.03`. `TerminusDamageTypes` now picks the heal by hit type: slam, Seismic Cleave swing, Massacre Axe finisher, or normal axe.
+- Halved Shatterfall Heavy scaling: `ShatterfallSpeedDamageCoefficient` 0.3 to **0.15** (+15% damage per m/s of fall speed), and `ShatterfallRadiusPerSpeed` 0.015 to **0.0075** (+0.75% radius per m/s). The 2.5x radius cap now needs 200 m/s of fall speed. Base 500% damage and 4m radius are unchanged.
+
 ## 0.13.27 - Secondary renamed to Calamity Bullet and Calamity Blast
 
 - Version 0.13.27.

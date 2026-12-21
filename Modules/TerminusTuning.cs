@@ -148,9 +148,9 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallDamageCoefficient = 5f;
         // Heavy-style speed scaling (Loader charged fist uses speed * 0.3 * damage).
         // No damage cap: faster falls add this much damage coefficient per m/s.
-        public static float ShatterfallSpeedDamageCoefficient = 0.3f;
+        public static float ShatterfallSpeedDamageCoefficient = 0.15f;
         // Slam radius grows with vertical impact speed, up to ShatterfallMaxRadiusScale.
-        public static float ShatterfallRadiusPerSpeed = 0.015f;
+        public static float ShatterfallRadiusPerSpeed = 0.0075f;
         public static float ShatterfallMaxRadiusScale = 2.5f;
         // Charges per enemy hit by Shatterfall (slam and fault line, capped per cast).
         public static float ShatterfallChargeFractionPerHit = 0.2f;
@@ -308,8 +308,12 @@ namespace TerminusSurvivor.Modules
         public static float EruptionInvulnerability = 2f;
 
         // Undying talent.
+        // Axe hit heals. Seismic Cleave swings heal less than half of a normal
+        // Massacre Axe hit; its leap slam heals double the normal axe heal.
         public static float AxeHealFractionPerHit = 0.015f;
         public static float ComboHealFractionPerHit = 0.025f;
+        public static float SeismicCleaveSwingHealFractionPerHit = 0.005f;
+        public static float AxeSlamHealFractionPerHit = 0.03f;
         public static int AxeHealHitsPerSwingCap = 4;
     }
 }

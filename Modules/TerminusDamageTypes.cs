@@ -68,12 +68,14 @@ namespace TerminusSurvivor.Modules
                 if (charges && hitIndex < TerminusTuning.AxeChargeHitsPerSwingCap)
                     charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
                 HealthComponent health = attacker.healthComponent;
-                // Seismic Cleave's first two swings only build charges. Only its
-                // slam hit (no SeismicSwingHit marker) heals.
+                // Seismic Cleave swings heal 0.5%; its slam heals 3%.
                 bool seismicSwing = info.HasModdedDamageType(SeismicSwingHit);
-                if (health && !seismicSwing && hitIndex < TerminusTuning.AxeHealHitsPerSwingCap)
+                bool slamHit = info.HasModdedDamageType(AxeSlamHit);
+                if (health && hitIndex < TerminusTuning.AxeHealHitsPerSwingCap)
                 {
-                    float per = combo ? TerminusTuning.ComboHealFractionPerHit
+                    float per = slamHit ? TerminusTuning.AxeSlamHealFractionPerHit
+                        : seismicSwing ? TerminusTuning.SeismicCleaveSwingHealFractionPerHit
+                        : combo ? TerminusTuning.ComboHealFractionPerHit
                         : TerminusTuning.AxeHealFractionPerHit;
                     TerminusHealth.HealFraction(health, per);
                 }
