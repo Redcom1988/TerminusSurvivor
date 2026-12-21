@@ -214,15 +214,15 @@ namespace TerminusSurvivor.Modules
         public static float SiphonParryChargeGainMultiplier = 2.5f;
         public static float SiphonParryBaseDamageCoefficient = 1.5f;
         public static float SiphonParryDamagePerMeter = 0.02f;
-        public static float SiphonParryBaseRadius = 3.5f;
-        public static float SiphonParryRadiusPerMeter = 0.02f;
+        public static float SiphonParryBaseRadius = 4.5f;
+        public static float SiphonParryRadiusPerMeter = 0.025f;
         public static float SiphonParryProcCoefficient = 0.7f;
         public static float SiphonParryParryDamageMultiplier = 1.3f;
         public static float SiphonParryParryRadiusMultiplier = 1.25f;
         // Blast damage builds Calamity Charges (capped per cast) instead of healing.
         public static float SiphonParryChargePerThreshold = 0.5f;
         public static float SiphonParryMaxChargeFromBlast = 2f;
-        public static float SiphonParryForwardOffset = 1.5f;
+        public static float SiphonParryForwardOffset = 2.5f;
         // Undying Oath: alternate Utility. Kneel, then rise with a heal, a
         // charge, and a grounding pulse. Crush upgrades the rise to a slam.
         public static float UndyingOathCooldown = 10f;

@@ -228,7 +228,12 @@ namespace TerminusSurvivor.SkillStates
                 radius / (TerminusTuning.SiphonParryBaseRadius *
                           TerminusSeethingRage.BaseSizeMultiplier));
             TerminusEffects.Spawn(explosion, center, Quaternion.identity, explosionScale);
-            TerminusEffects.SpawnShake(center, TerminusTuning.BlastShakeAmplitude * 2f, 0.2f, 30f);
+            // A second, smaller blast in front makes the long forward reach
+            // of the release readable instead of one compact sphere at the body.
+            Vector3 forwardTip = center + flatForward * (radius * 0.5f);
+            TerminusEffects.Spawn(explosion, forwardTip, Quaternion.identity, explosionScale * 0.65f);
+            TerminusEffects.SpawnShake(center, TerminusTuning.BlastShakeAmplitude * 2f, 0.2f,
+                Mathf.Max(30f, radius * 2f));
             int shotIndex = TerminusModelAnimator.NextConsecutiveShot(characterBody);
             TerminusSounds.PlayCalamityFire(characterBody, bodyCenter, shotIndex);
             TerminusSounds.PlayCalamityImpact(characterBody, center, 1);

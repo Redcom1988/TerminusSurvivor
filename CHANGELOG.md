@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.29 - Siphon Parry release bigger, longer, and more visible
+
+- Version 0.13.29.
+- Siphon Parry base radius raised from 3.5m to **4.5m**, radius per energy above 20 raised from 0.02m to **0.025m**, and forward offset raised from 1.5m to **2.5m** (all still scale with body size).
+- Release VFX now adds a second, smaller blast 0.5x radius in front of the main blast to show the forward reach. Shake radius also scales with the real blast radius.
+- At 20 energy the blast extends 7m beyond Terminus before size scaling (about 9.1m at default 1.3x size). At 100 energy with a successful block it reaches about 13m beyond Terminus at default size.
+
 ## 0.13.28 - Seismic Cleave heals on every hit; Shatterfall Heavy scaling halved
 
 - Version 0.13.28.
