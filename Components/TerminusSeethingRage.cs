@@ -177,11 +177,25 @@ namespace TerminusSurvivor.Components
             Log.Debug("Model", $"Seething Rage base desiredScale {baseDesiredScale:0.###}");
         }
 
+        void ApplyCameraScale(float scale)
+        {
+            if (!cameraTarget || !cameraTarget.cameraParams)
+                return;
+            // Scale the per-body camera params directly. This avoids IL hooks
+            // in CameraModePlayerBasic, so other camera mods and revive camera
+            // overrides keep working.
+            cameraTarget.cameraParams.data.idealLocalCameraPos.value =
+                baseCameraPosition * scale;
+            cameraTarget.cameraParams.data.pivotVerticalOffset.value =
+                basePivotOffset * scale;
+        }
+
         void RestoreBase()
         {
             if (!captured)
                 return;
             SetDesiredScale(body, baseDesiredScale);
+            ApplyCameraScale(1f);
             appliedScale = -1f;
             captured = false;
         }
@@ -214,6 +228,7 @@ namespace TerminusSurvivor.Components
 
             float scale = ScaleFactor(body);
             float targetScale = baseDesiredScale * scale;
+            ApplyCameraScale(scale);
             // Re-apply every tick: the game recomputes desiredScale from items,
             // and fighting it every other frame made him visibly shrink and grow.
             SetDesiredScale(body, targetScale);

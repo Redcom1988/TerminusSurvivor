@@ -31,7 +31,6 @@ namespace TerminusSurvivor.Modules
             On.RoR2.UI.HUD.Awake += OnHudAwake;
             On.RoR2.CharacterAI.BaseAI.ManagedFixedUpdate += OnBaseAIManagedFixedUpdate;
             On.RoR2.InteractionDriver.FindBestInteractableObject += OnFindBestInteractableObject;
-            TerminusCamera.Init();
 
             hooked = true;
         }

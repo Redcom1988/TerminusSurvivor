@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.32 - Remove camera IL hooks so other camera mods and revive overrides work
+
+- Version 0.13.32.
+- Removed `Modules/TerminusCamera.cs` and its `IL.RoR2.CameraModes.CameraModePlayerBasic.UpdateInternal` and `CalculateTargetPivotPosition` hooks.
+- Removed the Reanimate `CinematicBoost` camera zoom that conflicted with other camera mods during revive.
+- `TerminusSeethingRage` now scales the per-body `CameraTargetParams.cameraParams.data` values (`idealLocalCameraPos` and `pivotVerticalOffset`) directly with Seething Rage size, and restores them when the talent is not active. Camera mods that use `CameraTargetParams` overrides or their own camera mode are no longer patched or multiplied by Terminus.
+
 ## 0.13.31 - Fix Seething Rage interaction at large sizes
 
 - Version 0.13.31.
