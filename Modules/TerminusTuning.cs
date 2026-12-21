@@ -167,12 +167,13 @@ namespace TerminusSurvivor.Modules
         public static float CrushLaunchForce = 900f;
         public static float CrushWeakenDuration = 6f;
         public static float ShatterfallRecovery = 0.25f;
-        public static float ShatterfallForwardFactor = 0.65f;
+        public static float ShatterfallForwardFactor = 0.845f;
+        // Default leap height boost (half of the old 1.6x sprint benefit).
+        public static float ShatterfallHeightFactor = 1.3f;
         // Leap reach scales with move speed and leap height with jump power,
         // relative to Terminus base stats, capped at these multipliers.
         public static float ShatterfallMaxSpeedScale = 2f;
         public static float ShatterfallMaxJumpScale = 2f;
-        public static float ShatterfallSprintMultiplier = 1.6f;
         public static float ShatterfallMomentumCarry = 0.25f;
         public static float ShatterfallMaxHorizontalSpeed = 40f;
         public static float ShatterfallCooldown = 10f;

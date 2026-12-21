@@ -203,8 +203,9 @@ namespace TerminusSurvivor.SkillStates
                 force = 0f,
                 falloffModel = BulletAttack.FalloffModel.None,
                 isCrit = crit,
+                // Single-target: stop at the first enemy or world hit, never pierce.
+                stopperMask = LayerIndex.world.mask | LayerIndex.entityPrecise.mask,
                 hitMask = LayerIndex.entityPrecise.mask | LayerIndex.world.mask,
-                stopperMask = LayerIndex.world.mask,
                 tracerEffectPrefab = tracerPrefab,
                 muzzleName = muzzleName,
                 hitEffectPrefab = null
@@ -239,7 +240,9 @@ namespace TerminusSurvivor.SkillStates
                     Quaternion.identity, Vector3.one);
                 Log.Debug("Abilities", $"Blast hit enemy={(hitEnemy ? hitInfo.hitHurtBox.healthComponent.name : "world")} " +
                     $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
-                return true;
+                // Return false so BulletAttack stops at this first hit. Returning
+                // true made the shot pierce every enemy and wall along the line.
+                return false;
             };
             bullet.Fire();
         }

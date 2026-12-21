@@ -99,29 +99,29 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"for extra damage for {Number(TerminusTuning.RageDuration)}s. The sacrifice cannot kill you.</style>");
             Modules.Language.Add(TokenPrefix + "PRIMARY_NAME", "Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_DESCRIPTION",
-                $"<style=cIsDamage>Fleeting</style>. 2 hit combo dealing " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> each in a " +
-                $"{Number(TerminusTuning.AxeRadius)}m arc. The finisher swing is faster and heals more. " +
-                $"Each enemy hit builds Calamity Charges and heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>.");
+                $"<style=cIsDamage>Fleeting</style>. Swing your axe for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> in a " +
+                $"{Number(TerminusTuning.AxeRadius)}m arc, <style=cIsUtility>grounding</style> nearby enemies. " +
+                $"Each enemy hit builds <style=cIsUtility>Calamity Charges</style> and heals " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>. " +
+                "The finisher swing is faster and heals more.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_NAME", "Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_DESCRIPTION",
-                $"<style=cIsDamage>Fleeting</style>. <style=cIsDamage>Heavy</style>. 3 hit combo dealing " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, then a leap slam for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> plus fall-speed bonus in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m area. Each hit builds Calamity Charges; only the slam heals health.");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
-                "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels Calamity Blast, " +
-                "Calamity Supernova, or Undying Oath. Built by Axe hits, Shatterfall, Siphon absorbs, and a successful Siphon Parry blast.</style>");
+                $"<style=cIsDamage>Fleeting</style>. Swing your axe sideways for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style>, then a " +
+                $"<style=cIsUtility>Heavy</style> leap slam for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in a " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style> area, " +
+                "<style=cIsUtility>grounding</style> nearby enemies. Each hit builds " +
+                "<style=cIsUtility>Calamity Charges</style>; only slam hits heal " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
                 $"<style=cIsDamage>skill damage</style> instead, at " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.FleetingAttackSpeedToDamageFraction)}</style> effectiveness.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_GROUNDING",
                 $"<style=cKeywordName>Grounding</style><style=cSub>Drags enemies toward the ground for " +
-                $"{Number(TerminusTuning.GroundingDuration)}s ({Number(TerminusTuning.UndyingOathPulseGroundDuration)}s for Undying Oath). " +
-                "Bosses are pulled down more slowly.</style>");
+                $"{Number(TerminusTuning.GroundingDuration)}s. Bosses are pulled down more slowly.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
@@ -131,36 +131,34 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",
                 $"Fire a <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> hitscan blast. " +
-                "Fires one extra shot per Calamity Charge. Direct hits heal " +
+                "Fires one extra shot per <style=cIsUtility>Calamity Charge</style>. Direct hits heal " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style> and restore " +
-                $"{Number(TerminusTuning.BlastMeterRefundPoints)} Abyssal Energy. " +
-                $"{Number(TerminusTuning.BlastCooldown)}s cooldown.");
+                $"{Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style>.");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_NAME", "Calamity Supernova");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_DESCRIPTION",
-                $"Fire a plasma orb that explodes for <style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style> " +
-                $"in {Number(TerminusTuning.SupernovaBaseRadius)}m. Spends all Calamity Charges, adding " +
+                $"Fire a mass of calamity that explodes in a <style=cIsDamage>{Number(TerminusTuning.SupernovaBaseRadius)}m</style> area for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style>. Spends all " +
+                "<style=cIsUtility>Calamity Charges</style>, adding " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamagePerCharge)} damage</style> and " +
-                $"{Number(TerminusTuning.SupernovaRadiusPerCharge)}m radius per charge. " +
-                $"{Number(TerminusTuning.SupernovaCooldown)}s cooldown.");
+                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m</style> radius per charge.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"<style=cIsDamage>Heavy</style>. Leap and slam for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>, " +
-                "increased by fall speed. Slows enemies and sends a fault line forward. " +
-                $"{Number(TerminusTuning.ShatterfallCooldown)}s cooldown.");
+                $"<style=cIsUtility>Heavy</style>. Leap and slam, creating a faultline that " +
+                "<style=cIsUtility>grounds</style> nearby enemies and deals " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
+                "Enemies hit are <style=cIsHealth>slowed</style> and you build " +
+                "<style=cIsUtility>Calamity Charges</style>.");
 
             Modules.Language.Add(TokenPrefix + "OATH_NAME", "Undying Oath");
             Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
                 $"Hold to kneel for up to <style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
-                $"Cannot move, turn, or attack, takes up to {Percent(1f - TerminusTuning.UndyingOathDamageReduction)} less damage while kneeling (less per stack), " +
-                "and cannot be stunned or knocked back. Each second heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, grants " +
+                "Cannot move, turn, or attack, and cannot be stunned or knocked back. While kneeling, nearby enemies are " +
+                "<style=cIsUtility>grounded</style> and forced to kneel beside you, and you gain a diminishing " +
+                "<style=cIsHealth>damage reduction</style>. Each second kneeling: heal " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, gain " +
                 $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +
-                $"grants an Oath stack for {Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
-                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxBuffDuration)}s</style> based on channel length, " +
-                "and grounds enemies. " +
-                $"{Number(TerminusTuning.UndyingOathCooldown)}s cooldown after kneeling.");
+                "and gain an <style=cIsUtility>Oath</style> stack.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OATH",
                 $"<style=cKeywordName>Oath</style><style=cSub>Each stack grants " +
                 $"<style=cIsDamage>+{Percent(TerminusTuning.UndyingOathDamageBonusPerStack)} damage</style> and " +
@@ -188,7 +186,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.SiphonMinToRaisePoints)}. " +
                 $"A successful block adds <style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryDamageMultiplier - 1f)} damage</style> and " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryRadiusMultiplier - 1f)} radius</style>, " +
-                $"and lets the blast build Calamity Charges. {Number(TerminusTuning.SiphonParryCooldown)}s cooldown.");
+                "and lets the blast build Calamity Charges.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",
@@ -201,25 +199,27 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Kills grant stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent at the next stage.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                "Held Calamity Charges grant <style=cIsHealing>Abyssal Armor</style> and improve Power Siphon. " +
-                "Kills grant <style=cIsUtility>Undying Vitality</style> stacks.");
+                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and improve Siphon. " +
+                "Kills grant <style=cIsUtility>Undying Vitality</style> stacks that become permanent after changing stages.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                $"Shatterfall becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m slam</style> that " +
-                $"<style=cIsDamage>Stuns</style> (Weaken on stun-immune enemies), pulls enemies in, and sends two shockwaves. " +
-                "Undying Oath thresholds and rise also trigger damaging Crush pulses.");
+                $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
+                $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
+                "damaging aftershocks. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
+                "Undying Oath sends pulses of aftershocks, increasing in size and damage the longer you channel.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Calamity Blast fires {TerminusTuning.DecimationTracersPerShot} projectiles per shot; " +
-                $"Calamity Supernova fires {TerminusTuning.SupernovaDecimationProjectiles} per cast. " +
-                $"Gain {Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} more Calamity Charge at low charges.");
+                $"Calamity Blast and Calamity Supernova fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
+                "Calamity Blast becomes a homing AOE. Gain " +
+                $"<style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} more Calamity Charge</style> at low charges.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
                 "<style=cKeywordName>Seething</style><style=cSub>Each Apoptosis percent grants armor, damage, " +
                 "and size, but reduces move and attack speed.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                "<style=cIsUtility>Seething</style> grows you larger and stronger as Apoptosis rises. " +
-                "At 100%, <style=cIsUtility>Rage</style> makes abilities cost health for extra damage.");
+                "<style=cIsUtility>Seething</style>. You grow larger and stronger as " +
+                "<style=cIsUtility>Apoptosis</style> rises. At max, <style=cIsHealth>Rage</style> sacrifices health " +
+                "for extra damage on actions.");
         }
 
         static string Percent(float value)
@@ -929,37 +929,37 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
                 typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING" };
+            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
 
             SeismicCleaveDef = CreateSkill("TerminusSeismicCleave",
                 TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
                 typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
             SeismicCleaveDef.cancelSprintingOnActivation = true;
-            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_HEAVY" };
+            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_HEAVY" };
 
             CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
                 typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
             CalamityBlastDef.cancelSprintingOnActivation = true;
             CalamityBlastDef.canceledFromSprinting = false;
-            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
+            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
             CalamitySupernovaDef = CreateSkill("TerminusCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_NAME", TokenPrefix + "SUPERNOVA_DESCRIPTION",
                 typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, secondaryIcon);
             CalamitySupernovaDef.cancelSprintingOnActivation = true;
             CalamitySupernovaDef.canceledFromSprinting = false;
-            CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_SIPHON" };
+            CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
             ShatterfallDef = CreateSkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
                 typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
-            ShatterfallDef.cancelSprintingOnActivation = false;
+            ShatterfallDef.cancelSprintingOnActivation = true;
             // Using one stock must not wipe the recharge progress of the next.
             ShatterfallDef.resetCooldownTimerOnUse = false;
             // One press, one leap: holding must not drain every stock.
             ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { "KEYWORD_AGILE", TokenPrefix + "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
+            ShatterfallDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
 
             UndyingOathDef = CreateSkill("TerminusUndyingOath",
                 TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
@@ -969,7 +969,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             // Cooldown starts after the kneel ends, like Drogoz Salvo overcharge.
             UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
             UndyingOathDef.mustKeyPress = true;
-            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_CALAMITY", TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_GROUNDING" };
+            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_GROUNDING" };
             // Oath stacks use the same Shatterfall skill icon as Undying Oath.
             if (Modules.TerminusBuffs.Oath)
                 Modules.TerminusBuffs.Oath.iconSprite = utilityIcon;
@@ -992,7 +992,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SiphonParryDef.cancelSprintingOnActivation = true;
             SiphonParryDef.canceledFromSprinting = true;
             SiphonParryDef.mustKeyPress = true;
-            SiphonParryDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON", TokenPrefix + "KEYWORD_CALAMITY" };
+            SiphonParryDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
             Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef, SeismicCleaveDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef, CalamitySupernovaDef);

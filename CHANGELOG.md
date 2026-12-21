@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.26 - Tooltip rewrites, Calamity Blast single-target fix, Shatterfall defaults
+
+- Version 0.13.26.
+- Rewrote ability and talent descriptions for clarity: Decimation, Crush, Seething Rage, Undying, Massacre Axe, Seismic Cleave, Calamity Blast, Calamity Supernova, Shatterfall, and Undying Oath. Removed cooldown lines from tooltips.
+- Grounding keyword now reads: drags enemies toward the ground for 5s; bosses are pulled down more slowly.
+- Removed the Calamity Charges keyword. The phrase now appears directly in ability descriptions.
+- Calamity Blast is now truly single-target. `BulletAttack` hit callback returned `true`, which overrode the stopper result and let every shot pierce all enemies and walls. It now stops at the first enemy or world hit. AoE remains only on Calamity Supernova and Decimation's Calamity Blast projectiles.
+- Removed Agile from Shatterfall: removed the keyword and `cancelSprintingOnActivation` is now true. Removed `ShatterfallSprintMultiplier`; the old 1.6x sprint bonus is replaced by a default +30% distance (`ShatterfallForwardFactor` 0.845) and +30% height (`ShatterfallHeightFactor` 1.3).
+
 ## 0.13.25 - Siphon Parry reworked to Abyssal Energy scaling and charge rewards
 
 - Version 0.13.25.

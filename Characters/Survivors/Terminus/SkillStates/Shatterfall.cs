@@ -91,10 +91,10 @@ namespace TerminusSurvivor.SkillStates
                 float t = Mathf.Max(0.2f, duration);
                 // Mostly upward by default, with a shorter forward hop.
                 // Jump power scales the leap height.
-                float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t) * jumpScale;
+                float vertical = Mathf.Max(26f, (to.y + 0.5f * 30f * t * t) / t) * jumpScale *
+                    TerminusTuning.ShatterfallHeightFactor;
                 float seethingScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-                float forwardFactor = TerminusTuning.ShatterfallForwardFactor *
-                    (characterBody && characterBody.isSprinting ? TerminusTuning.ShatterfallSprintMultiplier : 1f);
+                float forwardFactor = TerminusTuning.ShatterfallForwardFactor;
                 // Keep existing horizontal momentum (Wax Quail, slides) and cap it.
                 Vector3 existing = characterMotor.velocity;
                 existing.y = 0f;
