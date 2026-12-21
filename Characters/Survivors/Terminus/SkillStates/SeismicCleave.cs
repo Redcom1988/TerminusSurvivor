@@ -505,6 +505,7 @@ namespace TerminusSurvivor.SkillStates
                     attackerFiltering = AttackerFiltering.NeverHitSelf
                 };
                 axeHit.AddModdedDamageType(TerminusDamageTypes.AxeHit);
+                axeHit.AddModdedDamageType(TerminusDamageTypes.SeismicSwingHit);
                 if (comboFinisher)
                     axeHit.AddModdedDamageType(TerminusDamageTypes.AxeComboHit);
                 axeHit.Fire();

@@ -136,6 +136,7 @@ namespace TerminusSurvivor.Modules
         public static float SupernovaProjectileSpeed = 150f;
         public static float SupernovaProjectileLifetime = 2.5f;
         public static float SupernovaHomingTurnRate = 15f;
+        public static float SupernovaChargeGhostScalePerCharge = 0.08f;
         // Decimation also makes Supernova fire two weaker orbs, staggered.
         public static int SupernovaDecimationProjectiles = 2;
         public static float SupernovaDecimationProjectileScale = 0.85f;

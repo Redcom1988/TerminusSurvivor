@@ -38,6 +38,15 @@ namespace TerminusSurvivor.SkillStates
             float effectiveAttackSpeed = Mathf.Max(TerminusTuning.BlastMinAttackSpeed, attackSpeedStat);
             fireTime = FirstShotDelay / Mathf.Max(0.01f, effectiveAttackSpeed);
             recoverTime = float.MaxValue;
+            // Do not let SyncStock refill the base stock pip during the
+            // 0.18s windup before the charges are spent, or the leftover pip
+            // allows a second free cast immediately.
+            TerminusCalamityCharge stockCharges = GetComponent<TerminusCalamityCharge>();
+            if (isAuthority && stockCharges)
+            {
+                stockCharges.stockSyncSuppressedUntil = Time.time + fireTime + 0.25f;
+                stockCharges.mirrorSuppressedUntil = Time.time + fireTime + 0.75f;
+            }
             StartAimMode(GetAimRay(), 1f);
             TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
         }
@@ -104,6 +113,8 @@ namespace TerminusSurvivor.SkillStates
             // Spend all server charges. SendConsumeCharge clamps its count, so
             // high item-stack charges were left behind and allowed a free recast.
             Networking.NetServerActions.SendSpendAllCharges(characterBody);
+            if (characterBody && characterBody.skillLocator && characterBody.skillLocator.secondary)
+                characterBody.skillLocator.secondary.stock = 0;
             nextOrbTime = fixedAge;
             Log.Debug("Abilities", $"Supernova volley orbs={pendingOrbs} charges={storedCharges} " +
                 $"decimation={decimation} server={UnityEngine.Networking.NetworkServer.active}");

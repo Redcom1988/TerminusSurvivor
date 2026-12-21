@@ -18,6 +18,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType BlastHit;
         internal static DamageAPI.ModdedDamageType DecimationHit;
         internal static DamageAPI.ModdedDamageType AxeSlamHit;
+        internal static DamageAPI.ModdedDamageType SeismicSwingHit;
 
         static bool initialized;
 
@@ -31,6 +32,7 @@ namespace TerminusSurvivor.Modules
             BlastHit = DamageAPI.ReserveDamageType();
             DecimationHit = DamageAPI.ReserveDamageType();
             AxeSlamHit = DamageAPI.ReserveDamageType();
+            SeismicSwingHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -64,7 +66,10 @@ namespace TerminusSurvivor.Modules
                 if (charges && hitIndex < TerminusTuning.AxeChargeHitsPerSwingCap)
                     charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
                 HealthComponent health = attacker.healthComponent;
-                if (health && hitIndex < TerminusTuning.AxeHealHitsPerSwingCap)
+                // Seismic Cleave's first two swings only build charges. Only its
+                // slam hit (no SeismicSwingHit marker) heals.
+                bool seismicSwing = info.HasModdedDamageType(SeismicSwingHit);
+                if (health && !seismicSwing && hitIndex < TerminusTuning.AxeHealHitsPerSwingCap)
                 {
                     float per = combo ? TerminusTuning.ComboHealFractionPerHit
                         : TerminusTuning.AxeHealFractionPerHit;

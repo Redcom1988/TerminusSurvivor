@@ -15,12 +15,28 @@ namespace TerminusSurvivor.Components
     public class TerminusSupernovaProjectile : MonoBehaviour
     {
         ProjectileImpactExplosion explosion;
+        ProjectileController projectileController;
         CharacterBody ownerBody;
         bool subscribed;
+        bool ghostScaled;
+        float ghostScaleMultiplier = 1f;
+
+        void Update()
+        {
+            // Grow the flying plasma orb with spent charges once its ghost
+            // exists. Blast radius scaling is handled by the explosion below.
+            if (!ghostScaled && projectileController && projectileController.ghost)
+            {
+                ghostScaled = true;
+                if (ghostScaleMultiplier > 1.001f)
+                    projectileController.ghost.transform.localScale *= ghostScaleMultiplier;
+            }
+        }
 
         void Start()
         {
             ProjectileController controller = GetComponent<ProjectileController>();
+            projectileController = controller;
             explosion = GetComponent<ProjectileImpactExplosion>();
             ownerBody = controller && controller.owner
                 ? controller.owner.GetComponent<CharacterBody>() : null;
@@ -51,6 +67,8 @@ namespace TerminusSurvivor.Components
 
             float radius = TerminusTuning.SupernovaBaseRadius +
                 charges * TerminusTuning.SupernovaRadiusPerCharge;
+            ghostScaleMultiplier = Mathf.Clamp(
+                1f + charges * TerminusTuning.SupernovaChargeGhostScalePerCharge, 1f, 4f);
 
             if (ownerBody)
             {
@@ -79,7 +97,7 @@ namespace TerminusSurvivor.Components
                 explosion.OnProjectileExplosion += OnExploded;
             }
             Log.Debug("Abilities", $"Supernova explosion charges={charges} " +
-                $"radius={radius:0.##} abominable={abominable} rage={raging}");
+                $"radius={radius:0.##} ghostScale={ghostScaleMultiplier:0.##} abominable={abominable} rage={raging}");
         }
 
         void OnDestroy()

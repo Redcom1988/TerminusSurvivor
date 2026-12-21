@@ -110,7 +110,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)}</style>, then a leap slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> plus fall-speed bonus in a " +
-                $"{Number(TerminusTuning.AxeSlamRadius)}m area. Each hit builds Calamity Charges and heals health.");
+                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m area. Each hit builds Calamity Charges; only the slam heals health.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_CALAMITY",
                 "<style=cKeywordName>Calamity Charges</style><style=cSub>Each charge fuels Calamity Blast, " +
                 "Calamity Supernova, Siphon Parry, or Undying Oath. Built by Axe hits, Shatterfall, and Siphon absorbs.</style>");

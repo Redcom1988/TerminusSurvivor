@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.24 - Seismic Cleave heals only on slam; Supernova double-cast and size fixes
+
+- Version 0.13.24.
+- Seismic Cleave swings 1 and 2 no longer heal. Swing hits carry a new `SeismicSwingHit` marker so `AxeHit` still builds Calamity Charges and Apoptosis but skips healing. Only the slam hit heals 1.5% max health per unique enemy hit (cap 4). This keeps Seismic Cleave from being a direct heal upgrade over Massacre Axe.
+- Calamity Supernova now suppresses stock sync during the 0.18s windup and sets Secondary stock to 0 when spending all charges. This fixes two consecutive casts without Decimation.
+- Supernova flying orb visual grows +8% per spent charge (`SupernovaChargeGhostScalePerCharge = 0.08`, max 4x). Explosion VFX explicitly keeps `preserveExplosionScale = false` so it scales with blast radius. High charge counts still recover true charges from the damage coefficient for radius.
+
 ## 0.13.23 - Slam nerf, Crush damage bonus removed, Supernova spend and scaling fixes
 
 - Version 0.13.23.

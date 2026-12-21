@@ -201,6 +201,8 @@ namespace TerminusSurvivor.Modules
                 // projectile proc; this field multiplies it, so keep it at 1.
                 explosion.blastProcCoefficient = 1f;
                 explosion.blastRadius = radius;
+                // Always scale the explosion effect with the real blast radius.
+                explosion.preserveExplosionScale = false;
                 explosion.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
                 explosion.falloffModel = BlastAttack.FalloffModel.None;
                 explosion.destroyOnEnemy = true;
