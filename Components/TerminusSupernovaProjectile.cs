@@ -30,7 +30,24 @@ namespace TerminusSurvivor.Components
             int flags = controller ? controller.Networkcombo : 0;
             bool abominable = Projectiles.ComboHasAbominable(flags);
             bool raging = Projectiles.ComboHasRage(flags);
+            bool decimation = Projectiles.ComboHasDecimation(flags);
             int charges = Projectiles.ComboCharges(flags);
+
+            // comboNumber holds only 5 charge bits. Recover the true charge
+            // count from the damage coefficient so huge charge stacks always
+            // scale the blast radius too.
+            ProjectileDamage supernovaDamage = GetComponent<ProjectileDamage>();
+            if (ownerBody && supernovaDamage && ownerBody.damage > 0.01f)
+            {
+                float coefficient = supernovaDamage.damage / ownerBody.damage;
+                if (decimation)
+                    coefficient /= Mathf.Max(0.01f, TerminusTuning.SupernovaDecimationProjectileScale);
+                int estimatedCharges = Mathf.Max(0, Mathf.RoundToInt(
+                    (coefficient - TerminusTuning.SupernovaDamageCoefficient) /
+                    Mathf.Max(0.01f, TerminusTuning.SupernovaDamagePerCharge)));
+                if (estimatedCharges > charges)
+                    charges = estimatedCharges;
+            }
 
             float radius = TerminusTuning.SupernovaBaseRadius +
                 charges * TerminusTuning.SupernovaRadiusPerCharge;

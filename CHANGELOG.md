@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.23 - Slam nerf, Crush damage bonus removed, Supernova spend and scaling fixes
+
+- Version 0.13.23.
+- Seismic Cleave slam base damage lowered from 600% to **420%** (`AxeSlamDamageCoefficient = 4.2`). Loaded Heavy fall-speed scaling still applies.
+- Removed Crush's +20% damage bonus (`CrushDamageMultiplier` 1.2 to 1.0). Crush keeps its stun/Weaken, pull, launch, and two shockwaves.
+- Calamity Supernova now spends all server charges with `SendSpendAllCharges` instead of `SendConsumeCharge`, which clamped at `MaxCharges + 8`. High charge stacks no longer leave leftover charges or allow an immediate second cast. Without Decimation it still fires exactly one orb.
+- Supernova projectile recovers the true charge count from its damage coefficient when `comboNumber`'s 5 charge bits are insufficient, so blast radius scales even on very high charge stacks. Impact damage already comes from the same coefficient.
+
 ## 0.13.22 - Slam AoE fires on landing
 
 - Version 0.13.22.

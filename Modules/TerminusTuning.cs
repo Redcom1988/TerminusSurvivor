@@ -60,7 +60,7 @@ namespace TerminusSurvivor.Modules
         public static float AxeRadius = 6f;
         // Seismic Cleave: third-hit hop slam finisher.
         public static float AxeSlamRadius = 4.5f;
-        public static float AxeSlamDamageCoefficient = 6f;
+        public static float AxeSlamDamageCoefficient = 4.2f;
         public static float AxeSlamProcCoefficient = 1f;
         public static float AxeSlamHopDistance = 4.5f;
         public static float AxeSlamHopHeight = 2.75f;
@@ -159,7 +159,7 @@ namespace TerminusSurvivor.Modules
         // Crush slam: one big AoE, no fault line.
         public static float CrushRadius = 12f;
         // Crush gives up the fault line, so its slam and shockwaves hit harder.
-        public static float CrushDamageMultiplier = 1.2f;
+        public static float CrushDamageMultiplier = 1f;
         public static float CrushShockwaveProcCoefficient = 0.7f;
         public static float CrushCooldownPerKill = 0.75f;
         public static float CrushCooldownPerHit = 0.2f;

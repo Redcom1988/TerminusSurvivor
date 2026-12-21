@@ -99,12 +99,11 @@ namespace TerminusSurvivor.SkillStates
             // the stored charge count; the server consumes the authoritative copy.
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             storedCharges = charges ? charges.Charges : 0;
-            if (charges && storedCharges > 0)
-            {
-                if (!UnityEngine.Networking.NetworkServer.active)
-                    charges.SpendAll();
-                Networking.NetServerActions.SendConsumeCharge(characterBody, storedCharges);
-            }
+            if (charges && storedCharges > 0 && !UnityEngine.Networking.NetworkServer.active)
+                charges.SpendAll();
+            // Spend all server charges. SendConsumeCharge clamps its count, so
+            // high item-stack charges were left behind and allowed a free recast.
+            Networking.NetServerActions.SendSpendAllCharges(characterBody);
             nextOrbTime = fixedAge;
             Log.Debug("Abilities", $"Supernova volley orbs={pendingOrbs} charges={storedCharges} " +
                 $"decimation={decimation} server={UnityEngine.Networking.NetworkServer.active}");
