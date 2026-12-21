@@ -2,6 +2,7 @@ using RoR2;
 using TerminusSurvivor.Modules;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
 
 namespace TerminusSurvivor.Components
 {
@@ -19,6 +20,16 @@ namespace TerminusSurvivor.Components
         public float siphonMeter = TerminusTuning.SiphonMaxPoints;
         public int undyingPermanentStacks;
         public int undyingStageStacks;
+        // Guards the stage-start roll so it runs once per stage even when
+        // bodies spawn before or after Stage.onStageStartGlobal.
+        string lastStageKey = string.Empty;
+
+        public static string CurrentStageKey()
+        {
+            string scene = SceneManager.GetActiveScene().name;
+            int clearCount = Run.instance ? Run.instance.stageClearCount : -1;
+            return scene + ":" + clearCount;
+        }
 
         public static TerminusPersistentState Ensure(CharacterBody body)
         {
@@ -63,20 +74,40 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active)
                 return;
+            int stageBefore = undyingStageStacks;
             int keep = Mathf.FloorToInt(undyingStageStacks *
                 Mathf.Clamp01(TerminusTuning.UndyingStageStackKeepFraction));
             undyingPermanentStacks = Mathf.Min(TerminusTuning.UndyingHealthStackCap,
                 undyingPermanentStacks + keep);
             undyingStageStacks = 0;
+            Log.Debug("Talents", $"Undying stage roll stage={stageBefore} keep={keep} " +
+                $"permanent={undyingPermanentStacks} total={UndyingTotalStacks}");
         }
 
-        /// <summary>Stage-start reset: roll Undying stacks and clear the per-stage Reanimate penalty.</summary>
-        public void BeginStage()
+        /// <summary>Stage-start reset: roll Undying stacks once per stage and clear the per-stage Reanimate penalty.</summary>
+        public bool BeginStage(string stageKey)
+        {
+            if (!NetworkServer.active)
+                return false;
+            if (string.IsNullOrEmpty(stageKey))
+                stageKey = CurrentStageKey();
+            if (stageKey == lastStageKey)
+                return false;
+            lastStageKey = stageKey;
+            RollStageStacks();
+            reanimateTriggersThisStage = 0;
+            return true;
+        }
+
+        /// <summary>Fallback for bodies that spawn after Stage.onStageStartGlobal.</summary>
+        public void EnsureStage(string stageKey)
         {
             if (!NetworkServer.active)
                 return;
-            RollStageStacks();
-            reanimateTriggersThisStage = 0;
+            if (string.IsNullOrEmpty(stageKey))
+                stageKey = CurrentStageKey();
+            if (stageKey != lastStageKey)
+                BeginStage(stageKey);
         }
     }
 }

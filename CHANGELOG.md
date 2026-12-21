@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.30 - Fix Undying stage conversion timing
+
+- Version 0.13.30.
+- Fixed a stage-transition timing gap where Undying Vitality stage stacks could miss the roll if the new body spawned outside the global stage-start hook.
+- `TerminusPersistentState` now stores a stage key (`scene:stageClearCount`). `BeginStage` rolls once per stage, and `TerminusUndying.Start`/`OnStageStart` call `EnsureStage` as a fallback.
+- Removed the duplicate `RollStageStacks()` call from `TerminusUndying.OnStageStart`. The roll now consumes `undyingStageStacks`, converts 75% to `undyingPermanentStacks`, syncs the buff to the new body, and marks stats dirty so the permanent max health applies.
+- Added debug logs for stage roll and new-body restore.
+
 ## 0.13.29 - Siphon Parry release bigger, longer, and more visible
 
 - Version 0.13.29.

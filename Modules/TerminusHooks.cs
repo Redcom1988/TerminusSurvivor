@@ -241,7 +241,7 @@ namespace TerminusSurvivor.Modules
                     continue;
                 TerminusPersistentState persistent = master.GetComponent<TerminusPersistentState>();
                 if (persistent)
-                    persistent.BeginStage();
+                    persistent.BeginStage(TerminusPersistentState.CurrentStageKey());
                 if (NetworkServer.active)
                     TerminusAssistTracker.Clear();
             }

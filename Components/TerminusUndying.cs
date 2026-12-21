@@ -52,10 +52,15 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active || !body)
                 return;
             // New body on a new stage: restore the stacks saved on the master.
+            // The stage-key check also covers bodies that start after the
+            // global stage-start hook, so the roll cannot be missed.
             if (State)
             {
+                State.EnsureStage(TerminusPersistentState.CurrentStageKey());
                 SyncBuff();
                 body.MarkAllStatsDirty();
+                Log.Debug("Talents", $"Undying restored on new body permanent={State.undyingPermanentStacks} " +
+                    $"stage={State.undyingStageStacks} total={State.UndyingTotalStacks}");
             }
         }
 
@@ -85,7 +90,9 @@ namespace TerminusSurvivor.Components
             TerminusPersistentState persistent = State;
             if (!persistent)
                 return;
-            persistent.RollStageStacks();
+            // The global stage hook rolls the master once. Only make sure this
+            // stage was rolled, then sync the new total; never roll twice.
+            persistent.EnsureStage(TerminusPersistentState.CurrentStageKey());
             SyncBuff();
             body.MarkAllStatsDirty();
         }
