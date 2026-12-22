@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.33 - Fix runtime transform field access exceptions
+
+- Version 0.13.33.
+- `TerminusSupernovaProjectile.Update` now uses `((Component)projectileController.ghost).transform` instead of the private `new Transform transform` field on `ProjectileGhostController`. This removes the per-frame `FieldAccessException` and stutter while a Calamity Blast orb is alive.
+- `TerminusSiphonMeter.GrantParryBonus` now uses `((Component)body).transform` instead of the private `new Transform transform` field on `CharacterBody`. This fixes the exception on successful parry/absorb and lets the parry sync message send.
+
 ## 0.13.32 - Remove camera IL hooks so other camera mods and revive overrides work
 
 - Version 0.13.32.

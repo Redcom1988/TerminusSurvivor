@@ -29,7 +29,7 @@ namespace TerminusSurvivor.Components
             {
                 ghostScaled = true;
                 if (ghostScaleMultiplier > 1.001f)
-                    projectileController.ghost.transform.localScale *= ghostScaleMultiplier;
+                    ((Component)projectileController.ghost).transform.localScale *= ghostScaleMultiplier;
             }
         }
 

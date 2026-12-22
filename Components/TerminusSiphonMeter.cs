@@ -194,7 +194,7 @@ namespace TerminusSurvivor.Components
                 ? special.state as TerminusSurvivor.SkillStates.SiphonParry : null;
             if (parry != null)
                 parry.NotifyParried();
-            Networking.NetVfxSpawn.Send(body, 8, 0, body.transform.position,
+            Networking.NetVfxSpawn.Send(body, 8, 0, ((Component)body).transform.position,
                 Quaternion.identity, Vector3.one);
             Log.Debug("Abilities", "Siphon Parry parry success granted.");
         }
