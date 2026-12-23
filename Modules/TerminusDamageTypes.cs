@@ -20,6 +20,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType AxeSlamHit;
         internal static DamageAPI.ModdedDamageType SeismicSwingHit;
         internal static DamageAPI.ModdedDamageType BoulderHit;
+        internal static DamageAPI.ModdedDamageType BeamHit;
 
         static bool initialized;
 
@@ -35,6 +36,7 @@ namespace TerminusSurvivor.Modules
             AxeSlamHit = DamageAPI.ReserveDamageType();
             SeismicSwingHit = DamageAPI.ReserveDamageType();
             BoulderHit = DamageAPI.ReserveDamageType();
+            BeamHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -120,6 +122,14 @@ namespace TerminusSurvivor.Modules
             {
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
                 TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker);
+            }
+
+            if (info.HasModdedDamageType(BeamHit))
+            {
+                float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
+                TerminusFleeting.Apply(attacker, TerminusTuning.FleetingRadius * sizeScale,
+                    sizeScale);
+                Log.Debug("Abilities", $"Abyssal beam hit victim={victim.name} grounded radius={(TerminusTuning.FleetingRadius * sizeScale):0.#}");
             }
 
         }

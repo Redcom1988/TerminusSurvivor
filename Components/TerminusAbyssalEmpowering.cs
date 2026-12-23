@@ -14,16 +14,24 @@ namespace TerminusSurvivor.Components
     {
         CharacterBody body;
         float auraTimer;
+        bool lastEmpowered;
 
         void Awake()
         {
             body = GetComponent<CharacterBody>();
         }
 
-        // Local visual aura on every machine. The buff itself is networked.
+        // Local visual aura and skill-transform display on every machine.
+        // The buff itself is networked.
         void Update()
         {
-            if (!body || !IsEmpowered(body) || !TerminusEffects.AbyssalAura)
+            bool empowered = body && IsEmpowered(body);
+            if (empowered != lastEmpowered)
+            {
+                lastEmpowered = empowered;
+                TerminusSkillTransforms.SetEmpowered(body, empowered);
+            }
+            if (!empowered || !TerminusEffects.AbyssalAura)
                 return;
             auraTimer -= Time.deltaTime;
             if (auraTimer > 0f)
@@ -38,6 +46,12 @@ namespace TerminusSurvivor.Components
                 parent, Vector3.zero, Quaternion.identity, scale);
             if (layer)
                 Destroy(layer, 1.8f);
+        }
+
+        void OnDestroy()
+        {
+            if (lastEmpowered)
+                TerminusSkillTransforms.SetEmpowered(body, false);
         }
 
         void Start()
@@ -78,7 +92,7 @@ namespace TerminusSurvivor.Components
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(owner);
             float radius = TerminusTuning.AbyssalSecondaryBurstRadius * sizeScale;
             TeamIndex team = owner.teamComponent ? owner.teamComponent.teamIndex : TeamIndex.Player;
-            new BlastAttack
+            BlastAttack.Result result = new BlastAttack
             {
                 attacker = owner.gameObject,
                 inflictor = owner.gameObject,
@@ -94,11 +108,16 @@ namespace TerminusSurvivor.Components
                 crit = false
             }.Fire();
             TerminusSeethingRage rage = owner.GetComponent<TerminusSeethingRage>();
-            GameObject effect = TerminusEffects.BlastExplosionFor(owner,
-                rage && rage.RageBonus > 0f);
+            GameObject effect = TerminusEffects.AbyssalBurst;
+            if (!effect)
+            {
+                effect = TerminusEffects.BlastExplosionFor(owner,
+                    rage && rage.RageBonus > 0f);
+            }
             TerminusEffects.Spawn(effect, position, Quaternion.identity,
-                Mathf.Max(1f, radius / (4f * TerminusSeethingRage.BaseSizeMultiplier)));
+                Mathf.Max(1.2f, radius / (3f * TerminusSeethingRage.BaseSizeMultiplier)));
             TerminusEffects.SpawnShake(position, 0.4f, 0.15f, 30f);
+            Log.Debug("Abilities", $"Abyssal Secondary burst position={position} radius={radius:0.##} hits={result.hitCount}");
         }
     }
 }

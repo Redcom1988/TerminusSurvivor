@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.4 - Skill transforms, beam grounding, visible Secondary burst and fault-line echo
+
+- Version 0.15.4.
+- Added Abyssal skill transforms: while Abyssal Empowering is active, each slot shows an empowered skill name, description, and keyword set (`Abyssal Massacre Axe`, `Abyssal Seismic Cleave`, `Abyssal Calamity Bullet`, `Abyssal Calamity Blast`, `Abyssal Shatterfall`, `Abyssal Boulder Roll`, and `Abyssal Dismissal`). Stock and recharge progress are preserved across the transform.
+- Added the `Abyssal Burst` keyword.
+- Abyssal beam hits now apply Grounding, so empowered Primary still grounds enemies at beam range.
+- Replaced the missing DLC1 void effects with base-game prefabs: `VoidFogMildEffect` tinted purple for the Abyssal aura, `VagrantNovaAreaIndicator` (fallback `BrotherRing`) tinted purple for the ritual ground circle, `ImpVoidspikeExplosion` tinted purple for a distinct Secondary burst, and tinted `ClayShockwaveEffect` for the delayed fault-line echo.
+- Secondary burst now launches from the hit position with a distinct purple void explosion and logs its radius and hit count.
+- Delayed fault-line echoes now spawn visible fault-line segments along the whole line and log hits.
+- Abyssal Ritual no longer cancels from movement or sprinting (`canceledFromSprinting = false`), and clears sprinting while channeling.
+- Stopping Abyssal Empowering reuses the same `Kneel` animation.
+
 ## 0.15.3 - Use Paladin Evis beam ghost, longer dark ritual with void decal/aura
 
 - Version 0.15.3.

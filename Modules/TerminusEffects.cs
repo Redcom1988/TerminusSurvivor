@@ -36,6 +36,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject RageAura;
         internal static GameObject AbyssalAura;
         internal static GameObject AbyssalRitualGround;
+        internal static GameObject AbyssalBurst;
+        internal static GameObject AbyssalFaultLine;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
@@ -187,18 +189,33 @@ namespace TerminusSurvivor.Modules
             RageAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             if (RageAura)
                 RageAura = CreateTintedEffect(RageAura, "fxTerminusRage", new Color(1f, 0.15f, 0.1f));
-            AbyssalAura = Load("RoR2/DLC1/Elites/EliteVoid/VoidAffixEffect.prefab");
-            if (!AbyssalAura)
-                AbyssalAura = Load("RoR2/DLC1/Characters/VoidSurvivor/Skills/Passive/VoidSurvivorCorruptionDamageEffect.prefab");
+            // Base-game void effects only. DLC1 addressables are not present
+            // in every install even when the catalog lists the key.
+            Color abyssalPurple = new Color(0.55f, 0.18f, 0.95f);
+            AbyssalAura = Load("RoR2/Base/Common/Void/VoidFogMildEffect.prefab");
             if (AbyssalAura)
                 AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
-                    new Color(0.55f, 0.18f, 0.95f), true);
-            AbyssalRitualGround = Load("RoR2/DLC1/Characters/VoidJailer/FX/VoidJailerAreaIndicator.prefab");
+                    abyssalPurple, true);
+            AbyssalRitualGround = Load("RoR2/Base/Characters/Vagrant/VagrantNovaAreaIndicator.prefab");
             if (!AbyssalRitualGround)
-                AbyssalRitualGround = Load("RoR2/DLC1/Scenes/voidraid/Assets/Prefabs/RaidVoid/RaidVoidDecal.prefab");
+                AbyssalRitualGround = Load("RoR2/Base/Characters/Brother/BrotherRing.prefab");
             if (AbyssalRitualGround)
                 AbyssalRitualGround = CreateTintedVisual(AbyssalRitualGround,
                     "fxTerminusAbyssalRitualGround", new Color(0.45f, 0.12f, 0.85f), true);
+            AbyssalBurst = Load("RoR2/Base/Characters/ImpBoss/Skills/ImpVoidspikeExplosion.prefab");
+            if (AbyssalBurst)
+            {
+                AbyssalBurst = CreateTintedEffect(AbyssalBurst, "fxTerminusAbyssalBurst",
+                    abyssalPurple, true);
+                AbyssalBurst = ScaleEffect(AbyssalBurst, 1.8f);
+            }
+            AbyssalFaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
+            if (AbyssalFaultLine)
+            {
+                AbyssalFaultLine = CreateTintedEffect(AbyssalFaultLine,
+                    "fxTerminusAbyssalFaultLine", abyssalPurple, true);
+                AbyssalFaultLine.transform.localScale *= 1.8f;
+            }
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
             if (ApoptosisEruption)
             {

@@ -88,22 +88,35 @@ namespace TerminusSurvivor.Components
                     Fire(health.body.corePosition, 0.2f, 0.5f);
                     health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
                 }
+                GameObject echoEffect = TerminusEffects.AbyssalFaultLine ?? TerminusEffects.FaultLine;
+                int segments = Mathf.Clamp(Mathf.RoundToInt(length / Mathf.Max(1f, radius * 0.8f)) + 1, 3, 12);
+                float sizeScale = Mathf.Max(0.6f, radius / 4.5f);
+                Quaternion echoRotation = length > 0.01f
+                    ? Quaternion.LookRotation(direction) : Quaternion.identity;
+                for (int i = 0; i < segments; i++)
+                {
+                    float t = segments <= 1 ? 0.5f : i / (float)(segments - 1);
+                    Vector3 point = Vector3.Lerp(start, end, t);
+                    TerminusEffects.Spawn(echoEffect, point, echoRotation, sizeScale);
+                }
                 TerminusEffects.SpawnShake(end, 0.5f, 0.2f, 40f);
+                Log.Debug("Abilities", $"Abyssal delayed line echo start={start} end={end} radius={radius:0.##} hits={seen.Count}");
                 Destroy(this);
                 return;
             }
             TerminusEffects.Spawn(TerminusEffects.GolemShockwave, start,
                 Quaternion.identity, radius * 1.2f);
-            Fire(start, radius, 1f);
+            BlastAttack.Result result = Fire(start, radius, 1f);
             if (crush && body.skillLocator && body.skillLocator.utility)
                 NetServerActions.SendSlam(body, start, radius, TerminusTuning.CrushStun,
                     0, 0, true, false, damage);
+            Log.Debug("Abilities", $"Abyssal delayed sphere echo position={start} radius={radius:0.##} hits={result.hitCount} crush={crush}");
             Destroy(this);
         }
 
-        void Fire(Vector3 position, float blastRadius, float proc)
+        BlastAttack.Result Fire(Vector3 position, float blastRadius, float proc)
         {
-            new BlastAttack
+            return new BlastAttack
             {
                 attacker = body.gameObject,
                 inflictor = body.gameObject,

@@ -98,8 +98,12 @@ namespace TerminusSurvivor.Modules
                 timer.duration = 0.3f;
                 ProjectileDamage beamDamage = AbyssalBeamPrefab.GetComponent<ProjectileDamage>();
                 if (beamDamage)
-                    beamDamage.damageType = new DamageTypeCombo(DamageType.Generic,
+                {
+                    DamageTypeCombo beamCombo = new DamageTypeCombo(DamageType.Generic,
                         DamageTypeExtended.Generic, DamageSource.Primary);
+                    beamCombo.AddModdedDamageType(TerminusDamageTypes.BeamHit);
+                    beamDamage.damageType = beamCombo;
+                }
                 GameObject beamGhostSource = Addressables.LoadAssetAsync<GameObject>(
                     "RoR2/Base/Merc/EvisProjectileGhost.prefab").WaitForCompletion();
                 if (beamGhostSource)

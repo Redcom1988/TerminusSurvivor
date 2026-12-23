@@ -8,7 +8,7 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// Alternate Special: Abyssal Ritual. Kneel for a fixed 1.5s channel.
+    /// Alternate Special: Abyssal Ritual. Kneel for a fixed 2.5s channel.
     /// Can only be cancelled by death. At the end, starts Abyssal Empowering
     /// if none is active, or stops it if one is active.
     /// </summary>
@@ -50,6 +50,8 @@ namespace TerminusSurvivor.SkillStates
                     characterBody.footPosition, Quaternion.identity,
                     Vector3.one * (2.5f * sizeScale));
             }
+            if (characterBody)
+                characterBody.isSprinting = false;
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
@@ -71,6 +73,8 @@ namespace TerminusSurvivor.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            if (characterBody)
+                characterBody.isSprinting = false;
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
