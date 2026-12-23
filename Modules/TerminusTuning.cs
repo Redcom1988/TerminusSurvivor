@@ -298,6 +298,12 @@ namespace TerminusSurvivor.Modules
         public static float SeethingRageArmorPerPercent = 0.30f;
         public static float SeethingRageDamagePerPercent = 0.004f;
         public static float SeethingRageHitGain = 1.5f;
+        // Every talent gains a little Apoptosis from hits. Other talents get
+        // this fraction of Seething Rage's hit gain.
+        public static float ApoptosisNonSeethingHitGainFraction = 0.25f;
+        // Seething Rage keeps kill gain, but at this fraction, since hits also
+        // charge it. Other talents keep full kill gain.
+        public static float SeethingRageKillGainMultiplier = 0.75f;
         // Overcharged attacks cost a little health. The multiplier applies to
         // every ability's overcharge cost.
         public static float OverchargeSelfDamageFraction = 0.01f;

@@ -86,13 +86,13 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Kills and assists build <style=cIsUtility>Apoptosis</style>. At 100%, lethal damage makes you collapse, " +
+                $"Kills and assists build <style=cIsUtility>Apoptosis</style>; every talent also builds it slowly from hits. At 100%, lethal damage makes you collapse, " +
                 $"then erupt for <style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
-                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from kills and assists. " +
+                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from kills and assists, and slowly from hits with any talent. " +
                 "At 100%, the next lethal hit triggers Reanimate.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, abilities sacrifice health " +

@@ -288,20 +288,22 @@ namespace TerminusSurvivor.Components
             amount /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
             amount *= TerminusTuning.ApoptosisGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + amount);
+            Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{amount:0.###} from hit)");
             SaveState();
             SyncBuff();
         }
 
-        /// <summary>Hit-based gain, only for the Seething Rage talent.</summary>
+        /// <summary>Hit-based gain for every talent. Non-Seething talents get a small fraction.</summary>
         public static void AddFromHit(CharacterBody attacker, float amount)
         {
             if (!attacker || amount <= 0f)
                 return;
-            if (!TerminusTalent.Has(attacker, TerminusTalent.Talent.SeethingRage))
-                return;
             TerminusApoptosis apoptosisComponent = attacker.GetComponent<TerminusApoptosis>();
-            if (apoptosisComponent)
-                apoptosisComponent.AddHit(amount);
+            if (!apoptosisComponent)
+                return;
+            if (!TerminusTalent.Has(attacker, TerminusTalent.Talent.SeethingRage))
+                amount *= TerminusTuning.ApoptosisNonSeethingHitGainFraction;
+            apoptosisComponent.AddHit(amount);
         }
 
 
@@ -316,6 +318,8 @@ namespace TerminusSurvivor.Components
             // Higher levels make the passive harder to obtain.
             gain /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
             gain *= TerminusTuning.ApoptosisGainMultiplier;
+            if (TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
+                gain *= TerminusTuning.SeethingRageKillGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + gain);
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SaveState();
@@ -500,7 +504,7 @@ namespace TerminusSurvivor.Components
             // With Seething Rage, the eruption's own hits seed the new bar at a
             // lower rate. Do this before the post-eruption lock starts; the lock
             // still blocks kills and other procs for its full duration.
-            if (eruptionResult.hitCount > 0)
+            if (eruptionResult.hitCount > 0 && TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
             {
                 float previousIgnore = ignoreGainUntil;
                 ignoreGainUntil = float.NegativeInfinity;

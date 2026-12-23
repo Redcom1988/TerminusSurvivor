@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.3 - All talents gain Apoptosis from hits; balance hit and kill gain
+
+- Version 0.14.3.
+- `TerminusApoptosis.AddFromHit` no longer requires Seething Rage. Every talent builds Apoptosis from hits.
+- Seething Rage hit gain stays `SeethingRageHitGain = 1.5` raw per hit. Other talents gain `ApoptosisNonSeethingHitGainFraction = 0.25` of that (`0.375` raw, `0.1875` effective at level 1 before level falloff).
+- Seething Rage kill bonus is not removed. It keeps kills and assists at `SeethingRageKillGainMultiplier = 0.75` because hits also charge it. Other talents keep full kill gain.
+- Eruption hit seeding remains Seething Rage only.
+- Updated Apoptosis passive and keyword text.
+
 ## 0.14.2 - Shatterfall Apex timing at 75% of rising height
 
 - Version 0.14.2.
