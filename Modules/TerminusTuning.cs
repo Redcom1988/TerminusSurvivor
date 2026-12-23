@@ -277,8 +277,9 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalAxeBeamSpeed = 160f;
         public static float AbyssalSecondSlamDamageFraction = 0.5f;
         public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;
-        public static float AbyssalSecondaryPullRadius = 6f;
-        public static float AbyssalSecondaryPullForce = 500f;
+        public static float AbyssalSecondaryBurstRadius = 4f;
+        public static float AbyssalSecondaryBurstDamageCoefficient = 1.5f;
+        public static float AbyssalSecondaryBurstProcCoefficient = 0.5f;
 
         // Siphon taunt: enemies in front are forced to attack Terminus.
         public static float SiphonTauntRadius = 20f;

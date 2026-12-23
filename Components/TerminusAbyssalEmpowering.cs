@@ -13,10 +13,31 @@ namespace TerminusSurvivor.Components
     public class TerminusAbyssalEmpowering : MonoBehaviour
     {
         CharacterBody body;
+        float auraTimer;
 
         void Awake()
         {
             body = GetComponent<CharacterBody>();
+        }
+
+        // Local visual aura on every machine. The buff itself is networked.
+        void Update()
+        {
+            if (!body || !IsEmpowered(body) || !TerminusEffects.AbyssalAura)
+                return;
+            auraTimer -= Time.deltaTime;
+            if (auraTimer > 0f)
+                return;
+            auraTimer = 0.7f;
+            Transform parent = body.modelLocator && body.modelLocator.modelTransform
+                ? body.modelLocator.modelTransform : body.gameObject.transform;
+            if (!parent)
+                return;
+            float scale = Mathf.Max(1f, body.currentScale) * 1.15f;
+            GameObject layer = TerminusEffects.SpawnAttached(TerminusEffects.AbyssalAura,
+                parent, Vector3.zero, Quaternion.identity, scale);
+            if (layer)
+                Destroy(layer, 1.8f);
         }
 
         void Start()
@@ -49,39 +70,35 @@ namespace TerminusSurvivor.Components
             Log.Debug("Abilities", $"Abyssal Empowering={(value ? "on" : "off")}");
         }
 
-        /// <summary>Empowered Secondary hits pull nearby enemies to the hit point.</summary>
-        public static void PullEnemiesToward(CharacterBody owner, Vector3 position)
+        /// <summary>Empowered Secondary hits burst into an abyssal blast.</summary>
+        public static void BurstSecondary(CharacterBody owner, Vector3 position)
         {
             if (!NetworkServer.active || !owner || !IsEmpowered(owner))
                 return;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(owner);
-            float radius = TerminusTuning.AbyssalSecondaryPullRadius * sizeScale;
+            float radius = TerminusTuning.AbyssalSecondaryBurstRadius * sizeScale;
             TeamIndex team = owner.teamComponent ? owner.teamComponent.teamIndex : TeamIndex.Player;
-            Collider[] overlaps = Physics.OverlapSphere(position, radius,
-                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
-            System.Collections.Generic.HashSet<HealthComponent> seen =
-                new System.Collections.Generic.HashSet<HealthComponent>();
-            for (int i = 0; i < overlaps.Length; i++)
+            new BlastAttack
             {
-                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
-                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
-                if (!health || !health.body || !health.alive || health == owner.healthComponent ||
-                    seen.Contains(health))
-                    continue;
-                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
-                    continue;
-                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
-                    continue;
-                seen.Add(health);
-                CharacterMotor motor = health.body.characterMotor;
-                if (!motor)
-                    continue;
-                Vector3 pull = position - health.body.corePosition;
-                if (pull.sqrMagnitude < 0.01f)
-                    continue;
-                motor.ApplyForce(pull.normalized *
-                    TerminusTuning.AbyssalSecondaryPullForce, true, false);
-            }
+                attacker = owner.gameObject,
+                inflictor = owner.gameObject,
+                baseDamage = owner.damage * TerminusTuning.AbyssalSecondaryBurstDamageCoefficient,
+                baseForce = 0f,
+                radius = radius,
+                position = position,
+                procCoefficient = TerminusTuning.AbyssalSecondaryBurstProcCoefficient,
+                teamIndex = team,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Secondary),
+                crit = false
+            }.Fire();
+            TerminusSeethingRage rage = owner.GetComponent<TerminusSeethingRage>();
+            GameObject effect = TerminusEffects.BlastExplosionFor(owner,
+                rage && rage.RageBonus > 0f);
+            TerminusEffects.Spawn(effect, position, Quaternion.identity,
+                Mathf.Max(1f, radius / (4f * TerminusSeethingRage.BaseSizeMultiplier)));
+            TerminusEffects.SpawnShake(position, 0.4f, 0.15f, 30f);
         }
     }
 }

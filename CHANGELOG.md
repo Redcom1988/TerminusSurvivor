@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.2 - Fix Abyssal beam and echo crashes; add aura; Secondary burst
+
+- Version 0.15.2.
+- Fixed `CharacterBody.transform` field access in `Projectiles.FireAbyssalBeam` and `TerminusDelayedBlast.FixedUpdate`. Massacre Axe beam projectiles and Seismic Cleave/Shatterfall echo hits now spawn without spamming `FieldAccessException`.
+- Added a purple abyssal aura around Terminus while Abyssal Empowering is active.
+- Replaced the Secondary pull with an abyssal burst: empowered Calamity Bullet/Blast hits explode for 150% damage in a 4m scaled radius (`AbyssalSecondaryBurstRadius`, `AbyssalSecondaryBurstDamageCoefficient`, `AbyssalSecondaryBurstProcCoefficient`).
+- Removed `AbyssalSecondaryPullRadius` and `AbyssalSecondaryPullForce`.
+
 ## 0.15.1 - Fix Abyssal beam startup crash
 
 - Version 0.15.1.

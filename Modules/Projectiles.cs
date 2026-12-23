@@ -110,7 +110,10 @@ namespace TerminusSurvivor.Modules
             if (!body || !AbyssalBeamPrefab)
                 return;
             Vector3 normalized = direction.sqrMagnitude > 0.0001f
-                ? direction.normalized : body.transform.forward;
+                ? direction.normalized : body.gameObject.transform.forward;
+            if (normalized.sqrMagnitude < 0.0001f)
+                normalized = body.gameObject.transform.forward;
+            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={normalized} damage={body.damage * TerminusTuning.AbyssalAxeBeamDamageCoefficient:0.#}");
             ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
                 Quaternion.LookRotation(normalized), body.gameObject,
                 body.damage * TerminusTuning.AbyssalAxeBeamDamageCoefficient, 0f,

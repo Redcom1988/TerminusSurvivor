@@ -34,6 +34,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject SiphonRaise;
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject RageAura;
+        internal static GameObject AbyssalAura;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
@@ -185,6 +186,10 @@ namespace TerminusSurvivor.Modules
             RageAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             if (RageAura)
                 RageAura = CreateTintedEffect(RageAura, "fxTerminusRage", new Color(1f, 0.15f, 0.1f));
+            AbyssalAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
+            if (AbyssalAura)
+                AbyssalAura = CreateTintedEffect(AbyssalAura, "fxTerminusAbyssalAura",
+                    new Color(0.55f, 0.18f, 0.95f));
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
             if (ApoptosisEruption)
             {

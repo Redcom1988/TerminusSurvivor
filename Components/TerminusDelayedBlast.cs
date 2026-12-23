@@ -68,7 +68,7 @@ namespace TerminusSurvivor.Components
             {
                 Vector3 delta = end - start;
                 float length = delta.magnitude;
-                Vector3 direction = length > 0.01f ? delta / length : body.transform.forward;
+                Vector3 direction = length > 0.01f ? delta / length : body.gameObject.transform.forward;
                 Collider[] hits = Physics.OverlapCapsule(start, end, radius,
                     LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                 System.Collections.Generic.HashSet<HealthComponent> seen =

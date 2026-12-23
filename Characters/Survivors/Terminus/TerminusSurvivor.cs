@@ -178,7 +178,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Press again while empowered to kneel and end it. No cooldown.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
-                "Axe swings throw a damaging beam; Secondary hits pull nearby enemies in; " +
+                "Axe swings throw a damaging beam; Secondary hits burst in an abyssal explosion; " +
                 "Seismic Cleave slams and Shatterfall eruptions repeat at half damage. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier)} more <style=cIsUtility>Abyssal Energy</style>. " +
                 "Constantly drains energy; at 0, ramping damage eats health and shields until healing cannot keep up.</style>");
