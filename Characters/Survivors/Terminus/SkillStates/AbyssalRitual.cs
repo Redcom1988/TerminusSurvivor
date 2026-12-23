@@ -17,7 +17,7 @@ namespace TerminusSurvivor.SkillStates
         bool stopping;
         bool finished;
         GameObject siphonLoop;
-        GameObject ritualGround;
+        float ritualPulseTimer;
         TerminusAbyssalEnergyMeter meter;
 
         public bool IsChanneling
@@ -43,12 +43,10 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
-            if (isAuthority && TerminusEffects.AbyssalRitualGround && characterBody)
+            if (isAuthority && TerminusEffects.AbyssalRitualAoe && characterBody)
             {
-                float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-                ritualGround = TerminusEffects.SpawnAt(TerminusEffects.AbyssalRitualGround,
-                    characterBody.footPosition, Quaternion.identity,
-                    Vector3.one * (2.5f * sizeScale));
+                SpawnRitualAoe();
+                ritualPulseTimer = 0.55f;
             }
             if (characterBody)
                 characterBody.isSprinting = false;
@@ -85,6 +83,15 @@ namespace TerminusSurvivor.SkillStates
             }
             if (siphonLoop && characterBody)
                 TerminusSounds.UpdateBodyRtpc(siphonLoop, characterBody);
+            if (!finished && isAuthority && TerminusEffects.AbyssalRitualAoe && characterBody)
+            {
+                ritualPulseTimer -= Time.fixedDeltaTime;
+                if (ritualPulseTimer <= 0f)
+                {
+                    SpawnRitualAoe();
+                    ritualPulseTimer = 0.55f;
+                }
+            }
             if (finished)
                 return;
             if (fixedAge >= TerminusTuning.AbyssalRitualDuration)
@@ -95,6 +102,15 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.15f);
                 outer.SetNextStateToMain();
             }
+        }
+
+        void SpawnRitualAoe()
+        {
+            if (!characterBody || !TerminusEffects.AbyssalRitualAoe)
+                return;
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+            TerminusEffects.Spawn(TerminusEffects.AbyssalRitualAoe,
+                characterBody.footPosition, Quaternion.identity, 3.5f * sizeScale);
         }
 
         void FinishRitual()
@@ -124,9 +140,6 @@ namespace TerminusSurvivor.SkillStates
         {
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
-            if (ritualGround)
-                Destroy(ritualGround);
-            ritualGround = null;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             TerminusSounds.PlaySiphonEnd(characterBody,

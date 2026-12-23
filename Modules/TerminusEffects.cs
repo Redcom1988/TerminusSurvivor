@@ -35,7 +35,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject RageAura;
         internal static GameObject AbyssalAura;
-        internal static GameObject AbyssalRitualGround;
+        internal static GameObject AbyssalRitualAoe;
         internal static GameObject AbyssalBurst;
         internal static GameObject AbyssalFaultLine;
         internal static GameObject FaultLine;
@@ -196,12 +196,12 @@ namespace TerminusSurvivor.Modules
             if (AbyssalAura)
                 AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
                     abyssalPurple, true);
-            AbyssalRitualGround = Load("RoR2/Base/Characters/Vagrant/VagrantNovaAreaIndicator.prefab");
-            if (!AbyssalRitualGround)
-                AbyssalRitualGround = Load("RoR2/Base/Characters/Brother/BrotherRing.prefab");
-            if (AbyssalRitualGround)
-                AbyssalRitualGround = CreateTintedVisual(AbyssalRitualGround,
-                    "fxTerminusAbyssalRitualGround", new Color(0.45f, 0.12f, 0.85f), true);
+            AbyssalRitualAoe = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
+            if (!AbyssalRitualAoe)
+                AbyssalRitualAoe = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
+            if (AbyssalRitualAoe)
+                AbyssalRitualAoe = CreateTintedEffect(AbyssalRitualAoe,
+                    "fxTerminusAbyssalRitualAoe", new Color(0.45f, 0.12f, 0.85f), true);
             AbyssalBurst = Load("RoR2/Base/Characters/ImpBoss/Skills/ImpVoidspikeExplosion.prefab");
             if (AbyssalBurst)
             {

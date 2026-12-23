@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.7 - Abyssal Ritual pulses AOE VFX instead of a ground decal
+
+- Version 0.15.7.
+- Abyssal Ritual no longer spawns a flat ground decal. It now pulses a purple-tinted `LoaderGroundSlam` AOE shockwave around Terminus every 0.55s while channeling.
+
 ## 0.15.6 - Lower Abyssal beam to 250% damage
 
 - Version 0.15.6.
