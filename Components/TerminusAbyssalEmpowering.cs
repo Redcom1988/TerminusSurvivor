@@ -1,4 +1,5 @@
 using RoR2;
+using RoR2.Skills;
 using TerminusSurvivor.Modules;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -12,6 +13,13 @@ namespace TerminusSurvivor.Components
     /// </summary>
     public class TerminusAbyssalEmpowering : MonoBehaviour
     {
+        // Read by SubSkillsDisplay to list the transformed skills in its
+        // character-select Extra Skills tab and pause-menu Abilities panel.
+        public SkillDef[] primarySkillOverrides;
+        public SkillDef[] secondarySkillOverrides;
+        public SkillDef[] utilitySkillOverrides;
+        public SkillDef[] specialSkillOverrides;
+
         CharacterBody body;
         float auraTimer;
         bool lastEmpowered;

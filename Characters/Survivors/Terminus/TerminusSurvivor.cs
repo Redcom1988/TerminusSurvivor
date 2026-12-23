@@ -1163,34 +1163,50 @@ namespace TerminusSurvivor.Survivors.Terminus
 
         void RegisterSkillTransforms()
         {
-            TerminusSkillTransforms.Register(MassacreAxeDef,
-                TerminusSkillTransforms.Create(MassacreAxeDef, "TerminusAbyssalMassacreAxe",
-                    TokenPrefix + "PRIMARY_EMPOWERED_NAME", TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING"));
-            TerminusSkillTransforms.Register(SeismicCleaveDef,
-                TerminusSkillTransforms.Create(SeismicCleaveDef, "TerminusAbyssalSeismicCleave",
-                    TokenPrefix + "CLEAVE_EMPOWERED_NAME", TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING", "KEYWORD_HEAVY"));
-            TerminusSkillTransforms.Register(CalamityBlastDef,
-                TerminusSkillTransforms.Create(CalamityBlastDef, "TerminusAbyssalCalamityBlast",
-                    TokenPrefix + "SECONDARY_EMPOWERED_NAME", TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON"));
-            TerminusSkillTransforms.Register(CalamitySupernovaDef,
-                TerminusSkillTransforms.Create(CalamitySupernovaDef, "TerminusAbyssalCalamitySupernova",
-                    TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON"));
-            TerminusSkillTransforms.Register(ShatterfallDef,
-                TerminusSkillTransforms.Create(ShatterfallDef, "TerminusAbyssalShatterfall",
-                    TokenPrefix + "UTILITY_EMPOWERED_NAME", TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING"));
-            TerminusSkillTransforms.Register(BoulderRollDef,
-                TerminusSkillTransforms.Create(BoulderRollDef, "TerminusAbyssalBoulderRoll",
-                    TokenPrefix + "BOULDER_EMPOWERED_NAME", TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING"));
-            TerminusSkillTransforms.Register(AbyssalRitualDef,
-                TerminusSkillTransforms.Create(AbyssalRitualDef, "TerminusAbyssalDismissal",
-                    TokenPrefix + "RITUAL_EMPOWERED_NAME", TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                    "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON"));
+            SkillDef primary = TerminusSkillTransforms.Create(MassacreAxeDef,
+                "TerminusAbyssalMassacreAxe",
+                TokenPrefix + "PRIMARY_EMPOWERED_NAME", TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
+            TerminusSkillTransforms.Register(MassacreAxeDef, primary);
+            SkillDef cleave = TerminusSkillTransforms.Create(SeismicCleaveDef,
+                "TerminusAbyssalSeismicCleave",
+                TokenPrefix + "CLEAVE_EMPOWERED_NAME", TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING", "KEYWORD_HEAVY");
+            TerminusSkillTransforms.Register(SeismicCleaveDef, cleave);
+            SkillDef blast = TerminusSkillTransforms.Create(CalamityBlastDef,
+                "TerminusAbyssalCalamityBlast",
+                TokenPrefix + "SECONDARY_EMPOWERED_NAME", TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON");
+            TerminusSkillTransforms.Register(CalamityBlastDef, blast);
+            SkillDef supernova = TerminusSkillTransforms.Create(CalamitySupernovaDef,
+                "TerminusAbyssalCalamitySupernova",
+                TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON");
+            TerminusSkillTransforms.Register(CalamitySupernovaDef, supernova);
+            SkillDef shatterfall = TerminusSkillTransforms.Create(ShatterfallDef,
+                "TerminusAbyssalShatterfall",
+                TokenPrefix + "UTILITY_EMPOWERED_NAME", TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
+            TerminusSkillTransforms.Register(ShatterfallDef, shatterfall);
+            SkillDef boulder = TerminusSkillTransforms.Create(BoulderRollDef,
+                "TerminusAbyssalBoulderRoll",
+                TokenPrefix + "BOULDER_EMPOWERED_NAME", TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING");
+            TerminusSkillTransforms.Register(BoulderRollDef, boulder);
+            SkillDef dismissal = TerminusSkillTransforms.Create(AbyssalRitualDef,
+                "TerminusAbyssalDismissal",
+                TokenPrefix + "RITUAL_EMPOWERED_NAME", TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON");
+            TerminusSkillTransforms.Register(AbyssalRitualDef, dismissal);
+
+            TerminusAbyssalEmpowering catalog =
+                bodyPrefab ? bodyPrefab.GetComponent<TerminusAbyssalEmpowering>() : null;
+            if (!catalog)
+                return;
+            catalog.primarySkillOverrides = new[] { primary, cleave };
+            catalog.secondarySkillOverrides = new[] { blast, supernova };
+            catalog.utilitySkillOverrides = new[] { shatterfall, boulder };
+            catalog.specialSkillOverrides = new[] { dismissal };
         }
 
         void RegisterSkills(SkillSlot slot, params SkillDef[] skills)

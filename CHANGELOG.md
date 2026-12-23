@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.5 - Expose Abyssal skill transforms to SubSkillsDisplay
+
+- Version 0.15.5.
+- Added `primarySkillOverrides`, `secondarySkillOverrides`, `utilitySkillOverrides`, and `specialSkillOverrides` fields on `TerminusAbyssalEmpowering` and populated them with the transformed SkillDefs. `SubSkillsDisplay` reads these body-component fields and now lists the Abyssal transformed skills in its character-select Extra Skills tab and pause-menu Abilities panel.
+
 ## 0.15.4 - Skill transforms, beam grounding, visible Secondary burst and fault-line echo
 
 - Version 0.15.4.
