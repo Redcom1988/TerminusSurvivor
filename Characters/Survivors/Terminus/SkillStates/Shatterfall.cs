@@ -108,6 +108,7 @@ namespace TerminusSurvivor.SkillStates
         }
 
         int animPhase;
+        float apexStartAge = -1f;
         float recoveryTimer;
         float damageCoefficient;
         Vector3 slamPosition;
@@ -185,6 +186,7 @@ namespace TerminusSurvivor.SkillStates
                 return;
             }
             animPhase = 0;
+            apexStartAge = -1f;
             UpdateLeapAnimation();
         }
 
@@ -193,14 +195,28 @@ namespace TerminusSurvivor.SkillStates
             if (!characterMotor)
                 return;
             float vertical = characterMotor.velocity.y;
-            int phase = vertical > 3f ? 1 : (vertical > -3f ? 2 : 3);
+            int phase;
+            if (vertical > TerminusTuning.ShatterfallApexEntrySpeed)
+                phase = 1;
+            else if (apexStartAge < 0f)
+            {
+                // Start the spin at the top of the rise and let the whole clip
+                // play. Do not switch to Slam just because vertical speed crosses
+                // zero; the old narrow window cut the spin off before it showed.
+                apexStartAge = fixedAge;
+                phase = 2;
+            }
+            else if (fixedAge - apexStartAge < TerminusTuning.ShatterfallApexSpinDuration)
+                phase = 2;
+            else
+                phase = 3;
             if (phase == animPhase)
                 return;
             animPhase = phase;
             if (phase == 1)
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Roll", 0.1f);
             else if (phase == 2)
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.1f);
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Apex", 0.03f);
             else
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Slam", 0.1f);
         }

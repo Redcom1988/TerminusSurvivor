@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.1 - Shatterfall apex spin plays in full
+
+- Version 0.14.1.
+- Shatterfall now enters the `Apex` animation below 12 m/s upward speed and holds it for 0.5s instead of switching at the old narrow -3 to +3 m/s window.
+- Shortened the Apex crossfade to 0.03s so the full 360-degree body spin is visible. The body still faces the aim normally; only the existing animation spins.
+- Added `ShatterfallApexEntrySpeed` and `ShatterfallApexSpinDuration`.
+
 ## 0.14.0 - Siphon Parry removed; Oathbound Counter Special and Boulder Roll Utility
 
 - Version 0.14.0.
