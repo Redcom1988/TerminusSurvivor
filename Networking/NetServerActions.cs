@@ -409,7 +409,12 @@ namespace TerminusSurvivor.Networking
                     }
                     TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
                     if (oathCharges)
-                        oathCharges.AddCharge(TerminusTuning.UndyingOathChargeFractionPerInterval);
+                    {
+                        float chargeGain = TerminusTuning.UndyingOathChargeFractionPerInterval;
+                        if (TerminusTalent.Has(body, TerminusTalent.Talent.Undying))
+                            chargeGain *= TerminusTuning.UndyingAbyssalChargeGainMultiplier;
+                        oathCharges.AddCharge(chargeGain);
+                    }
                     int maxStacks = Mathf.Max(1, TerminusTuning.UndyingOathMaxStacks);
                     int currentStacks = TerminusBuffs.Oath
                         ? Mathf.Clamp(body.GetBuffCount(TerminusBuffs.Oath.buffIndex), 0, maxStacks) : 0;

@@ -133,7 +133,7 @@ namespace TerminusSurvivor.Components
                     TerminusCalamityCharge chargeComponent = charges ? charges : body.GetComponent<TerminusCalamityCharge>();
                     if (chargeComponent)
                         multiplier += chargeComponent.EffectiveCharges *
-                            TerminusTuning.UndyingSiphonRefillMultiplierPerCharge;
+                            TerminusTuning.UndyingAbyssalRefillMultiplierPerCharge;
                 }
                 return multiplier;
             }
@@ -212,7 +212,7 @@ namespace TerminusSurvivor.Components
             bool draining = active || oathDrain;
             if (draining)
             {
-                float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
+                float drainMultiplier = IsUndying ? TerminusTuning.UndyingAbyssalDrainMultiplier : 1f;
                 meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
                 if (NetworkServer.active && active)
                 {
@@ -347,7 +347,7 @@ namespace TerminusSurvivor.Components
             // Proportional to absorbed damage, not whole charges per threshold.
             if (charges)
             {
-                float gainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonChargeGainMultiplier : 1f;
+                float gainMultiplier = IsUndying ? TerminusTuning.UndyingAbyssalChargeGainMultiplier : 1f;
                 charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier * gainMultiplier);
             }
 

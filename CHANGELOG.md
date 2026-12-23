@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.5 - Undying strengthens Abyssal Energy skills; clearer wording
+
+- Version 0.14.5.
+- Renamed the Undying tuning keys to `UndyingAbyssalChargeGainMultiplier`, `UndyingAbyssalDrainMultiplier`, and `UndyingAbyssalRefillMultiplierPerCharge`.
+- Undying now improves both Abyssal Energy skills, not only Power Siphon: Power Siphon absorbs and Oathbound Counter per-second ticks both get +50% Calamity Charge. Both Special skills get -20% Abyssal Energy drain, and refill gets +10% per effective held charge.
+- Rewrote the Undying talent text, Abyssal Armor keyword, and README to say Abyssal Energy skills instead of only Siphon.
+
 ## 0.14.4 - Overhaul Apoptosis hit and kill tuning; base hit gain for all talents
 
 - Version 0.14.4.

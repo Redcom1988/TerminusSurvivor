@@ -193,7 +193,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",
                 "<style=cKeywordName>Abyssal Armor</style><style=cSub>Each held Calamity Charge grants " +
-                $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> and improves Power Siphon. " +
+                $"<style=cIsHealing>{Number(TerminusTuning.UndyingArmorPerCharge)} armor</style> and strengthens " +
+                "<style=cIsUtility>Abyssal Energy</style> skills. " +
                 $"Charges past {TerminusTuning.MaxCharges} give less armor.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_UNDYING_VITALITY",
                 "<style=cKeywordName>Undying Vitality</style><style=cSub>Each stack grants " +
@@ -201,8 +202,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Kills grant stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent at the next stage.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and improve Siphon. " +
-                "Kills grant <style=cIsUtility>Undying Vitality</style> stacks that become permanent after changing stages.");
+                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and empower " +
+                "<style=cIsUtility>Abyssal Energy</style> skills. Kills grant <style=cIsUtility>Undying Vitality</style> " +
+                "stacks that become permanent after changing stages.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
@@ -1033,7 +1035,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             };
             UndyingDef.keywordTokens = new[]
             {
-                TokenPrefix + "KEYWORD_ABYSSAL_ARMOR", TokenPrefix + "KEYWORD_UNDYING_VITALITY"
+                TokenPrefix + "KEYWORD_ABYSSAL_ARMOR", TokenPrefix + "KEYWORD_UNDYING_VITALITY",
+                TokenPrefix + "KEYWORD_SIPHON"
             };
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");

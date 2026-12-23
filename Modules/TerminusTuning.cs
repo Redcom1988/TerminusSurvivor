@@ -26,11 +26,11 @@ namespace TerminusSurvivor.Modules
         public static int UndyingHealthStackCap = 500;
         // At stage start, keep this share of stacks gained during the stage.
         public static float UndyingStageStackKeepFraction = 0.75f;
-        // Siphon synergy for Undying.
-        public static float UndyingSiphonChargeGainMultiplier = 1.5f;
-        public static float UndyingSiphonDrainMultiplier = 0.8f;
-        // Each effective held charge adds this much to the Siphon refill multiplier.
-        public static float UndyingSiphonRefillMultiplierPerCharge = 0.1f;
+        // Abyssal Energy synergy for Undying (Power Siphon and Oathbound Counter).
+        public static float UndyingAbyssalChargeGainMultiplier = 1.5f;
+        public static float UndyingAbyssalDrainMultiplier = 0.8f;
+        // Each effective held charge adds this much to the Abyssal Energy refill multiplier.
+        public static float UndyingAbyssalRefillMultiplierPerCharge = 0.1f;
         public static float AxeChargeFractionPerHit = 0.2f;
         public static int AxeChargeHitsPerSwingCap = 4;
         // Charges past the base cap are worth less armor (diminishing returns).
