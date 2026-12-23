@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1 - Fix Abyssal beam startup crash
+
+- Version 0.15.1.
+- Replaced `DamageTypeCombo.GenericPrimary` with an explicit `new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Primary)` in `Projectiles.Init`. The publicized static field threw `FieldAccessException` at plugin startup.
+
 ## 0.15.0 - Abyssal Ritual and Abyssal Empowering replace Oathbound Counter
 
 - Version 0.15.0.

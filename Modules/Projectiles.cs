@@ -98,7 +98,8 @@ namespace TerminusSurvivor.Modules
                 timer.duration = 0.3f;
                 ProjectileDamage beamDamage = AbyssalBeamPrefab.GetComponent<ProjectileDamage>();
                 if (beamDamage)
-                    beamDamage.damageType = DamageTypeCombo.GenericPrimary;
+                    beamDamage.damageType = new DamageTypeCombo(DamageType.Generic,
+                        DamageTypeExtended.Generic, DamageSource.Primary);
                 Content.AddProjectilePrefab(AbyssalBeamPrefab);
             }
             Log.Message("Created the Terminus Calamity Blast and Supernova projectiles.");
