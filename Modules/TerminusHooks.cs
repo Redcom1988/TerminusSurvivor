@@ -179,7 +179,7 @@ namespace TerminusSurvivor.Modules
                 if (apoptosis)
                     apoptosis.TryInterceptLethal(damageInfo, self);
 
-                TerminusSiphonMeter siphon = self.body.GetComponent<TerminusSiphonMeter>();
+                TerminusAbyssalEnergyMeter siphon = self.body.GetComponent<TerminusAbyssalEnergyMeter>();
                 if (siphon)
                     siphon.TryAbsorbHit(damageInfo);
 

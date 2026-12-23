@@ -80,7 +80,7 @@ namespace TerminusSurvivor.Modules
                     TerminusHealth.HealFraction(health, per);
                 }
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
-                TerminusSiphonMeter.RefundHitEnergy(attacker);
+                TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker);
                 if (hitIndex == 0)
                 {
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
@@ -109,7 +109,7 @@ namespace TerminusSurvivor.Modules
                             decimation ? TerminusTuning.DecimationBlastHealFraction
                                        : TerminusTuning.BlastHealFraction);
                     }
-                    TerminusSiphonMeter.RefundHitEnergy(attacker, 1,
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker, 1,
                         TerminusTuning.BlastMeterRefundFraction);
                 }
             }
@@ -117,7 +117,7 @@ namespace TerminusSurvivor.Modules
             if (info.HasModdedDamageType(BoulderHit))
             {
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
-                TerminusSiphonMeter.RefundHitEnergy(attacker);
+                TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker);
             }
 
         }

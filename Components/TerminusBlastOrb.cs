@@ -56,7 +56,7 @@ namespace TerminusSurvivor.Components
                     TerminusHealth.HealFraction(ownerBody.healthComponent, heal);
                 }
                 TerminusSounds.PlayCalamityImpact(ownerBody, transform.position, 1);
-                TerminusSiphonMeter.RefundHitEnergy(ownerBody, 1,
+                TerminusAbyssalEnergyMeter.RefundHitEnergy(ownerBody, 1,
                     TerminusTuning.BlastMeterRefundFraction);
                 return;
             }

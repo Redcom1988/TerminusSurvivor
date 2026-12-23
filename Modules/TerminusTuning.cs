@@ -181,9 +181,6 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallCooldown = 10f;
         public static float ShatterfallLeapDuration = 0.45f;
         public static float CrushStun = 1.5f;
-        // Heal per enemy hit by the slam or fault line, capped per cast.
-        public static float ShatterfallHealFractionPerHit = 0.02f;
-        public static int ShatterfallHealHitCap = 4;
 
         // Power Siphon. Abyssal Energy is stored in meter points (0-100).
         public static float SiphonMaxPoints = 100f;

@@ -10,11 +10,11 @@ namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
     /// Special: raises the Siphon funnel while the button is held.
-    /// The meter itself lives on TerminusSiphonMeter.
+    /// The meter itself lives on TerminusAbyssalEnergyMeter.
     /// </summary>
     public class PowerSiphon : BaseSkillState
     {
-        TerminusSiphonMeter meter;
+        TerminusAbyssalEnergyMeter meter;
         bool raised;
         GameObject siphonLoop;
         TerminusSiphonDebugOverlay debugOverlay;
@@ -97,7 +97,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            meter = GetComponent<TerminusSiphonMeter>();
+            meter = GetComponent<TerminusAbyssalEnergyMeter>();
             // Only the owner and the server decide whether the meter can raise.
             // A remote observer copy must still enter the state for animation.
             if (meter && !meter.CanActivate && (isAuthority || NetworkServer.active))

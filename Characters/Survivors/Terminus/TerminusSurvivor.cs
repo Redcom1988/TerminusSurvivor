@@ -300,8 +300,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             if (!bodyPrefab.GetComponent<TerminusCalamityCharge>())
                 bodyPrefab.AddComponent<TerminusCalamityCharge>();
-            if (!bodyPrefab.GetComponent<TerminusSiphonMeter>())
-                bodyPrefab.AddComponent<TerminusSiphonMeter>();
+            if (!bodyPrefab.GetComponent<TerminusAbyssalEnergyMeter>())
+                bodyPrefab.AddComponent<TerminusAbyssalEnergyMeter>();
             if (!bodyPrefab.GetComponent<TerminusApoptosis>())
                 bodyPrefab.AddComponent<TerminusApoptosis>();
             if (!bodyPrefab.GetComponent<TerminusTalent>())
@@ -937,114 +937,66 @@ namespace TerminusSurvivor.Survivors.Terminus
                 ?? LoadVanillaIcon("RoR2/Base/Commando/CommandoBodyBarrage.asset");
             Sprite passiveIcon = Modules.TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png") ?? primaryIcon;
 
-            MassacreAxeDef = CreateSkill("TerminusMassacreAxe",
+            MassacreAxeDef = CreatePrimarySkill("TerminusMassacreAxe",
                 TokenPrefix + "PRIMARY_NAME", TokenPrefix + "PRIMARY_DESCRIPTION",
-                typeof(MassacreAxe), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
-            MassacreAxeDef.cancelSprintingOnActivation = true;
-            MassacreAxeDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
+                typeof(MassacreAxe), primaryIcon, "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
 
-            SeismicCleaveDef = CreateSkill("TerminusSeismicCleave",
+            SeismicCleaveDef = CreatePrimarySkill("TerminusSeismicCleave",
                 TokenPrefix + "CLEAVE_NAME", TokenPrefix + "CLEAVE_DESCRIPTION",
-                typeof(SeismicCleave), "Weapon", 1, 0f, 0, 0, true, primaryIcon);
-            SeismicCleaveDef.cancelSprintingOnActivation = true;
-            SeismicCleaveDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING", TokenPrefix + "KEYWORD_HEAVY" };
+                typeof(SeismicCleave), primaryIcon,
+                "KEYWORD_FLEETING", "KEYWORD_GROUNDING", "KEYWORD_HEAVY");
 
-            CalamityBlastDef = CreateSkill("TerminusCalamityBlast",
+            CalamityBlastDef = CreateSecondarySkill("TerminusCalamityBlast",
                 TokenPrefix + "SECONDARY_NAME", TokenPrefix + "SECONDARY_DESCRIPTION",
-                typeof(CalamityBlast), "Secondary", 1, TerminusTuning.BlastCooldown, 1, 1, true, secondaryIcon);
-            CalamityBlastDef.cancelSprintingOnActivation = true;
-            CalamityBlastDef.canceledFromSprinting = false;
-            CalamityBlastDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
+                typeof(CalamityBlast), TerminusTuning.BlastCooldown, secondaryIcon,
+                "KEYWORD_SIPHON");
 
-            CalamitySupernovaDef = CreateSkill("TerminusCalamitySupernova",
+            CalamitySupernovaDef = CreateSecondarySkill("TerminusCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_NAME", TokenPrefix + "SUPERNOVA_DESCRIPTION",
-                typeof(CalamitySupernova), "Secondary", 1, TerminusTuning.SupernovaCooldown, 1, 1, true, secondaryIcon);
-            CalamitySupernovaDef.cancelSprintingOnActivation = true;
-            CalamitySupernovaDef.canceledFromSprinting = false;
-            CalamitySupernovaDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
+                typeof(CalamitySupernova), TerminusTuning.SupernovaCooldown, secondaryIcon,
+                "KEYWORD_SIPHON");
 
-            ShatterfallDef = CreateSkill("TerminusShatterfall",
+            ShatterfallDef = CreateUtilitySkill("TerminusShatterfall",
                 TokenPrefix + "UTILITY_NAME", TokenPrefix + "UTILITY_DESCRIPTION",
-                typeof(Shatterfall), "Utility", 1, TerminusTuning.ShatterfallCooldown, 1, 1, true, utilityIcon);
-            ShatterfallDef.cancelSprintingOnActivation = true;
-            // Using one stock must not wipe the recharge progress of the next.
-            ShatterfallDef.resetCooldownTimerOnUse = false;
-            // One press, one leap: holding must not drain every stock.
-            ShatterfallDef.mustKeyPress = true;
-            ShatterfallDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
+                typeof(Shatterfall), TerminusTuning.ShatterfallCooldown, utilityIcon,
+                "KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
 
-            BoulderRollDef = CreateSkill("TerminusBoulderRoll",
+            BoulderRollDef = CreateUtilitySkill("TerminusBoulderRoll",
                 TokenPrefix + "BOULDER_NAME", TokenPrefix + "BOULDER_DESCRIPTION",
-                typeof(BoulderRoll), "Utility", 1, TerminusTuning.BoulderCooldown, 1, 1, true, utilityIcon);
-            BoulderRollDef.cancelSprintingOnActivation = true;
-            BoulderRollDef.resetCooldownTimerOnUse = false;
-            BoulderRollDef.mustKeyPress = true;
-            BoulderRollDef.keywordTokens = new string[0];
+                typeof(BoulderRoll), TerminusTuning.BoulderCooldown, utilityIcon);
 
-            UndyingOathDef = CreateSkill("TerminusUndyingOath",
+            UndyingOathDef = CreateSpecialSkill("TerminusUndyingOath",
                 TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
-                typeof(UndyingOath), "Special", 1, 0f, 0, 0, true, specialIcon);
-            UndyingOathDef.cancelSprintingOnActivation = true;
-            UndyingOathDef.canceledFromSprinting = true;
-            UndyingOathDef.dontAllowPastMaxStocks = true;
-            UndyingOathDef.beginSkillCooldownOnSkillEnd = false;
-            UndyingOathDef.mustKeyPress = true;
-            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_SIPHON", TokenPrefix + "KEYWORD_GROUNDING" };
+                typeof(UndyingOath), 0f, specialIcon, false,
+                "KEYWORD_OATH", "KEYWORD_SIPHON", "KEYWORD_GROUNDING");
             // Oath stacks use the same icon as Oathbound Counter.
             if (Modules.TerminusBuffs.Oath)
                 Modules.TerminusBuffs.Oath.iconSprite = specialIcon;
 
-            PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
+            PowerSiphonDef = CreateSpecialSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
-                typeof(PowerSiphon), "Special", 1, 1f, 0, 0, true, specialIcon);
-            PowerSiphonDef.cancelSprintingOnActivation = true;
-            // Like Drogoz's Salvo: starting a sprint cancels the channel.
-            PowerSiphonDef.canceledFromSprinting = true;
-            PowerSiphonDef.dontAllowPastMaxStocks = true;
-            PowerSiphonDef.beginSkillCooldownOnSkillEnd = true;
-            // Holding the key must not re-trigger the state (sound and VFX spam).
-            PowerSiphonDef.mustKeyPress = true;
-            PowerSiphonDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
+                typeof(PowerSiphon), 1f, specialIcon, true, "KEYWORD_SIPHON");
 
-            Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef, SeismicCleaveDef);
-            Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef, CalamitySupernovaDef);
-            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef, BoulderRollDef);
-            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, UndyingOathDef);
-
-            ((TerminusSkillDef)MassacreAxeDef).slot = SkillSlot.Primary;
-            ((TerminusSkillDef)SeismicCleaveDef).slot = SkillSlot.Primary;
-            ((TerminusSkillDef)CalamityBlastDef).slot = SkillSlot.Secondary;
-            ((TerminusSkillDef)CalamitySupernovaDef).slot = SkillSlot.Secondary;
-            ((TerminusSkillDef)ShatterfallDef).slot = SkillSlot.Utility;
-            ((TerminusSkillDef)BoulderRollDef).slot = SkillSlot.Utility;
-            ((TerminusSkillDef)PowerSiphonDef).slot = SkillSlot.Special;
-            ((TerminusSkillDef)UndyingOathDef).slot = SkillSlot.Special;
+            RegisterSkills(SkillSlot.Primary, MassacreAxeDef, SeismicCleaveDef);
+            RegisterSkills(SkillSlot.Secondary, CalamityBlastDef, CalamitySupernovaDef);
+            RegisterSkills(SkillSlot.Utility, ShatterfallDef, BoulderRollDef);
+            RegisterSkills(SkillSlot.Special, PowerSiphonDef, UndyingOathDef);
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
 
-            UndyingDef = CreateSkill("TerminusUndying",
-                TokenPrefix + "TALENT_UNDYING_NAME", TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
-            CrushDef = CreateSkill("TerminusCrush",
-                TokenPrefix + "TALENT_CRUSH_NAME", TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
-            DecimationDef = CreateSkill("TerminusDecimation",
-                TokenPrefix + "TALENT_DECIMATION_NAME", TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
-            SeethingRageDef = CreateSkill("TerminusSeethingRage",
-                TokenPrefix + "TALENT_SEETHINGRAGE_NAME", TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                typeof(TalentState), "Weapon", 0, 0f, 0, 0, false, null);
+            UndyingDef = CreateTalentSkill("TerminusUndying",
+                TokenPrefix + "TALENT_UNDYING_NAME", TokenPrefix + "TALENT_UNDYING_DESCRIPTION");
+            CrushDef = CreateTalentSkill("TerminusCrush",
+                TokenPrefix + "TALENT_CRUSH_NAME", TokenPrefix + "TALENT_CRUSH_DESCRIPTION");
+            DecimationDef = CreateTalentSkill("TerminusDecimation",
+                TokenPrefix + "TALENT_DECIMATION_NAME", TokenPrefix + "TALENT_DECIMATION_DESCRIPTION");
+            SeethingRageDef = CreateTalentSkill("TerminusSeethingRage",
+                TokenPrefix + "TALENT_SEETHINGRAGE_NAME", TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION");
             Modules.Skills.AddSkillsToFamily(talent.skillFamily,
                 UndyingDef, CrushDef, DecimationDef, SeethingRageDef);
-            CrushDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAVY", "KEYWORD_STUNNING", "KEYWORD_WEAK", TokenPrefix + "KEYWORD_GROUNDING" };
-            SeethingRageDef.keywordTokens = new[]
-            {
-                TokenPrefix + "KEYWORD_RAGE", TokenPrefix + "KEYWORD_SEETHING"
-            };
-            UndyingDef.keywordTokens = new[]
-            {
-                TokenPrefix + "KEYWORD_ABYSSAL_ARMOR", TokenPrefix + "KEYWORD_UNDYING_VITALITY",
-                TokenPrefix + "KEYWORD_SIPHON"
-            };
+            CrushDef.keywordTokens = KeywordsWithBuiltIns(
+                new[] { "KEYWORD_STUNNING", "KEYWORD_WEAK" }, "KEYWORD_HEAVY", "KEYWORD_GROUNDING");
+            SeethingRageDef.keywordTokens = Keywords("KEYWORD_RAGE", "KEYWORD_SEETHING");
+            UndyingDef.keywordTokens = Keywords("KEYWORD_ABYSSAL_ARMOR", "KEYWORD_UNDYING_VITALITY", "KEYWORD_SIPHON");
             UndyingDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png");
             CrushDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Crush.png");
             DecimationDef.icon = Modules.TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Decimation.png");
@@ -1070,6 +1022,108 @@ namespace TerminusSurvivor.Survivors.Terminus
             {
                 Log.Warning($"Could not load icon {path}: {exception.Message}");
                 return null;
+            }
+        }
+
+        static string[] Keywords(params string[] localKeys)
+        {
+            string[] tokens = new string[localKeys.Length];
+            for (int i = 0; i < localKeys.Length; i++)
+                tokens[i] = TokenPrefix + localKeys[i];
+            return tokens;
+        }
+
+        static string[] KeywordsWithBuiltIns(string[] builtIns, params string[] localKeys)
+        {
+            string[] local = Keywords(localKeys);
+            if (builtIns == null || builtIns.Length == 0)
+                return local;
+            string[] tokens = new string[builtIns.Length + local.Length];
+            builtIns.CopyTo(tokens, 0);
+            local.CopyTo(tokens, builtIns.Length);
+            return tokens;
+        }
+
+        SkillDef CreatePrimarySkill(string name, string nameToken, string descToken,
+            System.Type stateType, Sprite icon, params string[] keywords)
+        {
+            SkillDef skill = CreateSkill(name, nameToken, descToken, stateType, "Weapon",
+                1, 0f, 0, 0, true, icon);
+            skill.cancelSprintingOnActivation = true;
+            skill.keywordTokens = Keywords(keywords);
+            return skill;
+        }
+
+        SkillDef CreateSecondarySkill(string name, string nameToken, string descToken,
+            System.Type stateType, float cooldown, Sprite icon, params string[] keywords)
+        {
+            SkillDef skill = CreateSkill(name, nameToken, descToken, stateType, "Secondary",
+                1, cooldown, 1, 1, true, icon);
+            skill.cancelSprintingOnActivation = true;
+            skill.canceledFromSprinting = false;
+            skill.keywordTokens = Keywords(keywords);
+            return skill;
+        }
+
+        SkillDef CreateUtilitySkill(string name, string nameToken, string descToken,
+            System.Type stateType, float cooldown, Sprite icon, params string[] keywords)
+        {
+            SkillDef skill = CreateSkill(name, nameToken, descToken, stateType, "Utility",
+                1, cooldown, 1, 1, true, icon);
+            skill.cancelSprintingOnActivation = true;
+            // Using one stock must not wipe the recharge progress of the next.
+            skill.resetCooldownTimerOnUse = false;
+            // One press, one cast: holding must not drain every stock.
+            skill.mustKeyPress = true;
+            skill.keywordTokens = Keywords(keywords);
+            return skill;
+        }
+
+        SkillDef CreateSpecialSkill(string name, string nameToken, string descToken,
+            System.Type stateType, float cooldown, Sprite icon, bool beginCooldownOnSkillEnd,
+            params string[] keywords)
+        {
+            SkillDef skill = CreateSkill(name, nameToken, descToken, stateType, "Special",
+                1, cooldown, 0, 0, true, icon);
+            skill.cancelSprintingOnActivation = true;
+            // Like Drogoz's Salvo: starting a sprint cancels the channel.
+            skill.canceledFromSprinting = true;
+            skill.dontAllowPastMaxStocks = true;
+            skill.beginSkillCooldownOnSkillEnd = beginCooldownOnSkillEnd;
+            // Holding the key must not re-trigger the state.
+            skill.mustKeyPress = true;
+            skill.keywordTokens = Keywords(keywords);
+            return skill;
+        }
+
+        SkillDef CreateTalentSkill(string name, string nameToken, string descToken)
+        {
+            return CreateSkill(name, nameToken, descToken, typeof(TalentState), "Weapon",
+                0, 0f, 0, 0, false, null);
+        }
+
+        void RegisterSkills(SkillSlot slot, params SkillDef[] skills)
+        {
+            for (int i = 0; i < skills.Length; i++)
+            {
+                TerminusSkillDef skill = skills[i] as TerminusSkillDef;
+                if (skill)
+                    skill.slot = slot;
+            }
+            switch (slot)
+            {
+                case SkillSlot.Primary:
+                    Modules.Skills.AddPrimarySkills(bodyPrefab, skills);
+                    break;
+                case SkillSlot.Secondary:
+                    Modules.Skills.AddSecondarySkills(bodyPrefab, skills);
+                    break;
+                case SkillSlot.Utility:
+                    Modules.Skills.AddUtilitySkills(bodyPrefab, skills);
+                    break;
+                case SkillSlot.Special:
+                    Modules.Skills.AddSpecialSkills(bodyPrefab, skills);
+                    break;
             }
         }
 

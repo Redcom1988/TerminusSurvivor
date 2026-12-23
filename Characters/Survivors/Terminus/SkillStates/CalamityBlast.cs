@@ -230,7 +230,7 @@ namespace TerminusSurvivor.SkillStates
                 {
                     // Keep the owner's Siphon HUD responsive; the server event
                     // applies the authoritative meter and rewards.
-                    TerminusSiphonMeter.RefundHitEnergy(characterBody, 1,
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(characterBody, 1,
                         TerminusTuning.BlastMeterRefundFraction);
                 }
 

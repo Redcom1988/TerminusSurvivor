@@ -17,7 +17,7 @@ namespace TerminusSurvivor.Components
         public float apoptosis;
         public int reanimateTriggersThisStage;
         public float calamityProgress;
-        public float siphonMeter = TerminusTuning.SiphonMaxPoints;
+        public float abyssalEnergy = TerminusTuning.SiphonMaxPoints;
         public int undyingPermanentStacks;
         public int undyingStageStacks;
         // Guards the stage-start roll so it runs once per stage even when

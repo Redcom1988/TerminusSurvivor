@@ -1,12 +1,22 @@
 # Changelog
 
+## 0.14.7 - Shatterfall no longer heals on hit; Abyssal Energy naming; skill-def helpers
+
+- Version 0.14.7.
+- Removed Shatterfall slam and fault-line healing from `NetServerActions`.
+- Deleted `ShatterfallHealFractionPerHit` and `ShatterfallHealHitCap`.
+- Shatterfall hits still restore Apoptosis and the 2% Abyssal Energy hit refund, but heal nothing.
+- Renamed the energy meter component to `TerminusAbyssalEnergyMeter` and the saved meter field to `abyssalEnergy`. There is no meter named "eruption meter"; eruption hits only refund Abyssal Energy through the normal hit rule.
+- Added skill-def helpers in `TerminusSurvivor`: `CreatePrimarySkill`, `CreateSecondarySkill`, `CreateUtilitySkill`, `CreateSpecialSkill`, `CreateTalentSkill`, `Keywords`, `KeywordsWithBuiltIns`, and `RegisterSkills`.
+- `InitializeSkills` now sets common sprint, cooldown, stock, keyword, slot, and skill-family rules in one place per skill type.
+
 ## 0.14.6 - Ability hits refund percentage-based Abyssal Energy; refill delay; Shatterfall charges removed
 
 - Version 0.14.6.
 - Every ability hit now restores a percentage of max Abyssal Energy. Added `AbyssalEnergyHitRefundFraction = 0.02` (2% of max energy per hit).
 - Calamity Bullet direct hits now restore `BlastMeterRefundFraction = 0.08` of max energy instead of flat 8 points, plus the 2% hit refund. Bonus Special stock now scales both refunds.
 - Oathbound Counter and Boulder Roll hits restore energy through the same hit refund. Shatterfall slam, fault-line, Oath counter, Oath Crush pulses, Reanimate eruption, and Boulder Roll hits also refund energy.
-- Added shared helper `TerminusSiphonMeter.RefundHitEnergy(body, hits, extraFraction)` for all hit refunds.
+- Added shared helper `TerminusAbyssalEnergyMeter.RefundHitEnergy(body, hits, extraFraction)` for all hit refunds (renamed from Siphon meter in 0.14.7).
 - Passive Abyssal Energy refill now waits `SiphonRefillDelay = 0.5s` after Power Siphon or Oathbound Counter stops draining.
 - Removed Calamity Charge gain from Shatterfall slam and fault-line hits. Deleted `ShatterfallChargeFractionPerHit` and `ShatterfallChargeHitsPerCastCap`.
 - Updated ability and passive tooltips, keywords, and README.

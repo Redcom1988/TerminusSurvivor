@@ -498,7 +498,7 @@ namespace TerminusSurvivor.Components
 
             if (healthComponent)
                 TerminusHealth.HealToFraction(healthComponent, TerminusTuning.EruptionHealFraction);
-            TerminusSiphonMeter.RefundHitEnergy(body, eruptionResult.hitCount);
+            TerminusAbyssalEnergyMeter.RefundHitEnergy(body, eruptionResult.hitCount);
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
             // Reset the bar only now, so he keeps his size through the collapse.
@@ -519,7 +519,7 @@ namespace TerminusSurvivor.Components
                 ignoreGainUntil = previousIgnore;
             }
             ignoreGainUntil = Time.time + TerminusTuning.PostEruptionGainIgnore;
-            GetComponent<TerminusSiphonMeter>()?.RefillFull();
+            GetComponent<TerminusAbyssalEnergyMeter>()?.RefillFull();
             Log.Message("Reanimate: eruption.");
         }
 

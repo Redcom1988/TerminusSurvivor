@@ -19,19 +19,19 @@ namespace TerminusSurvivor.Networking
         NetworkInstanceId bodyNetId;
         float apoptosis;
         float calamityProgress;
-        float siphonMeter;
+        float abyssalEnergy;
 
         public NetPersistentSnapshot()
         {
         }
 
         NetPersistentSnapshot(NetworkInstanceId bodyNetId, float apoptosis,
-            float calamityProgress, float siphonMeter)
+            float calamityProgress, float abyssalEnergy)
         {
             this.bodyNetId = bodyNetId;
             this.apoptosis = apoptosis;
             this.calamityProgress = calamityProgress;
-            this.siphonMeter = siphonMeter;
+            this.abyssalEnergy = abyssalEnergy;
         }
 
         public void Serialize(NetworkWriter writer)
@@ -39,7 +39,7 @@ namespace TerminusSurvivor.Networking
             writer.Write(bodyNetId);
             writer.Write(apoptosis);
             writer.Write(calamityProgress);
-            writer.Write(siphonMeter);
+            writer.Write(abyssalEnergy);
         }
 
         public void Deserialize(NetworkReader reader)
@@ -47,7 +47,7 @@ namespace TerminusSurvivor.Networking
             bodyNetId = reader.ReadNetworkId();
             apoptosis = reader.ReadSingle();
             calamityProgress = reader.ReadSingle();
-            siphonMeter = reader.ReadSingle();
+            abyssalEnergy = reader.ReadSingle();
         }
 
         public void OnReceived()
@@ -64,9 +64,9 @@ namespace TerminusSurvivor.Networking
             TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
             if (charges)
                 charges.ApplyClientSnapshot(calamityProgress);
-            TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+            TerminusAbyssalEnergyMeter siphon = body.GetComponent<TerminusAbyssalEnergyMeter>();
             if (siphon)
-                siphon.ApplyClientSnapshot(siphonMeter);
+                siphon.ApplyClientSnapshot(abyssalEnergy);
         }
 
         internal static void Send(CharacterBody body)
@@ -78,7 +78,7 @@ namespace TerminusSurvivor.Networking
             if (!state || !identity)
                 return;
             new NetPersistentSnapshot(identity.netId, state.apoptosis,
-                state.calamityProgress, state.siphonMeter).Send(NetworkDestination.Clients);
+                state.calamityProgress, state.abyssalEnergy).Send(NetworkDestination.Clients);
         }
     }
 }

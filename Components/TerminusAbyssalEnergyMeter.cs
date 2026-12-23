@@ -12,7 +12,7 @@ namespace TerminusSurvivor.Components
     /// Abyssal Energy meter. Power Siphon drains it while the funnel is up;
     /// Oathbound Counter drains it while kneeling. Refills after a delay.
     /// </summary>
-    public class TerminusSiphonMeter : MonoBehaviour
+    public class TerminusAbyssalEnergyMeter : MonoBehaviour
     {
         public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
@@ -52,7 +52,7 @@ namespace TerminusSurvivor.Components
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (!state)
                 return;
-            meter = Mathf.Clamp(state.siphonMeter, 0f, MaxMeter);
+            meter = Mathf.Clamp(state.abyssalEnergy, 0f, MaxMeter);
             displayedStacks = -1;
             SyncBuff();
         }
@@ -63,7 +63,7 @@ namespace TerminusSurvivor.Components
                 return;
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state)
-                state.siphonMeter = meter;
+                state.abyssalEnergy = meter;
         }
 
         public void ApplyClientSnapshot(float value)
@@ -191,7 +191,7 @@ namespace TerminusSurvivor.Components
         {
             if (!body || hits <= 0)
                 return;
-            TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+            TerminusAbyssalEnergyMeter siphon = body.GetComponent<TerminusAbyssalEnergyMeter>();
             if (!siphon)
                 return;
             siphon.AddEnergyFraction(

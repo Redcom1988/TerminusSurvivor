@@ -235,7 +235,7 @@ namespace TerminusSurvivor.Networking
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain);
                     if (body.healthComponent)
                         TerminusHealth.HealFraction(body.healthComponent, TerminusTuning.BlastHealFraction);
-                    TerminusSiphonMeter.RefundHitEnergy(body, 1,
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(body, 1,
                         TerminusTuning.BlastMeterRefundFraction);
                     break;
                 }
@@ -294,15 +294,9 @@ namespace TerminusSurvivor.Networking
                             utility.rechargeStopwatch + reduction);
                     }
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain * i1);
-                    if (body.healthComponent && i1 > 0)
-                    {
-                        int healHits = Mathf.Min(i1, TerminusTuning.ShatterfallHealHitCap);
-                        TerminusHealth.HealFraction(body.healthComponent,
-                            TerminusTuning.ShatterfallHealFractionPerHit * healHits);
-                    }
-                    // Shatterfall no longer builds Calamity Charges. Its hits
-                    // refund a small fraction of max Abyssal Energy instead.
-                    TerminusSiphonMeter.RefundHitEnergy(body, i1);
+                    // Shatterfall no longer heals on hit. Its hits restore
+                    // Abyssal Energy through the base hit refund.
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(body, i1);
                     if (crush)
                     {
                         // The client owner cannot spawn server-only follow-ups.
@@ -495,7 +489,7 @@ namespace TerminusSurvivor.Networking
                             DamageTypeExtended.Generic, DamageSource.Special),
                         crit = false
                     }.Fire();
-                    TerminusSiphonMeter.RefundHitEnergy(body, counterResult.hitCount);
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(body, counterResult.hitCount);
                     GameObject counterFx = TerminusEffects.BlastExplosionFor(body, raging);
                     TerminusEffects.Spawn(counterFx, position, Quaternion.identity,
                         Mathf.Max(1f, radius / (TerminusTuning.UndyingOathCounterRadius *
@@ -536,7 +530,7 @@ namespace TerminusSurvivor.Networking
                     DamageTypeExtended.Generic, DamageSource.Utility),
                 crit = false
             }.Fire();
-            TerminusSiphonMeter.RefundHitEnergy(oathBody, pulseResult.hitCount);
+            TerminusAbyssalEnergyMeter.RefundHitEnergy(oathBody, pulseResult.hitCount);
             TerminusShockwaveSequence.Spawn(oathBody, position, slamDamage, radius);
             Collider[] overlaps = Physics.OverlapSphere(position, radius,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);

@@ -23,7 +23,7 @@ namespace TerminusSurvivor.SkillStates
         int ticksApplied;
         GameObject siphonLoop;
         TerminusOathChargeBar chargeBar;
-        TerminusSiphonMeter meter;
+        TerminusAbyssalEnergyMeter meter;
 
         /// <summary>True while the kneel protection is active.</summary>
         public bool IsKneeling
@@ -34,7 +34,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            meter = GetComponent<TerminusSiphonMeter>();
+            meter = GetComponent<TerminusAbyssalEnergyMeter>();
             if (meter && !meter.CanActivate && (isAuthority || NetworkServer.active))
             {
                 outer.SetNextStateToMain();

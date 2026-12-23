@@ -85,7 +85,7 @@ namespace TerminusSurvivor.Components
 
             LocalUser localUser = LocalUserManager.GetFirstLocalUser();
             CharacterBody body = localUser != null ? localUser.cachedBody : null;
-            TerminusSiphonMeter meter = body ? body.GetComponent<TerminusSiphonMeter>() : null;
+            TerminusAbyssalEnergyMeter meter = body ? body.GetComponent<TerminusAbyssalEnergyMeter>() : null;
             TerminusCalamityCharge charges = body ? body.GetComponent<TerminusCalamityCharge>() : null;
 
             bool visible = meter || charges;
