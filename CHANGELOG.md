@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.6 - Lower Abyssal beam to 250% damage
+
+- Version 0.15.6.
+- Abyssal axe beam damage lowered from 300% to **250%** (`AbyssalAxeBeamDamageCoefficient = 2.5`). The empowered axe swing still hits with both the melee swipe and the beam projectile.
+
 ## 0.15.5 - Expose Abyssal skill transforms to SubSkillsDisplay
 
 - Version 0.15.5.

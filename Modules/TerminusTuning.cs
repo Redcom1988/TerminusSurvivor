@@ -273,7 +273,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;
         public static float AbyssalEmpoweringCurseTickInterval = 0.5f;
         // Abyssal Empowering effects.
-        public static float AbyssalAxeBeamDamageCoefficient = 3f;
+        public static float AbyssalAxeBeamDamageCoefficient = 2.5f;
         public static float AbyssalAxeBeamSpeed = 160f;
         public static float AbyssalSecondSlamDamageFraction = 0.5f;
         public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;

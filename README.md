@@ -27,7 +27,7 @@ All players in a network session must use the same mod version.
 
 ## Current content
 
-- **Version 0.15.5.**
+- **Version 0.15.6.**
 - **Skins.** Default Terminus and Abominable. Abominable has its own model, materials, and loadout preview.
 - **Unlocks.** Terminus unlocks for any survivor by charging the Teleporter on stage 3 or later. The Abominable skin unlocks by completing a run as Terminus on Monsoon or higher, Inferno, or any Eclipse tier. All four talents are available once Terminus is unlocked.
 - **Base kit.** 160 health (+44 per level), 1.5 health regen (+0.25), 20 armor, 12 damage (+2.2), 6.5 m/s move speed, 15 base jump power (+0.3 per level), 1 jump. Default model is 30% larger than the original 2.3 scale, and the 2.99x model scale is baked into the asset bundle. The physical collision capsule is fitted to the actual model bounds and the model is centered on the body root, so the model does not clip through terrain. Ability radii, Fleeting, Siphon, VFX, camera, physical capsule, and jump power follow size. Uses the vanilla `SimpleDotCrosshair` dot crosshair.
@@ -301,7 +301,7 @@ All tuning values below are in the `[Tuning]` config section. Changes apply on r
 | AbyssalEmpoweringCurseBaseFractionPerSecond | 0.02 (2% effective max health/s at 0 energy) |
 | AbyssalEmpoweringCurseRampPerSecond | 0.015 (+1.5%/s damage ramp per second) |
 | AbyssalEmpoweringCurseTickInterval | 0.5s |
-| AbyssalAxeBeamDamageCoefficient | 3 (300% damage beam) |
+| AbyssalAxeBeamDamageCoefficient | 2.5 (250% damage beam) |
 | AbyssalAxeBeamSpeed | 160 m/s |
 | AbyssalSecondSlamDamageFraction | 0.5 (Seismic Cleave echo) |
 | AbyssalFaultLineRepeatDamageFraction | 0.5 (Shatterfall line/Crush echo) |
