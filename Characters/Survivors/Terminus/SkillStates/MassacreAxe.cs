@@ -147,12 +147,13 @@ namespace TerminusSurvivor.SkillStates
             TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostPrimary);
         }
 
-        Vector3 GetCrosshairAimDirection(Vector3 origin, Vector3 fallback)
+        Vector3 GetCrosshairAimPoint(Vector3 fallback)
         {
             float extraDistance;
             Ray aimRay = CameraRigController.ModifyAimRayIfApplicable(GetAimRay(), gameObject, out extraDistance);
-            Vector3 point = aimRay.origin + aimRay.direction * 40f;
-            RaycastHit[] hits = Physics.RaycastAll(aimRay, 40f,
+            const float maxDistance = 60f;
+            Vector3 point = aimRay.origin + aimRay.direction * maxDistance;
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, maxDistance,
                 LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
             float bestDistance = float.MaxValue;
             for (int i = 0; i < hits.Length; i++)
@@ -166,9 +167,18 @@ namespace TerminusSurvivor.SkillStates
                 bestDistance = hits[i].distance;
                 point = hits[i].point;
             }
-            Vector3 direction = point - origin;
-            if (direction.sqrMagnitude < 0.04f || Vector3.Dot(direction.normalized, aimRay.direction) < 0f)
-                direction = inputBank ? inputBank.aimDirection : fallback;
+            if (bestDistance == float.MaxValue)
+                return aimRay.origin + aimRay.direction * maxDistance;
+            return point;
+        }
+
+        Vector3 DirectionToAimPoint(Vector3 origin, Vector3 aimPoint, Vector3 cameraDirection,
+            Vector3 fallback)
+        {
+            Vector3 direction = aimPoint - origin;
+            if (direction.sqrMagnitude < 0.04f ||
+                Vector3.Dot(direction.normalized, cameraDirection) < 0f)
+                direction = cameraDirection;
             if (direction.sqrMagnitude < 0.0001f)
                 direction = fallback;
             return direction.normalized;
@@ -187,19 +197,28 @@ namespace TerminusSurvivor.SkillStates
             flatForward.y = 0f;
             flatForward.Normalize();
 
-            // The hit area follows the full 3D aim direction so aiming up at a
-            // flyer moves the swing area up with it. Use the camera/crosshair
-            // ray hit point when available, then aim from the body to that
-            // point instead of only using the raw aim vector.
-            Vector3 aimForward = GetCrosshairAimDirection(origin, flatForward);
+            // Both the melee arc and the beam aim at the same crosshair hit
+            // point, each from its own spawn origin. This keeps the beam
+            // aligned with the camera instead of reusing a direction computed
+            // from a different point.
+            Ray cameraRay = CameraRigController.ModifyAimRayIfApplicable(GetAimRay(), gameObject, out _);
+            Vector3 aimPoint = GetCrosshairAimPoint(origin + flatForward * 10f);
+            Vector3 cameraDirection = cameraRay.direction.sqrMagnitude > 0.0001f
+                ? cameraRay.direction.normalized : flatForward;
+            Vector3 aimForward = DirectionToAimPoint(origin, aimPoint, cameraDirection, flatForward);
 
             // Short step toward the target so kiting enemies stay in range.
             if (characterMotor)
                 characterMotor.velocity += flatForward * 3f;
             if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
-                Vector3 beamOrigin = characterBody ? characterBody.corePosition + Vector3.up * 0.6f : origin;
-                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, aimForward);
+                Vector3 beamOrigin = characterBody
+                    ? characterBody.corePosition + Vector3.up * 0.6f + flatForward * 0.4f
+                    : origin;
+                Vector3 beamDirection = DirectionToAimPoint(beamOrigin, aimPoint,
+                    cameraDirection, aimForward);
+                Log.Debug("Abilities", $"Abyssal beam aim point={aimPoint} origin={beamOrigin} dir={beamDirection}");
+                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, beamDirection);
             }
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             TeamIndex team = characterBody && characterBody.teamComponent

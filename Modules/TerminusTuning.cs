@@ -266,6 +266,10 @@ namespace TerminusSurvivor.Modules
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
         public static float AbyssalRitualDuration = 2.5f;
         public static float AbyssalRitualDamageReduction = 0.5f;
+        public static float AbyssalRitualPulseInterval = 0.55f;
+        public static float AbyssalRitualPulseRadius = 4.5f;
+        public static float AbyssalRitualPulseDamageCoefficient = 0.4f;
+        public static float AbyssalRitualPulseProcCoefficient = 0.3f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.25f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
@@ -277,6 +281,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalAxeBeamSpeed = 160f;
         public static float AbyssalSecondSlamDamageFraction = 0.5f;
         public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;
+        public static float AbyssalAftershockRadiusMultiplier = 1.15f;
         public static float AbyssalSecondaryBurstRadius = 4f;
         public static float AbyssalSecondaryBurstDamageCoefficient = 1.5f;
         public static float AbyssalSecondaryBurstProcCoefficient = 0.5f;

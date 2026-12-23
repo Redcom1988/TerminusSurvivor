@@ -88,7 +88,7 @@ namespace TerminusSurvivor.Components
                     Fire(health.body.corePosition, 0.2f, 0.5f);
                     health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, 3f);
                 }
-                GameObject echoEffect = TerminusEffects.AbyssalFaultLine ?? TerminusEffects.FaultLine;
+                GameObject echoEffect = TerminusEffects.FaultLine;
                 int segments = Mathf.Clamp(Mathf.RoundToInt(length / Mathf.Max(1f, radius * 0.8f)) + 1, 3, 12);
                 float sizeScale = Mathf.Max(0.6f, radius / 4.5f);
                 Quaternion echoRotation = length > 0.01f

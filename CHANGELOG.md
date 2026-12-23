@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.8 - Ritual pulse damage, ending animation, better beam aim, aftershock echo
+
+- Version 0.15.8.
+- Abyssal Ritual now deals damage with each AOE pulse: 40% damage in a 4.5m scaled radius, 0.3 proc, every 0.55s.
+- Ending Abyssal Empowering now uses a different animation: `UltAssemble` for the first 1.8s, then `UltExplode` for the finish, instead of `Kneel`.
+- Fixed ritual rejection cleanup: pressing the ritual without full Abyssal Energy no longer plays the siphon-end sound or clears the animation. `IsChanneling` now requires a valid start. Added an interruption log and capped upward velocity during the channel so cast/jump momentum cannot lift Terminus.
+- Empowered axe beam now aims from its own spawn point to the same crosshair hit point as the melee swing, instead of reusing a direction calculated from a different origin.
+- Replaced the empowered Shatterfall delayed line repeat with a radial abyssal aftershock shockwave (1.15x slam radius, 50% damage). Base Shatterfall still has its normal forward fault line.
+
 ## 0.15.7 - Abyssal Ritual pulses AOE VFX instead of a ground decal
 
 - Version 0.15.7.

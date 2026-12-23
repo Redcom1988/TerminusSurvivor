@@ -174,6 +174,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Requires full <style=cIsUtility>Abyssal Energy</style> to start. Kneel for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, turn, attack, be stunned or knocked back, " +
                 $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
+                $"Pulses deal <style=cIsDamage>{Percent(TerminusTuning.AbyssalRitualPulseDamageCoefficient)} damage</style> " +
+                $"in a {Number(TerminusTuning.AbyssalRitualPulseRadius)}m area around you. " +
                 "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
                 "Press again while empowered to kneel and end it. No cooldown.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
@@ -229,7 +231,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cIsUtility>Abyssal Empowering</style>. <style=cIsUtility>Heavy</style>. Leap and slam, " +
                 "creating a faultline that <style=cIsUtility>grounds</style> nearby enemies and deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
-                "Enemies hit are <style=cIsHealth>slowed</style>. The faultline erupts a second time after a short delay for " +
+                "Enemies hit are <style=cIsHealth>slowed</style>. An abyssal aftershock bursts from the slam after a short delay for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. " +
                 $"With <style=cIsUtility>Crush</style>, the slam also echoes for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. Ability healing is sealed.");
@@ -242,9 +244,11 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. Ability healing is sealed.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                $"Kneel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> to end " +
+                $"Channel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> to end " +
                 "<style=cIsUtility>Abyssal Empowering</style>. No cooldown. During the channel: cannot move, turn, attack, " +
-                $"be stunned or knocked back, and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage.");
+                $"be stunned or knocked back, and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
+                $"Pulses deal <style=cIsDamage>{Percent(TerminusTuning.AbyssalRitualPulseDamageCoefficient)} damage</style> " +
+                $"in a {Number(TerminusTuning.AbyssalRitualPulseRadius)}m area around you.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",

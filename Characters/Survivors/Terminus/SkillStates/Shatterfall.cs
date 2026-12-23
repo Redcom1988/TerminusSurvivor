@@ -435,17 +435,13 @@ namespace TerminusSurvivor.SkillStates
                 }
                 totalHits += lineDamaged.Count;
                 Networking.NetServerActions.SendFaultLine(characterBody, position, lineEnd, lineRadius);
-                if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
-                {
-                    Networking.NetServerActions.SendDelayedLine(characterBody, position, lineEnd, lineRadius,
-                        lineDamage * TerminusTuning.AbyssalFaultLineRepeatDamageFraction, 0.45f);
-                }
             }
-            else if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
+            if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
-                Networking.NetServerActions.SendDelayedSphere(characterBody, position, radius,
+                float echoRadius = radius * TerminusTuning.AbyssalAftershockRadiusMultiplier;
+                Networking.NetServerActions.SendDelayedSphere(characterBody, position, echoRadius,
                     damageStat * damageCoefficient * TerminusTuning.AbyssalFaultLineRepeatDamageFraction,
-                    0.45f, true);
+                    0.45f, crush);
             }
 
             Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,

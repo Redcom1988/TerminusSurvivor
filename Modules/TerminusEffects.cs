@@ -37,7 +37,6 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AbyssalAura;
         internal static GameObject AbyssalRitualAoe;
         internal static GameObject AbyssalBurst;
-        internal static GameObject AbyssalFaultLine;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
@@ -208,13 +207,6 @@ namespace TerminusSurvivor.Modules
                 AbyssalBurst = CreateTintedEffect(AbyssalBurst, "fxTerminusAbyssalBurst",
                     abyssalPurple, true);
                 AbyssalBurst = ScaleEffect(AbyssalBurst, 1.8f);
-            }
-            AbyssalFaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
-            if (AbyssalFaultLine)
-            {
-                AbyssalFaultLine = CreateTintedEffect(AbyssalFaultLine,
-                    "fxTerminusAbyssalFaultLine", abyssalPurple, true);
-                AbyssalFaultLine.transform.localScale *= 1.8f;
             }
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
             if (ApoptosisEruption)
