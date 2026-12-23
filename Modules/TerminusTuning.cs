@@ -206,26 +206,8 @@ namespace TerminusSurvivor.Modules
         // Absorbed damage converts to pips at this rate (1 = full conversion).
         public static float SiphonChargeGainMultiplier = 1f;
         public static float SiphonGrantInterval = 0.5f;
-        // Siphon Parry: alternate Special. Spends all Abyssal Energy for a
-        // fixed short parry window, then a blast scaled by energy spent.
-        public static float SiphonParryCooldown = 7f;
-        public static float SiphonParryWindow = 0.35f;
-        public static float SiphonParryRecover = 0.2f;
-        public static float SiphonParryChargeGainMultiplier = 2.5f;
-        public static float SiphonParryBaseDamageCoefficient = 1.5f;
-        public static float SiphonParryDamagePerMeter = 0.02f;
-        public static float SiphonParryBaseRadius = 4.5f;
-        public static float SiphonParryRadiusPerMeter = 0.025f;
-        public static float SiphonParryProcCoefficient = 0.7f;
-        public static float SiphonParryParryDamageMultiplier = 1.3f;
-        public static float SiphonParryParryRadiusMultiplier = 1.25f;
-        // Blast damage builds Calamity Charges (capped per cast) instead of healing.
-        public static float SiphonParryChargePerThreshold = 0.5f;
-        public static float SiphonParryMaxChargeFromBlast = 2f;
-        public static float SiphonParryForwardOffset = 2.5f;
-        // Undying Oath: alternate Utility. Kneel, then rise with a heal, a
-        // charge, and a grounding pulse. Crush upgrades the rise to a slam.
-        public static float UndyingOathCooldown = 10f;
+        // Undying Oath is gone. Oathbound Counter (Oath) is the alternate
+        // Special and uses Abyssal Energy. Hold to kneel, 20/s drain.
         public static float UndyingOathMinDuration = 0.5f;
         public static float UndyingOathMaxDuration = 5f;
         public static float UndyingOathRewardInterval = 1f;
@@ -243,12 +225,44 @@ namespace TerminusSurvivor.Modules
         public static float UndyingOathKillBuffExtension = 1f;
         public static float UndyingOathDamageBonusPerStack = 0.08f;
         public static float UndyingOathDamageReductionPerStack = 0.05f;
+        public static int UndyingOathMaxStacks = 5;
+        // Oathbound Counter: hits during the kneel strike back and add a stack.
+        public static float UndyingOathBarrierPerInterval = 0.08f;
+        public static float UndyingOathCounterRadius = 4f;
+        public static float UndyingOathCounterBaseDamageCoefficient = 1.5f;
+        public static float UndyingOathCounterDamagePerStack = 0.25f;
+        public static float UndyingOathCounterCooldown = 0.4f;
+        public static float UndyingOathCounterProcCoefficient = 0.5f;
+        public static float UndyingOathCounterForce = 500f;
+        // At max Oath stacks, rising without Crush sends a larger slam.
+        public static float UndyingOathMaxStackRiseRadius = 8f;
+        public static float UndyingOathMaxStackRiseDamageCoefficient = 3.5f;
         // Crush Oath thresholds: each tick deals more damage and adds shockwaves.
         public static float UndyingOathCrushTickDamageGrowth = 0.5f;
         public static float UndyingOathPulseRadius = 6f;
         public static float UndyingOathPulseGroundDuration = 1.5f;
         public static float UndyingOathCrushDamageCoefficient = 3f;
         public static float UndyingOathCrushProcCoefficient = 0.7f;
+
+        // Boulder Roll: alternate Utility. Roll as a rock boulder and damage
+        // enemies on contact based on current speed.
+        public static float BoulderCooldown = 8f;
+        public static float BoulderStartSpeed = 12f;
+        public static float BoulderMaxSpeed = 28f;
+        public static float BoulderAcceleration = 8f;
+        public static float BoulderTurnRate = 110f;
+        public static float BoulderMaxDuration = 2.5f;
+        public static float BoulderMinDuration = 0.35f;
+        public static float BoulderRecovery = 0.25f;
+        public static float BoulderDamageCoefficient = 2.5f;
+        public static float BoulderDamagePerSpeed = 0.12f;
+        public static float BoulderProcCoefficient = 1f;
+        public static float BoulderHitRadius = 2.2f;
+        public static float BoulderVisualDiameter = 5f;
+        public static float BoulderKnockbackForce = 400f;
+        // Crush turns the end of the roll into a Crush slam.
+        public static float BoulderCrushSlamMultiplier = 1.5f;
+
         // Siphon taunt: enemies in front are forced to attack Terminus.
         public static float SiphonTauntRadius = 20f;
         public static float SiphonTauntHalfAngle = 75f;

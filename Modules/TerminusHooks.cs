@@ -114,8 +114,9 @@ namespace TerminusSurvivor.Modules
                 }
                 EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
                 bool shatterfall = utility && utility.state is TerminusSurvivor.SkillStates.Shatterfall;
-                TerminusSurvivor.SkillStates.UndyingOath oath = utility
-                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                EntityStateMachine special = EntityStateMachine.FindByCustomName(self.gameObject, "Special");
+                TerminusSurvivor.SkillStates.UndyingOath oath = special
+                    ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
                 bool oathKneeling = oath != null && oath.IsKneeling;
                 if (oathKneeling)
                 {
@@ -127,6 +128,30 @@ namespace TerminusSurvivor.Modules
                         TerminusTuning.UndyingOathDamageReduction -
                         channelStacks * TerminusTuning.UndyingOathChannelDamageReductionLossPerThreshold);
                     damageInfo.damage *= 1f - Mathf.Clamp01(channelReduction);
+                    // Oathbound Counter: any real enemy hit triggers a
+                    // shockwave back at the source and adds an Oath stack.
+                    if (NetworkServer.active && damageInfo.attacker &&
+                        damageInfo.attacker != self.gameObject && damageInfo.damage > 0f)
+                    {
+                        DamageType flags = damageInfo.damageType.damageType;
+                        if ((flags & (DamageType.DoT | DamageType.FallDamage |
+                                      DamageType.OutOfBounds)) == 0)
+                        {
+                            CharacterBody attackerBody =
+                                damageInfo.attacker.GetComponent<CharacterBody>();
+                            bool sameTeam = attackerBody && attackerBody.teamComponent &&
+                                self.body.teamComponent &&
+                                attackerBody.teamComponent.teamIndex ==
+                                self.body.teamComponent.teamIndex;
+                            if (!sameTeam)
+                            {
+                                Vector3 source = attackerBody
+                                    ? attackerBody.corePosition
+                                    : damageInfo.position;
+                                Networking.NetServerActions.SendOathCounter(self.body, source);
+                            }
+                        }
+                    }
                 }
                 if (!oathKneeling && TerminusBuffs.Oath)
                 {
@@ -172,9 +197,9 @@ namespace TerminusSurvivor.Modules
         {
             if (self)
             {
-                EntityStateMachine utility = EntityStateMachine.FindByCustomName(self.gameObject, "Utility");
-                TerminusSurvivor.SkillStates.UndyingOath oath = utility
-                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                EntityStateMachine special = EntityStateMachine.FindByCustomName(self.gameObject, "Special");
+                TerminusSurvivor.SkillStates.UndyingOath oath = special
+                    ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
                 if (oath != null && oath.IsKneeling)
                     return;
             }
@@ -371,9 +396,9 @@ namespace TerminusSurvivor.Modules
         {
             if (!body)
                 return false;
-            EntityStateMachine utility = EntityStateMachine.FindByCustomName(body.gameObject, "Utility");
-            TerminusSurvivor.SkillStates.UndyingOath oath = utility
-                ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+            EntityStateMachine special = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
+            TerminusSurvivor.SkillStates.UndyingOath oath = special
+                ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
             return oath != null && oath.IsKneeling;
         }
 

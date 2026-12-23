@@ -9,17 +9,15 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Power Siphon resource. Drains while the funnel is up, refills after a
-    /// short delay, and absorbs enemy projectiles in a frontal cone.
+    /// Abyssal Energy meter. Power Siphon drains it while the funnel is up;
+    /// Oathbound Counter drains it while kneeling. Refills after a delay.
     /// </summary>
     public class TerminusSiphonMeter : MonoBehaviour
     {
         public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
-        // Siphon Parry uses a short absorb window without draining the meter.
-        bool drainSuppressed;
-        bool parryWindow;
-        bool parrySuccessSent;
+        // Oathbound Counter drains the same meter without raising the funnel.
+        bool oathDrain;
 
         CharacterBody body;
         HealthComponent healthComponent;
@@ -157,46 +155,13 @@ namespace TerminusSurvivor.Components
                 refillDelay = TerminusTuning.SiphonRefillDelay;
         }
 
-        public void BeginParryWindow()
+        public void SetOathDrain(bool value)
         {
-            parryWindow = true;
-            parrySuccessSent = false;
-            drainSuppressed = true;
-        }
-
-        public void EndParryWindow()
-        {
-            parryWindow = false;
-            drainSuppressed = false;
-        }
-
-        /// <summary>Spends meter up front for Siphon Parry.</summary>
-        public void SpendMeter(float amount)
-        {
-            if (amount <= 0f)
+            if (oathDrain == value)
                 return;
-            meter = Mathf.Max(0f, meter - amount);
-            SaveMeter();
-            if (!NetworkServer.active)
-                localChangeUntil = Time.time + MirrorDelay;
-            SyncBuff();
-        }
-
-        void GrantParryBonus()
-        {
-            if (!NetworkServer.active || !parryWindow || parrySuccessSent || !body)
-                return;
-            parrySuccessSent = true;
-            // Host/server copy sets its own parry state; the relay flags the
-            // owner client and observers so the release gets the parry bonus.
-            EntityStateMachine special = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
-            TerminusSurvivor.SkillStates.SiphonParry parry = special
-                ? special.state as TerminusSurvivor.SkillStates.SiphonParry : null;
-            if (parry != null)
-                parry.NotifyParried();
-            Networking.NetVfxSpawn.Send(body, 8, 0, ((Component)body).transform.position,
-                Quaternion.identity, Vector3.one);
-            Log.Debug("Abilities", "Siphon Parry parry success granted.");
+            oathDrain = value;
+            if (!value && !active)
+                refillDelay = TerminusTuning.SiphonRefillDelay;
         }
 
         public void AddMeter(float amount)
@@ -244,24 +209,19 @@ namespace TerminusSurvivor.Components
             float dt = Time.fixedDeltaTime;
             MirrorServerMeter();
 
-            if (active || parryWindow)
+            bool draining = active || oathDrain;
+            if (draining)
             {
-                if (active && !drainSuppressed)
-                {
-                    float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
-                    meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
-                }
-                if (NetworkServer.active)
+                float drainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonDrainMultiplier : 1f;
+                meter -= TerminusTuning.SiphonDrainPerSecond * drainMultiplier * dt;
+                if (NetworkServer.active && active)
                 {
                     AbsorbProjectiles();
-                    if (active)
+                    tauntTimer -= dt;
+                    if (tauntTimer <= 0f)
                     {
-                        tauntTimer -= dt;
-                        if (tauntTimer <= 0f)
-                        {
-                            tauntTimer = Mathf.Max(0.05f, TerminusTuning.SiphonTauntInterval);
-                            TauntEnemies();
-                        }
+                        tauntTimer = Mathf.Max(0.05f, TerminusTuning.SiphonTauntInterval);
+                        TauntEnemies();
                     }
                 }
             }
@@ -274,7 +234,7 @@ namespace TerminusSurvivor.Components
             }
 
             meter = Mathf.Clamp(meter, 0f, MaxMeter);
-            if (active && !drainSuppressed && meter <= 0f)
+            if (active && meter <= 0f)
                 active = false;
 
             if (grantTimer > 0f)
@@ -376,7 +336,6 @@ namespace TerminusSurvivor.Components
 
                 NetworkServer.Destroy(projectile.gameObject);
                 AbsorbAmount(absorbed);
-                GrantParryBonus();
             }
         }
 
@@ -389,8 +348,6 @@ namespace TerminusSurvivor.Components
             if (charges)
             {
                 float gainMultiplier = IsUndying ? TerminusTuning.UndyingSiphonChargeGainMultiplier : 1f;
-                if (parryWindow)
-                    gainMultiplier *= TerminusTuning.SiphonParryChargeGainMultiplier;
                 charges.AddCharge(amount / threshold * TerminusTuning.SiphonChargeGainMultiplier * gainMultiplier);
             }
 
@@ -413,7 +370,7 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active)
                 return false;
-            if ((!active && !parryWindow) || !body || damageInfo == null || damageInfo.damage <= 0f)
+            if (!active || !body || damageInfo == null || damageInfo.damage <= 0f)
                 return false;
 
             DamageType flags = damageInfo.damageType.damageType;
@@ -449,7 +406,6 @@ namespace TerminusSurvivor.Components
 
             damageInfo.damage = 0f;
             AbsorbAmount(amount);
-            GrantParryBonus();
             Log.Debug("Buffs", $"Siphon absorbed {amount:0.#} damage from {distance:0.#}m.");
             return true;
         }

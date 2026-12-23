@@ -8,11 +8,11 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// Alternate Utility: hold Utility to kneel for up to UndyingOathMaxDuration.
-    /// Kneeling roots Terminus, cuts damage taken, and blocks stuns and
-    /// knockback. Each completed second knelt heals and grants a Calamity
-    /// Charge on rising. Rising also sends a grounding pulse, or a damaging
-    /// stun slam with Crush.
+    /// Alternate Special: Oathbound Counter. Hold to kneel while Abyssal
+    /// Energy drains (needs 20). Kneeling roots Terminus, cuts damage taken,
+    /// and blocks stuns and knockback. Hits taken counter back in a shockwave
+    /// and add an Oath stack. Each completed second heals, grants a charge,
+    /// and grants a short barrier. At 5 Oath stacks, rising sends a large slam.
     /// </summary>
     public class UndyingOath : BaseSkillState
     {
@@ -23,6 +23,7 @@ namespace TerminusSurvivor.SkillStates
         int ticksApplied;
         GameObject siphonLoop;
         TerminusOathChargeBar chargeBar;
+        TerminusSiphonMeter meter;
 
         /// <summary>True while the kneel protection is active.</summary>
         public bool IsKneeling
@@ -33,14 +34,21 @@ namespace TerminusSurvivor.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Utility);
-            TerminusSeethingRage.ApplyOverchargeCost(characterBody, TerminusTuning.RageCostUtility);
+            meter = GetComponent<TerminusSiphonMeter>();
+            if (meter && !meter.CanActivate && (isAuthority || NetworkServer.active))
+            {
+                outer.SetNextStateToMain();
+                return;
+            }
+            GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
             InterruptOtherActions();
             TerminusModelAnimator.ResetCombo(characterBody);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Kneel", 0.1f);
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
+            if (meter)
+                meter.SetOathDrain(true);
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
@@ -96,16 +104,17 @@ namespace TerminusSurvivor.SkillStates
                         Networking.NetServerActions.SendOathTick(characterBody);
                     }
                 }
-                bool holding = IsKeyDownAuthority();
+                bool holding = inputBank && inputBank.skill4.down;
                 bool canRelease = fixedAge >= TerminusTuning.UndyingOathMinDuration && !holding;
                 bool maxed = fixedAge >= TerminusTuning.UndyingOathMaxDuration;
+                bool empty = meter && meter.meter <= 0.001f;
                 if (!isAuthority)
                 {
-                    if (maxed)
-                        BeginRise(TerminusTuning.UndyingOathMaxDuration);
+                    if (maxed || empty)
+                        BeginRise(Mathf.Min(fixedAge, TerminusTuning.UndyingOathMaxDuration));
                     return;
                 }
-                if (canRelease || maxed)
+                if (canRelease || maxed || empty)
                 {
                     float held = Mathf.Min(fixedAge, TerminusTuning.UndyingOathMaxDuration);
                     BeginRise(held);
@@ -123,6 +132,8 @@ namespace TerminusSurvivor.SkillStates
             exitTime = fixedAge + RiseRecoverDuration;
             if (chargeBar)
                 chargeBar.Clear();
+            if (meter)
+                meter.SetOathDrain(false);
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
@@ -133,16 +144,20 @@ namespace TerminusSurvivor.SkillStates
         void Rise(float heldTime)
         {
             bool crush = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Crush);
-            Networking.NetServerActions.SendOathRise(characterBody, crush);
+            int stacks = characterBody && TerminusBuffs.Oath
+                ? characterBody.GetBuffCount(TerminusBuffs.Oath.buffIndex) : 0;
+            Networking.NetServerActions.SendOathRise(characterBody, crush, stacks);
 
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             Vector3 position = transform.position;
-            float radius = (crush ? TerminusTuning.CrushRadius
-                : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
+            bool maxSlam = stacks >= TerminusTuning.UndyingOathMaxStacks;
+            float radius = ((crush ? TerminusTuning.CrushRadius
+                : maxSlam ? TerminusTuning.UndyingOathMaxStackRiseRadius
+                : TerminusTuning.UndyingOathPulseRadius)) * sizeScale;
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
             bool raging = rage && rage.RageBonus > 0f;
 
-            if (crush)
+            if (crush || maxSlam)
             {
                 TerminusEffects.Spawn(TerminusEffects.CrushSlam, position,
                     Quaternion.identity, sizeScale);
@@ -157,15 +172,17 @@ namespace TerminusSurvivor.SkillStates
                         (TerminusTuning.UndyingOathPulseRadius * TerminusSeethingRage.BaseSizeMultiplier)));
             }
             TerminusEffects.SpawnShake(position, 0.8f, 0.25f, 45f);
-            Log.Debug("Abilities", $"Undying Oath rise held={heldTime:0.##}s ticks={ticksApplied} crush={crush} " +
-                $"radius={radius:0.##} server={NetworkServer.active} authority={isAuthority}");
+            float energy = meter ? meter.meter : 0f;
+            Log.Debug("Abilities", $"Oathbound Counter rise held={heldTime:0.##}s ticks={ticksApplied} " +
+                $"stacks={stacks} crush={crush} maxSlam={maxSlam} radius={radius:0.##} " +
+                $"energy={energy:0.#} server={NetworkServer.active} authority={isAuthority}");
         }
 
         void InterruptOtherActions()
         {
             if (!isAuthority || !skillLocator)
                 return;
-            GenericSkill[] slots = { skillLocator.primary, skillLocator.secondary, skillLocator.special };
+            GenericSkill[] slots = { skillLocator.primary, skillLocator.secondary, skillLocator.utility };
             for (int i = 0; i < slots.Length; i++)
             {
                 GenericSkill skill = slots[i];
@@ -184,8 +201,10 @@ namespace TerminusSurvivor.SkillStates
             siphonLoop = null;
             if (chargeBar)
                 chargeBar.Clear();
+            if (meter)
+                meter.SetOathDrain(false);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
-            GetComponent<TerminusActionLock>()?.End(SkillSlot.Utility);
+            GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             base.OnExit();
         }
 

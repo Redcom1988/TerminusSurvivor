@@ -61,10 +61,13 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 7: // SpendAllCharges (no payload)
                     break;
-                case 6: // OathRise (crush flag only)
-                    w.Write(b1);
+                case 6: // OathRise (crush flag + Oath stack count)
+                    w.Write(b1); w.Write(i1);
                     break;
                 case 8: // OathTick (no payload)
+                    break;
+                case 9: // OathCounter
+                    w.Write(position);
                     break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
@@ -99,9 +102,12 @@ namespace TerminusSurvivor.Networking
                 case 7:
                     break;
                 case 6:
-                    b1 = r.ReadBoolean();
+                    b1 = r.ReadBoolean(); i1 = r.ReadInt32();
                     break;
                 case 8:
+                    break;
+                case 9:
+                    position = r.ReadVector3();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -134,13 +140,6 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendSpendSiphon(CharacterBody body)
-        {
-            NetServerActions msg = Make(5, body);
-            if (msg == null) return;
-            msg.SendOrApply();
-        }
-
         public static void SendSpendAllCharges(CharacterBody body)
         {
             NetServerActions msg = Make(7, body);
@@ -148,11 +147,12 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendOathRise(CharacterBody body, bool crush)
+        public static void SendOathRise(CharacterBody body, bool crush, int stacks)
         {
             NetServerActions msg = Make(6, body);
             if (msg == null) return;
             msg.b1 = crush;
+            msg.i1 = Mathf.Max(0, stacks);
             msg.SendOrApply();
         }
 
@@ -160,6 +160,14 @@ namespace TerminusSurvivor.Networking
         {
             NetServerActions msg = Make(8, body);
             if (msg == null) return;
+            msg.SendOrApply();
+        }
+
+        public static void SendOathCounter(CharacterBody body, Vector3 sourcePosition)
+        {
+            NetServerActions msg = Make(9, body);
+            if (msg == null) return;
+            msg.position = sourcePosition;
             msg.SendOrApply();
         }
 
@@ -345,27 +353,31 @@ namespace TerminusSurvivor.Networking
                     }
                     break;
                 }
-                case 5:
-                {
-                    // Spend all true Abyssal Energy on the server, not a client estimate.
-                    TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
-                    if (siphon)
-                        siphon.SpendMeter(siphon.meter);
-                    break;
-                }
                 case 6:
                 {
-                    // Undying Oath rise: only the pulse or Crush slam.
+                    // Oathbound Counter rise: grounding pulse, big slam at 5
+                    // stacks, or a Crush slam with the Crush talent.
                     bool crush = b1;
+                    int stacks = Mathf.Clamp(i1, 0, TerminusTuning.UndyingOathMaxStacks);
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
                     Vector3 pulsePosition = body.gameObject.transform.position;
                     float radius = (crush ? TerminusTuning.CrushRadius
-                        : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
+                        : stacks >= TerminusTuning.UndyingOathMaxStacks
+                            ? TerminusTuning.UndyingOathMaxStackRiseRadius
+                            : TerminusTuning.UndyingOathPulseRadius) * sizeScale;
+                    TerminusSeethingRage rage = body.GetComponent<TerminusSeethingRage>();
+                    float rageMult = 1f + (rage ? rage.RageBonus : 0f);
                     if (crush)
                     {
                         float slamDamage = body.damage *
                             TerminusTuning.UndyingOathCrushDamageCoefficient *
-                            TerminusTuning.CrushDamageMultiplier;
+                            TerminusTuning.CrushDamageMultiplier * rageMult;
+                        ApplyOathCrushPulse(body, pulsePosition, radius, slamDamage);
+                    }
+                    else if (stacks >= TerminusTuning.UndyingOathMaxStacks)
+                    {
+                        float slamDamage = body.damage *
+                            TerminusTuning.UndyingOathMaxStackRiseDamageCoefficient * rageMult;
                         ApplyOathCrushPulse(body, pulsePosition, radius, slamDamage);
                     }
                     else
@@ -384,28 +396,36 @@ namespace TerminusSurvivor.Networking
                 }
                 case 8:
                 {
-                    // One completed second of Undying Oath: apply immediately.
+                    // One completed second of Oathbound Counter: apply rewards,
+                    // cap Oath stacks at 5, and add a short barrier.
                     if (body.healthComponent)
+                    {
                         TerminusHealth.HealFraction(body.healthComponent,
                             TerminusTuning.UndyingOathHealPerInterval);
+                        if (TerminusTuning.UndyingOathBarrierPerInterval > 0f)
+                            body.healthComponent.AddBarrier(
+                                TerminusHealth.EffectiveMaxHealth(body.healthComponent) *
+                                TerminusTuning.UndyingOathBarrierPerInterval);
+                    }
                     TerminusCalamityCharge oathCharges = body.GetComponent<TerminusCalamityCharge>();
                     if (oathCharges)
                         oathCharges.AddCharge(TerminusTuning.UndyingOathChargeFractionPerInterval);
-                    int maxTicks = Mathf.Max(1, Mathf.FloorToInt(
-                        TerminusTuning.UndyingOathMaxDuration /
-                        Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval)));
-                    int tickIndex = 1;
+                    int maxStacks = Mathf.Max(1, TerminusTuning.UndyingOathMaxStacks);
+                    int currentStacks = TerminusBuffs.Oath
+                        ? Mathf.Clamp(body.GetBuffCount(TerminusBuffs.Oath.buffIndex), 0, maxStacks) : 0;
+                    int tickIndex = Mathf.Clamp(currentStacks + 1, 1, maxStacks);
                     if (TerminusBuffs.Oath)
                     {
-                        int currentStacks = body.GetBuffCount(TerminusBuffs.Oath.buffIndex);
-                        tickIndex = Mathf.Clamp(currentStacks + 1, 1, maxTicks);
-                        float t = maxTicks <= 1 ? 1f : (tickIndex - 1) / (float)(maxTicks - 1);
-                        float duration = Mathf.Lerp(TerminusTuning.UndyingOathMinBuffDuration,
-                            TerminusTuning.UndyingOathMaxBuffDuration, t);
+                        float t = maxStacks <= 1 ? 1f : (tickIndex - 1) / (float)(maxStacks - 1);
+                        float duration = currentStacks >= maxStacks
+                            ? TerminusTuning.UndyingOathMaxBuffDuration
+                            : Mathf.Lerp(TerminusTuning.UndyingOathMinBuffDuration,
+                                TerminusTuning.UndyingOathMaxBuffDuration, t);
                         TerminusOathChargeBar oathState = body.GetComponent<TerminusOathChargeBar>();
                         if (oathState)
                             oathState.lastBuffDuration = duration;
-                        body.AddTimedBuff(TerminusBuffs.Oath, duration);
+                        if (currentStacks < maxStacks)
+                            body.AddTimedBuff(TerminusBuffs.Oath, duration);
                         // Refresh every existing Oath stack to the new full duration.
                         body.SetTimedBuffDurationIfPresent(TerminusBuffs.Oath, duration, true);
                     }
@@ -415,11 +435,13 @@ namespace TerminusSurvivor.Networking
                     float radius = TerminusTuning.UndyingOathPulseRadius * sizeScale;
                     if (crush)
                     {
+                        TerminusSeethingRage rage = body.GetComponent<TerminusSeethingRage>();
                         float growth = 1f + (tickIndex - 1) *
                             TerminusTuning.UndyingOathCrushTickDamageGrowth;
                         float slamDamage = body.damage *
                             TerminusTuning.UndyingOathCrushDamageCoefficient *
-                            TerminusTuning.CrushDamageMultiplier * growth;
+                            TerminusTuning.CrushDamageMultiplier * growth *
+                            (1f + (rage ? rage.RageBonus : 0f));
                         ApplyOathCrushPulse(body, pulsePosition, radius, slamDamage);
                     }
                     else
@@ -427,7 +449,72 @@ namespace TerminusSurvivor.Networking
                         ApplyOathGrounding(body, pulsePosition, radius,
                             TerminusTuning.UndyingOathPulseGroundDuration);
                     }
-                    Log.Debug("Abilities", $"Oath threshold tick={tickIndex} crush={crush}");
+                    Log.Debug("Abilities", $"Oath tick={tickIndex} stacks={currentStacks} crush={crush}");
+                    break;
+                }
+                case 9:
+                {
+                    // Oathbound Counter: a hit taken while kneeling strikes
+                    // back at the source and adds an Oath stack.
+                    EntityStateMachine special = EntityStateMachine.FindByCustomName(
+                        body.gameObject, "Special");
+                    TerminusSurvivor.SkillStates.UndyingOath oath = special
+                        ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                    if (oath == null || !oath.IsKneeling)
+                        break;
+                    TerminusHitTracker tracker = body.GetComponent<TerminusHitTracker>();
+                    if (!tracker)
+                        tracker = body.gameObject.AddComponent<TerminusHitTracker>();
+                    if (Time.time - tracker.lastOathCounterTime <
+                        TerminusTuning.UndyingOathCounterCooldown)
+                        break;
+                    tracker.lastOathCounterTime = Time.time;
+                    int stacks = TerminusBuffs.Oath
+                        ? body.GetBuffCount(TerminusBuffs.Oath.buffIndex) : 0;
+                    float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
+                    float radius = TerminusTuning.UndyingOathCounterRadius * sizeScale;
+                    float coefficient = TerminusTuning.UndyingOathCounterBaseDamageCoefficient +
+                        stacks * TerminusTuning.UndyingOathCounterDamagePerStack;
+                    TerminusSeethingRage rage = body.GetComponent<TerminusSeethingRage>();
+                    bool raging = rage && rage.RageBonus > 0f;
+                    if (raging)
+                        coefficient *= 1f + rage.RageBonus;
+                    TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
+                    new BlastAttack
+                    {
+                        attacker = body.gameObject,
+                        inflictor = body.gameObject,
+                        baseDamage = body.damage * coefficient,
+                        baseForce = TerminusTuning.UndyingOathCounterForce,
+                        radius = radius,
+                        position = position,
+                        procCoefficient = TerminusTuning.UndyingOathCounterProcCoefficient,
+                        teamIndex = team,
+                        falloffModel = BlastAttack.FalloffModel.None,
+                        damageType = new DamageTypeCombo(DamageType.Generic,
+                            DamageTypeExtended.Generic, DamageSource.Special),
+                        crit = false
+                    }.Fire();
+                    GameObject counterFx = TerminusEffects.BlastExplosionFor(body, raging);
+                    TerminusEffects.Spawn(counterFx, position, Quaternion.identity,
+                        Mathf.Max(1f, radius / (TerminusTuning.UndyingOathCounterRadius *
+                            TerminusSeethingRage.BaseSizeMultiplier)));
+                    TerminusEffects.SpawnShake(position, 0.5f, 0.15f, 30f);
+                    if (TerminusBuffs.Oath && stacks < TerminusTuning.UndyingOathMaxStacks)
+                    {
+                        int maxStacks = Mathf.Max(1, TerminusTuning.UndyingOathMaxStacks);
+                        int newStacks = Mathf.Clamp(stacks + 1, 1, maxStacks);
+                        float t = maxStacks <= 1 ? 1f : (newStacks - 1) / (float)(maxStacks - 1);
+                        float duration = Mathf.Lerp(TerminusTuning.UndyingOathMinBuffDuration,
+                            TerminusTuning.UndyingOathMaxBuffDuration, t);
+                        TerminusOathChargeBar oathState = body.GetComponent<TerminusOathChargeBar>();
+                        if (oathState)
+                            oathState.lastBuffDuration = duration;
+                        body.AddTimedBuff(TerminusBuffs.Oath, duration);
+                        body.SetTimedBuffDurationIfPresent(TerminusBuffs.Oath, duration, true);
+                    }
+                    Log.Debug("Abilities",
+                        $"Oath counter hit position={position} stacks={stacks} radius={radius:0.##}");
                     break;
                 }
 

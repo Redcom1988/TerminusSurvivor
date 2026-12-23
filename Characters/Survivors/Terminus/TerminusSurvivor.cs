@@ -31,9 +31,9 @@ namespace TerminusSurvivor.Survivors.Terminus
         public SkillDef CalamityBlastDef;
         public SkillDef CalamitySupernovaDef;
         public SkillDef ShatterfallDef;
+        public SkillDef BoulderRollDef;
         public SkillDef UndyingOathDef;
         public SkillDef PowerSiphonDef;
-        public SkillDef SiphonParryDef;
 
         public SkillDef UndyingDef;
         public SkillDef CrushDef;
@@ -127,7 +127,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Siphon Parry. " +
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Oathbound Counter. " +
                 "Special stock increases capacity and recharge.</style>");
 
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Bullet");
@@ -152,43 +152,43 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Enemies hit are <style=cIsHealth>slowed</style> and you build " +
                 "<style=cIsUtility>Calamity Charges</style>.");
 
-            Modules.Language.Add(TokenPrefix + "OATH_NAME", "Undying Oath");
+            Modules.Language.Add(TokenPrefix + "BOULDER_NAME", "Boulder Roll");
+            Modules.Language.Add(TokenPrefix + "BOULDER_DESCRIPTION",
+                $"Turn into a rolling rock boulder for up to <style=cIsUtility>{Number(TerminusTuning.BoulderMaxDuration)}s</style>. " +
+                $"Contact deals <style=cIsDamage>{Percent(TerminusTuning.BoulderDamageCoefficient)} damage</style> plus " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.BoulderDamagePerSpeed)} per m/s</style> of roll speed. " +
+                "Steer slowly and release to stop early. " +
+                $"With <style=cIsUtility>Crush</style>, the roll ends in a " +
+                $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> that pulls, stuns, and sends two shockwaves. " +
+                $"{Number(TerminusTuning.BoulderCooldown)}s cooldown.");
+
+            Modules.Language.Add(TokenPrefix + "OATH_NAME", "Oathbound Counter");
             Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
-                $"Hold to kneel for up to <style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
-                "Cannot move, turn, or attack, and cannot be stunned or knocked back. While kneeling, nearby enemies are " +
-                "<style=cIsUtility>grounded</style> and forced to kneel beside you, and you gain a diminishing " +
-                "<style=cIsHealth>damage reduction</style>. Each second kneeling: heal " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, gain " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +
-                "and gain an <style=cIsUtility>Oath</style> stack.");
+                $"Hold to kneel and drain <style=cIsUtility>Abyssal Energy</style> (needs " +
+                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}) for up to " +
+                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
+                "Cannot move, turn, or attack, and cannot be stunned or knocked back. " +
+                "While kneeling, hits against you trigger a <style=cIsDamage>counter shockwave</style> " +
+                "back at the attacker and grant an <style=cIsUtility>Oath</style> stack. " +
+                "Each second kneeling: heal " +
+                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, gain a short barrier, " +
+                $"gain <style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +
+                "and ground nearby enemies. At " +
+                $"<style=cIsUtility>{TerminusTuning.UndyingOathMaxStacks} Oath stacks</style>, rising sends a large damaging slam.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_OATH",
                 $"<style=cKeywordName>Oath</style><style=cSub>Each stack grants " +
                 $"<style=cIsDamage>+{Percent(TerminusTuning.UndyingOathDamageBonusPerStack)} damage</style> and " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathDamageReductionPerStack)} damage reduction</style>. " +
-                $"Duration scales from {Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
+                $"Max {TerminusTuning.UndyingOathMaxStacks} stacks. Duration scales from " +
+                $"{Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
                 $"{Number(TerminusTuning.UndyingOathMaxBuffDuration)}s with channel time; kills extend it by " +
-                $"{Number(TerminusTuning.UndyingOathKillBuffExtension)}s up to {Number(TerminusTuning.UndyingOathMaxBuffDuration)}s. Max " +
-                $"{Mathf.FloorToInt(TerminusTuning.UndyingOathMaxDuration / Mathf.Max(0.05f, TerminusTuning.UndyingOathRewardInterval))} stacks.</style>");
+                $"{Number(TerminusTuning.UndyingOathKillBuffExtension)}s up to {Number(TerminusTuning.UndyingOathMaxBuffDuration)}s.</style>");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Hold to raise a funnel that blocks frontal ranged attacks and builds Calamity Charges. " +
                 $"Drains <style=cIsUtility>Abyssal Energy</style> while held; needs " +
                 $"{Number(TerminusTuning.SiphonMinToRaisePoints)} to raise.");
-            Modules.Language.Add(TokenPrefix + "SIPHONPARRY_NAME", "Siphon Parry");
-            Modules.Language.Add(TokenPrefix + "SIPHONPARRY_DESCRIPTION",
-                $"Spend all <style=cIsUtility>Abyssal Energy</style> (needs " +
-                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}) to raise the Siphon for " +
-                $"<style=cIsUtility>{Number(TerminusTuning.SiphonParryWindow)}s</style>. Frontal ranged attacks are blocked " +
-                $"and build Calamity Charges at <style=cIsUtility>{Number(TerminusTuning.SiphonParryChargeGainMultiplier)}x</style> rate. " +
-                $"When it ends, fire a blast for <style=cIsDamage>{Percent(TerminusTuning.SiphonParryBaseDamageCoefficient)} damage</style> in " +
-                $"<style=cIsDamage>{Number(TerminusTuning.SiphonParryBaseRadius)}m</style>, plus " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryDamagePerMeter)} damage</style> and " +
-                $"<style=cIsDamage>{Number(TerminusTuning.SiphonParryRadiusPerMeter)}m radius</style> per energy above " +
-                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}. " +
-                $"A successful block adds <style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryDamageMultiplier - 1f)} damage</style> and " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SiphonParryParryRadiusMultiplier - 1f)} radius</style>, " +
-                "and lets the blast build Calamity Charges.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_ARMOR",
@@ -208,7 +208,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
                 "damaging aftershocks. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
-                "Undying Oath sends pulses of aftershocks, increasing in size and damage the longer you channel.");
+                "Oathbound Counter thresholds send damaging pulses and its rise becomes a Crush slam. " +
+                "Boulder Roll ends in a Crush slam.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
@@ -245,7 +246,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(CalamitySupernova));
             Modules.Content.AddEntityState(typeof(Shatterfall));
             Modules.Content.AddEntityState(typeof(PowerSiphon));
-            Modules.Content.AddEntityState(typeof(SiphonParry));
+            Modules.Content.AddEntityState(typeof(BoulderRoll));
             Modules.Content.AddEntityState(typeof(UndyingOath));
             Modules.Content.AddEntityState(typeof(TalentState));
             Modules.Content.AddEntityState(typeof(TerminusDeathState));
@@ -963,18 +964,26 @@ namespace TerminusSurvivor.Survivors.Terminus
             ShatterfallDef.mustKeyPress = true;
             ShatterfallDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_HEAVY", TokenPrefix + "KEYWORD_FLEETING", TokenPrefix + "KEYWORD_GROUNDING" };
 
+            BoulderRollDef = CreateSkill("TerminusBoulderRoll",
+                TokenPrefix + "BOULDER_NAME", TokenPrefix + "BOULDER_DESCRIPTION",
+                typeof(BoulderRoll), "Utility", 1, TerminusTuning.BoulderCooldown, 1, 1, true, utilityIcon);
+            BoulderRollDef.cancelSprintingOnActivation = true;
+            BoulderRollDef.resetCooldownTimerOnUse = false;
+            BoulderRollDef.mustKeyPress = true;
+            BoulderRollDef.keywordTokens = new string[0];
+
             UndyingOathDef = CreateSkill("TerminusUndyingOath",
                 TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
-                typeof(UndyingOath), "Utility", 1, TerminusTuning.UndyingOathCooldown, 1, 1, true, utilityIcon);
-            UndyingOathDef.cancelSprintingOnActivation = false;
-            UndyingOathDef.resetCooldownTimerOnUse = false;
-            // Cooldown starts after the kneel ends, like Drogoz Salvo overcharge.
-            UndyingOathDef.beginSkillCooldownOnSkillEnd = true;
+                typeof(UndyingOath), "Special", 1, 0f, 0, 0, true, specialIcon);
+            UndyingOathDef.cancelSprintingOnActivation = true;
+            UndyingOathDef.canceledFromSprinting = true;
+            UndyingOathDef.dontAllowPastMaxStocks = true;
+            UndyingOathDef.beginSkillCooldownOnSkillEnd = false;
             UndyingOathDef.mustKeyPress = true;
-            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_GROUNDING" };
-            // Oath stacks use the same Shatterfall skill icon as Undying Oath.
+            UndyingOathDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_OATH", TokenPrefix + "KEYWORD_SIPHON", TokenPrefix + "KEYWORD_GROUNDING" };
+            // Oath stacks use the same icon as Oathbound Counter.
             if (Modules.TerminusBuffs.Oath)
-                Modules.TerminusBuffs.Oath.iconSprite = utilityIcon;
+                Modules.TerminusBuffs.Oath.iconSprite = specialIcon;
 
             PowerSiphonDef = CreateSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -988,27 +997,19 @@ namespace TerminusSurvivor.Survivors.Terminus
             PowerSiphonDef.mustKeyPress = true;
             PowerSiphonDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
 
-            SiphonParryDef = CreateSkill("TerminusSiphonParry",
-                TokenPrefix + "SIPHONPARRY_NAME", TokenPrefix + "SIPHONPARRY_DESCRIPTION",
-                typeof(SiphonParry), "Special", 1, TerminusTuning.SiphonParryCooldown, 1, 1, true, specialIcon);
-            SiphonParryDef.cancelSprintingOnActivation = true;
-            SiphonParryDef.canceledFromSprinting = true;
-            SiphonParryDef.mustKeyPress = true;
-            SiphonParryDef.keywordTokens = new[] { TokenPrefix + "KEYWORD_SIPHON" };
-
             Modules.Skills.AddPrimarySkills(bodyPrefab, MassacreAxeDef, SeismicCleaveDef);
             Modules.Skills.AddSecondarySkills(bodyPrefab, CalamityBlastDef, CalamitySupernovaDef);
-            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef, UndyingOathDef);
-            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, SiphonParryDef);
+            Modules.Skills.AddUtilitySkills(bodyPrefab, ShatterfallDef, BoulderRollDef);
+            Modules.Skills.AddSpecialSkills(bodyPrefab, PowerSiphonDef, UndyingOathDef);
 
             ((TerminusSkillDef)MassacreAxeDef).slot = SkillSlot.Primary;
             ((TerminusSkillDef)SeismicCleaveDef).slot = SkillSlot.Primary;
             ((TerminusSkillDef)CalamityBlastDef).slot = SkillSlot.Secondary;
             ((TerminusSkillDef)CalamitySupernovaDef).slot = SkillSlot.Secondary;
             ((TerminusSkillDef)ShatterfallDef).slot = SkillSlot.Utility;
-            ((TerminusSkillDef)UndyingOathDef).slot = SkillSlot.Utility;
+            ((TerminusSkillDef)BoulderRollDef).slot = SkillSlot.Utility;
             ((TerminusSkillDef)PowerSiphonDef).slot = SkillSlot.Special;
-            ((TerminusSkillDef)SiphonParryDef).slot = SkillSlot.Special;
+            ((TerminusSkillDef)UndyingOathDef).slot = SkillSlot.Special;
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
 
             UndyingDef = CreateSkill("TerminusUndying",

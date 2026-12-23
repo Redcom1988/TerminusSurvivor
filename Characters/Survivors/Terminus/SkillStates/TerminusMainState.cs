@@ -49,8 +49,8 @@ namespace TerminusSurvivor.SkillStates
                     characterMotor.moveDirection = Vector3.zero;
                 return;
             }
-            EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
-            UndyingOath oath = utilityMachine ? utilityMachine.state as UndyingOath : null;
+            EntityStateMachine specialMachine = EntityStateMachine.FindByCustomName(gameObject, "Special");
+            UndyingOath oath = specialMachine ? specialMachine.state as UndyingOath : null;
             if (oath != null && oath.IsKneeling)
             {
                 if (characterMotor)
@@ -63,6 +63,14 @@ namespace TerminusSurvivor.SkillStates
                     velocity.z = 0f;
                     characterMotor.velocity = velocity;
                 }
+                return;
+            }
+            EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
+            BoulderRoll boulder = utilityMachine ? utilityMachine.state as BoulderRoll : null;
+            if (boulder != null)
+            {
+                if (characterMotor)
+                    characterMotor.moveDirection = Vector3.zero;
                 return;
             }
             base.HandleMovements();
@@ -115,13 +123,13 @@ namespace TerminusSurvivor.SkillStates
             machine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
             if (machine && machine.state is Shatterfall shatterfall)
                 shatterfall.RefreshAnimation();
-            if (machine && machine.state is UndyingOath oath)
-                oath.RefreshAnimation();
+            if (machine && machine.state is BoulderRoll boulderRoll)
+                boulderRoll.RefreshAnimation();
             machine = EntityStateMachine.FindByCustomName(gameObject, "Special");
             if (machine && machine.state is PowerSiphon siphon)
                 siphon.RefreshAnimation();
-            if (machine && machine.state is SiphonParry siphonParry)
-                siphonParry.RefreshAnimation();
+            if (machine && machine.state is UndyingOath oath)
+                oath.RefreshAnimation();
         }
 
         void UpdateLocomotionParams()

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.0 - Siphon Parry removed; Oathbound Counter Special and Boulder Roll Utility
+
+- Version 0.14.0.
+- Removed **Siphon Parry** (state, skill def, description, keywords, tuning, parry sync kind 8, `SiphonParryHit` damage type). Power Siphon is the only funnel skill again.
+- **Undying Oath** moved from alternate Utility to alternate **Special** and became **Oathbound Counter**. It uses Abyssal Energy instead of a cooldown: needs 20, drains 20/s, and no longer pays Rage health cost. Active Rage boosts counter and slam damage instead.
+- Oathbound Counter keeps the 5s kneel, stun/knockback immunity, channel damage reduction, per-second heal, Calamity Charge, grounding pulse, and Oath buff. Each completed second also grants an 8% max-health barrier.
+- Enemy hits while kneeling now trigger a **counter shockwave** around the attacker: 150% + 25% per Oath stack, 4m scaled radius, 0.5 proc, 500 force, 0.4s throttle. Each counter adds an Oath stack.
+- **Oath stacks are capped at 5.** Extra ticks refresh duration and no longer add stacks, so reapplying Oath cannot exceed 5. At 5 stacks, rising sends an 8m 350% slam instead of only a grounding pulse. Crush still pulses on every threshold and turns the rise into a 12m Crush slam.
+- Added **Boulder Roll** alternate Utility: turn into a tinted sphere boulder and roll for up to 2.5s, accelerating 12 to 28 m/s with slow steering. Contact hits each enemy once per roll for 250% + 12% per m/s of current speed with knockback. 8s cooldown.
+- With **Crush**, ending Boulder Roll triggers a 12m Crush slam at 1.5x speed-scaled damage with pull, stun, launch, and shockwaves.
+- `TerminusSiphonMeter` now supports Oath energy drain separately from Power Siphon's funnel, absorb, and taunt.
+
 ## 0.13.33 - Fix runtime transform field access exceptions
 
 - Version 0.13.33.

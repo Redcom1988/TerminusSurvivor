@@ -132,9 +132,9 @@ namespace TerminusSurvivor.Components
             bool frozen = apoptosis && apoptosis.IsReanimating;
             if (!frozen)
             {
-                EntityStateMachine utility = EntityStateMachine.FindByCustomName(body.gameObject, "Utility");
-                TerminusSurvivor.SkillStates.UndyingOath oath = utility
-                    ? utility.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                EntityStateMachine specialMachine = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
+                TerminusSurvivor.SkillStates.UndyingOath oath = specialMachine
+                    ? specialMachine.state as TerminusSurvivor.SkillStates.UndyingOath : null;
                 if (oath != null && oath.IsKneeling)
                     frozen = true;
             }
