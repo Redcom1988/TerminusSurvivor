@@ -17,7 +17,8 @@ namespace TerminusSurvivor.SkillStates
         bool slammed;
         Vector3 leapPoint;
         Vector3 leapDirection;
-        float maxFallSpeed;
+            float maxFallSpeed;
+        float launchVerticalSpeed;
         bool fallImpulseApplied;
 
         public override void OnEnter()
@@ -103,12 +104,12 @@ namespace TerminusSurvivor.SkillStates
                 if (horizontal.sqrMagnitude > maxHorizontal * maxHorizontal)
                     horizontal = horizontal.normalized * maxHorizontal;
                 characterMotor.velocity = horizontal + Vector3.up * vertical * seethingScale;
+                launchVerticalSpeed = characterMotor.velocity.y;
                 characterMotor.Motor?.ForceUnground();
             }
         }
 
         int animPhase;
-        float apexStartAge = -1f;
         float recoveryTimer;
         float damageCoefficient;
         Vector3 slamPosition;
@@ -186,7 +187,6 @@ namespace TerminusSurvivor.SkillStates
                 return;
             }
             animPhase = 0;
-            apexStartAge = -1f;
             UpdateLeapAnimation();
         }
 
@@ -195,21 +195,21 @@ namespace TerminusSurvivor.SkillStates
             if (!characterMotor)
                 return;
             float vertical = characterMotor.velocity.y;
+            if (launchVerticalSpeed <= 0f && vertical > 0f)
+                launchVerticalSpeed = vertical;
             int phase;
-            if (vertical > TerminusTuning.ShatterfallApexEntrySpeed)
-                phase = 1;
-            else if (apexStartAge < 0f)
+            if (vertical > 0f)
             {
-                // Start the spin at the top of the rise and let the whole clip
-                // play. Do not switch to Slam just because vertical speed crosses
-                // zero; the old narrow window cut the spin off before it showed.
-                apexStartAge = fixedAge;
-                phase = 2;
+                // Apex starts at 75% of the climb height and runs to the peak.
+                // Height fraction f gives speed v = v0 * sqrt(1 - f).
+                float fraction = Mathf.Clamp01(TerminusTuning.ShatterfallApexStartHeightFraction);
+                float apexSpeed = launchVerticalSpeed * Mathf.Sqrt(Mathf.Max(0f, 1f - fraction));
+                phase = vertical > apexSpeed ? 1 : 2;
             }
-            else if (fixedAge - apexStartAge < TerminusTuning.ShatterfallApexSpinDuration)
-                phase = 2;
             else
+            {
                 phase = 3;
+            }
             if (phase == animPhase)
                 return;
             animPhase = phase;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.2 - Shatterfall Apex timing at 75% of rising height
+
+- Version 0.14.2.
+- Shatterfall flow is now `PreJump` → `Roll` (`upstate`) → `Apex` → `Slam` (`downstate`) → `FallLand`.
+- Apex starts at **75% of rising height** (vertical speed `v0 * sqrt(0.25) = 0.5 * v0`) and lasts to the peak. At vertical speed 0 or below, it switches to Slam for the fall.
+- Replaced `ShatterfallApexEntrySpeed`/`ShatterfallApexSpinDuration` with `ShatterfallApexStartHeightFraction = 0.75`.
+- Kept the short 0.03s Apex crossfade so the spin is visible.
+
 ## 0.14.1 - Shatterfall apex spin plays in full
 
 - Version 0.14.1.

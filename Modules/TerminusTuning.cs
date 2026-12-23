@@ -144,10 +144,10 @@ namespace TerminusSurvivor.Modules
         // Abyssal Energy meter points refunded on a blast hit.
         public static float BlastMeterRefundPoints = 8f;
 
-        // Shatterfall apex: start Apex early and hold the full spin clip across
-        // the top of the leap instead of cutting it off at the velocity peak.
-        public static float ShatterfallApexEntrySpeed = 12f;
-        public static float ShatterfallApexSpinDuration = 0.5f;
+        // Shatterfall: start Apex at 75% of the rising height, then hold it
+        // through the last 25% of the climb. At vertical speed 0, switch to Slam.
+        // Height fraction f maps to vertical speed v = v0 * sqrt(1 - f).
+        public static float ShatterfallApexStartHeightFraction = 0.75f;
         public static float ShatterfallDamageCoefficient = 5f;
         // Heavy-style speed scaling (Loader charged fist uses speed * 0.3 * damage).
         // No damage cap: faster falls add this much damage coefficient per m/s.
