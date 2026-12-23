@@ -35,6 +35,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject RageAura;
         internal static GameObject AbyssalAura;
+        internal static GameObject AbyssalRitualGround;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
         internal static GameObject GolemShockwave;
@@ -186,10 +187,18 @@ namespace TerminusSurvivor.Modules
             RageAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             if (RageAura)
                 RageAura = CreateTintedEffect(RageAura, "fxTerminusRage", new Color(1f, 0.15f, 0.1f));
-            AbyssalAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
+            AbyssalAura = Load("RoR2/DLC1/Elites/EliteVoid/VoidAffixEffect.prefab");
+            if (!AbyssalAura)
+                AbyssalAura = Load("RoR2/DLC1/Characters/VoidSurvivor/Skills/Passive/VoidSurvivorCorruptionDamageEffect.prefab");
             if (AbyssalAura)
-                AbyssalAura = CreateTintedEffect(AbyssalAura, "fxTerminusAbyssalAura",
-                    new Color(0.55f, 0.18f, 0.95f));
+                AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
+                    new Color(0.55f, 0.18f, 0.95f), true);
+            AbyssalRitualGround = Load("RoR2/DLC1/Characters/VoidJailer/FX/VoidJailerAreaIndicator.prefab");
+            if (!AbyssalRitualGround)
+                AbyssalRitualGround = Load("RoR2/DLC1/Scenes/voidraid/Assets/Prefabs/RaidVoid/RaidVoidDecal.prefab");
+            if (AbyssalRitualGround)
+                AbyssalRitualGround = CreateTintedVisual(AbyssalRitualGround,
+                    "fxTerminusAbyssalRitualGround", new Color(0.45f, 0.12f, 0.85f), true);
             ApoptosisEruption = Load("RoR2/Base/Vagrant/VagrantNovaExplosion.prefab");
             if (ApoptosisEruption)
             {

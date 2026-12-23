@@ -17,6 +17,7 @@ namespace TerminusSurvivor.SkillStates
         bool stopping;
         bool finished;
         GameObject siphonLoop;
+        GameObject ritualGround;
         TerminusAbyssalEnergyMeter meter;
 
         public bool IsChanneling
@@ -42,6 +43,13 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
+            if (isAuthority && TerminusEffects.AbyssalRitualGround && characterBody)
+            {
+                float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+                ritualGround = TerminusEffects.SpawnAt(TerminusEffects.AbyssalRitualGround,
+                    characterBody.footPosition, Quaternion.identity,
+                    Vector3.one * (2.5f * sizeScale));
+            }
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
@@ -112,6 +120,9 @@ namespace TerminusSurvivor.SkillStates
         {
             TerminusSounds.StopSiphonLoop(siphonLoop);
             siphonLoop = null;
+            if (ritualGround)
+                Destroy(ritualGround);
+            ritualGround = null;
             TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
             GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
             TerminusSounds.PlaySiphonEnd(characterBody,

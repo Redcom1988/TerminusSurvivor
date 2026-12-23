@@ -264,7 +264,7 @@ namespace TerminusSurvivor.Modules
         public static float BoulderCrushSlamMultiplier = 1.5f;
 
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
-        public static float AbyssalRitualDuration = 1.5f;
+        public static float AbyssalRitualDuration = 2.5f;
         public static float AbyssalRitualDamageReduction = 0.5f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.25f;

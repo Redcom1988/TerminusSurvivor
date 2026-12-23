@@ -100,9 +100,36 @@ namespace TerminusSurvivor.Modules
                 if (beamDamage)
                     beamDamage.damageType = new DamageTypeCombo(DamageType.Generic,
                         DamageTypeExtended.Generic, DamageSource.Primary);
+                GameObject beamGhostSource = Addressables.LoadAssetAsync<GameObject>(
+                    "RoR2/Base/Merc/EvisProjectileGhost.prefab").WaitForCompletion();
+                if (beamGhostSource)
+                {
+                    GameObject beamGhost = PrefabAPI.InstantiateClone(beamGhostSource,
+                        "TerminusAbyssalBeamGhost", false);
+                    Transform ghostBase = beamGhost.transform.Find("Base");
+                    if (ghostBase)
+                    {
+                        ParticleSystemRenderer ghostRenderer =
+                            ghostBase.GetComponent<ParticleSystemRenderer>();
+                        Material trailMaterial = Addressables.LoadAssetAsync<Material>(
+                            "RoR2/Base/LunarWisp/matLunarWispBombTrail.mat").WaitForCompletion();
+                        if (ghostRenderer && trailMaterial)
+                            ghostRenderer.material = trailMaterial;
+                        ghostBase.localScale = new Vector3(2f, 1f, 4f);
+                    }
+                    ProjectileController beamController =
+                        AbyssalBeamPrefab.GetComponent<ProjectileController>();
+                    if (beamController)
+                    {
+#pragma warning disable CS0618 // Runtime-created ghost cannot use an addressable asset reference.
+                        beamController.ghostPrefab = beamGhost;
+                        beamController.ghostPrefabAddress = new AssetReferenceT<GameObject>("");
+#pragma warning restore CS0618
+                    }
+                }
                 Content.AddProjectilePrefab(AbyssalBeamPrefab);
             }
-            Log.Message("Created the Terminus Calamity Blast and Supernova projectiles.");
+            Log.Message("Created the Terminus Abyssal Beam and Supernova projectiles.");
         }
 
         internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction)

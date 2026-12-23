@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.3 - Use Paladin Evis beam ghost, longer dark ritual with void decal/aura
+
+- Version 0.15.3.
+- Abyssal beam now uses the same ghost setup as Paladin: `RoR2/Base/Merc/EvisProjectileGhost.prefab` clone, `matLunarWispBombTrail`, and `Base` scale `(2, 1, 4)`, keeping the FMJ-based projectile body and `(6, 3, 2)` root scale.
+- Abyssal Ritual duration raised from 1.5s to **2.5s**.
+- Ritual now spawns a dark void ground decal (`VoidJailerAreaIndicator`, fallback `RaidVoidDecal`) scaled 2.5x size during the channel.
+- Abyssal Empowering aura no longer uses the Siphon/LunarGolem shield charge. It uses the void elite `VoidAffixEffect` tinted purple (fallback `VoidSurvivorCorruptionDamageEffect`).
+
 ## 0.15.2 - Fix Abyssal beam and echo crashes; add aura; Secondary burst
 
 - Version 0.15.2.
