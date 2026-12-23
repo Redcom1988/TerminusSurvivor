@@ -46,7 +46,7 @@ namespace TerminusSurvivor.Components
                     continue;
 
                 done = true;
-                TerminusApoptosis.AddFromHit(ownerBody, TerminusTuning.SeethingRageHitGain);
+                TerminusApoptosis.AddFromHit(ownerBody, TerminusTuning.ApoptosisHitGain);
                 // Blast orbs heal a little on hit; Decimation heals more.
                 if (ownerBody && ownerBody.healthComponent)
                 {

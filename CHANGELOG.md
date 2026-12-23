@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.4 - Overhaul Apoptosis hit and kill tuning; base hit gain for all talents
+
+- Version 0.14.4.
+- Renamed hit tuning to `ApoptosisHitGain = 0.65` raw per hit. All talents now use this base passive hit gain.
+- Seething Rage doubles hit gain with `SeethingRageHitGainMultiplier = 2` instead of a separate hit value.
+- Overhauled kill tuning: `ApoptosisKillGain = 2` raw normal kill, `ApoptosisEliteKillMultiplier = 3` (6 raw), and `ApoptosisBossKillMultiplier = 10` (20 raw). Kills give less than before for every talent.
+- Removed `SeethingRageHitGain`, `ApoptosisNonSeethingHitGainFraction`, `SeethingRageKillGainMultiplier`, and the old per-enemy kill tuning keys.
+- Increased `ApoptosisLevelGainFalloff` from 0.05 to **0.1** so Apoptosis gain falls faster as level rises.
+- Eruption hit seeding still uses the flat `EruptionApoptosisGainPerHit = 0.5` and does not double from the Seething hit multiplier.
+
 ## 0.14.3 - All talents gain Apoptosis from hits; balance hit and kill gain
 
 - Version 0.14.3.

@@ -225,14 +225,14 @@ namespace TerminusSurvivor.Networking
                         float per = b1 ? TerminusTuning.ComboHealFractionPerHit : TerminusTuning.AxeHealFractionPerHit;
                         TerminusHealth.HealFraction(body.healthComponent, per * healHits);
                     }
-                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * hits);
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain * hits);
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
                     TerminusFleeting.Apply(body, TerminusTuning.FleetingRadius * sizeScale, sizeScale);
                     break;
                 }
                 case 1:
                 {
-                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain);
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain);
                     if (body.healthComponent)
                         TerminusHealth.HealFraction(body.healthComponent, TerminusTuning.BlastHealFraction);
                     TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
@@ -294,7 +294,7 @@ namespace TerminusSurvivor.Networking
                         utility.rechargeStopwatch = Mathf.Min(utility.GetFinalRechargeInterval(),
                             utility.rechargeStopwatch + reduction);
                     }
-                    TerminusApoptosis.AddFromHit(body, TerminusTuning.SeethingRageHitGain * i1);
+                    TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain * i1);
                     if (body.healthComponent && i1 > 0)
                     {
                         int healHits = Mathf.Min(i1, TerminusTuning.ShatterfallHealHitCap);

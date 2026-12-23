@@ -77,7 +77,7 @@ namespace TerminusSurvivor.Modules
                         : TerminusTuning.AxeHealFractionPerHit;
                     TerminusHealth.HealFraction(health, per);
                 }
-                TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
+                TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
                 if (hitIndex == 0)
                 {
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
@@ -97,7 +97,7 @@ namespace TerminusSurvivor.Modules
                 if (Time.time - tracker.lastBlastEffectTime > 0.02f)
                 {
                     tracker.lastBlastEffectTime = Time.time;
-                    TerminusApoptosis.AddFromHit(attacker, TerminusTuning.SeethingRageHitGain);
+                    TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
                     if (attacker.healthComponent)
                     {
                         // Decimation uses its own smaller heal fraction.

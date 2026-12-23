@@ -273,9 +273,12 @@ namespace TerminusSurvivor.Modules
         public static float SiphonTauntInterval = 0.25f;
 
         // Reanimate.
-        public static float ApoptosisPerNormalKill = 4f;
-        public static float ApoptosisPerEliteKill = 12f;
-        public static float ApoptosisPerBossKill = 45f;
+        // Base Apoptosis per hit for every talent. Seething Rage doubles this.
+        public static float ApoptosisHitGain = 0.65f;
+        // Base kill gain (normal enemy), lessened so hits matter more.
+        public static float ApoptosisKillGain = 2f;
+        public static float ApoptosisEliteKillMultiplier = 3f;
+        public static float ApoptosisBossKillMultiplier = 10f;
         // Recent Terminus damage within this window counts as an assist on death.
         public static float ApoptosisAssistWindow = 10f;
         // Real clip lengths at 30 fps: assemble 54 frames, charge 21.
@@ -297,13 +300,8 @@ namespace TerminusSurvivor.Modules
         // Per Apoptosis percent (0-100). At 100% this is 30 armor and +40% damage.
         public static float SeethingRageArmorPerPercent = 0.30f;
         public static float SeethingRageDamagePerPercent = 0.004f;
-        public static float SeethingRageHitGain = 1.5f;
-        // Every talent gains a little Apoptosis from hits. Other talents get
-        // this fraction of Seething Rage's hit gain.
-        public static float ApoptosisNonSeethingHitGainFraction = 0.25f;
-        // Seething Rage keeps kill gain, but at this fraction, since hits also
-        // charge it. Other talents keep full kill gain.
-        public static float SeethingRageKillGainMultiplier = 0.75f;
+        // Seething Rage raises Apoptosis hit gain to double the base value.
+        public static float SeethingRageHitGainMultiplier = 2f;
         // Overcharged attacks cost a little health. The multiplier applies to
         // every ability's overcharge cost.
         public static float OverchargeSelfDamageFraction = 0.01f;
@@ -318,7 +316,7 @@ namespace TerminusSurvivor.Modules
         public static float RageCostSecondary = 0.6f;
         public static float RageCostUtility = 1.2f;
         // Extra self-damage at full overcharge (150%).
-        public static float ApoptosisLevelGainFalloff = 0.05f;
+        public static float ApoptosisLevelGainFalloff = 0.1f;
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
         // Decimation: max charge gain multiplier at 0 charges; fades to 1x at full charges.

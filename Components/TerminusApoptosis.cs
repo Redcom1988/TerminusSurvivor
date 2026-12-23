@@ -8,8 +8,8 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Reanimate: a Apoptosis bar that fills from kills. At full, lethal
-    /// damage makes Terminus collapse, erupt, and rise again.
+    /// Reanimate: an Apoptosis bar that fills from kills, assists, and hits.
+    /// At full, lethal damage makes Terminus collapse, erupt, and rise again.
     /// </summary>
     public class TerminusApoptosis : MonoBehaviour
     {
@@ -293,16 +293,18 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
-        /// <summary>Hit-based gain for every talent. Non-Seething talents get a small fraction.</summary>
-        public static void AddFromHit(CharacterBody attacker, float amount)
+        /// <summary>Hit-based gain for every talent. Seething Rage doubles it by default.</summary>
+        public static void AddFromHit(CharacterBody attacker, float amount,
+            bool applySeethingMultiplier = true)
         {
             if (!attacker || amount <= 0f)
                 return;
             TerminusApoptosis apoptosisComponent = attacker.GetComponent<TerminusApoptosis>();
             if (!apoptosisComponent)
                 return;
-            if (!TerminusTalent.Has(attacker, TerminusTalent.Talent.SeethingRage))
-                amount *= TerminusTuning.ApoptosisNonSeethingHitGainFraction;
+            if (applySeethingMultiplier &&
+                TerminusTalent.Has(attacker, TerminusTalent.Talent.SeethingRage))
+                amount *= TerminusTuning.SeethingRageHitGainMultiplier;
             apoptosisComponent.AddHit(amount);
         }
 
@@ -311,15 +313,16 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !victim || Time.time < ignoreGainUntil)
                 return;
-            float baseGain = victim.isBoss ? TerminusTuning.ApoptosisPerBossKill
-                : (victim.isElite ? TerminusTuning.ApoptosisPerEliteKill : TerminusTuning.ApoptosisPerNormalKill);
+            float baseGain = TerminusTuning.ApoptosisKillGain;
+            if (victim.isBoss)
+                baseGain *= TerminusTuning.ApoptosisBossKillMultiplier;
+            else if (victim.isElite)
+                baseGain *= TerminusTuning.ApoptosisEliteKillMultiplier;
             // Each revival this stage makes the next one harder to charge.
             float gain = baseGain / (1 + triggersThisStage);
             // Higher levels make the passive harder to obtain.
             gain /= 1f + TerminusTuning.ApoptosisLevelGainFalloff * Mathf.Max(0f, body.level - 1f);
             gain *= TerminusTuning.ApoptosisGainMultiplier;
-            if (TerminusTalent.Has(body, TerminusTalent.Talent.SeethingRage))
-                gain *= TerminusTuning.SeethingRageKillGainMultiplier;
             apoptosis = Mathf.Min(MaxApoptosis, apoptosis + gain);
             Log.Debug("Passive", $"Apoptosis {apoptosis:0.#} (+{gain:0.#} of {baseGain:0.#}) from {victim.name}");
             SaveState();
@@ -508,7 +511,10 @@ namespace TerminusSurvivor.Components
             {
                 float previousIgnore = ignoreGainUntil;
                 ignoreGainUntil = float.NegativeInfinity;
-                AddFromHit(body, TerminusTuning.EruptionApoptosisGainPerHit * eruptionResult.hitCount);
+                // Keep the eruption seed flat; do not apply the Seething hit
+                // multiplier a second time on top of EruptionApoptosisGainPerHit.
+                AddFromHit(body, TerminusTuning.EruptionApoptosisGainPerHit * eruptionResult.hitCount,
+                    false);
                 ignoreGainUntil = previousIgnore;
             }
             ignoreGainUntil = Time.time + TerminusTuning.PostEruptionGainIgnore;
