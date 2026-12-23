@@ -230,9 +230,8 @@ namespace TerminusSurvivor.SkillStates
                 {
                     // Keep the owner's Siphon HUD responsive; the server event
                     // applies the authoritative meter and rewards.
-                    TerminusSiphonMeter localSiphon = GetComponent<TerminusSiphonMeter>();
-                    if (localSiphon && !localSiphon.active)
-                        localSiphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
+                    TerminusSiphonMeter.RefundHitEnergy(characterBody, 1,
+                        TerminusTuning.BlastMeterRefundFraction);
                 }
 
                 TerminusSounds.PlayCalamityImpact(characterBody, hitPoint, currentConsecutiveShot);

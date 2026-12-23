@@ -141,8 +141,10 @@ namespace TerminusSurvivor.Modules
         public static int SupernovaDecimationProjectiles = 2;
         public static float SupernovaDecimationProjectileScale = 0.85f;
         public static float SupernovaDecimationStagger = 0.04f;
-        // Abyssal Energy meter points refunded on a blast hit.
-        public static float BlastMeterRefundPoints = 8f;
+        // Abyssal Energy refunded as a fraction of max energy on a blast hit.
+        public static float BlastMeterRefundFraction = 0.08f;
+        // Every other ability hit refunds a smaller fraction of max energy.
+        public static float AbyssalEnergyHitRefundFraction = 0.02f;
 
         // Shatterfall: start Apex at 75% of the rising height, then hold it
         // through the last 25% of the climb. At vertical speed 0, switch to Slam.
@@ -155,9 +157,6 @@ namespace TerminusSurvivor.Modules
         // Slam radius grows with vertical impact speed, up to ShatterfallMaxRadiusScale.
         public static float ShatterfallRadiusPerSpeed = 0.0075f;
         public static float ShatterfallMaxRadiusScale = 2.5f;
-        // Charges per enemy hit by Shatterfall (slam and fault line, capped per cast).
-        public static float ShatterfallChargeFractionPerHit = 0.2f;
-        public static int ShatterfallChargeHitsPerCastCap = 4;
         // Default slam: small body AoE plus a forward fault line.
         public static float ShatterfallImpactRadius = 4f;
         // Crush slam: one big AoE, no fault line.
@@ -199,7 +198,8 @@ namespace TerminusSurvivor.Modules
         public static float SiphonVfxVerticalOffset = -0.9f;
         // Size at which the Siphon VFX is considered 1:1.
         public static float SiphonVfxReferenceScale = 3.2f;
-        public static float SiphonRefillDelay = 0f;
+        // Delay before passive Abyssal Energy recharge starts after an energy skill ends.
+        public static float SiphonRefillDelay = 0.5f;
         public static float SiphonMinToRaisePoints = 20f;
         public static float SiphonAbsorbRadius = 6f;
         public static float SiphonConeHalfAngle = 50f;

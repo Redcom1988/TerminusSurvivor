@@ -86,13 +86,20 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Kills and assists build <style=cIsUtility>Apoptosis</style>; every talent also builds it slowly from hits. At 100%, lethal damage makes you collapse, " +
-                $"then erupt for <style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
+                $"Hits, kills, and assists build <style=cIsUtility>Apoptosis</style>. " +
+                $"Each hit adds <style=cIsUtility>{Number(TerminusTuning.ApoptosisHitGain)}</style> raw " +
+                $"(<style=cIsUtility>Seething Rage</style> doubles this). Kills give " +
+                $"<style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain)}</style> for normal enemies, " +
+                $"<style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain * TerminusTuning.ApoptosisEliteKillMultiplier)}</style> for elites, " +
+                $"and <style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain * TerminusTuning.ApoptosisBossKillMultiplier)}</style> for bosses. " +
+                $"At 100%, lethal damage makes you collapse, then erupt for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
-                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from kills and assists, and slowly from hits with any talent. " +
+                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
+                $"Seething Rage doubles hit gain. Each level adds {Percent(TerminusTuning.ApoptosisLevelGainFalloff)} falloff to all gain. " +
                 "At 100%, the next lethal hit triggers Reanimate.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, abilities sacrifice health " +
@@ -128,6 +135,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
                 "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Oathbound Counter. " +
+                $"Ability hits restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction)} of max energy. " +
                 "Special stock increases capacity and recharge.</style>");
 
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Bullet");
@@ -135,7 +143,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Fire a <style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> hitscan blast. " +
                 "Fires one extra shot per <style=cIsUtility>Calamity Charge</style>. Direct hits heal " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.BlastHealFraction)} max health</style> and restore " +
-                $"{Number(TerminusTuning.BlastMeterRefundPoints)} <style=cIsUtility>Abyssal Energy</style>.");
+                $"{Percent(TerminusTuning.BlastMeterRefundFraction)} max <style=cIsUtility>Abyssal Energy</style>.");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_NAME", "Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_DESCRIPTION",
                 $"Fire a mass of calamity that explodes in a <style=cIsDamage>{Number(TerminusTuning.SupernovaBaseRadius)}m</style> area for " +
@@ -149,8 +157,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsUtility>Heavy</style>. Leap and slam, creating a faultline that " +
                 "<style=cIsUtility>grounds</style> nearby enemies and deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
-                "Enemies hit are <style=cIsHealth>slowed</style> and you build " +
-                "<style=cIsUtility>Calamity Charges</style>.");
+                "Enemies hit are <style=cIsHealth>slowed</style>.");
 
             Modules.Language.Add(TokenPrefix + "BOULDER_NAME", "Boulder Roll");
             Modules.Language.Add(TokenPrefix + "BOULDER_DESCRIPTION",
@@ -165,7 +172,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "OATH_NAME", "Oathbound Counter");
             Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
                 $"Hold to kneel and drain <style=cIsUtility>Abyssal Energy</style> (needs " +
-                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}) for up to " +
+                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}, drains {Number(TerminusTuning.SiphonDrainPerSecond)}/s) for up to " +
                 $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
                 "Cannot move, turn, or attack, and cannot be stunned or knocked back. " +
                 "While kneeling, hits against you trigger a <style=cIsDamage>counter shockwave</style> " +
@@ -187,7 +194,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
                 "Hold to raise a funnel that blocks frontal ranged attacks and builds Calamity Charges. " +
-                $"Drains <style=cIsUtility>Abyssal Energy</style> while held; needs " +
+                $"Drains <style=cIsUtility>Abyssal Energy</style> at {Number(TerminusTuning.SiphonDrainPerSecond)}/s while held; needs " +
                 $"{Number(TerminusTuning.SiphonMinToRaisePoints)} to raise.");
 
             Modules.Language.Add(TokenPrefix + "TALENT", "Talent");

@@ -498,6 +498,7 @@ namespace TerminusSurvivor.Components
 
             if (healthComponent)
                 TerminusHealth.HealToFraction(healthComponent, TerminusTuning.EruptionHealFraction);
+            TerminusSiphonMeter.RefundHitEnergy(body, eruptionResult.hitCount);
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;
             // Reset the bar only now, so he keeps his size through the collapse.

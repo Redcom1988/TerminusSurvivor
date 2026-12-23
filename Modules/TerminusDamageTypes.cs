@@ -19,6 +19,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType DecimationHit;
         internal static DamageAPI.ModdedDamageType AxeSlamHit;
         internal static DamageAPI.ModdedDamageType SeismicSwingHit;
+        internal static DamageAPI.ModdedDamageType BoulderHit;
 
         static bool initialized;
 
@@ -33,6 +34,7 @@ namespace TerminusSurvivor.Modules
             DecimationHit = DamageAPI.ReserveDamageType();
             AxeSlamHit = DamageAPI.ReserveDamageType();
             SeismicSwingHit = DamageAPI.ReserveDamageType();
+            BoulderHit = DamageAPI.ReserveDamageType();
             GlobalEventManager.onServerDamageDealt += OnServerDamageDealt;
             Log.Message("Registered Terminus modded damage types for hit effects.");
         }
@@ -78,6 +80,7 @@ namespace TerminusSurvivor.Modules
                     TerminusHealth.HealFraction(health, per);
                 }
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
+                TerminusSiphonMeter.RefundHitEnergy(attacker);
                 if (hitIndex == 0)
                 {
                     float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
@@ -106,10 +109,15 @@ namespace TerminusSurvivor.Modules
                             decimation ? TerminusTuning.DecimationBlastHealFraction
                                        : TerminusTuning.BlastHealFraction);
                     }
-                    TerminusSiphonMeter siphon = attacker.GetComponent<TerminusSiphonMeter>();
-                    if (siphon && !siphon.active)
-                        siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
+                    TerminusSiphonMeter.RefundHitEnergy(attacker, 1,
+                        TerminusTuning.BlastMeterRefundFraction);
                 }
+            }
+
+            if (info.HasModdedDamageType(BoulderHit))
+            {
+                TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
+                TerminusSiphonMeter.RefundHitEnergy(attacker);
             }
 
         }

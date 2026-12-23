@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.6 - Ability hits refund percentage-based Abyssal Energy; refill delay; Shatterfall charges removed
+
+- Version 0.14.6.
+- Every ability hit now restores a percentage of max Abyssal Energy. Added `AbyssalEnergyHitRefundFraction = 0.02` (2% of max energy per hit).
+- Calamity Bullet direct hits now restore `BlastMeterRefundFraction = 0.08` of max energy instead of flat 8 points, plus the 2% hit refund. Bonus Special stock now scales both refunds.
+- Oathbound Counter and Boulder Roll hits restore energy through the same hit refund. Shatterfall slam, fault-line, Oath counter, Oath Crush pulses, Reanimate eruption, and Boulder Roll hits also refund energy.
+- Added shared helper `TerminusSiphonMeter.RefundHitEnergy(body, hits, extraFraction)` for all hit refunds.
+- Passive Abyssal Energy refill now waits `SiphonRefillDelay = 0.5s` after Power Siphon or Oathbound Counter stops draining.
+- Removed Calamity Charge gain from Shatterfall slam and fault-line hits. Deleted `ShatterfallChargeFractionPerHit` and `ShatterfallChargeHitsPerCastCap`.
+- Updated ability and passive tooltips, keywords, and README.
+
 ## 0.14.5 - Undying strengthens Abyssal Energy skills; clearer wording
 
 - Version 0.14.5.

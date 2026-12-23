@@ -175,6 +175,29 @@ namespace TerminusSurvivor.Components
             SyncBuff();
         }
 
+        /// <summary>Restores a fraction of max Abyssal Energy. Used by ability hits.</summary>
+        public void AddEnergyFraction(float fraction)
+        {
+            if (fraction > 0f)
+                AddMeter(MaxMeter * fraction);
+        }
+
+        /// <summary>
+        /// Shared Abyssal Energy refund for every ability hit. Extra fraction
+        /// is added once per burst, such as Calamity Bullet direct-hit refund.
+        /// </summary>
+        public static void RefundHitEnergy(CharacterBody body, int hits = 1,
+            float extraFraction = 0f)
+        {
+            if (!body || hits <= 0)
+                return;
+            TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
+            if (!siphon)
+                return;
+            siphon.AddEnergyFraction(
+                TerminusTuning.AbyssalEnergyHitRefundFraction * hits + extraFraction);
+        }
+
         /// <summary>Refills the meter, used when Terminus revives.</summary>
         public void RefillFull()
         {

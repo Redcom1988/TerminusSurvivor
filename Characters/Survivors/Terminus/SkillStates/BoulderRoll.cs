@@ -1,4 +1,5 @@
 using EntityStates;
+using R2API;
 using RoR2;
 using System.Collections.Generic;
 using TerminusSurvivor.Components;
@@ -136,7 +137,7 @@ namespace TerminusSurvivor.SkillStates
                 float coefficient = TerminusTuning.BoulderDamageCoefficient +
                     currentSpeed * TerminusTuning.BoulderDamagePerSpeed;
                 float damage = damageStat * coefficient;
-                new BlastAttack
+                BlastAttack hit = new BlastAttack
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
@@ -151,7 +152,9 @@ namespace TerminusSurvivor.SkillStates
                         DamageTypeExtended.Generic, DamageSource.Utility),
                     crit = RollCrit(),
                     attackerFiltering = AttackerFiltering.NeverHitSelf
-                }.Fire();
+                };
+                hit.AddModdedDamageType(TerminusDamageTypes.BoulderHit);
+                hit.Fire();
                 TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact,
                     health.body.corePosition, Quaternion.identity, 2.5f * scale);
                 TerminusEffects.SpawnShake(health.body.corePosition, 0.6f, 0.12f, 35f);
@@ -191,7 +194,7 @@ namespace TerminusSurvivor.SkillStates
             Vector3 position = transform.position;
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
-            new BlastAttack
+            BlastAttack crushHit = new BlastAttack
             {
                 attacker = gameObject,
                 inflictor = gameObject,
@@ -206,7 +209,9 @@ namespace TerminusSurvivor.SkillStates
                     DamageTypeExtended.Generic, DamageSource.Utility),
                 crit = RollCrit(),
                 attackerFiltering = AttackerFiltering.NeverHitSelf
-            }.Fire();
+            };
+            crushHit.AddModdedDamageType(TerminusDamageTypes.BoulderHit);
+            crushHit.Fire();
             TerminusEffects.Spawn(TerminusEffects.CrushSlam, position,
                 Quaternion.identity, sizeScale);
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position,

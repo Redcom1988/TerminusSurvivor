@@ -437,17 +437,6 @@ namespace TerminusSurvivor.SkillStates
                 Networking.NetServerActions.SendFaultLine(characterBody, position, lineEnd, lineRadius);
             }
 
-            // Owner preview for responsiveness; the server applies the real charges.
-            if (!NetworkServer.active && totalHits > 0)
-            {
-                TerminusCalamityCharge previewCharges = GetComponent<TerminusCalamityCharge>();
-                if (previewCharges)
-                {
-                    int previewHits = Mathf.Min(totalHits, TerminusTuning.ShatterfallChargeHitsPerCastCap);
-                    for (int i = 0; i < previewHits; i++)
-                        previewCharges.AddCharge(TerminusTuning.ShatterfallChargeFractionPerHit);
-                }
-            }
             Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
                 totalHits, crushKills, crush, false, damageStat * damageCoefficient);
         }

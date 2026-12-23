@@ -235,9 +235,8 @@ namespace TerminusSurvivor.Networking
                     TerminusApoptosis.AddFromHit(body, TerminusTuning.ApoptosisHitGain);
                     if (body.healthComponent)
                         TerminusHealth.HealFraction(body.healthComponent, TerminusTuning.BlastHealFraction);
-                    TerminusSiphonMeter siphon = body.GetComponent<TerminusSiphonMeter>();
-                    if (siphon && !siphon.active)
-                        siphon.AddMeter(TerminusTuning.BlastMeterRefundPoints);
+                    TerminusSiphonMeter.RefundHitEnergy(body, 1,
+                        TerminusTuning.BlastMeterRefundFraction);
                     break;
                 }
                 case 2:
@@ -301,13 +300,9 @@ namespace TerminusSurvivor.Networking
                         TerminusHealth.HealFraction(body.healthComponent,
                             TerminusTuning.ShatterfallHealFractionPerHit * healHits);
                     }
-                    TerminusCalamityCharge shatterCharges = body.GetComponent<TerminusCalamityCharge>();
-                    if (shatterCharges && i1 > 0)
-                    {
-                        int chargeHits = Mathf.Min(i1, TerminusTuning.ShatterfallChargeHitsPerCastCap);
-                        for (int i = 0; i < chargeHits; i++)
-                            shatterCharges.AddCharge(TerminusTuning.ShatterfallChargeFractionPerHit);
-                    }
+                    // Shatterfall no longer builds Calamity Charges. Its hits
+                    // refund a small fraction of max Abyssal Energy instead.
+                    TerminusSiphonMeter.RefundHitEnergy(body, i1);
                     if (crush)
                     {
                         // The client owner cannot spawn server-only follow-ups.
@@ -485,7 +480,7 @@ namespace TerminusSurvivor.Networking
                     if (raging)
                         coefficient *= 1f + rage.RageBonus;
                     TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
-                    new BlastAttack
+                    BlastAttack.Result counterResult = new BlastAttack
                     {
                         attacker = body.gameObject,
                         inflictor = body.gameObject,
@@ -500,6 +495,7 @@ namespace TerminusSurvivor.Networking
                             DamageTypeExtended.Generic, DamageSource.Special),
                         crit = false
                     }.Fire();
+                    TerminusSiphonMeter.RefundHitEnergy(body, counterResult.hitCount);
                     GameObject counterFx = TerminusEffects.BlastExplosionFor(body, raging);
                     TerminusEffects.Spawn(counterFx, position, Quaternion.identity,
                         Mathf.Max(1f, radius / (TerminusTuning.UndyingOathCounterRadius *
@@ -526,7 +522,7 @@ namespace TerminusSurvivor.Networking
         void ApplyOathCrushPulse(CharacterBody oathBody, Vector3 position, float radius, float slamDamage)
         {
             TeamIndex team = oathBody.teamComponent ? oathBody.teamComponent.teamIndex : TeamIndex.Player;
-            new BlastAttack
+            BlastAttack.Result pulseResult = new BlastAttack
             {
                 attacker = oathBody.gameObject,
                 inflictor = oathBody.gameObject,
@@ -540,6 +536,7 @@ namespace TerminusSurvivor.Networking
                     DamageTypeExtended.Generic, DamageSource.Utility),
                 crit = false
             }.Fire();
+            TerminusSiphonMeter.RefundHitEnergy(oathBody, pulseResult.hitCount);
             TerminusShockwaveSequence.Spawn(oathBody, position, slamDamage, radius);
             Collider[] overlaps = Physics.OverlapSphere(position, radius,
                 LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
