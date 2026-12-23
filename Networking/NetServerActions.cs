@@ -69,6 +69,9 @@ namespace TerminusSurvivor.Networking
                 case 9: // OathCounter
                     w.Write(position);
                     break;
+                case 10: // AbyssalEmpowering
+                    w.Write(b1);
+                    break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
                     w.Write(f1); w.Write(f2); w.Write(f3); w.Write(i1); w.Write(i2); w.Write(b1);
@@ -108,6 +111,9 @@ namespace TerminusSurvivor.Networking
                     break;
                 case 9:
                     position = r.ReadVector3();
+                    break;
+                case 10:
+                    b1 = r.ReadBoolean();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -168,6 +174,44 @@ namespace TerminusSurvivor.Networking
             NetServerActions msg = Make(9, body);
             if (msg == null) return;
             msg.position = sourcePosition;
+            msg.SendOrApply();
+        }
+
+        public static void SendDelayedSphere(CharacterBody body, Vector3 position,
+            float radius, float damage, float delay, bool crush)
+        {
+            NetServerActions msg = Make(11, body);
+            if (msg == null) return;
+            msg.position = position;
+            msg.forward = position;
+            msg.f1 = radius;
+            msg.f2 = damage;
+            msg.f3 = delay;
+            msg.i1 = 0;
+            msg.b1 = crush;
+            msg.SendOrApply();
+        }
+
+        public static void SendDelayedLine(CharacterBody body, Vector3 start, Vector3 end,
+            float radius, float damage, float delay)
+        {
+            NetServerActions msg = Make(11, body);
+            if (msg == null) return;
+            msg.position = start;
+            msg.forward = end;
+            msg.f1 = radius;
+            msg.f2 = damage;
+            msg.f3 = delay;
+            msg.i1 = 1;
+            msg.b1 = false;
+            msg.SendOrApply();
+        }
+
+        public static void SendAbyssalEmpowering(CharacterBody body, bool value)
+        {
+            NetServerActions msg = Make(10, body);
+            if (msg == null) return;
+            msg.b1 = value;
             msg.SendOrApply();
         }
 
@@ -444,6 +488,19 @@ namespace TerminusSurvivor.Networking
                             TerminusTuning.UndyingOathPulseGroundDuration);
                     }
                     Log.Debug("Abilities", $"Oath tick={tickIndex} stacks={currentStacks} crush={crush}");
+                    break;
+                }
+                case 10:
+                {
+                    TerminusAbyssalEmpowering.SetEmpowered(body, b1);
+                    break;
+                }
+                case 11:
+                {
+                    if (i1 != 0)
+                        TerminusDelayedBlast.SpawnLine(body, position, forward, f1, f2, f3);
+                    else
+                        TerminusDelayedBlast.SpawnSphere(body, position, f1, f2, f3, b1);
                     break;
                 }
                 case 9:

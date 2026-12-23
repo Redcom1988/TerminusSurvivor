@@ -20,6 +20,7 @@ namespace TerminusSurvivor.Components
         public float abyssalEnergy = TerminusTuning.SiphonMaxPoints;
         public int undyingPermanentStacks;
         public int undyingStageStacks;
+        public bool abyssalEmpowering;
         // Guards the stage-start roll so it runs once per stage even when
         // bodies spawn before or after Stage.onStageStartGlobal.
         string lastStageKey = string.Empty;

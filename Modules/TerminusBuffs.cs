@@ -15,6 +15,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef ChargeArmor;
         public static BuffDef Undying;
         public static BuffDef Oath;
+        public static BuffDef AbyssalEmpowering;
 
         static Sprite whiteSprite;
 
@@ -51,6 +52,8 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("Talent_Terminus_Undying.png"));
             Oath = Create("TerminusOath", new Color(1f, 0.8f, 0.2f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Shatterfall.png"));
+            AbyssalEmpowering = Create("TerminusAbyssalEmpowering", new Color(0.55f, 0.2f, 0.9f), false, false,
+                TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
             RoR2Application.onLoad += ApplyVanillaBuffIcons;
             ApplyVanillaBuffIcons();
             // One stack per percent, drawn as a percentage like Hex of Leaping.

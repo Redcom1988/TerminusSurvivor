@@ -135,7 +135,9 @@ namespace TerminusSurvivor.Components
                 EntityStateMachine specialMachine = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
                 TerminusSurvivor.SkillStates.UndyingOath oath = specialMachine
                     ? specialMachine.state as TerminusSurvivor.SkillStates.UndyingOath : null;
-                if (oath != null && oath.IsKneeling)
+                TerminusSurvivor.SkillStates.AbyssalRitual ritual = specialMachine
+                    ? specialMachine.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
+                if ((oath != null && oath.IsKneeling) || (ritual != null && ritual.IsChanneling))
                     frozen = true;
             }
             if (inputBank)

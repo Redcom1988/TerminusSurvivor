@@ -32,7 +32,7 @@ namespace TerminusSurvivor.Survivors.Terminus
         public SkillDef CalamitySupernovaDef;
         public SkillDef ShatterfallDef;
         public SkillDef BoulderRollDef;
-        public SkillDef UndyingOathDef;
+        public SkillDef AbyssalRitualDef;
         public SkillDef PowerSiphonDef;
 
         public SkillDef UndyingDef;
@@ -169,27 +169,19 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> that pulls, stuns, and sends two shockwaves. " +
                 $"{Number(TerminusTuning.BoulderCooldown)}s cooldown.");
 
-            Modules.Language.Add(TokenPrefix + "OATH_NAME", "Oathbound Counter");
-            Modules.Language.Add(TokenPrefix + "OATH_DESCRIPTION",
-                $"Hold to kneel and drain <style=cIsUtility>Abyssal Energy</style> (needs " +
-                $"{Number(TerminusTuning.SiphonMinToRaisePoints)}, drains {Number(TerminusTuning.SiphonDrainPerSecond)}/s) for up to " +
-                $"<style=cIsUtility>{Number(TerminusTuning.UndyingOathMaxDuration)}s</style>. " +
-                "Cannot move, turn, or attack, and cannot be stunned or knocked back. " +
-                "While kneeling, hits against you trigger a <style=cIsDamage>counter shockwave</style> " +
-                "back at the attacker and grant an <style=cIsUtility>Oath</style> stack. " +
-                "Each second kneeling: heal " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathHealPerInterval)} max health</style>, gain a short barrier, " +
-                $"gain <style=cIsUtility>{Percent(TerminusTuning.UndyingOathChargeFractionPerInterval)} of a Calamity Charge</style>, " +
-                "and ground nearby enemies. At " +
-                $"<style=cIsUtility>{TerminusTuning.UndyingOathMaxStacks} Oath stacks</style>, rising sends a large damaging slam.");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_OATH",
-                $"<style=cKeywordName>Oath</style><style=cSub>Each stack grants " +
-                $"<style=cIsDamage>+{Percent(TerminusTuning.UndyingOathDamageBonusPerStack)} damage</style> and " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.UndyingOathDamageReductionPerStack)} damage reduction</style>. " +
-                $"Max {TerminusTuning.UndyingOathMaxStacks} stacks. Duration scales from " +
-                $"{Number(TerminusTuning.UndyingOathMinBuffDuration)}s to " +
-                $"{Number(TerminusTuning.UndyingOathMaxBuffDuration)}s with channel time; kills extend it by " +
-                $"{Number(TerminusTuning.UndyingOathKillBuffExtension)}s up to {Number(TerminusTuning.UndyingOathMaxBuffDuration)}s.</style>");
+            Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
+            Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
+                $"Requires full <style=cIsUtility>Abyssal Energy</style> to start. Kneel for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, turn, attack, be stunned or knocked back, " +
+                $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
+                "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
+                "Press again while empowered to kneel and end it. No cooldown.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
+                "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
+                "Axe swings throw a damaging beam; Secondary hits pull nearby enemies in; " +
+                "Seismic Cleave slams and Shatterfall eruptions repeat at half damage. " +
+                $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier)} more <style=cIsUtility>Abyssal Energy</style>. " +
+                "Constantly drains energy; at 0, ramping damage eats health and shields until healing cannot keep up.</style>");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -257,6 +249,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(PowerSiphon));
             Modules.Content.AddEntityState(typeof(BoulderRoll));
             Modules.Content.AddEntityState(typeof(UndyingOath));
+            Modules.Content.AddEntityState(typeof(AbyssalRitual));
             Modules.Content.AddEntityState(typeof(TalentState));
             Modules.Content.AddEntityState(typeof(TerminusDeathState));
         }
@@ -316,6 +309,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 bodyPrefab.AddComponent<TerminusUndying>();
             if (!bodyPrefab.GetComponent<TerminusSizeController>())
                 bodyPrefab.AddComponent<TerminusSizeController>();
+            if (!bodyPrefab.GetComponent<TerminusAbyssalEmpowering>())
+                bodyPrefab.AddComponent<TerminusAbyssalEmpowering>();
             if (!bodyPrefab.GetComponent<TerminusOathChargeBar>())
                 bodyPrefab.AddComponent<TerminusOathChargeBar>();
             if (!bodyPrefab.GetComponent<TerminusCameraFacing>())
@@ -965,13 +960,10 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "BOULDER_NAME", TokenPrefix + "BOULDER_DESCRIPTION",
                 typeof(BoulderRoll), TerminusTuning.BoulderCooldown, utilityIcon);
 
-            UndyingOathDef = CreateSpecialSkill("TerminusUndyingOath",
-                TokenPrefix + "OATH_NAME", TokenPrefix + "OATH_DESCRIPTION",
-                typeof(UndyingOath), 0f, specialIcon, false,
-                "KEYWORD_OATH", "KEYWORD_SIPHON", "KEYWORD_GROUNDING");
-            // Oath stacks use the same icon as Oathbound Counter.
-            if (Modules.TerminusBuffs.Oath)
-                Modules.TerminusBuffs.Oath.iconSprite = specialIcon;
+            AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
+                TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
+                typeof(AbyssalRitual), 0f, specialIcon, false,
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON");
 
             PowerSiphonDef = CreateSpecialSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
@@ -980,7 +972,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             RegisterSkills(SkillSlot.Primary, MassacreAxeDef, SeismicCleaveDef);
             RegisterSkills(SkillSlot.Secondary, CalamityBlastDef, CalamitySupernovaDef);
             RegisterSkills(SkillSlot.Utility, ShatterfallDef, BoulderRollDef);
-            RegisterSkills(SkillSlot.Special, PowerSiphonDef, UndyingOathDef);
+            RegisterSkills(SkillSlot.Special, PowerSiphonDef, AbyssalRitualDef);
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
 
             UndyingDef = CreateTalentSkill("TerminusUndying",

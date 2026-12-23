@@ -263,6 +263,23 @@ namespace TerminusSurvivor.Modules
         // Crush turns the end of the roll into a Crush slam.
         public static float BoulderCrushSlamMultiplier = 1.5f;
 
+        // Abyssal Ritual and Abyssal Empowering (alternate Special).
+        public static float AbyssalRitualDuration = 1.5f;
+        public static float AbyssalRitualDamageReduction = 0.5f;
+        public static float AbyssalEmpoweringDrainPerSecond = 10f;
+        public static float AbyssalEmpoweringEnergyGainMultiplier = 1.25f;
+        // Once energy is empty, true damage ramps until healing cannot keep up.
+        public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
+        public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;
+        public static float AbyssalEmpoweringCurseTickInterval = 0.5f;
+        // Abyssal Empowering effects.
+        public static float AbyssalAxeBeamDamageCoefficient = 3f;
+        public static float AbyssalAxeBeamSpeed = 160f;
+        public static float AbyssalSecondSlamDamageFraction = 0.5f;
+        public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;
+        public static float AbyssalSecondaryPullRadius = 6f;
+        public static float AbyssalSecondaryPullForce = 500f;
+
         // Siphon taunt: enemies in front are forced to attack Terminus.
         public static float SiphonTauntRadius = 20f;
         public static float SiphonTauntHalfAngle = 75f;

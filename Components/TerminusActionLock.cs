@@ -27,9 +27,15 @@ namespace TerminusSurvivor.Components
 
         public bool CanStart(SkillSlot slot)
         {
-            // Nothing may be used while Reanimate is running.
+            // Nothing may be used while Reanimate is running or Abyssal Ritual
+            // is channeling.
             TerminusApoptosis apoptosis = GetComponent<TerminusApoptosis>();
             if (apoptosis && apoptosis.IsReanimating)
+                return false;
+            EntityStateMachine special = EntityStateMachine.FindByCustomName(gameObject, "Special");
+            TerminusSurvivor.SkillStates.AbyssalRitual ritual = special
+                ? special.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
+            if (ritual != null && ritual.IsChanneling)
                 return false;
             if (slot == SkillSlot.Utility)
             {

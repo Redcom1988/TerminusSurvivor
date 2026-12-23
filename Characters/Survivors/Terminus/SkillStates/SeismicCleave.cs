@@ -341,6 +341,12 @@ namespace TerminusSurvivor.SkillStates
                         charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit);
                 }
             }
+            if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
+            {
+                Networking.NetServerActions.SendDelayedSphere(characterBody, position, radius * 1.15f,
+                    damageStat * coefficient * TerminusTuning.AbyssalSecondSlamDamageFraction,
+                    0.35f, false);
+            }
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position,
                 Quaternion.identity, radius);
             TerminusEffects.SpawnShake(position, 1.2f, 0.25f, 60f);
@@ -457,6 +463,12 @@ namespace TerminusSurvivor.SkillStates
 
             if (characterMotor)
                 characterMotor.velocity += flatForward * 3f;
+
+            if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
+            {
+                Vector3 beamOrigin = characterBody ? characterBody.corePosition + Vector3.up * 0.6f : origin;
+                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, aimForward);
+            }
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             TeamIndex team = characterBody && characterBody.teamComponent

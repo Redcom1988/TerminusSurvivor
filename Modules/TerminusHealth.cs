@@ -1,4 +1,5 @@
 using RoR2;
+using TerminusSurvivor.Components;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -51,6 +52,10 @@ namespace TerminusSurvivor.Modules
         static void HealAmount(HealthComponent health, float amount)
         {
             if (!NetworkServer.active || !health || amount <= 0f)
+                return;
+            // Abyssal Empowering seals ability healing, including Reanimate.
+            CharacterBody healedBody = health.GetComponent<CharacterBody>();
+            if (TerminusAbyssalEmpowering.IsEmpowered(healedBody))
                 return;
             if (!ShieldAsHealth(health))
             {

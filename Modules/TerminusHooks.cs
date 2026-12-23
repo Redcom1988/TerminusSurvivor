@@ -117,7 +117,16 @@ namespace TerminusSurvivor.Modules
                 EntityStateMachine special = EntityStateMachine.FindByCustomName(self.gameObject, "Special");
                 TerminusSurvivor.SkillStates.UndyingOath oath = special
                     ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
+                TerminusSurvivor.SkillStates.AbyssalRitual ritual = special
+                    ? special.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
                 bool oathKneeling = oath != null && oath.IsKneeling;
+                bool ritualing = ritual != null && ritual.IsChanneling;
+                if (ritualing)
+                {
+                    damageInfo.force = Vector3.zero;
+                    damageInfo.damage *= 1f - Mathf.Clamp01(
+                        TerminusTuning.AbyssalRitualDamageReduction);
+                }
                 if (oathKneeling)
                 {
                     damageInfo.force = Vector3.zero;
@@ -200,7 +209,9 @@ namespace TerminusSurvivor.Modules
                 EntityStateMachine special = EntityStateMachine.FindByCustomName(self.gameObject, "Special");
                 TerminusSurvivor.SkillStates.UndyingOath oath = special
                     ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
-                if (oath != null && oath.IsKneeling)
+                TerminusSurvivor.SkillStates.AbyssalRitual ritual = special
+                    ? special.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
+                if ((oath != null && oath.IsKneeling) || (ritual != null && ritual.IsChanneling))
                     return;
             }
             orig(self, duration);
@@ -399,7 +410,9 @@ namespace TerminusSurvivor.Modules
             EntityStateMachine special = EntityStateMachine.FindByCustomName(body.gameObject, "Special");
             TerminusSurvivor.SkillStates.UndyingOath oath = special
                 ? special.state as TerminusSurvivor.SkillStates.UndyingOath : null;
-            return oath != null && oath.IsKneeling;
+            TerminusSurvivor.SkillStates.AbyssalRitual ritual = special
+                ? special.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
+            return (oath != null && oath.IsKneeling) || (ritual != null && ritual.IsChanneling);
         }
 
         static void GetStatCoefficients(CharacterBody self, RecalculateStatsAPI.StatHookEventArgs args)        {

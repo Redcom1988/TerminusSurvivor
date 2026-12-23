@@ -196,7 +196,11 @@ namespace TerminusSurvivor.SkillStates
             // Short step toward the target so kiting enemies stay in range.
             if (characterMotor)
                 characterMotor.velocity += flatForward * 3f;
-
+            if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
+            {
+                Vector3 beamOrigin = characterBody ? characterBody.corePosition + Vector3.up * 0.6f : origin;
+                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, aimForward);
+            }
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             TeamIndex team = characterBody && characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;

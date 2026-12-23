@@ -101,6 +101,8 @@ namespace TerminusSurvivor.Modules
                 {
                     tracker.lastBlastEffectTime = Time.time;
                     TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
+                    TerminusAbyssalEmpowering.PullEnemiesToward(attacker,
+                        report.damageInfo.position);
                     if (attacker.healthComponent)
                     {
                         // Decimation uses its own smaller heal fraction.
@@ -117,6 +119,8 @@ namespace TerminusSurvivor.Modules
             if (info.HasModdedDamageType(BoulderHit))
             {
                 TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
+                TerminusAbyssalEmpowering.PullEnemiesToward(attacker,
+                    report.damageInfo.position);
                 TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker);
             }
 

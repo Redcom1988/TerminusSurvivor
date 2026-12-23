@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.15.0 - Abyssal Ritual and Abyssal Empowering replace Oathbound Counter
+
+- Version 0.15.0.
+- Replaced Oathbound Counter (alternate Special) with **Abyssal Ritual**. It is one selectable skill, like PaladinMod's buff-driven blessed state; no hidden skill swap.
+- At full Abyssal Energy, pressing Special starts a fixed 1.5s kneeling channel: immobile, no turning or attacks, 50% damage reduction, no stun or knockback, and no cancel except death. On completion, grants **Abyssal Empowering**.
+- Pressing Special while empowered runs the same 1.5s ritual and ends Abyssal Empowering. No cooldown. The state is saved on the master as `abyssalEmpowering`.
+- Abyssal Empowering seals all ability healing through `TerminusHealth.HealAmount`.
+- Ability hit energy gain is +25% while empowered.
+- Axe swings (Massacre Axe and Seismic Cleave) fire a Paladin-style FMJ beam projectile at 300% damage and 160 m/s.
+- Calamity Bullet/Blast hits pull nearby enemies toward the hit point (6m × size, 500 force).
+- Seismic Cleave slam echoes after 0.35s for 50% damage and a second shockwave.
+- Shatterfall fault line repeats after 0.45s at 50% damage; Crush slam echoes at 50% damage with stun/pull.
+- While empowered, Abyssal Energy drains 10/s. At 0 energy, ramping true damage starts at 2% effective max health/s and grows by 1.5%/s each second, ticking every 0.5s. It hits shields before health, including Transcendence shields.
+- New `TerminusAbyssalEmpowering`, `AbyssalRitual`, and `TerminusDelayedBlast` components. Added `NetServerActions` kind 11 for delayed echoes and kind 10 for toggling the buff from clients.
+- New `AbyssalEmpowering` buff and keyword. Old Oathbound Counter state and tuning remain dormant; its skill def is no longer registered.
+
 ## 0.14.7 - Shatterfall no longer heals on hit; Abyssal Energy naming; skill-def helpers
 
 - Version 0.14.7.

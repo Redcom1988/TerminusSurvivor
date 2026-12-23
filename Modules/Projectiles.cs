@@ -23,6 +23,7 @@ namespace TerminusSurvivor.Modules
         internal static GameObject BlastOrbAbominablePrefab;
         internal static GameObject DecimationOrbAbominablePrefab;
         internal static GameObject SupernovaOrbAbominablePrefab;
+        internal static GameObject AbyssalBeamPrefab;
 
         // ProjectileController.comboNumber carries the shot flags to the
         // server-spawned projectile: low bits are colour flags, the next five
@@ -82,7 +83,38 @@ namespace TerminusSurvivor.Modules
             BlastOrbAbominablePrefab = CreateOrb(source, "TerminusCalamityBlastOrbAbominable", TerminusTuning.BlastRadius, TerminusTuning.BlastProcCoefficient, 15f, abominableTint, OrbKind.Blast);
             DecimationOrbAbominablePrefab = CreateOrb(mageSource, "TerminusDecimationOrbAbominable", TerminusTuning.DecimationBlastRadius, TerminusTuning.DecimationTracerProcCoefficient, 30f, abominableTint, OrbKind.Decimation);
             SupernovaOrbAbominablePrefab = CreateOrb(mageSource, "TerminusSupernovaOrbAbominable", TerminusTuning.SupernovaBaseRadius, TerminusTuning.SupernovaProcCoefficient, TerminusTuning.SupernovaHomingTurnRate, abominableTint, OrbKind.Supernova);
+            GameObject swordBeam = LegacyResourcesAPI.Load<GameObject>("Prefabs/Projectiles/FMJ");
+            if (swordBeam)
+            {
+                AbyssalBeamPrefab = PrefabAPI.InstantiateClone(swordBeam, "TerminusAbyssalBeam", true);
+                AbyssalBeamPrefab.transform.localScale = new Vector3(6f, 3f, 2f);
+                Transform sweetSpot = AbyssalBeamPrefab.transform.Find("SweetSpotBehavior");
+                if (sweetSpot)
+                    UnityEngine.Object.Destroy(sweetSpot.gameObject);
+                ProjectileProximityBeamController beam = AbyssalBeamPrefab.GetComponent<ProjectileProximityBeamController>();
+                if (beam)
+                    UnityEngine.Object.Destroy(beam);
+                DestroyOnTimer timer = AbyssalBeamPrefab.AddComponent<DestroyOnTimer>();
+                timer.duration = 0.3f;
+                ProjectileDamage beamDamage = AbyssalBeamPrefab.GetComponent<ProjectileDamage>();
+                if (beamDamage)
+                    beamDamage.damageType = DamageTypeCombo.GenericPrimary;
+                Content.AddProjectilePrefab(AbyssalBeamPrefab);
+            }
             Log.Message("Created the Terminus Calamity Blast and Supernova projectiles.");
+        }
+
+        internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction)
+        {
+            if (!body || !AbyssalBeamPrefab)
+                return;
+            Vector3 normalized = direction.sqrMagnitude > 0.0001f
+                ? direction.normalized : body.transform.forward;
+            ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
+                Quaternion.LookRotation(normalized), body.gameObject,
+                body.damage * TerminusTuning.AbyssalAxeBeamDamageCoefficient, 0f,
+                body.RollCrit(), DamageColorIndex.Default, null,
+                TerminusTuning.AbyssalAxeBeamSpeed);
         }
 
         internal static GameObject DecimationOrbFor(CharacterBody body)

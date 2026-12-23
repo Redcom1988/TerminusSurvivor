@@ -51,7 +51,8 @@ namespace TerminusSurvivor.SkillStates
             }
             EntityStateMachine specialMachine = EntityStateMachine.FindByCustomName(gameObject, "Special");
             UndyingOath oath = specialMachine ? specialMachine.state as UndyingOath : null;
-            if (oath != null && oath.IsKneeling)
+            AbyssalRitual ritual = specialMachine ? specialMachine.state as AbyssalRitual : null;
+            if ((oath != null && oath.IsKneeling) || (ritual != null && ritual.IsChanneling))
             {
                 if (characterMotor)
                 {
@@ -130,6 +131,8 @@ namespace TerminusSurvivor.SkillStates
                 siphon.RefreshAnimation();
             if (machine && machine.state is UndyingOath oath)
                 oath.RefreshAnimation();
+            if (machine && machine.state is AbyssalRitual ritual)
+                ritual.RefreshAnimation();
         }
 
         void UpdateLocomotionParams()

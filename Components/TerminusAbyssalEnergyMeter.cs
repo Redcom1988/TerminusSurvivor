@@ -27,6 +27,8 @@ namespace TerminusSurvivor.Components
 
         float refillDelay;
         float grantTimer;
+        float abyssalCurseTime;
+        float abyssalCurseTickTimer;
         float tauntTimer;
         int displayedStacks = -1;
         int lastServerStacks = -1;
@@ -168,6 +170,8 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
+            if (TerminusAbyssalEmpowering.IsEmpowered(body))
+                amount *= TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier;
             meter = Mathf.Min(MaxMeter, meter + amount);
             SaveMeter();
             if (!NetworkServer.active)
@@ -233,6 +237,11 @@ namespace TerminusSurvivor.Components
             MirrorServerMeter();
 
             bool draining = active || oathDrain;
+            EntityStateMachine special = body ? EntityStateMachine.FindByCustomName(body.gameObject, "Special") : null;
+            TerminusSurvivor.SkillStates.AbyssalRitual ritual = special
+                ? special.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
+            bool ritualing = ritual != null && ritual.IsChanneling;
+            bool empowered = TerminusAbyssalEmpowering.IsEmpowered(body) && !ritualing;
             if (draining)
             {
                 float drainMultiplier = IsUndying ? TerminusTuning.UndyingAbyssalDrainMultiplier : 1f;
@@ -248,7 +257,18 @@ namespace TerminusSurvivor.Components
                     }
                 }
             }
+            if (empowered)
+            {
+                meter -= TerminusTuning.AbyssalEmpoweringDrainPerSecond * dt;
+                if (NetworkServer.active)
+                    UpdateAbyssalCurse(dt);
+            }
             else
+            {
+                abyssalCurseTime = 0f;
+                abyssalCurseTickTimer = 0f;
+            }
+            if (!draining && !empowered)
             {
                 if (refillDelay > 0f)
                     refillDelay -= dt;
@@ -266,6 +286,43 @@ namespace TerminusSurvivor.Components
             if (NetworkServer.active)
                 SaveMeter();
             SyncBuff();
+        }
+
+        void UpdateAbyssalCurse(float dt)
+        {
+            HealthComponent health = body ? body.healthComponent : null;
+            if (!health || !health.alive)
+                return;
+            if (meter > 0.001f)
+            {
+                abyssalCurseTime = 0f;
+                abyssalCurseTickTimer = 0f;
+                return;
+            }
+            abyssalCurseTime += dt;
+            abyssalCurseTickTimer -= dt;
+            float interval = Mathf.Max(0.1f, TerminusTuning.AbyssalEmpoweringCurseTickInterval);
+            while (abyssalCurseTickTimer <= 0f && health.alive)
+            {
+                abyssalCurseTickTimer += interval;
+                float dps = TerminusTuning.AbyssalEmpoweringCurseBaseFractionPerSecond +
+                    abyssalCurseTime * TerminusTuning.AbyssalEmpoweringCurseRampPerSecond;
+                float damage = TerminusHealth.EffectiveMaxHealth(health) * dps * interval;
+                health.TakeDamage(new DamageInfo
+                {
+                    attacker = body.gameObject,
+                    inflictor = body.gameObject,
+                    damage = damage,
+                    position = body.corePosition,
+                    force = Vector3.zero,
+                    procCoefficient = 0f,
+                    damageType = new DamageTypeCombo(
+                        DamageType.BypassArmor | DamageType.BypassBlock |
+                        DamageType.BypassOneShotProtection,
+                        DamageTypeExtended.BypassDamageCalculations,
+                        DamageSource.Primary)
+                });
+            }
         }
 
         /// <summary>
