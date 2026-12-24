@@ -245,7 +245,7 @@ namespace TerminusSurvivor.Modules
                 AbyssalRitualAoeAbominable = CreateTintedEffect(ritualSource,
                     "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true, true);
             }
-            GameObject riftNodeSource = Load("RoR2/Base/Vagrant/VagrantNovaAreaIndicator.prefab");
+            GameObject riftNodeSource = Load("RoR2/Base/Common/VFX/ShrineUseEffect.prefab");
             if (riftNodeSource)
             {
                 AbyssalRiftNodeDefault = CreateRiftNode(riftNodeSource,
@@ -423,6 +423,14 @@ namespace TerminusSurvivor.Modules
                 return null;
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             clone.transform.localScale = Vector3.one;
+            RemoveComponents<ShakeEmitter>(clone);
+            ClearEffectSound(clone);
+            ParticleSystem[] systems = clone.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < systems.Length; i++)
+            {
+                ParticleSystem.MainModule main = systems[i].main;
+                main.loop = true;
+            }
             TintParticles(clone, tint, true);
             AddRuntimeTint(clone, tint, true);
             return clone;
@@ -433,6 +441,7 @@ namespace TerminusSurvivor.Modules
             if (!source)
                 return null;
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            RemoveComponents<ShakeEmitter>(clone);
             EffectComponent effect = clone.GetComponent<EffectComponent>();
             if (!effect)
                 effect = clone.AddComponent<EffectComponent>();

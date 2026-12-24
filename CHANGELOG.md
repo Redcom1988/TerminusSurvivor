@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.3 - ShrineUseEffect for Rift Step mark preview
+
+- Version 0.16.3.
+- Rift Step mark preview and release node now use `RoR2/Base/Common/VFX/ShrineUseEffect.prefab` instead of `VagrantNovaAreaIndicator`. Clones have `ShakeEmitter` and audio removed, are skin-tinted, and the held preview loops.
+
 ## 0.16.2 - Rift Step hold-to-aim, longer channel, bigger AoE and slow
 
 - Version 0.16.2.

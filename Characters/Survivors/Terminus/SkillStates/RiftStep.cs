@@ -113,7 +113,7 @@ namespace TerminusSurvivor.SkillStates
             if (!isAuthority || !characterBody)
                 return;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            indicatorDiameter = TerminusTuning.AbyssalRiftRadius * sizeScale * 2f;
+            indicatorDiameter = TerminusTuning.AbyssalRiftRadius * sizeScale * 0.6f;
             GameObject prefab = TerminusEffects.AbyssalRiftIndicatorFor(characterBody);
             if (!prefab)
                 return;
