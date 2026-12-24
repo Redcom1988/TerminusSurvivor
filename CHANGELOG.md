@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.10 - Heretic spawn effect for Abyssal Ritual
+
+- Version 0.15.10.
+- Abyssal Ritual pulse VFX now uses `RoR2/Base/Characters/Heretic/HereticSpawnEffect.prefab` (fallback `VoidDeathBombExplosion`) instead of the loader slam effect.
+
 ## 0.15.9 - Abyssal Ritual risk/explosion, tinted VFX, walking anim and aim fixes
 
 - Version 0.15.9.

@@ -205,9 +205,9 @@ namespace TerminusSurvivor.Modules
             if (AbyssalAura)
                 AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
                     abyssalPurple, true);
-            GameObject ritualSource = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
+            GameObject ritualSource = Load("RoR2/Base/Characters/Heretic/HereticSpawnEffect.prefab");
             if (!ritualSource)
-                ritualSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
+                ritualSource = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
             if (ritualSource)
             {
                 AbyssalRitualAoeDefault = CreateTintedEffect(ritualSource,
