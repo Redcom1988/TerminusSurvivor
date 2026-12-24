@@ -242,6 +242,7 @@ namespace TerminusSurvivor.SkillStates
                             characterDirection.moveVector = flatAim;
                             characterDirection.forward = flatAim;
                         }
+                        TriggerDepartureEcho();
                         Vector3 teleportPoint = targetFoot +
                             Vector3.up * TerminusTuning.AbyssalRiftGroundClearance;
                         TeleportHelper.TeleportBody(characterBody, teleportPoint, false);
@@ -352,32 +353,76 @@ namespace TerminusSurvivor.SkillStates
                 TerminusEffects.SpawnShake(explosionPosition, 0.7f, 0.18f, 40f);
                 TerminusSounds.PlayShatterfallImpact(characterBody, explosionPosition, 60f);
             }
-            if (TerminusAbyssalEmpowering.IsEmpowered(characterBody))
-            {
-                float echoRadius = TerminusTuning.AbyssalRiftRadius * sizeScale;
-                float echoDamage = damageStat * TerminusTuning.AbyssalRiftDamageCoefficient *
-                    TerminusTuning.AbyssalRiftEmpoweredEchoFraction;
-                new BlastAttack
-                {
-                    attacker = gameObject,
-                    inflictor = gameObject,
-                    baseDamage = echoDamage,
-                    baseForce = 0f,
-                    radius = echoRadius,
-                    position = startCore,
-                    procCoefficient = TerminusTuning.AbyssalRiftProcCoefficient,
-                    teamIndex = team,
-                    falloffModel = BlastAttack.FalloffModel.None,
-                    damageType = new DamageTypeCombo(DamageType.Generic,
-                        DamageTypeExtended.Generic, DamageSource.Utility),
-                    crit = false
-                }.Fire();
-                if (slamEffect)
-                    TerminusEffects.Spawn(slamEffect, startCore, Quaternion.identity, echoRadius);
-            }
             Log.Debug("Abilities", $"Rift Step arrival crush={crush} radius={radius:0.##} " +
                 $"damage={damage:0.#} hits={result.hitCount} center={explosionPosition} " +
                 $"empowered={TerminusAbyssalEmpowering.IsEmpowered(characterBody)}");
+        }
+
+        void TriggerDepartureEcho()
+        {
+            if (!isAuthority || !characterBody || !TerminusAbyssalEmpowering.IsEmpowered(characterBody))
+                return;
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+            float radius = TerminusTuning.AbyssalRiftRadius * sizeScale;
+            float damage = damageStat * TerminusTuning.AbyssalRiftDamageCoefficient *
+                TerminusTuning.AbyssalRiftEmpoweredEchoFraction;
+            TeamIndex team = characterBody.teamComponent
+                ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
+            BlastAttack.Result result = new BlastAttack
+            {
+                attacker = gameObject,
+                inflictor = gameObject,
+                baseDamage = damage,
+                baseForce = 0f,
+                radius = radius,
+                position = startCore,
+                procCoefficient = TerminusTuning.AbyssalRiftProcCoefficient,
+                teamIndex = team,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Utility),
+                crit = false
+            }.Fire();
+            PullAndSlowEnemies(startCore, radius, team, TerminusTuning.AbyssalRiftSlowDuration);
+            GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(characterBody);
+            if (effect)
+                TerminusEffects.Spawn(effect, startCore, Quaternion.identity,
+                    Mathf.Max(0.5f, radius / TerminusTuning.AbyssalDismissalExplosionRadius));
+            TerminusEffects.SpawnShake(startCore, 0.8f, 0.22f, 50f);
+            Log.Debug("Abilities", $"Rift Step departure echo radius={radius:0.##} " +
+                $"damage={damage:0.#} hits={result.hitCount}");
+        }
+
+        void PullAndSlowEnemies(Vector3 position, float radius, TeamIndex team, float duration)
+        {
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == healthComponent ||
+                    seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                if (duration > 0f)
+                    health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, duration);
+                CharacterMotor motor = health.body.characterMotor;
+                if (!motor)
+                    continue;
+                Vector3 pull = position - health.body.corePosition;
+                pull.y = 0f;
+                if (pull.sqrMagnitude < 0.01f)
+                    pull = Vector3.up;
+                pull = (pull.normalized + Vector3.up * 0.2f).normalized;
+                motor.ApplyForce(pull * TerminusTuning.AbyssalRiftEchoPullForce, true, false);
+            }
         }
 
         void SlowEnemies(Vector3 position, float radius, TeamIndex team, float duration)

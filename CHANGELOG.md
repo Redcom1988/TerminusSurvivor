@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.6 - Stronger Abyssal Rift Step departure rupture
+
+- Version 0.16.6.
+- Abyssal Rift Step now triggers its departure rupture at the teleport moment, followed by the arrival explosion after the hidden gap.
+- Departure rupture damage raised from 125% to **150%** in 8m (`AbyssalRiftEmpoweredEchoFraction = 0.6`).
+- Departure rupture now slows enemies for 3s and pulls them toward its center (`AbyssalRiftEchoPullForce = 500`), and uses the tinted `ImpBossGroundSlam` explosion instead of the plain ring.
+
 ## 0.16.5 - Rift Step cooldown timing; armor VFX cleanup and solid tint
 
 - Version 0.16.5.

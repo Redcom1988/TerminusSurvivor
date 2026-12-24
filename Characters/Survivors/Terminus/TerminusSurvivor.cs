@@ -218,9 +218,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_NAME", "Abyssal Rift Step");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
-                "Leaves an abyssal echo at the departure point for " +
+                "Leaves an abyssal rupture at the departure point for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient * TerminusTuning.AbyssalRiftEmpoweredEchoFraction)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area.");
+                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsUtility>slows</style> enemies and pulls them toward its center.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
                 "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +
