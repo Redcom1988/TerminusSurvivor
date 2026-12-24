@@ -59,7 +59,7 @@ namespace TerminusSurvivor.SkillStates
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
-            if (isAuthority && characterBody)
+            if (isAuthority && characterBody && !stopping)
             {
                 SpawnRitualAoe();
                 ritualPulseTimer = TerminusTuning.AbyssalRitualPulseInterval;
@@ -125,7 +125,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override",
                     "UltExplode", 0.05f);
             }
-            if (isAuthority && characterBody)
+            if (isAuthority && characterBody && !stopping)
             {
                 ritualPulseTimer -= Time.fixedDeltaTime;
                 if (ritualPulseTimer <= 0f)

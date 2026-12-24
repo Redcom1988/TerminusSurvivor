@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0 - Rift Step replaces Boulder Roll; aura, armor, energy and fault-line tuning
+
+- Version 0.16.0.
+- Replaced Boulder Roll with **Rift Step**: marks a ground node where the player aims, plays reversed `UltExplode` (`UltExplodeReverse`) to disassemble, teleports to the node, then plays forward `UltExplode` and deals 250% damage in 5m (scaled). With Crush, arrival becomes a 12m Crush slam with pull, stun, and two shockwaves. While empowered, leaves a 125% departure echo in a 5m area. The asset bundle now includes the `UltExplodeReverse` animator state.
+- Removed Boulder Roll state and its utility loadout entry.
+- Abyssal Empowering energy gain raised from +25% to +50%.
+- Abyssal Empowering aura now refreshes every 0.9s at 0.55x size and follows the body.
+- Fault line sound is truly cleared before `EffectDef` creation (`spawnSoundEventName`); its effect key now uses `TitanFistEffect`.
+- Ending Abyssal Empowering no longer spawns Heretic pulses; only the final tinted `ImpBossGroundSlam` explosion plays.
+
 ## 0.15.12 - New abyssal VFX, variant descriptions and keyword fixes
 
 - Version 0.15.12.

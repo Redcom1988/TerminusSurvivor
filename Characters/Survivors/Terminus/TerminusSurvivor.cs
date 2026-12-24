@@ -31,7 +31,7 @@ namespace TerminusSurvivor.Survivors.Terminus
         public SkillDef CalamityBlastDef;
         public SkillDef CalamitySupernovaDef;
         public SkillDef ShatterfallDef;
-        public SkillDef BoulderRollDef;
+        public SkillDef RiftStepDef;
         public SkillDef AbyssalRitualDef;
         public SkillDef PowerSiphonDef;
 
@@ -159,15 +159,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
                 "Enemies hit are <style=cIsHealth>slowed</style>.");
 
-            Modules.Language.Add(TokenPrefix + "BOULDER_NAME", "Boulder Roll");
-            Modules.Language.Add(TokenPrefix + "BOULDER_DESCRIPTION",
-                $"Turn into a rolling rock boulder for up to <style=cIsUtility>{Number(TerminusTuning.BoulderMaxDuration)}s</style>. " +
-                $"Contact deals <style=cIsDamage>{Percent(TerminusTuning.BoulderDamageCoefficient)} damage</style> plus " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.BoulderDamagePerSpeed)} per m/s</style> of roll speed. " +
-                "Steer slowly and release to stop early. " +
-                $"With <style=cIsUtility>Crush</style>, the roll ends in a " +
+            Modules.Language.Add(TokenPrefix + "RIFT_NAME", "Rift Step");
+            Modules.Language.Add(TokenPrefix + "RIFT_DESCRIPTION",
+                $"Mark a ground node where you aim within <style=cIsUtility>{Number(TerminusTuning.AbyssalRiftRange)}m</style>. " +
+                "Disassemble, teleport to the node, then reassemble, dealing " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient)} damage</style> in a " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area. " +
+                $"With <style=cIsUtility>Crush</style>, arrival becomes a " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> that pulls, stuns, and sends two shockwaves. " +
-                $"{Number(TerminusTuning.BoulderCooldown)}s cooldown.");
+                $"{Number(TerminusTuning.AbyssalRiftCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
@@ -215,10 +215,11 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"in a {Number(TerminusTuning.AbyssalAftershockRadiusMultiplier)}x radius after a short delay. " +
                 "<style=cIsUtility>Crush</style> slam also echoes for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
-            Modules.Language.Add(TokenPrefix + "BOULDER_EMPOWERED_NAME", "Abyssal Boulder Roll");
-            Modules.Language.Add(TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
-                "The ending <style=cIsUtility>Crush</style> slam also echoes after a short delay for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
+            Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_NAME", "Abyssal Rift Step");
+            Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
+                "Leaves an abyssal echo at the departure point for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient * TerminusTuning.AbyssalRiftEmpoweredEchoFraction)} damage</style> " +
+                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
                 "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +
@@ -254,7 +255,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
                 "damaging aftershocks. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
                 "Oathbound Counter thresholds send damaging pulses and its rise becomes a Crush slam. " +
-                "Boulder Roll ends in a Crush slam.");
+                "Rift Step arrival becomes a Crush slam.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
@@ -291,7 +292,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Content.AddEntityState(typeof(CalamitySupernova));
             Modules.Content.AddEntityState(typeof(Shatterfall));
             Modules.Content.AddEntityState(typeof(PowerSiphon));
-            Modules.Content.AddEntityState(typeof(BoulderRoll));
+            Modules.Content.AddEntityState(typeof(RiftStep));
             Modules.Content.AddEntityState(typeof(UndyingOath));
             Modules.Content.AddEntityState(typeof(AbyssalRitual));
             Modules.Content.AddEntityState(typeof(TalentState));
@@ -1000,9 +1001,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 typeof(Shatterfall), TerminusTuning.ShatterfallCooldown, utilityIcon,
                 "KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
 
-            BoulderRollDef = CreateUtilitySkill("TerminusBoulderRoll",
-                TokenPrefix + "BOULDER_NAME", TokenPrefix + "BOULDER_DESCRIPTION",
-                typeof(BoulderRoll), TerminusTuning.BoulderCooldown, utilityIcon);
+            RiftStepDef = CreateUtilitySkill("TerminusRiftStep",
+                TokenPrefix + "RIFT_NAME", TokenPrefix + "RIFT_DESCRIPTION",
+                typeof(RiftStep), TerminusTuning.AbyssalRiftCooldown, utilityIcon);
 
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
@@ -1019,7 +1020,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             RegisterSkills(SkillSlot.Primary, MassacreAxeDef, SeismicCleaveDef);
             RegisterSkills(SkillSlot.Secondary, CalamityBlastDef, CalamitySupernovaDef);
-            RegisterSkills(SkillSlot.Utility, ShatterfallDef, BoulderRollDef);
+            RegisterSkills(SkillSlot.Utility, ShatterfallDef, RiftStepDef);
             RegisterSkills(SkillSlot.Special, PowerSiphonDef, AbyssalRitualDef);
             ShatterfallDef.interruptPriority = InterruptPriority.PrioritySkill;
 
@@ -1169,11 +1170,11 @@ namespace TerminusSurvivor.Survivors.Terminus
                 TokenPrefix + "UTILITY_EMPOWERED_NAME", TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
                 Keywords("KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING"));
             TerminusSkillTransforms.Register(ShatterfallDef, shatterfall);
-            SkillDef boulder = TerminusSkillTransforms.Create(BoulderRollDef,
-                "TerminusAbyssalBoulderRoll",
-                TokenPrefix + "BOULDER_EMPOWERED_NAME", TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
+            SkillDef rift = TerminusSkillTransforms.Create(RiftStepDef,
+                "TerminusAbyssalRiftStep",
+                TokenPrefix + "RIFT_EMPOWERED_NAME", TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
                 Keywords());
-            TerminusSkillTransforms.Register(BoulderRollDef, boulder);
+            TerminusSkillTransforms.Register(RiftStepDef, rift);
             SkillDef dismissal = TerminusSkillTransforms.Create(AbyssalRitualDef,
                 "TerminusAbyssalDismissal",
                 TokenPrefix + "RITUAL_EMPOWERED_NAME", TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
@@ -1186,7 +1187,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 return;
             catalog.primarySkillOverrides = new[] { primary, cleave };
             catalog.secondarySkillOverrides = new[] { blast, supernova };
-            catalog.utilitySkillOverrides = new[] { shatterfall, boulder };
+            catalog.utilitySkillOverrides = new[] { shatterfall, rift };
             catalog.specialSkillOverrides = new[] { dismissal };
         }
 

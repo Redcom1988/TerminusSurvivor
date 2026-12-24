@@ -21,6 +21,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AbyssalArmorAbominable;
         internal static GameObject AbyssalDismissalExplosionDefault;
         internal static GameObject AbyssalDismissalExplosionAbominable;
+        internal static GameObject AbyssalRiftNodeDefault;
+        internal static GameObject AbyssalRiftNodeAbominable;
         internal static GameObject AxeSwing;
         internal static GameObject AxeSwingDefault;
         internal static GameObject AxeSwingAbominable;
@@ -185,9 +187,8 @@ namespace TerminusSurvivor.Modules
             if (FaultLine)
             {
                 FaultLine = CreateScaledEffect(FaultLine, "fxTerminusFaultLine",
-                    new Vector3(0.6f, 0.6f, 0.6f));
+                    new Vector3(0.6f, 0.6f, 0.6f), true);
                 RemoveComponents<ShakeEmitter>(FaultLine);
-                ClearEffectSound(FaultLine);
             }
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
             if (CrushSlam)
@@ -228,11 +229,9 @@ namespace TerminusSurvivor.Modules
             if (dismissalSource)
             {
                 AbyssalDismissalExplosionDefault = CreateTintedEffect(dismissalSource,
-                    "fxTerminusAbyssalDismissalDefault", abyssalPurple, true);
+                    "fxTerminusAbyssalDismissalDefault", abyssalPurple, true, true);
                 AbyssalDismissalExplosionAbominable = CreateTintedEffect(dismissalSource,
-                    "fxTerminusAbyssalDismissalAbominable", whiteLightBlue, true);
-                ClearEffectSound(AbyssalDismissalExplosionDefault);
-                ClearEffectSound(AbyssalDismissalExplosionAbominable);
+                    "fxTerminusAbyssalDismissalAbominable", whiteLightBlue, true, true);
             }
             GameObject ritualSource = Load("RoR2/Base/Heretic/HereticSpawnEffect.prefab");
             if (!ritualSource)
@@ -240,11 +239,17 @@ namespace TerminusSurvivor.Modules
             if (ritualSource)
             {
                 AbyssalRitualAoeDefault = CreateTintedEffect(ritualSource,
-                    "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true);
+                    "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true, true);
                 AbyssalRitualAoeAbominable = CreateTintedEffect(ritualSource,
-                    "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true);
-                ClearEffectSound(AbyssalRitualAoeDefault);
-                ClearEffectSound(AbyssalRitualAoeAbominable);
+                    "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true, true);
+            }
+            GameObject riftNodeSource = Load("RoR2/Base/Vagrant/VagrantNovaAreaIndicator.prefab");
+            if (riftNodeSource)
+            {
+                AbyssalRiftNodeDefault = CreateRiftNode(riftNodeSource,
+                    "fxTerminusAbyssalRiftNodeDefault", abyssalPurple);
+                AbyssalRiftNodeAbominable = CreateRiftNode(riftNodeSource,
+                    "fxTerminusAbyssalRiftNodeAbominable", whiteLightBlue);
             }
             GameObject abyssalSlamSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             if (abyssalSlamSource)
@@ -391,6 +396,32 @@ namespace TerminusSurvivor.Modules
         {
             bool abominable = body && body.skinIndex >= 1;
             return (abominable ? AbyssalSlamAbominable : AbyssalSlamDefault) ?? ShatterfallImpact;
+        }
+
+        internal static GameObject AbyssalRiftNodeFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalRiftNodeAbominable : AbyssalRiftNodeDefault) ?? AbyssalRiftNodeDefault;
+        }
+
+        static GameObject CreateRiftNode(GameObject source, string name, Color tint)
+        {
+            if (!source)
+                return null;
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            EffectComponent effect = clone.GetComponent<EffectComponent>();
+            if (!effect)
+                effect = clone.AddComponent<EffectComponent>();
+            effect.applyScale = true;
+            effect.soundName = string.Empty;
+            DestroyOnTimer timer = clone.GetComponent<DestroyOnTimer>();
+            if (!timer)
+                timer = clone.AddComponent<DestroyOnTimer>();
+            timer.duration = 1.2f;
+            TintParticles(clone, tint, true);
+            AddRuntimeTint(clone, tint, true);
+            Content.AddEffectDef(new EffectDef(clone));
+            return clone;
         }
 
         internal static GameObject AbyssalRitualAoeFor(CharacterBody body)
@@ -554,13 +585,16 @@ namespace TerminusSurvivor.Modules
         }
 
         // Clones a vanilla effect with a non-uniform scale (e.g. flatter slam VFX).
-        static GameObject CreateScaledEffect(GameObject source, string name, Vector3 scale)
+        static GameObject CreateScaledEffect(GameObject source, string name, Vector3 scale,
+            bool silent = false)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
             if (!effectComponent)
                 effectComponent = clone.AddComponent<EffectComponent>();
             effectComponent.applyScale = true;
+            if (silent)
+                effectComponent.soundName = string.Empty;
             clone.transform.localScale = Vector3.Scale(clone.transform.localScale, scale);
             Content.AddEffectDef(new EffectDef(clone));
             return clone;
@@ -568,12 +602,15 @@ namespace TerminusSurvivor.Modules
 
         // Clones a vanilla effect, tints it, and registers it as modded content.
         static GameObject CreateTintedEffect(GameObject source, string name, Color tint,
-            bool replaceCloudRemap = false)
+            bool replaceCloudRemap = false, bool silent = false)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
-            if (effectComponent)
-                effectComponent.applyScale = true;
+            if (!effectComponent)
+                effectComponent = clone.AddComponent<EffectComponent>();
+            effectComponent.applyScale = true;
+            if (silent)
+                effectComponent.soundName = string.Empty;
             TintParticles(clone, tint, replaceCloudRemap);
             AddRuntimeTint(clone, tint, replaceCloudRemap);
             Content.AddEffectDef(new EffectDef(clone));

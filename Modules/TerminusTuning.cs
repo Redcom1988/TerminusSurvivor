@@ -266,6 +266,18 @@ namespace TerminusSurvivor.Modules
         // Crush turns the end of the roll into a Crush slam.
         public static float BoulderCrushSlamMultiplier = 1.5f;
 
+        // Rift Step: alternate Utility. Mark a ground node, disassemble,
+        // teleport, and reassemble there.
+        public static float AbyssalRiftCooldown = 8f;
+        public static float AbyssalRiftRange = 30f;
+        public static float AbyssalRiftDisassembleDuration = 0.5f;
+        public static float AbyssalRiftReassembleDuration = 0.75f;
+        public static float AbyssalRiftDamageCoefficient = 2.5f;
+        public static float AbyssalRiftProcCoefficient = 0.5f;
+        public static float AbyssalRiftRadius = 5f;
+        public static float AbyssalRiftCrushDamageCoefficient = 4f;
+        public static float AbyssalRiftEmpoweredEchoFraction = 0.5f;
+
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
         public static float AbyssalRitualDuration = 2.5f;
         public static float AbyssalRitualDamageReduction = 0.5f;
@@ -277,7 +289,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalDismissalExplosionRadius = 7f;
         public static float AbyssalDismissalExplosionEffectScale = 0.7f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
-        public static float AbyssalEmpoweringEnergyGainMultiplier = 1.25f;
+        public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
         public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;

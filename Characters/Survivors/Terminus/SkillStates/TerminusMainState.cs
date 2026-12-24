@@ -68,11 +68,14 @@ namespace TerminusSurvivor.SkillStates
                 return;
             }
             EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
-            BoulderRoll boulder = utilityMachine ? utilityMachine.state as BoulderRoll : null;
-            if (boulder != null)
+            RiftStep rift = utilityMachine ? utilityMachine.state as RiftStep : null;
+            if (rift != null && rift.LocksMovement)
             {
                 if (characterMotor)
+                {
                     characterMotor.moveDirection = Vector3.zero;
+                    characterMotor.velocity = Vector3.zero;
+                }
                 return;
             }
             base.HandleMovements();
@@ -125,8 +128,8 @@ namespace TerminusSurvivor.SkillStates
             machine = EntityStateMachine.FindByCustomName(gameObject, "Utility");
             if (machine && machine.state is Shatterfall shatterfall)
                 shatterfall.RefreshAnimation();
-            if (machine && machine.state is BoulderRoll boulderRoll)
-                boulderRoll.RefreshAnimation();
+            if (machine && machine.state is RiftStep rift)
+                rift.RefreshAnimation();
             machine = EntityStateMachine.FindByCustomName(gameObject, "Special");
             if (machine && machine.state is PowerSiphon siphon)
                 siphon.RefreshAnimation();

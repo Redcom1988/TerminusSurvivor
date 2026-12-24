@@ -379,6 +379,8 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "UltAssemble", FindClip(clips, "ability_ult_assemble"));
         AddState(fullBody, "UltCharge", FindClip(clips, "ability_ult_charge"));
         AnimatorState ultExplode = AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));
+        AnimatorState ultExplodeReverse = AddState(fullBody, "UltExplodeReverse", FindClip(clips, "ability_ult_explode"));
+        ultExplodeReverse.speed = -1f;
         AddState(fullBody, "Death", FindClip(clips, "death"));
         // One-shot states must hand control back, or the layer holds their last frame.
         AddExitTimeTransition(fallLand, fullBodyEmpty, 1f);

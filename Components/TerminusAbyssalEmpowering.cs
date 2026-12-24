@@ -45,16 +45,16 @@ namespace TerminusSurvivor.Components
             auraTimer -= Time.deltaTime;
             if (auraTimer > 0f)
                 return;
-            auraTimer = 2.2f;
+            auraTimer = 0.9f;
             Transform parent = body.modelLocator && body.modelLocator.modelTransform
                 ? body.modelLocator.modelTransform : body.gameObject.transform;
             if (!parent)
                 return;
-            float scale = Mathf.Max(1f, body.currentScale) * 1.15f;
+            float scale = Mathf.Max(1f, body.currentScale) * 0.55f;
             GameObject layer = TerminusEffects.SpawnAttached(aura,
                 parent, Vector3.zero, Quaternion.identity, scale);
             if (layer)
-                Destroy(layer, 3f);
+                Destroy(layer, 1.6f);
         }
 
         void OnDestroy()
