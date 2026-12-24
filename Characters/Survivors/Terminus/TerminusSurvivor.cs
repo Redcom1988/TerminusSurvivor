@@ -176,7 +176,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "A dark AOE pulse plays around you. " +
                 "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
                 $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualCooldown)}s</style> cooldown starts after the channel, " +
-                "so you cannot dismiss Abyssal Empowering immediately. Press Special again after the cooldown to end it.");
+                "so you cannot dismiss Abyssal Empowering immediately. " +
+                "Press Special again after the cooldown to channel <style=cIsUtility>Abyssal Dismissal</style> and end empowerment with a blast. " +
+                "This also works while empowered by <style=cIsUtility>Abyssal Overcharge</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +

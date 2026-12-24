@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.12 - Overcharge Dismissal text
+
+- Version 0.16.12.
+- Updated the Abyssal Ritual description: casting Special while empowered (including from Abyssal Overcharge) starts Abyssal Dismissal, a channel that ends empowerment with a blast. Dismissal remains a channel, not instant.
+
 ## 0.16.11 - Abyssal Overcharge bar and automatic temporary empowerment
 
 - Version 0.16.11.
