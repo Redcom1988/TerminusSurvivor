@@ -280,6 +280,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRiftRadius = 8f;
         public static float AbyssalRiftCrushDamageCoefficient = 4f;
         public static float AbyssalRiftEmpoweredEchoFraction = 0.5f;
+        public static float AbyssalRiftGroundClearance = 0.35f;
 
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
         public static float AbyssalRitualDuration = 2.5f;

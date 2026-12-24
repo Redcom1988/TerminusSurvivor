@@ -25,6 +25,7 @@ namespace TerminusSurvivor.Modules
         internal static ConfigEntry<bool> UseHudElement;
         internal static ConfigEntry<bool> SiphonDebugOverlay;
         internal static ConfigEntry<bool> TurnAnimations;
+        internal static ConfigEntry<bool> RiftStepAirTeleport;
         internal static ConfigEntry<float> HudOffsetX;
         internal static ConfigEntry<float> HudOffsetY;
         internal static ConfigEntry<float> HudPipOffsetX;
@@ -44,6 +45,8 @@ namespace TerminusSurvivor.Modules
                     "Log " + tag + " debug messages." +
                     (DevBuild ? " Dev build: defaults to on." : string.Empty));
             BindTuning();
+            RiftStepAirTeleport = File.Bind(TuningSection, "RiftStepAirTeleport", false,
+                "Allow Rift Step to target air points. False: nodes must snap to ground.");
             UseHudElement = File.Bind("UI", "UseHudElement", true,
                 "Show the custom Siphon and charge HUD. When false, the indicators use buff icons only.");
             SiphonDebugOverlay = File.Bind("Debug", "SiphonDebugOverlay", DevBuild,

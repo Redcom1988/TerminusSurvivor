@@ -74,7 +74,11 @@ namespace TerminusSurvivor.SkillStates
                 if (characterMotor)
                 {
                     characterMotor.moveDirection = Vector3.zero;
-                    characterMotor.velocity = Vector3.zero;
+                    // Keep vertical velocity so gravity still applies while channeling.
+                    Vector3 velocity = characterMotor.velocity;
+                    velocity.x = 0f;
+                    velocity.z = 0f;
+                    characterMotor.velocity = velocity;
                 }
                 return;
             }

@@ -99,6 +99,20 @@ namespace TerminusSurvivor.SkillStates
                 point = origin + delta.normalized * range;
             if (delta.sqrMagnitude < 0.01f)
                 point = origin + ray.direction.normalized * 2f;
+            if (!TerminusConfig.RiftStepAirTeleport.Value)
+            {
+                RaycastHit ground;
+                bool grounded = Physics.Raycast(point + Vector3.up * 2f, Vector3.down,
+                    out ground, 300f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore) &&
+                    ground.normal.y > 0.5f;
+                if (!grounded)
+                    grounded = Physics.Raycast(point + Vector3.up * 60f, Vector3.down,
+                        out ground, 300f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore) &&
+                        ground.normal.y > 0.5f;
+                if (!grounded)
+                    return;
+                point = ground.point;
+            }
             targetFoot = point;
             flatAim = ray.direction;
             flatAim.y = 0f;
@@ -162,7 +176,11 @@ namespace TerminusSurvivor.SkillStates
             if (characterMotor)
             {
                 characterMotor.moveDirection = Vector3.zero;
-                characterMotor.velocity = Vector3.zero;
+                // Root horizontally only so gravity still works while channeling.
+                Vector3 velocity = characterMotor.velocity;
+                velocity.x = 0f;
+                velocity.z = 0f;
+                characterMotor.velocity = velocity;
             }
             if (characterBody)
                 characterBody.isSprinting = false;
@@ -224,7 +242,9 @@ namespace TerminusSurvivor.SkillStates
                             characterDirection.moveVector = flatAim;
                             characterDirection.forward = flatAim;
                         }
-                        TeleportHelper.TeleportBody(characterBody, targetFoot, false);
+                        Vector3 teleportPoint = targetFoot +
+                            Vector3.up * TerminusTuning.AbyssalRiftGroundClearance;
+                        TeleportHelper.TeleportBody(characterBody, teleportPoint, false);
                         if (characterMotor)
                             characterMotor.velocity = Vector3.zero;
                     }

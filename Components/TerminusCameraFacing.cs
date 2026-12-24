@@ -139,6 +139,12 @@ namespace TerminusSurvivor.Components
                     ? specialMachine.state as TerminusSurvivor.SkillStates.AbyssalRitual : null;
                 if ((oath != null && oath.IsKneeling) || (ritual != null && ritual.IsChanneling))
                     frozen = true;
+                EntityStateMachine utilityMachine = EntityStateMachine.FindByCustomName(
+                    body.gameObject, "Utility");
+                TerminusSurvivor.SkillStates.RiftStep rift = utilityMachine
+                    ? utilityMachine.state as TerminusSurvivor.SkillStates.RiftStep : null;
+                if (rift != null && rift.LocksMovement)
+                    frozen = true;
             }
             if (inputBank)
             {

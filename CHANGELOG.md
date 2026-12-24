@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.4 - Abyssal Armor size, Rift Step ground config and teleport fixes
+
+- Version 0.16.4.
+- Abyssal Armor rock VFX is 50% smaller (size base 0.425 + 0.025 per charge; layer step 0.04). It is skin-tinted: purple for default, white/light blue for Abominable.
+- Added config `[Tuning] RiftStepAirTeleport` (default `false`). When false, Rift Step nodes only snap to valid ground surfaces; air targets are rejected/kept at the last valid point. Set true to allow air targets.
+- Rift Step now locks rotation while disassembling/reassembling (placement still allows aim rotation).
+- Gravity now works during the teleport channel; only horizontal velocity is locked.
+- Teleport places the body with 0.35m ground clearance (`AbyssalRiftGroundClearance`) and rejects non-ground/steep surfaces by default to reduce falling through the floor.
+
 ## 0.16.3 - ShrineUseEffect for Rift Step mark preview
 
 - Version 0.16.3.

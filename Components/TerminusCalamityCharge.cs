@@ -210,12 +210,12 @@ namespace TerminusSurvivor.Components
             if (!parent)
                 return;
             int layers = Mathf.Clamp((charges + 1) / 2, 1, 4);
-            float size = (0.85f + 0.05f * charges) * Mathf.Max(1f, body.currentScale);
+            float size = (0.425f + 0.025f * charges) * Mathf.Max(1f, body.currentScale);
             for (int i = 0; i < layers; i++)
             {
                 Quaternion rotation = Quaternion.Euler(0f, i * (360f / layers), 0f);
                 GameObject layer = TerminusEffects.SpawnAttached(effect, parent,
-                    Vector3.zero, rotation, size + i * 0.08f);
+                    Vector3.zero, rotation, size + i * 0.04f);
                 if (layer)
                     Destroy(layer, TerminusTuning.AbyssalArmorFxLife);
             }
