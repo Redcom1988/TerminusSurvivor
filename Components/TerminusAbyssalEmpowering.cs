@@ -149,6 +149,68 @@ namespace TerminusSurvivor.Components
             }
         }
 
+        /// <summary>Empowered Calamity Blast collapses into a larger abyssal rupture.</summary>
+        public static void SupernovaRupture(CharacterBody owner, Vector3 position,
+            float baseDamage, float blastRadius)
+        {
+            if (!NetworkServer.active || !owner || !IsEmpowered(owner))
+                return;
+            float radius = Mathf.Max(blastRadius, TerminusTuning.SupernovaBaseRadius) *
+                TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier;
+            float damage = baseDamage * TerminusTuning.AbyssalSupernovaRuptureDamageFraction;
+            TeamIndex team = owner.teamComponent ? owner.teamComponent.teamIndex : TeamIndex.Player;
+            BlastAttack.Result result = new BlastAttack
+            {
+                attacker = owner.gameObject,
+                inflictor = owner.gameObject,
+                baseDamage = damage,
+                baseForce = 0f,
+                radius = radius,
+                position = position,
+                procCoefficient = TerminusTuning.AbyssalSupernovaRuptureProcCoefficient,
+                teamIndex = team,
+                falloffModel = BlastAttack.FalloffModel.None,
+                damageType = new DamageTypeCombo(DamageType.Generic,
+                    DamageTypeExtended.Generic, DamageSource.Secondary),
+                crit = false
+            }.Fire();
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == owner.healthComponent ||
+                    seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                health.body.AddTimedBuff(RoR2Content.Buffs.Slow50,
+                    TerminusTuning.AbyssalSupernovaRuptureSlowDuration);
+                CharacterMotor motor = health.body.characterMotor;
+                if (!motor)
+                    continue;
+                Vector3 pull = position - health.body.corePosition;
+                pull.y = 0f;
+                if (pull.sqrMagnitude < 0.01f)
+                    pull = Vector3.up;
+                pull = (pull.normalized + Vector3.up * 0.2f).normalized;
+                motor.ApplyForce(pull * TerminusTuning.AbyssalSupernovaRupturePullForce, true, false);
+            }
+            GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(owner);
+            if (effect)
+                TerminusEffects.Spawn(effect, position, Quaternion.identity,
+                    Mathf.Max(0.5f, radius / TerminusTuning.AbyssalDismissalExplosionRadius));
+            TerminusEffects.SpawnShake(position, 0.9f, 0.25f, 55f);
+            Log.Debug("Abilities", $"Abyssal Calamity Blast rupture radius={radius:0.##} " +
+                $"damage={damage:0.#} hits={result.hitCount}");
+        }
+
         /// <summary>Empowered Secondary hits burst into an abyssal blast.</summary>
         public static void BurstSecondary(CharacterBody owner, Vector3 position)
         {

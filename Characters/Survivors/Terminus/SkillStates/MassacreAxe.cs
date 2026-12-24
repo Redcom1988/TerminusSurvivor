@@ -219,7 +219,8 @@ namespace TerminusSurvivor.SkillStates
                 Vector3 beamDirection = DirectionToAimPoint(beamOrigin, aimPoint,
                     cameraDirection, aimForward);
                 Log.Debug("Abilities", $"Abyssal beam aim point={aimPoint} origin={beamOrigin} dir={beamDirection}");
-                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, beamDirection);
+                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, beamDirection,
+                    TerminusTuning.AbyssalAxeBeamDamageCoefficient);
             }
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();
             TeamIndex team = characterBody && characterBody.teamComponent

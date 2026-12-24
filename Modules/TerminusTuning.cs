@@ -307,6 +307,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalEmpoweringCurseTickInterval = 0.5f;
         // Abyssal Empowering effects.
         public static float AbyssalAxeBeamDamageCoefficient = 2.5f;
+        public static float AbyssalSeismicCleaveBeamDamageCoefficient = 2.2f;
         public static float AbyssalAxeBeamSpeed = 160f;
         public static float AbyssalSecondSlamDamageFraction = 0.5f;
         public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;
@@ -314,6 +315,12 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalSecondaryBurstRadius = 4f;
         public static float AbyssalSecondaryBurstDamageCoefficient = 1.5f;
         public static float AbyssalSecondaryBurstProcCoefficient = 0.5f;
+        // Abyssal Calamity Blast rupture: different from Calamity Bullet burst.
+        public static float AbyssalSupernovaRuptureDamageFraction = 0.6f;
+        public static float AbyssalSupernovaRuptureRadiusMultiplier = 1.35f;
+        public static float AbyssalSupernovaRuptureProcCoefficient = 0.6f;
+        public static float AbyssalSupernovaRupturePullForce = 600f;
+        public static float AbyssalSupernovaRuptureSlowDuration = 3f;
 
         // Siphon taunt: enemies in front are forced to attack Terminus.
         public static float SiphonTauntRadius = 20f;

@@ -466,8 +466,13 @@ namespace TerminusSurvivor.SkillStates
 
             if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
-                Vector3 beamOrigin = characterBody ? characterBody.corePosition + Vector3.up * 0.6f : origin;
-                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, aimForward);
+                Transform beamHand = TerminusModelAnimator.FindChild(characterBody, "SwingRight") ??
+                    TerminusModelAnimator.FindBone(characterBody, "r_hand");
+                Vector3 beamOrigin = beamHand ? beamHand.position
+                    : (characterBody ? characterBody.corePosition + Vector3.up * 0.3f : origin);
+                Vector3 beamForward = GetCrosshairAimDirection(beamOrigin, flatForward);
+                Projectiles.FireAbyssalBeam(characterBody, beamOrigin, beamForward,
+                    TerminusTuning.AbyssalSeismicCleaveBeamDamageCoefficient);
             }
 
             TerminusCalamityCharge charges = GetComponent<TerminusCalamityCharge>();

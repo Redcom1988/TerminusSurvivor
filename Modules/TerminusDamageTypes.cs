@@ -16,6 +16,7 @@ namespace TerminusSurvivor.Modules
         internal static DamageAPI.ModdedDamageType AxeHit;
         internal static DamageAPI.ModdedDamageType AxeComboHit;
         internal static DamageAPI.ModdedDamageType BlastHit;
+        internal static DamageAPI.ModdedDamageType SupernovaHit;
         internal static DamageAPI.ModdedDamageType DecimationHit;
         internal static DamageAPI.ModdedDamageType AxeSlamHit;
         internal static DamageAPI.ModdedDamageType SeismicSwingHit;
@@ -32,6 +33,7 @@ namespace TerminusSurvivor.Modules
             AxeHit = DamageAPI.ReserveDamageType();
             AxeComboHit = DamageAPI.ReserveDamageType();
             BlastHit = DamageAPI.ReserveDamageType();
+            SupernovaHit = DamageAPI.ReserveDamageType();
             DecimationHit = DamageAPI.ReserveDamageType();
             AxeSlamHit = DamageAPI.ReserveDamageType();
             SeismicSwingHit = DamageAPI.ReserveDamageType();
@@ -103,8 +105,9 @@ namespace TerminusSurvivor.Modules
                 {
                     tracker.lastBlastEffectTime = Time.time;
                     TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
-                    TerminusAbyssalEmpowering.BurstSecondary(attacker,
-                        report.damageInfo.position);
+                    if (!info.HasModdedDamageType(SupernovaHit))
+                        TerminusAbyssalEmpowering.BurstSecondary(attacker,
+                            report.damageInfo.position);
                     if (attacker.healthComponent)
                     {
                         // Decimation uses its own smaller heal fraction.

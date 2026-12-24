@@ -115,6 +115,11 @@ namespace TerminusSurvivor.Components
             TerminusSounds.PlayCalamityImpact(ownerBody, transform.position, 1);
             Networking.NetVfxSpawn.Send(ownerBody, 7, 1, transform.position,
                 Quaternion.identity, Vector3.one);
+            if (TerminusAbyssalEmpowering.IsEmpowered(ownerBody))
+            {
+                TerminusAbyssalEmpowering.SupernovaRupture(ownerBody, transform.position,
+                    attack.baseDamage, explosion ? explosion.blastRadius : TerminusTuning.SupernovaBaseRadius);
+            }
         }
     }
 }

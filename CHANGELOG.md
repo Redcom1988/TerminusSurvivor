@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.8 - Seismic Cleave beam 220%; distinct Abyssal Calamity Blast rupture
+
+- Version 0.16.8.
+- Abyssal Seismic Cleave beam damage lowered to **220%** (`AbyssalSeismicCleaveBeamDamageCoefficient = 2.2`), separate from Massacre Axe's 250%. Seismic Cleave beam now spawns from the axe hand and aims at the crosshair point.
+- Abyssal Calamity Blast no longer uses the Calamity Bullet 4m burst. Its explosion instead collapses into an **Abyssal Rupture**: 60% of the blast damage in a 1.35x radius, pulling enemies toward the center and slowing for 3s. Scales with the condensed charge damage. Added `SupernovaHit` modded type and `KEYWORD_ABYSSAL_RUPTURE`.
+- Rift Step Abyssal: departure rupture now triggers at teleport, deals 150% in 8m, slows and pulls (500 force), and uses tinted `ImpBossGroundSlam`.
+
 ## 0.16.7 - Abyssal Ritual cooldown and no energy requirement
 
 - Version 0.16.7.

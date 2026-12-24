@@ -142,7 +142,8 @@ namespace TerminusSurvivor.Modules
             Log.Message("Created the Terminus Abyssal Beam and Supernova projectiles.");
         }
 
-        internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction)
+        internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction,
+            float damageCoefficient)
         {
             if (!body || !AbyssalBeamPrefab)
                 return;
@@ -150,10 +151,10 @@ namespace TerminusSurvivor.Modules
                 ? direction.normalized : body.gameObject.transform.forward;
             if (normalized.sqrMagnitude < 0.0001f)
                 normalized = body.gameObject.transform.forward;
-            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={normalized} damage={body.damage * TerminusTuning.AbyssalAxeBeamDamageCoefficient:0.#}");
+            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={normalized} damage={body.damage * damageCoefficient:0.#}");
             ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
                 Quaternion.LookRotation(normalized), body.gameObject,
-                body.damage * TerminusTuning.AbyssalAxeBeamDamageCoefficient, 0f,
+                body.damage * damageCoefficient, 0f,
                 body.RollCrit(), DamageColorIndex.Default, null,
                 TerminusTuning.AbyssalAxeBeamSpeed);
         }
@@ -241,6 +242,8 @@ namespace TerminusSurvivor.Modules
                     combo.AddModdedDamageType(TerminusDamageTypes.BlastHit);
                     if (decimation)
                         combo.AddModdedDamageType(TerminusDamageTypes.DecimationHit);
+                    if (supernova)
+                        combo.AddModdedDamageType(TerminusDamageTypes.SupernovaHit);
                 }
                 damage.damageType = combo;
             }

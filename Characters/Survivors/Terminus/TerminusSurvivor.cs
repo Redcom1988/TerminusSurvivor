@@ -197,7 +197,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_NAME", "Abyssal Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
-                $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
+                $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalSeismicCleaveBeamDamageCoefficient)} damage</style> " +
                 "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. The slam echoes after a short delay for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondSlamDamageFraction)}</style> damage.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_NAME", "Abyssal Calamity Bullet");
@@ -205,11 +205,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
                 $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_RUPTURE",
+                "<style=cKeywordName>Abyssal Rupture</style><style=cSub>Empowered Calamity Blast explosions collapse again for " +
+                $"{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage in a " +
+                $"{Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling enemies in and slowing them for " +
+                $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s.</style>");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", "Abyssal Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.");
+                "Explosion also collapses into an <style=cIsDamage>Abyssal Rupture</style> for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage</style> " +
+                $"in a {Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling enemies in and slowing them for " +
+                $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s.");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_NAME", "Abyssal Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
                 "The slam also sends an abyssal aftershock for " +
@@ -1174,7 +1180,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SkillDef supernova = TerminusSkillTransforms.Create(CalamitySupernovaDef,
                 "TerminusAbyssalCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                Keywords("KEYWORD_SIPHON", "KEYWORD_ABYSSAL_BURST"));
+                Keywords("KEYWORD_SIPHON", "KEYWORD_ABYSSAL_RUPTURE"));
             TerminusSkillTransforms.Register(CalamitySupernovaDef, supernova);
             SkillDef shatterfall = TerminusSkillTransforms.Create(ShatterfallDef,
                 "TerminusAbyssalShatterfall",
