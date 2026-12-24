@@ -387,9 +387,65 @@ namespace TerminusSurvivor.Modules
             RemoveComponents<ShakeEmitter>(clone);
             RemoveComponents<ScaleParticleSystemDuration>(clone);
             RemoveComponents<DetachParticleOnDestroyAndEndEmission>(clone);
+            RemoveNamedChildren(clone, "Point light", "Distortion", "Sparks,Wiggly");
             TintParticles(clone, tint, true);
             AddRuntimeTint(clone, tint, true);
+            ForceChildTint(clone, "3DDebris", tint);
+            ForceChildTint(clone, "Sparks, Trail", tint);
             return clone;
+        }
+
+        static void ForceChildTint(GameObject root, string childName, Color tint)
+        {
+            Transform child = FindChildRecursive(root ? root.transform : null, childName);
+            if (!child)
+                return;
+            ParticleSystem[] systems = child.GetComponentsInChildren<ParticleSystem>(true);
+            for (int i = 0; i < systems.Length; i++)
+            {
+                ParticleSystem.MainModule main = systems[i].main;
+                float alpha = main.startColor.mode == ParticleSystemGradientMode.Color
+                    ? main.startColor.color.a : 1f;
+                main.startColor = new ParticleSystem.MinMaxGradient(TintKeepingAlpha(tint, alpha));
+                ParticleSystem.ColorOverLifetimeModule lifetime = systems[i].colorOverLifetime;
+                if (lifetime.enabled)
+                {
+                    Gradient gradient = lifetime.color.gradient;
+                    if (gradient != null)
+                        lifetime.color = RecoloredGradient(gradient, tint);
+                }
+                ParticleSystem.ColorBySpeedModule bySpeed = systems[i].colorBySpeed;
+                if (bySpeed.enabled)
+                {
+                    Gradient gradient = bySpeed.color.gradient;
+                    if (gradient != null)
+                        bySpeed.color = RecoloredGradient(gradient, tint);
+                }
+            }
+            Renderer[] renderers = child.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Material[] materials = renderers[i].sharedMaterials;
+                for (int j = 0; j < materials.Length; j++)
+                {
+                    if (!materials[j])
+                        continue;
+                    Material material = new Material(materials[j]);
+                    ApplyTintToMaterial(material, tint, true);
+                    materials[j] = material;
+                }
+                renderers[i].sharedMaterials = materials;
+            }
+            TrailRenderer[] trails = child.GetComponentsInChildren<TrailRenderer>(true);
+            for (int i = 0; i < trails.Length; i++)
+            {
+                trails[i].colorGradient = RecoloredGradient(trails[i].colorGradient, tint);
+                trails[i].startColor = TintKeepingAlpha(tint, trails[i].startColor.a);
+                trails[i].endColor = TintKeepingAlpha(tint, trails[i].endColor.a);
+            }
+            LineRenderer[] lines = child.GetComponentsInChildren<LineRenderer>(true);
+            for (int i = 0; i < lines.Length; i++)
+                SetLineColors(lines[i], tint);
         }
 
         internal static GameObject AxeImpactFor(CharacterBody body)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.5 - Rift Step cooldown timing; armor VFX cleanup and solid tint
+
+- Version 0.16.5.
+- Rift Step cooldown now begins when the skill state ends (after disassemble, teleport, and reassembly), not on initial press. `beginSkillCooldownOnSkillEnd = true`.
+- Abyssal Armor VFX clone removes `Point light`, `Distortion`, and `Sparks,Wiggly` children.
+- `3DDebris` and `Sparks, Trail` now receive a forced solid skin tint (purple default, white/light blue Abominable), including particle start colours, lifetime colours, trails, and material colours.
+
 ## 0.16.4 - Abyssal Armor size, Rift Step ground config and teleport fixes
 
 - Version 0.16.4.

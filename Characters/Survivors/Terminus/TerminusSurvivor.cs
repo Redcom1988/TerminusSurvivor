@@ -1006,6 +1006,9 @@ namespace TerminusSurvivor.Survivors.Terminus
             RiftStepDef = CreateUtilitySkill("TerminusRiftStep",
                 TokenPrefix + "RIFT_NAME", TokenPrefix + "RIFT_DESCRIPTION",
                 typeof(RiftStep), TerminusTuning.AbyssalRiftCooldown, utilityIcon);
+            // Start Rift Step recharge after the teleport/reassembly finishes,
+            // not while the player is still holding the placement.
+            RiftStepDef.beginSkillCooldownOnSkillEnd = true;
 
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
