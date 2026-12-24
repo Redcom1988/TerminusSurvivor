@@ -95,7 +95,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"At 100%, lethal damage makes you collapse, then erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>.");
+                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
+                $"Reanimate also grants <style=cIsUtility>{Number(TerminusTuning.AbyssalEmpoweringReanimateDuration)}s</style> " +
+                "of temporary <style=cIsUtility>Abyssal Empowering</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
@@ -226,7 +228,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsHealth>{Percent(1f + TerminusTuning.AbyssalDismissalDamageTakenMultiplier)} damage</style>. " +
                 "At the end, an abyssal explosion deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area.");
+                $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area, growing with time spent empowered.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",

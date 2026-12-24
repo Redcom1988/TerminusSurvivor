@@ -160,9 +160,11 @@ namespace TerminusSurvivor.SkillStates
             if (!characterBody)
                 return;
             Vector3 position = characterBody.corePosition;
+            float durationScale = TerminusAbyssalEmpowering.ExplosionScaleFor(characterBody);
+            float radius = TerminusTuning.AbyssalDismissalExplosionRadius * durationScale;
             GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(characterBody);
             TerminusEffects.Spawn(effect, position, Quaternion.identity,
-                TerminusTuning.AbyssalDismissalExplosionEffectScale);
+                TerminusTuning.AbyssalDismissalExplosionEffectScale * durationScale);
             TerminusEffects.SpawnShake(position, 0.9f, 0.3f, 55f);
             TerminusSounds.PlayUltimateExplosion(characterBody, position);
             TeamIndex team = characterBody.teamComponent
@@ -172,9 +174,9 @@ namespace TerminusSurvivor.SkillStates
                 attacker = gameObject,
                 inflictor = gameObject,
                 baseDamage = characterBody.damage *
-                    TerminusTuning.AbyssalDismissalExplosionDamageCoefficient,
+                    TerminusTuning.AbyssalDismissalExplosionDamageCoefficient * durationScale,
                 baseForce = 0f,
-                radius = TerminusTuning.AbyssalDismissalExplosionRadius,
+                radius = radius,
                 position = position,
                 procCoefficient = 1f,
                 teamIndex = team,
@@ -183,7 +185,7 @@ namespace TerminusSurvivor.SkillStates
                     DamageTypeExtended.Generic, DamageSource.Special),
                 crit = false
             }.Fire();
-            Log.Debug("Abilities", $"Abyssal Dismissal explosion radius={TerminusTuning.AbyssalDismissalExplosionRadius:0.##} hits={result.hitCount}");
+            Log.Debug("Abilities", $"Abyssal Dismissal explosion radius={radius:0.##} durationScale={durationScale:0.##} hits={result.hitCount}");
         }
 
         void FinishRitual()

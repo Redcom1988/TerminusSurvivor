@@ -23,6 +23,9 @@ namespace TerminusSurvivor.Components
         CharacterBody body;
         float auraTimer;
         bool lastEmpowered;
+        bool temporaryActive;
+        float temporaryRemaining;
+        float empoweredDuration;
 
         void Awake()
         {
@@ -78,19 +81,72 @@ namespace TerminusSurvivor.Components
                 target.HasBuff(TerminusBuffs.AbyssalEmpowering);
         }
 
-        public static void SetEmpowered(CharacterBody target, bool value)
+        public static void SetEmpowered(CharacterBody target, bool value, bool persist = true)
         {
             if (!NetworkServer.active || !target || !TerminusBuffs.AbyssalEmpowering)
                 return;
             TerminusPersistentState state = TerminusPersistentState.Ensure(target);
-            if (state)
+            if (state && persist)
                 state.abyssalEmpowering = value;
             if (value)
                 target.AddBuff(TerminusBuffs.AbyssalEmpowering);
             else
                 target.RemoveBuff(TerminusBuffs.AbyssalEmpowering);
             target.MarkAllStatsDirty();
-            Log.Debug("Abilities", $"Abyssal Empowering={(value ? "on" : "off")}");
+            Log.Debug("Abilities", $"Abyssal Empowering={(value ? "on" : "off")}" +
+                (persist ? string.Empty : " (temporary)"));
+        }
+
+        /// <summary>Reanimate grants a short, non-persistent Abyssal Empowering window.</summary>
+        public void StartTemporary(float duration)
+        {
+            if (!NetworkServer.active || !body || IsEmpowered(body))
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (state)
+                state.abyssalEmpowering = false;
+            temporaryActive = true;
+            temporaryRemaining = Mathf.Max(0.1f, duration);
+            empoweredDuration = 0f;
+            SetEmpowered(body, true, false);
+            Log.Debug("Abilities", $"Temporary Abyssal Empowering for {temporaryRemaining:0.##}s");
+        }
+
+        public static float ExplosionScaleFor(CharacterBody target)
+        {
+            TerminusAbyssalEmpowering comp = target
+                ? target.GetComponent<TerminusAbyssalEmpowering>() : null;
+            if (!comp)
+                return 1f;
+            float ramp = Mathf.Max(0.1f, TerminusTuning.AbyssalDismissalExplosionDurationRampSeconds);
+            float bonus = TerminusTuning.AbyssalDismissalExplosionDurationMaxBonus *
+                Mathf.Clamp01(comp.empoweredDuration / ramp);
+            return 1f + bonus;
+        }
+
+        void FixedUpdate()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            if (!IsEmpowered(body))
+            {
+                temporaryActive = false;
+                temporaryRemaining = 0f;
+                empoweredDuration = 0f;
+                return;
+            }
+            empoweredDuration += Time.fixedDeltaTime;
+            if (!temporaryActive)
+                return;
+            temporaryRemaining -= Time.fixedDeltaTime;
+            TerminusAbyssalEnergyMeter meter = GetComponent<TerminusAbyssalEnergyMeter>();
+            if (temporaryRemaining <= 0f || (meter && meter.meter <= 0.01f))
+            {
+                temporaryActive = false;
+                temporaryRemaining = 0f;
+                SetEmpowered(body, false, false);
+                Log.Debug("Abilities", $"Temporary Abyssal Empowering ended after {empoweredDuration:0.##}s");
+            }
         }
 
         /// <summary>Empowered Secondary hits burst into an abyssal blast.</summary>

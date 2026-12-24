@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.1 - Reanimate temporary Abyssal Empowering; dismissal explosion scales with empowered time
+
+- Version 0.16.1.
+- Reanimate now grants **8s of temporary Abyssal Empowering** after refilling Abyssal Energy. It is not saved to the master permanently, ends at 8s or when Abyssal Energy reaches 0 (earlier if drained), and does not overwrite an already active permanent Abyssal Empowering.
+- Ending Abyssal Empowering explosion now scales with time spent empowered: base 500% damage / 7m radius, up to **+50%** (750% / 10.5m) after 30s. Effect scale matches radius growth.
+
 ## 0.16.0 - Rift Step replaces Boulder Roll; aura, armor, energy and fault-line tuning
 
 - Version 0.16.0.

@@ -288,6 +288,11 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalDismissalExplosionDamageCoefficient = 5f;
         public static float AbyssalDismissalExplosionRadius = 7f;
         public static float AbyssalDismissalExplosionEffectScale = 0.7f;
+        // How long the automatic reviving burst of Abyssal Empowering lasts.
+        public static float AbyssalEmpoweringReanimateDuration = 8f;
+        // Dismissal explosion grows with time spent empowered.
+        public static float AbyssalDismissalExplosionDurationRampSeconds = 30f;
+        public static float AbyssalDismissalExplosionDurationMaxBonus = 0.5f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
