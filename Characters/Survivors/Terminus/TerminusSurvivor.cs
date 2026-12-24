@@ -97,12 +97,13 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
                 $"Reanimate also grants <style=cIsUtility>{Number(TerminusTuning.AbyssalEmpoweringReanimateDuration)}s</style> " +
-                "of temporary <style=cIsUtility>Abyssal Empowering</style>.");
+                "of temporary <style=cIsUtility>Abyssal Empowering</style>; it ends at the time limit or when Abyssal Energy reaches 0.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
                 $"Seething Rage doubles hit gain. Each level adds {Percent(TerminusTuning.ApoptosisLevelGainFalloff)} falloff to all gain. " +
-                "At 100%, the next lethal hit triggers Reanimate.</style>");
+                $"At 100%, the next lethal hit triggers Reanimate and grants {Number(TerminusTuning.AbyssalEmpoweringReanimateDuration)}s " +
+                "of temporary Abyssal Empowering, ending early at 0 Abyssal Energy.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, abilities sacrifice health " +
                 $"for extra damage for {Number(TerminusTuning.RageDuration)}s. The sacrifice cannot kill you.</style>");
@@ -262,9 +263,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
                 "damaging aftershocks that also slow. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
-                "Oathbound Counter thresholds send damaging pulses and its rise becomes a Crush slam. " +
                 $"Rift Step arrival becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> " +
-                "that pulls, stuns, and sends two shockwaves.");
+                $"for <style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftCrushDamageCoefficient)} damage</style> that pulls, " +
+                "stuns, launches, and sends two slowing shockwaves. Its abyssal departure rupture is unchanged.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +

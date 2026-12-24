@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.9 - Crush, Reanimate and Apoptosis descriptions
+
+- Version 0.16.9.
+- Removed stale Oathbound Counter text from the Crush talent description and clarified the Rift Step Crush slam (12m, 400% damage, pull/stun/launch, two slowing shockwaves; departure rupture unchanged).
+- Passive Reanimate and Apoptosis keyword now state that revive grants 8s temporary Abyssal Empowering, ending early at 0 Abyssal Energy.
+
 ## 0.16.8 - Seismic Cleave beam 220%; distinct Abyssal Calamity Blast rupture
 
 - Version 0.16.8.
