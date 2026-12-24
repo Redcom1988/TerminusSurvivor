@@ -212,9 +212,10 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.velocity += flatForward * 3f;
             if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
-                Vector3 beamOrigin = characterBody
-                    ? characterBody.corePosition + Vector3.up * 0.6f + flatForward * 0.4f
-                    : origin;
+                Transform beamHand = TerminusModelAnimator.FindChild(characterBody, "SwingRight") ??
+                    TerminusModelAnimator.FindBone(characterBody, "r_hand");
+                Vector3 beamOrigin = beamHand ? beamHand.position
+                    : (characterBody ? characterBody.corePosition + Vector3.up * 0.3f : origin);
                 Vector3 beamDirection = DirectionToAimPoint(beamOrigin, aimPoint,
                     cameraDirection, aimForward);
                 Log.Debug("Abilities", $"Abyssal beam aim point={aimPoint} origin={beamOrigin} dir={beamDirection}");
@@ -282,7 +283,7 @@ namespace TerminusSurvivor.SkillStates
                 if (comboFinisher)
                     axeHit.AddModdedDamageType(TerminusDamageTypes.AxeComboHit);
                 axeHit.Fire();
-                TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
+                TerminusEffects.Spawn(TerminusEffects.AxeImpactFor(characterBody), health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
                 TerminusEffects.SpawnShake(health.body.corePosition, 1.2f, 0.25f, 60f);
 

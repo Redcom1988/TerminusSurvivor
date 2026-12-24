@@ -10,6 +10,7 @@ namespace TerminusSurvivor.SkillStates
     {
         Animator animator;
         TerminusApoptosis apoptosis;
+        Vector2 smoothedMove;
 
         public override void OnEnter()
         {
@@ -145,11 +146,39 @@ namespace TerminusSurvivor.SkillStates
             // Bigger and heavier means the walk cycle plays slower.
             animator.SetFloat("LocomotionSpeed", 1f / Mathf.Max(1f, TerminusSeethingRage.RangeScaleFactor(characterBody)));
             animator.SetBool("Moving", amount > 0.05f);
+            UpdateMoveBlend();
             animator.SetBool("Grounded", characterMotor.isGrounded);
             animator.SetFloat("VerticalSpeed", characterMotor.velocity.y);
             UpdateTurnAnimation(amount);
             UpdateFootsteps(amount);
             UpdateJumpAndLand();
+        }
+
+        void UpdateMoveBlend()
+        {
+            if (!animator || !inputBank)
+                return;
+            Vector3 aim = inputBank.aimDirection;
+            aim.y = 0f;
+            if (aim.sqrMagnitude < 0.0001f)
+                aim = characterDirection ? characterDirection.forward : transform.forward;
+            aim.y = 0f;
+            if (aim.sqrMagnitude < 0.0001f)
+                return;
+            aim.Normalize();
+            Vector3 move = inputBank.moveVector;
+            Vector3 localMove = Quaternion.Inverse(Quaternion.LookRotation(aim, Vector3.up)) * move;
+            localMove.y = 0f;
+            float moveAmount = Mathf.Clamp01(localMove.magnitude);
+            if (localMove.sqrMagnitude > 0.0001f)
+                localMove.Normalize();
+            Vector2 target = new Vector2(localMove.x, localMove.z) * moveAmount;
+            float blend = 1f - Mathf.Exp(-Time.deltaTime * 14f);
+            smoothedMove = Vector2.Lerp(smoothedMove, target, blend);
+            if (smoothedMove.sqrMagnitude > 1f)
+                smoothedMove.Normalize();
+            animator.SetFloat("MoveX", smoothedMove.x);
+            animator.SetFloat("MoveY", smoothedMove.y);
         }
 
         bool wasGroundedForFx = true;

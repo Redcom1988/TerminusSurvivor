@@ -124,8 +124,12 @@ namespace TerminusSurvivor.Modules
                 if (ritualing)
                 {
                     damageInfo.force = Vector3.zero;
-                    damageInfo.damage *= 1f - Mathf.Clamp01(
-                        TerminusTuning.AbyssalRitualDamageReduction);
+                    if (ritual.IsDismissal)
+                        damageInfo.damage *= 1f + Mathf.Max(0f,
+                            TerminusTuning.AbyssalDismissalDamageTakenMultiplier);
+                    else
+                        damageInfo.damage *= 1f - Mathf.Clamp01(
+                            TerminusTuning.AbyssalRitualDamageReduction);
                 }
                 if (oathKneeling)
                 {

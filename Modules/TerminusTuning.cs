@@ -267,9 +267,12 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRitualDuration = 2.5f;
         public static float AbyssalRitualDamageReduction = 0.5f;
         public static float AbyssalRitualPulseInterval = 0.55f;
-        public static float AbyssalRitualPulseRadius = 4.5f;
-        public static float AbyssalRitualPulseDamageCoefficient = 0.4f;
-        public static float AbyssalRitualPulseProcCoefficient = 0.3f;
+        // Ending Abyssal Empowering is risky: +50% damage taken during the channel,
+        // then a smaller version of the Reanimate eruption.
+        public static float AbyssalDismissalDamageTakenMultiplier = 0.5f;
+        public static float AbyssalDismissalExplosionDamageCoefficient = 5f;
+        public static float AbyssalDismissalExplosionRadius = 7f;
+        public static float AbyssalDismissalExplosionEffectScale = 0.7f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.25f;
         // Once energy is empty, true damage ramps until healing cannot keep up.

@@ -104,7 +104,9 @@ namespace TerminusSurvivor.Components
                 Destroy(this);
                 return;
             }
-            TerminusEffects.Spawn(TerminusEffects.GolemShockwave, start,
+            GameObject slamEchoEffect = TerminusEffects.AbyssalSlamFor(body) ??
+                TerminusEffects.GolemShockwave;
+            TerminusEffects.Spawn(slamEchoEffect, start,
                 Quaternion.identity, radius * 1.2f);
             BlastAttack.Result result = Fire(start, radius, 1f);
             if (crush && body.skillLocator && body.skillLocator.utility)

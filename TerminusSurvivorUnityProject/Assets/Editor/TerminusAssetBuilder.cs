@@ -375,6 +375,7 @@ public static class TerminusAssetBuilder
         AddState(fullBody, "Slam", FindClip(clips, "ability_f_downstate"));
         AnimatorState fallLand = AddState(fullBody, "FallLand", FindClip(clips, "ability_f_land"));
         AnimatorState kneel = AddState(fullBody, "Kneel", FindClip(clips, "ability_kneel"));
+        AddState(fullBody, "HookedPull", FindClip(clips, "hookedpull"));
         AddState(fullBody, "UltAssemble", FindClip(clips, "ability_ult_assemble"));
         AddState(fullBody, "UltCharge", FindClip(clips, "ability_ult_charge"));
         AnimatorState ultExplode = AddState(fullBody, "UltExplode", FindClip(clips, "ability_ult_explode"));

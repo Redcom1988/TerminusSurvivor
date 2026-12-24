@@ -110,9 +110,15 @@ namespace TerminusSurvivor.Modules
                 {
                     GameObject beamGhost = PrefabAPI.InstantiateClone(beamGhostSource,
                         "TerminusAbyssalBeamGhost", false);
+                    // The base ghost prefab keeps a spawn offset on its root.
+                    // Clear it so the visual starts at the projectile origin.
+                    beamGhost.transform.localPosition = Vector3.zero;
+                    beamGhost.transform.localRotation = Quaternion.identity;
                     Transform ghostBase = beamGhost.transform.Find("Base");
                     if (ghostBase)
                     {
+                        ghostBase.localPosition = Vector3.zero;
+                        ghostBase.localRotation = Quaternion.identity;
                         ParticleSystemRenderer ghostRenderer =
                             ghostBase.GetComponent<ParticleSystemRenderer>();
                         Material trailMaterial = Addressables.LoadAssetAsync<Material>(

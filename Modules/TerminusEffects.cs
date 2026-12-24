@@ -13,6 +13,10 @@ namespace TerminusSurvivor.Modules
     internal static class TerminusEffects
     {
         internal static GameObject AxeImpact;
+        internal static GameObject AxeImpactDefault;
+        internal static GameObject AxeImpactAbominable;
+        internal static GameObject AbyssalSlamDefault;
+        internal static GameObject AbyssalSlamAbominable;
         internal static GameObject AxeSwing;
         internal static GameObject AxeSwingDefault;
         internal static GameObject AxeSwingAbominable;
@@ -35,7 +39,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject RageAura;
         internal static GameObject AbyssalAura;
-        internal static GameObject AbyssalRitualAoe;
+        internal static GameObject AbyssalRitualAoeDefault;
+        internal static GameObject AbyssalRitualAoeAbominable;
         internal static GameObject AbyssalBurst;
         internal static GameObject FaultLine;
         internal static GameObject CrushSlam;
@@ -125,11 +130,16 @@ namespace TerminusSurvivor.Modules
         {
             if (AxeImpact)
                 return;
-            AxeImpact = Load("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab");
-            AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
-            // Skin and Rage colour variants of one base effect (layered tint).
             Color purple = new Color(0.62f, 0.25f, 1f);
             Color whiteLightBlue = new Color(0.82f, 0.93f, 1f);
+            AxeImpact = Load("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab");
+            if (AxeImpact)
+            {
+                AxeImpactDefault = CreateTintedEffect(AxeImpact, "fxTerminusAxeImpactDefault", purple);
+                AxeImpactAbominable = CreateTintedEffect(AxeImpact, "fxTerminusAxeImpactAbominable", whiteLightBlue);
+            }
+            AxeSwing = Load("RoR2/Base/Loader/LoaderSwingBasic.prefab");
+            // Skin and Rage colour variants of one base effect (layered tint).
             Color purplishRed = new Color(0.9f, 0.15f, 0.45f);
             Color lightRed = new Color(1f, 0.45f, 0.45f);
             AxeSwingDefault = CreateTintedVisual(AxeSwing, "fxTerminusSwingDefault", purple);
@@ -195,12 +205,24 @@ namespace TerminusSurvivor.Modules
             if (AbyssalAura)
                 AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
                     abyssalPurple, true);
-            AbyssalRitualAoe = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
-            if (!AbyssalRitualAoe)
-                AbyssalRitualAoe = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
-            if (AbyssalRitualAoe)
-                AbyssalRitualAoe = CreateTintedEffect(AbyssalRitualAoe,
-                    "fxTerminusAbyssalRitualAoe", new Color(0.45f, 0.12f, 0.85f), true);
+            GameObject ritualSource = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
+            if (!ritualSource)
+                ritualSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
+            if (ritualSource)
+            {
+                AbyssalRitualAoeDefault = CreateTintedEffect(ritualSource,
+                    "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true);
+                AbyssalRitualAoeAbominable = CreateTintedEffect(ritualSource,
+                    "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true);
+            }
+            GameObject abyssalSlamSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
+            if (abyssalSlamSource)
+            {
+                AbyssalSlamDefault = CreateTintedEffect(abyssalSlamSource,
+                    "fxTerminusAbyssalSlamDefault", purple, true);
+                AbyssalSlamAbominable = CreateTintedEffect(abyssalSlamSource,
+                    "fxTerminusAbyssalSlamAbominable", whiteLightBlue, true);
+            }
             AbyssalBurst = Load("RoR2/Base/Characters/ImpBoss/Skills/ImpVoidspikeExplosion.prefab");
             if (AbyssalBurst)
             {
@@ -236,6 +258,24 @@ namespace TerminusSurvivor.Modules
                 Log.Warning($"Could not load effect {path}: {exception.Message}");
                 return null;
             }
+        }
+
+        internal static GameObject AxeImpactFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AxeImpactAbominable : AxeImpactDefault) ?? AxeImpact;
+        }
+
+        internal static GameObject AbyssalSlamFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalSlamAbominable : AbyssalSlamDefault) ?? ShatterfallImpact;
+        }
+
+        internal static GameObject AbyssalRitualAoeFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalRitualAoeAbominable : AbyssalRitualAoeDefault) ?? AbyssalRitualAoeDefault;
         }
 
         internal static void Spawn(GameObject prefab, Vector3 position, Quaternion rotation, float scale = 1f)

@@ -188,14 +188,16 @@ namespace TerminusSurvivor.Components
 
         void UpdateLocomotion(Vector3 flatForward, bool frozen = false)
         {
-            if (frozen)
+            // MoveX/MoveY are written by TerminusMainState, which runs for the
+            // body machine every frame and keeps the walk blend alive even when
+            // this component is not active. This only tracks strafe input for
+            // the Aim layer weight.
+            if (frozen || !inputBank)
             {
                 smoothedMove = Vector2.zero;
-                animator.SetFloat("MoveX", 0f);
-                animator.SetFloat("MoveY", 0f);
                 return;
             }
-            Vector3 move = inputBank ? inputBank.moveVector : Vector3.zero;
+            Vector3 move = inputBank.moveVector;
             Quaternion facing = Quaternion.LookRotation(flatForward, Vector3.up);
             Vector3 localMove = Quaternion.Inverse(facing) * move;
             localMove.y = 0f;
@@ -209,8 +211,6 @@ namespace TerminusSurvivor.Components
             smoothedMove = Vector2.Lerp(smoothedMove, target, blend);
             if (smoothedMove.sqrMagnitude > 1f)
                 smoothedMove.Normalize();
-            animator.SetFloat("MoveX", smoothedMove.x);
-            animator.SetFloat("MoveY", smoothedMove.y);
         }
 
         void UpdateAimLayer()

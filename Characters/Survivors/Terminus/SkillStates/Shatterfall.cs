@@ -124,7 +124,10 @@ namespace TerminusSurvivor.SkillStates
             facing.y = 0f;
             if (facing.sqrMagnitude < 0.0001f)
                 facing = leapDirection;
-            FaceDirection(facing, false);
+            // Keep the body root facing the camera aim while leaping and snap
+            // it to aim during the landing recovery, so the view direction
+            // matches where the player is aiming when the state ends.
+            FaceDirection(facing, slammed);
             if (slammed)
             {
                 // Short recovery lock after the slam, then back to main.
@@ -283,7 +286,10 @@ namespace TerminusSurvivor.SkillStates
             // LoaderGroundSlam expects EffectData.scale to be the blast radius
             // in meters, not a multiplier. Pass the real radius so the ring
             // shows the actual AoE (important for Crush and speed-scaled slams).
-            TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact,
+            bool empoweredSlam = TerminusAbyssalEmpowering.IsEmpowered(characterBody);
+            TerminusEffects.Spawn(empoweredSlam
+                    ? TerminusEffects.AbyssalSlamFor(characterBody)
+                    : TerminusEffects.ShatterfallImpact,
                 position, Quaternion.identity, radius);
             if (crush)
                 TerminusEffects.Spawn(TerminusEffects.CrushSlam,

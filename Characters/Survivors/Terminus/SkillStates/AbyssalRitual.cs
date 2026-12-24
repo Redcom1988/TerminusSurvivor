@@ -29,6 +29,11 @@ namespace TerminusSurvivor.SkillStates
             get { return started && !finished; }
         }
 
+        public bool IsDismissal
+        {
+            get { return started && stopping; }
+        }
+
         public override void OnEnter()
         {
             base.OnEnter();
@@ -50,7 +55,7 @@ namespace TerminusSurvivor.SkillStates
             InterruptOtherActions();
             TerminusModelAnimator.ResetCombo(characterBody);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override",
-                stopping ? "UltAssemble" : "Kneel", 0.1f);
+                stopping ? "HookedPull" : "Kneel", 0.1f);
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
@@ -88,7 +93,7 @@ namespace TerminusSurvivor.SkillStates
         {
             if (!stopping)
                 return "Kneel";
-            return endingBurstPlayed ? "UltExplode" : "UltAssemble";
+            return endingBurstPlayed ? "UltExplode" : "HookedPull";
         }
 
         public override void FixedUpdate()
@@ -115,6 +120,8 @@ namespace TerminusSurvivor.SkillStates
             if (stopping && !endingBurstPlayed && fixedAge >= EndingBurstTime)
             {
                 endingBurstPlayed = true;
+                if (isAuthority)
+                    TriggerDismissalExplosion();
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override",
                     "UltExplode", 0.05f);
             }
@@ -142,29 +149,43 @@ namespace TerminusSurvivor.SkillStates
             if (!characterBody)
                 return;
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-            float radius = TerminusTuning.AbyssalRitualPulseRadius * sizeScale;
-            Vector3 foot = characterBody.footPosition;
-            if (TerminusEffects.AbyssalRitualAoe)
-                TerminusEffects.Spawn(TerminusEffects.AbyssalRitualAoe, foot,
-                    Quaternion.identity, radius);
+            GameObject effect = TerminusEffects.AbyssalRitualAoeFor(characterBody);
+            if (effect)
+                TerminusEffects.Spawn(effect, characterBody.footPosition,
+                    Quaternion.identity, 2.2f * sizeScale);
+        }
+
+        void TriggerDismissalExplosion()
+        {
+            if (!characterBody)
+                return;
+            Vector3 position = characterBody.corePosition;
+            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
+            bool raging = rage && rage.RageBonus > 0f;
+            GameObject effect = TerminusEffects.ApoptosisEruptionFor(characterBody, raging);
+            TerminusEffects.Spawn(effect, position, Quaternion.identity,
+                TerminusTuning.AbyssalDismissalExplosionEffectScale);
+            TerminusEffects.SpawnShake(position, 0.9f, 0.3f, 55f);
+            TerminusSounds.PlayUltimateExplosion(characterBody, position);
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
             BlastAttack.Result result = new BlastAttack
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = damageStat * TerminusTuning.AbyssalRitualPulseDamageCoefficient,
+                baseDamage = characterBody.damage *
+                    TerminusTuning.AbyssalDismissalExplosionDamageCoefficient,
                 baseForce = 0f,
-                radius = radius,
-                position = foot,
-                procCoefficient = TerminusTuning.AbyssalRitualPulseProcCoefficient,
+                radius = TerminusTuning.AbyssalDismissalExplosionRadius,
+                position = position,
+                procCoefficient = 1f,
                 teamIndex = team,
                 falloffModel = BlastAttack.FalloffModel.None,
                 damageType = new DamageTypeCombo(DamageType.Generic,
                     DamageTypeExtended.Generic, DamageSource.Special),
                 crit = false
             }.Fire();
-            Log.Debug("Abilities", $"Abyssal Ritual pulse radius={radius:0.##} hits={result.hitCount} stopping={stopping}");
+            Log.Debug("Abilities", $"Abyssal Dismissal explosion radius={TerminusTuning.AbyssalDismissalExplosionRadius:0.##} hits={result.hitCount}");
         }
 
         void FinishRitual()

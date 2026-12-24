@@ -174,8 +174,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Requires full <style=cIsUtility>Abyssal Energy</style> to start. Kneel for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, turn, attack, be stunned or knocked back, " +
                 $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
-                $"Pulses deal <style=cIsDamage>{Percent(TerminusTuning.AbyssalRitualPulseDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRitualPulseRadius)}m area around you. " +
+                "A dark AOE shockwave pulses around you. " +
                 "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
                 "Press again while empowered to kneel and end it. No cooldown.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
@@ -246,9 +245,11 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
                 $"Channel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> to end " +
                 "<style=cIsUtility>Abyssal Empowering</style>. No cooldown. During the channel: cannot move, turn, attack, " +
-                $"be stunned or knocked back, and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
-                $"Pulses deal <style=cIsDamage>{Percent(TerminusTuning.AbyssalRitualPulseDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRitualPulseRadius)}m area around you.");
+                "be stunned or knocked back, and takes " +
+                $"<style=cIsHealth>{Percent(1f + TerminusTuning.AbyssalDismissalDamageTakenMultiplier)} damage</style>. " +
+                "At the end of the channel, erupt in a smaller abyssal explosion for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style> " +
+                $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area.");
 
             Modules.Language.Add(TokenPrefix + "SPECIAL_NAME", "Power Siphon");
             Modules.Language.Add(TokenPrefix + "SPECIAL_DESCRIPTION",

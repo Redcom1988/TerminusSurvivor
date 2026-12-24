@@ -521,7 +521,7 @@ namespace TerminusSurvivor.SkillStates
                 if (comboFinisher)
                     axeHit.AddModdedDamageType(TerminusDamageTypes.AxeComboHit);
                 axeHit.Fire();
-                TerminusEffects.Spawn(TerminusEffects.AxeImpact, health.body.corePosition,
+                TerminusEffects.Spawn(TerminusEffects.AxeImpactFor(characterBody), health.body.corePosition,
                     Quaternion.LookRotation((health.body.corePosition - origin).normalized, Vector3.up));
                 TerminusEffects.SpawnShake(health.body.corePosition, 1.2f, 0.25f, 60f);
                 if (!NetworkServer.active && charges && chargeHits < TerminusTuning.AxeChargeHitsPerSwingCap)

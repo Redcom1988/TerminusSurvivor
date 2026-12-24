@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.9 - Abyssal Ritual risk/explosion, tinted VFX, walking anim and aim fixes
+
+- Version 0.15.9.
+- Abyssal Ritual pulses no longer deal damage. The pulse VFX now uses tinted `VoidDeathBombExplosion` (purple default, white/light blue Abominable) instead of `LoaderGroundSlam`.
+- Ending Abyssal Empowering now uses `HookedPull` for the channel and `UltExplode` for the finish. Added a new `HookedPull` animator state to the asset bundle.
+- Ending Abyssal Empowering now carries risk: Terminus takes 50% more damage during the ending channel, then erupts in an abyssal explosion for 500% damage in 7m (smaller and weaker than Reanimate).
+- Empowered Shatterfall slam and aftershock `LoaderGroundSlam` VFX are tinted purple for default skin and white/light blue for Abominable. Melee axe impact VFX are also skin-tinted.
+- Empowered axe beam now spawns from the axe hand (`SwingRight`, fallback `r_hand`) instead of above the body core. Beam ghost root/Base offsets are zeroed so the visual starts at the projectile origin.
+- Walking blend fix: `MoveX`/`MoveY` are now driven directly by `TerminusMainState` instead of relying only on `TerminusCameraFacing.LateUpdate`. Logs showed `MoveX=0 moveY=0` while `inputMove` was nonzero.
+- Shatterfall snaps body facing to aim during landing recovery so the end view direction lines up with aim.
+
 ## 0.15.8 - Ritual pulse damage, ending animation, better beam aim, aftershock echo
 
 - Version 0.15.8.
