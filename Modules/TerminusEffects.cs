@@ -201,13 +201,13 @@ namespace TerminusSurvivor.Modules
             // Base-game void effects only. DLC1 addressables are not present
             // in every install even when the catalog lists the key.
             Color abyssalPurple = new Color(0.55f, 0.18f, 0.95f);
-            AbyssalAura = Load("RoR2/Base/Common/Void/VoidFogMildEffect.prefab");
+            AbyssalAura = Load("RoR2/Base/Common/VoidFogMildEffect.prefab");
             if (AbyssalAura)
                 AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
                     abyssalPurple, true);
-            GameObject ritualSource = Load("RoR2/Base/Characters/Heretic/HereticSpawnEffect.prefab");
+            GameObject ritualSource = Load("RoR2/Base/Heretic/HereticSpawnEffect.prefab");
             if (!ritualSource)
-                ritualSource = Load("RoR2/Base/Common/Void/VoidDeathBombExplosion.prefab");
+                ritualSource = Load("RoR2/Base/Common/VoidDeathBombExplosion.prefab");
             if (ritualSource)
             {
                 AbyssalRitualAoeDefault = CreateTintedEffect(ritualSource,
@@ -223,7 +223,7 @@ namespace TerminusSurvivor.Modules
                 AbyssalSlamAbominable = CreateTintedEffect(abyssalSlamSource,
                     "fxTerminusAbyssalSlamAbominable", whiteLightBlue, true);
             }
-            AbyssalBurst = Load("RoR2/Base/Characters/ImpBoss/Skills/ImpVoidspikeExplosion.prefab");
+            AbyssalBurst = Load("RoR2/Base/ImpBoss/ImpVoidspikeExplosion.prefab");
             if (AbyssalBurst)
             {
                 AbyssalBurst = CreateTintedEffect(AbyssalBurst, "fxTerminusAbyssalBurst",

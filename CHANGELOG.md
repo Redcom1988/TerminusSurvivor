@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.11 - Fix effect addressable keys
+
+- Version 0.15.11.
+- Corrected effect keys to match the 1.5.0 prefab paths: `RoR2/Base/Heretic/HereticSpawnEffect.prefab` for the ritual, `RoR2/Base/Common/VoidFogMildEffect.prefab` for the aura, `RoR2/Base/ImpBoss/ImpVoidspikeExplosion.prefab` for the Secondary burst, and `RoR2/Base/Common/VoidDeathBombExplosion.prefab` as the ritual fallback.
+
 ## 0.15.10 - Heretic spawn effect for Abyssal Ritual
 
 - Version 0.15.10.
