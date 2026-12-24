@@ -131,10 +131,11 @@ namespace TerminusSurvivor.SkillStates
                         grounded = Physics.Raycast(point + Vector3.up * 60f, Vector3.down,
                             out ground, 300f, LayerIndex.world.mask,
                             QueryTriggerInteraction.Ignore) && ground.normal.y > 0.5f;
+                    if (grounded)
+                        point = ground.point;
                 }
                 if (!grounded)
                     return;
-                point = ground.point;
             }
             targetFoot = point;
             flatAim = ray.direction;
