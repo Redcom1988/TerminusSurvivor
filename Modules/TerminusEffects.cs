@@ -241,9 +241,11 @@ namespace TerminusSurvivor.Modules
             if (ritualSource)
             {
                 AbyssalRitualAoeDefault = CreateTintedEffect(ritualSource,
-                    "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true, true);
+                    "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true, true,
+                    new[] { "PP" });
                 AbyssalRitualAoeAbominable = CreateTintedEffect(ritualSource,
-                    "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true, true);
+                    "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true, true,
+                    new[] { "PP" });
             }
             GameObject riftNodeSource = Load("RoR2/Base/Common/VFX/ShrineUseEffect.prefab");
             if (riftNodeSource)
@@ -691,7 +693,7 @@ namespace TerminusSurvivor.Modules
 
         // Clones a vanilla effect, tints it, and registers it as modded content.
         static GameObject CreateTintedEffect(GameObject source, string name, Color tint,
-            bool replaceCloudRemap = false, bool silent = false)
+            bool replaceCloudRemap = false, bool silent = false, string[] removeChildren = null)
         {
             GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
             EffectComponent effectComponent = clone.GetComponent<EffectComponent>();
@@ -700,6 +702,8 @@ namespace TerminusSurvivor.Modules
             effectComponent.applyScale = true;
             if (silent)
                 effectComponent.soundName = string.Empty;
+            if (removeChildren != null && removeChildren.Length > 0)
+                RemoveNamedChildren(clone, removeChildren);
             TintParticles(clone, tint, replaceCloudRemap);
             AddRuntimeTint(clone, tint, replaceCloudRemap);
             Content.AddEffectDef(new EffectDef(clone));

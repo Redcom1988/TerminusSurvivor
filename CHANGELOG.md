@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.13 - Abyssal Ritual removes HereticSpawnEffect PP child
+
+- Version 0.16.13.
+- Abyssal Ritual effect clones (default and Abominable) now remove the `PP` post-processing child inherited from `HereticSpawnEffect`.
+
 ## 0.16.12 - Overcharge Dismissal text
 
 - Version 0.16.12.
