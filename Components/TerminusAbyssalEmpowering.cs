@@ -39,21 +39,22 @@ namespace TerminusSurvivor.Components
                 lastEmpowered = empowered;
                 TerminusSkillTransforms.SetEmpowered(body, empowered);
             }
-            if (!empowered || !TerminusEffects.AbyssalAura)
+            GameObject aura = empowered ? TerminusEffects.AbyssalAuraFor(body) : null;
+            if (!aura)
                 return;
             auraTimer -= Time.deltaTime;
             if (auraTimer > 0f)
                 return;
-            auraTimer = 0.7f;
+            auraTimer = 2.2f;
             Transform parent = body.modelLocator && body.modelLocator.modelTransform
                 ? body.modelLocator.modelTransform : body.gameObject.transform;
             if (!parent)
                 return;
             float scale = Mathf.Max(1f, body.currentScale) * 1.15f;
-            GameObject layer = TerminusEffects.SpawnAttached(TerminusEffects.AbyssalAura,
+            GameObject layer = TerminusEffects.SpawnAttached(aura,
                 parent, Vector3.zero, Quaternion.identity, scale);
             if (layer)
-                Destroy(layer, 1.8f);
+                Destroy(layer, 3f);
         }
 
         void OnDestroy()

@@ -19,6 +19,9 @@ namespace TerminusSurvivor.Modules
         // Calamity Charges.
         public static int MaxCharges = 4;
         public static float UndyingArmorPerCharge = 8f;
+        // Abyssal Armor rock VFX (TitanRechargeRocksEffect layers).
+        public static float AbyssalArmorFxInterval = 3.2f;
+        public static float AbyssalArmorFxLife = 4.2f;
         // Kill stacks: normal kill = 1 stack; elites and bosses give more.
         public static float UndyingHealthFractionPerKillStack = 0.0025f;
         public static int UndyingEliteKillStacks = 4;

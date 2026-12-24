@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.12 - New abyssal VFX, variant descriptions and keyword fixes
+
+- Version 0.15.12.
+- Shatterfall fault-line segments now use `RoR2/Base/Titan/TitanFistEffect.prefab` (shakes and sound stripped, scaled 0.6x) instead of `ClayShockwaveEffect`.
+- Abyssal Armor now shows attached `RoR2/Base/Titan/TitanRechargeRocksEffect.prefab` layers while Undying holds Calamity Charges. Higher charge stacks add more layers (1 to 4) and slightly larger rings; skin-tinted and stripped of shakes/auto-detach.
+- Ending Abyssal Empowering explosion now uses `RoR2/Base/ImpBoss/ImpBossGroundSlam.prefab` (skin-tinted, sound cleared, 0.7x).
+- Abyssal Empowering aura now uses a clone of `RoR2/DLC1/ExtraLifeVoid/VoidRezEffect.prefab` with `Sphere`, `TextCamScaler`, `WingEffect`, and `Goo, Medium` children removed and all `ShakeEmitter` components removed; skin-tinted and spawned every 2.2s.
+- Fixed transformed skill keyword tokens: they now use the localized `TokenPrefix` instead of bare `KEYWORD_*` strings, fixing raw token text such as `KEYWORD_ABYSSAL_EMPOWERING` and `KEYWORD_SIPHON`.
+- `KEYWORD_ABYSSAL_EMPOWERING` now appears only on the base Abyssal Ritual skill, not on every Abyssal skill variant. Variant descriptions now state only what the variant adds or changes.
+- Abyssal Massacre Axe keeps localized Fleeting and Grounding keywords; Abyssal Energy keyword description no longer mentions Oathbound Counter; fixed +25% energy gain text.
+
 ## 0.15.11 - Fix effect addressable keys
 
 - Version 0.15.11.

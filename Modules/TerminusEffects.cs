@@ -17,6 +17,10 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AxeImpactAbominable;
         internal static GameObject AbyssalSlamDefault;
         internal static GameObject AbyssalSlamAbominable;
+        internal static GameObject AbyssalArmorDefault;
+        internal static GameObject AbyssalArmorAbominable;
+        internal static GameObject AbyssalDismissalExplosionDefault;
+        internal static GameObject AbyssalDismissalExplosionAbominable;
         internal static GameObject AxeSwing;
         internal static GameObject AxeSwingDefault;
         internal static GameObject AxeSwingAbominable;
@@ -38,7 +42,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject SiphonRaise;
         internal static GameObject SiphonRaiseAbominable;
         internal static GameObject RageAura;
-        internal static GameObject AbyssalAura;
+        internal static GameObject AbyssalAuraDefault;
+        internal static GameObject AbyssalAuraAbominable;
         internal static GameObject AbyssalRitualAoeDefault;
         internal static GameObject AbyssalRitualAoeAbominable;
         internal static GameObject AbyssalBurst;
@@ -176,10 +181,14 @@ namespace TerminusSurvivor.Modules
             FootstepDust = Load("RoR2/Base/Common/VFX/CharacterLandImpact.prefab");
             MuzzleFlash = Load("RoR2/Base/Common/VFX/Muzzleflash1.prefab");
             SiphonRaise = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
-            FaultLine = Load("RoR2/Base/ClayBruiser/ClayShockwaveEffect.prefab");
+            FaultLine = Load("RoR2/Base/Titan/TitanFistEffect.prefab");
             if (FaultLine)
+            {
                 FaultLine = CreateScaledEffect(FaultLine, "fxTerminusFaultLine",
-                    new Vector3(1.8f, 1.8f, 1.8f));
+                    new Vector3(0.6f, 0.6f, 0.6f));
+                RemoveComponents<ShakeEmitter>(FaultLine);
+                ClearEffectSound(FaultLine);
+            }
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
             if (CrushSlam)
                 CrushSlam = CreateScaledEffect(CrushSlam, "fxTerminusCrushSlam",
@@ -198,13 +207,33 @@ namespace TerminusSurvivor.Modules
             RageAura = Load("RoR2/Base/LunarGolem/LunarGolemShieldCharge.prefab");
             if (RageAura)
                 RageAura = CreateTintedEffect(RageAura, "fxTerminusRage", new Color(1f, 0.15f, 0.1f));
-            // Base-game void effects only. DLC1 addressables are not present
-            // in every install even when the catalog lists the key.
             Color abyssalPurple = new Color(0.55f, 0.18f, 0.95f);
-            AbyssalAura = Load("RoR2/Base/Common/VoidFogMildEffect.prefab");
-            if (AbyssalAura)
-                AbyssalAura = CreateTintedVisual(AbyssalAura, "fxTerminusAbyssalAura",
-                    abyssalPurple, true);
+            GameObject voidRezSource = Load("RoR2/DLC1/ExtraLifeVoid/VoidRezEffect.prefab");
+            if (voidRezSource)
+            {
+                AbyssalAuraDefault = CreateAbyssalAura(voidRezSource,
+                    "fxTerminusAbyssalAuraDefault", abyssalPurple);
+                AbyssalAuraAbominable = CreateAbyssalAura(voidRezSource,
+                    "fxTerminusAbyssalAuraAbominable", whiteLightBlue);
+            }
+            GameObject armorSource = Load("RoR2/Base/Titan/TitanRechargeRocksEffect.prefab");
+            if (armorSource)
+            {
+                AbyssalArmorDefault = CreateAbyssalArmorEffect(armorSource,
+                    "fxTerminusAbyssalArmorDefault", abyssalPurple);
+                AbyssalArmorAbominable = CreateAbyssalArmorEffect(armorSource,
+                    "fxTerminusAbyssalArmorAbominable", whiteLightBlue);
+            }
+            GameObject dismissalSource = Load("RoR2/Base/ImpBoss/ImpBossGroundSlam.prefab");
+            if (dismissalSource)
+            {
+                AbyssalDismissalExplosionDefault = CreateTintedEffect(dismissalSource,
+                    "fxTerminusAbyssalDismissalDefault", abyssalPurple, true);
+                AbyssalDismissalExplosionAbominable = CreateTintedEffect(dismissalSource,
+                    "fxTerminusAbyssalDismissalAbominable", whiteLightBlue, true);
+                ClearEffectSound(AbyssalDismissalExplosionDefault);
+                ClearEffectSound(AbyssalDismissalExplosionAbominable);
+            }
             GameObject ritualSource = Load("RoR2/Base/Heretic/HereticSpawnEffect.prefab");
             if (!ritualSource)
                 ritualSource = Load("RoR2/Base/Common/VoidDeathBombExplosion.prefab");
@@ -214,6 +243,8 @@ namespace TerminusSurvivor.Modules
                     "fxTerminusAbyssalRitualAoeDefault", new Color(0.45f, 0.12f, 0.85f), true);
                 AbyssalRitualAoeAbominable = CreateTintedEffect(ritualSource,
                     "fxTerminusAbyssalRitualAoeAbominable", whiteLightBlue, true);
+                ClearEffectSound(AbyssalRitualAoeDefault);
+                ClearEffectSound(AbyssalRitualAoeAbominable);
             }
             GameObject abyssalSlamSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             if (abyssalSlamSource)
@@ -258,6 +289,96 @@ namespace TerminusSurvivor.Modules
                 Log.Warning($"Could not load effect {path}: {exception.Message}");
                 return null;
             }
+        }
+
+        internal static GameObject AbyssalArmorFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalArmorAbominable : AbyssalArmorDefault) ?? AbyssalArmorDefault;
+        }
+
+        internal static GameObject AbyssalAuraFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalAuraAbominable : AbyssalAuraDefault) ?? AbyssalAuraDefault;
+        }
+
+        internal static GameObject AbyssalDismissalExplosionFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalDismissalExplosionAbominable : AbyssalDismissalExplosionDefault) ?? AbyssalDismissalExplosionDefault;
+        }
+
+        static Transform FindChildRecursive(Transform root, string name)
+        {
+            if (!root || root.name == name)
+                return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                Transform found = FindChildRecursive(root.GetChild(i), name);
+                if (found)
+                    return found;
+            }
+            return null;
+        }
+
+        static void RemoveNamedChildren(GameObject root, params string[] names)
+        {
+            if (!root)
+                return;
+            for (int i = 0; i < names.Length; i++)
+            {
+                Transform found = FindChildRecursive(root.transform, names[i]);
+                while (found)
+                {
+                    Object.DestroyImmediate(found.gameObject);
+                    found = FindChildRecursive(root.transform, names[i]);
+                }
+            }
+        }
+
+        static void RemoveComponents<T>(GameObject root) where T : Component
+        {
+            if (!root)
+                return;
+            T[] components = root.GetComponentsInChildren<T>(true);
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i])
+                    Object.DestroyImmediate(components[i]);
+            }
+        }
+
+        static void ClearEffectSound(GameObject root)
+        {
+            EffectComponent effect = root ? root.GetComponent<EffectComponent>() : null;
+            if (effect)
+                effect.soundName = string.Empty;
+        }
+
+        static GameObject CreateAbyssalAura(GameObject source, string name, Color tint)
+        {
+            if (!source)
+                return null;
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            RemoveNamedChildren(clone, "Sphere", "TextCamScaler", "WingEffect", "Goo, Medium");
+            RemoveComponents<ShakeEmitter>(clone);
+            TintParticles(clone, tint, true);
+            AddRuntimeTint(clone, tint, true);
+            return clone;
+        }
+
+        static GameObject CreateAbyssalArmorEffect(GameObject source, string name, Color tint)
+        {
+            if (!source)
+                return null;
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            RemoveComponents<ShakeEmitter>(clone);
+            RemoveComponents<ScaleParticleSystemDuration>(clone);
+            RemoveComponents<DetachParticleOnDestroyAndEndEmission>(clone);
+            TintParticles(clone, tint, true);
+            AddRuntimeTint(clone, tint, true);
+            return clone;
         }
 
         internal static GameObject AxeImpactFor(CharacterBody body)

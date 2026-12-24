@@ -134,7 +134,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Oathbound Counter. " +
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Abyssal Ritual. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction)} of max energy. " +
                 "Special stock increases capacity and recharge.</style>");
 
@@ -174,12 +174,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Requires full <style=cIsUtility>Abyssal Energy</style> to start. Kneel for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, turn, attack, be stunned or knocked back, " +
                 $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
-                "A dark AOE shockwave pulses around you. " +
+                "A dark AOE pulse plays around you. " +
                 "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
-                "Press again while empowered to kneel and end it. No cooldown.");
+                "Press again while empowered to end it. No cooldown.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
-                $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier)} more <style=cIsUtility>Abyssal Energy</style>. " +
+                $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
                 "ramping damage eats health and shields until healing cannot keep up.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
@@ -188,66 +188,42 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.</style>");
 
             // Skill-transform display while Abyssal Empowering is active.
+            // Each variant only states what it adds or changes.
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_NAME", "Abyssal Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. Ability healing is sealed. Swing your axe for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> in a " +
-                $"{Number(TerminusTuning.AxeRadius)}m arc, <style=cIsUtility>grounding</style> nearby enemies. " +
                 $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
-                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. Hits restore more " +
-                "<style=cIsUtility>Abyssal Energy</style> from a shared meter that <style=cIsHealth>drains over time</style>.");
+                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_NAME", "Abyssal Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. Ability healing is sealed. Swing your axe sideways for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style>, then a " +
-                $"<style=cIsUtility>Heavy</style> leap slam for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style> area, " +
-                "<style=cIsUtility>grounding</style> nearby enemies. Each swing also fires a " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
+                $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
                 "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. The slam echoes after a short delay for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondSlamDamageFraction)}</style> damage.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_NAME", "Abyssal Calamity Bullet");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. Fire a " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.BlastDamageCoefficient)} damage</style> blast. " +
-                "Each enemy hit bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
+                "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area. Fires one extra shot per " +
-                "<style=cIsUtility>Calamity Charge</style>. Ability healing is sealed; hits restore more " +
-                "<style=cIsUtility>Abyssal Energy</style> from a shared meter that <style=cIsHealth>drains over time</style>.");
+                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", "Abyssal Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. Fire a mass of calamity that explodes in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaBaseRadius)}m</style> area for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style>. " +
-                "Each enemy hit bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
+                "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area. Spends all " +
-                "<style=cIsUtility>Calamity Charges</style>, adding damage and radius per charge. Ability healing is sealed.");
+                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_NAME", "Abyssal Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. <style=cIsUtility>Heavy</style>. Leap and slam, " +
-                "creating a faultline that <style=cIsUtility>grounds</style> nearby enemies and deals " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
-                "Enemies hit are <style=cIsHealth>slowed</style>. An abyssal aftershock bursts from the slam after a short delay for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. " +
-                $"With <style=cIsUtility>Crush</style>, the slam also echoes for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. Ability healing is sealed.");
+                "The slam also sends an abyssal aftershock for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage " +
+                $"in a {Number(TerminusTuning.AbyssalAftershockRadiusMultiplier)}x radius after a short delay. " +
+                "<style=cIsUtility>Crush</style> slam also echoes for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
             Modules.Language.Add(TokenPrefix + "BOULDER_EMPOWERED_NAME", "Abyssal Boulder Roll");
             Modules.Language.Add(TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
-                "<style=cIsUtility>Abyssal Empowering</style>. Turn into a rolling rock boulder for up to " +
-                $"<style=cIsUtility>{Number(TerminusTuning.BoulderMaxDuration)}s</style>. Contact deals damage plus damage per speed. " +
-                "With <style=cIsUtility>Crush</style>, the roll ends in a Crush slam that pulls, stuns, and sends two shockwaves; " +
-                "the slam echoes after a short delay for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. Ability healing is sealed.");
+                "The ending <style=cIsUtility>Crush</style> slam also echoes after a short delay for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                $"Channel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> to end " +
-                "<style=cIsUtility>Abyssal Empowering</style>. No cooldown. During the channel: cannot move, turn, attack, " +
-                "be stunned or knocked back, and takes " +
+                "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +
                 $"<style=cIsHealth>{Percent(1f + TerminusTuning.AbyssalDismissalDamageTakenMultiplier)} damage</style>. " +
-                "At the end of the channel, erupt in a smaller abyssal explosion for " +
+                "At the end, an abyssal explosion deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style> " +
                 $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area.");
 
@@ -1171,37 +1147,37 @@ namespace TerminusSurvivor.Survivors.Terminus
             SkillDef primary = TerminusSkillTransforms.Create(MassacreAxeDef,
                 "TerminusAbyssalMassacreAxe",
                 TokenPrefix + "PRIMARY_EMPOWERED_NAME", TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
+                Keywords("KEYWORD_FLEETING", "KEYWORD_GROUNDING"));
             TerminusSkillTransforms.Register(MassacreAxeDef, primary);
             SkillDef cleave = TerminusSkillTransforms.Create(SeismicCleaveDef,
                 "TerminusAbyssalSeismicCleave",
                 TokenPrefix + "CLEAVE_EMPOWERED_NAME", TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_FLEETING", "KEYWORD_GROUNDING", "KEYWORD_HEAVY");
+                Keywords("KEYWORD_FLEETING", "KEYWORD_GROUNDING", "KEYWORD_HEAVY"));
             TerminusSkillTransforms.Register(SeismicCleaveDef, cleave);
             SkillDef blast = TerminusSkillTransforms.Create(CalamityBlastDef,
                 "TerminusAbyssalCalamityBlast",
                 TokenPrefix + "SECONDARY_EMPOWERED_NAME", TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON");
+                Keywords("KEYWORD_SIPHON", "KEYWORD_ABYSSAL_BURST"));
             TerminusSkillTransforms.Register(CalamityBlastDef, blast);
             SkillDef supernova = TerminusSkillTransforms.Create(CalamitySupernovaDef,
                 "TerminusAbyssalCalamitySupernova",
                 TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_BURST", "KEYWORD_SIPHON");
+                Keywords("KEYWORD_SIPHON", "KEYWORD_ABYSSAL_BURST"));
             TerminusSkillTransforms.Register(CalamitySupernovaDef, supernova);
             SkillDef shatterfall = TerminusSkillTransforms.Create(ShatterfallDef,
                 "TerminusAbyssalShatterfall",
                 TokenPrefix + "UTILITY_EMPOWERED_NAME", TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING");
+                Keywords("KEYWORD_HEAVY", "KEYWORD_FLEETING", "KEYWORD_GROUNDING"));
             TerminusSkillTransforms.Register(ShatterfallDef, shatterfall);
             SkillDef boulder = TerminusSkillTransforms.Create(BoulderRollDef,
                 "TerminusAbyssalBoulderRoll",
                 TokenPrefix + "BOULDER_EMPOWERED_NAME", TokenPrefix + "BOULDER_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING");
+                Keywords());
             TerminusSkillTransforms.Register(BoulderRollDef, boulder);
             SkillDef dismissal = TerminusSkillTransforms.Create(AbyssalRitualDef,
                 "TerminusAbyssalDismissal",
                 TokenPrefix + "RITUAL_EMPOWERED_NAME", TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON");
+                Keywords("KEYWORD_SIPHON"));
             TerminusSkillTransforms.Register(AbyssalRitualDef, dismissal);
 
             TerminusAbyssalEmpowering catalog =

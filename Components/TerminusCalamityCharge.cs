@@ -21,6 +21,7 @@ namespace TerminusSurvivor.Components
         int displayedProgress = -1;
 
         int displayedArmorStacks = -1;
+        float armorFxTimer;
         /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
         public float stockSyncSuppressedUntil;
         /// <summary>While a local action is in flight, do not overwrite it from the buff stack.</summary>
@@ -164,6 +165,7 @@ namespace TerminusSurvivor.Components
 
         void Update()
         {
+            UpdateArmorVisual(Time.deltaTime);
             // Clients mirror server-authoritative charges (Siphon absorbs,
             // blast spend, server-confirmed axe hits) from the synced buffs.
             if (NetworkServer.active || !body || TerminusBuffs.Calamity == null)
@@ -183,6 +185,41 @@ namespace TerminusSurvivor.Components
                     body.MarkAllStatsDirty();
                 SyncStock();
             }
+        }
+
+        void UpdateArmorVisual(float dt)
+        {
+            if (!body)
+                return;
+            bool undying = TerminusTalent.Has(body, TerminusTalent.Talent.Undying);
+            int charges = undying ? Charges : 0;
+            if (charges <= 0)
+            {
+                armorFxTimer = 0f;
+                return;
+            }
+            armorFxTimer -= dt;
+            if (armorFxTimer > 0f)
+                return;
+            armorFxTimer = Mathf.Max(0.2f, TerminusTuning.AbyssalArmorFxInterval);
+            GameObject effect = TerminusEffects.AbyssalArmorFor(body);
+            if (!effect)
+                return;
+            Transform parent = body.modelLocator && body.modelLocator.modelTransform
+                ? body.modelLocator.modelTransform : body.gameObject.transform;
+            if (!parent)
+                return;
+            int layers = Mathf.Clamp((charges + 1) / 2, 1, 4);
+            float size = (0.85f + 0.05f * charges) * Mathf.Max(1f, body.currentScale);
+            for (int i = 0; i < layers; i++)
+            {
+                Quaternion rotation = Quaternion.Euler(0f, i * (360f / layers), 0f);
+                GameObject layer = TerminusEffects.SpawnAttached(effect, parent,
+                    Vector3.zero, rotation, size + i * 0.08f);
+                if (layer)
+                    Destroy(layer, TerminusTuning.AbyssalArmorFxLife);
+            }
+            Log.Debug("Talents", $"Abyssal Armor rocks charges={charges} layers={layers} size={size:0.##}");
         }
 
         static readonly System.Reflection.PropertyInfo MaxStockProperty =

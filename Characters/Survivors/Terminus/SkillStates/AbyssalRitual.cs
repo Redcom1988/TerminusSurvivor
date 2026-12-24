@@ -160,9 +160,7 @@ namespace TerminusSurvivor.SkillStates
             if (!characterBody)
                 return;
             Vector3 position = characterBody.corePosition;
-            TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
-            bool raging = rage && rage.RageBonus > 0f;
-            GameObject effect = TerminusEffects.ApoptosisEruptionFor(characterBody, raging);
+            GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(characterBody);
             TerminusEffects.Spawn(effect, position, Quaternion.identity,
                 TerminusTuning.AbyssalDismissalExplosionEffectScale);
             TerminusEffects.SpawnShake(position, 0.9f, 0.3f, 55f);
