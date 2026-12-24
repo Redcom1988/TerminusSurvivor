@@ -1,3 +1,4 @@
+using R2API;
 using RoR2;
 using TerminusSurvivor.Modules;
 using UnityEngine;
@@ -55,7 +56,7 @@ namespace TerminusSurvivor.Components
             float radius = slamRadius * radiusScale;
             // GolemShockwave is LoaderGroundSlam, which uses scale as radius.
             TerminusEffects.Spawn(TerminusEffects.GolemShockwave, position, Quaternion.identity, radius);
-            new BlastAttack
+            BlastAttack shockwave = new BlastAttack
             {
                 attacker = body.gameObject,
                 inflictor = body.gameObject,
@@ -68,7 +69,9 @@ namespace TerminusSurvivor.Components
                 falloffModel = BlastAttack.FalloffModel.None,
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Utility),
                 crit = false
-            }.Fire();
+            };
+            shockwave.AddModdedDamageType(TerminusDamageTypes.AxeSlamHit);
+            shockwave.Fire();
             Log.Debug("Abilities", $"Crush shockwave radiusScale={radiusScale:0.##} damageScale={damageScale:0.##}");
         }
     }

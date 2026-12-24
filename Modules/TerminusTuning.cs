@@ -269,12 +269,15 @@ namespace TerminusSurvivor.Modules
         // Rift Step: alternate Utility. Mark a ground node, disassemble,
         // teleport, and reassemble there.
         public static float AbyssalRiftCooldown = 8f;
-        public static float AbyssalRiftRange = 30f;
-        public static float AbyssalRiftDisassembleDuration = 0.5f;
-        public static float AbyssalRiftReassembleDuration = 0.75f;
+        public static float AbyssalRiftMaxPlaceDuration = 5f;
+        public static float AbyssalRiftRange = 60f;
+        public static float AbyssalRiftDisassembleDuration = 0.9f;
+        public static float AbyssalRiftReassembleDuration = 1.1f;
+        public static float AbyssalRiftReassembleDelay = 0.2f;
         public static float AbyssalRiftDamageCoefficient = 2.5f;
         public static float AbyssalRiftProcCoefficient = 0.5f;
-        public static float AbyssalRiftRadius = 5f;
+        public static float AbyssalRiftSlowDuration = 3f;
+        public static float AbyssalRiftRadius = 8f;
         public static float AbyssalRiftCrushDamageCoefficient = 4f;
         public static float AbyssalRiftEmpoweredEchoFraction = 0.5f;
 

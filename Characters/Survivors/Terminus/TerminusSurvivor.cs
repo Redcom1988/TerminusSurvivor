@@ -166,9 +166,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Mark a ground node where you aim within <style=cIsUtility>{Number(TerminusTuning.AbyssalRiftRange)}m</style>. " +
                 "Disassemble, teleport to the node, then reassemble, dealing " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient)} damage</style> in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area. " +
-                $"With <style=cIsUtility>Crush</style>, arrival becomes a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> that pulls, stuns, and sends two shockwaves. " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area and slowing enemies for " +
+                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRiftSlowDuration)}s</style>. " +
                 $"{Number(TerminusTuning.AbyssalRiftCooldown)}s cooldown.");
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
@@ -255,9 +254,10 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
-                "damaging aftershocks. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
+                "damaging aftershocks that also slow. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
                 "Oathbound Counter thresholds send damaging pulses and its rise becomes a Crush slam. " +
-                "Rift Step arrival becomes a Crush slam.");
+                $"Rift Step arrival becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> " +
+                "that pulls, stuns, and sends two shockwaves.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +

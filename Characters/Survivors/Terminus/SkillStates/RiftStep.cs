@@ -8,129 +8,153 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
-    /// Alternate Utility: mark a ground node where the player aims, disassemble
-    /// backwards through the ultimate explosion clip, teleport to the node,
-    /// then reassemble forward and deal arrival damage. With Crush, arrival
-    /// becomes a Crush slam.
+    /// Alternate Utility: hold to place a node where the player aims, release
+    /// to disassemble backwards through the ultimate explosion clip, teleport
+    /// to the node, then reassemble forward and deal arrival damage. With
+    /// Crush, arrival becomes a Crush slam.
     /// </summary>
     public class RiftStep : BaseSkillState
     {
         bool started;
+        bool placing;
         bool teleported;
+        bool reassembling;
         bool finished;
+        float releaseAge = -1f;
+        float reassembleStartAge = -1f;
         float disassembleDuration;
         float reassembleDuration;
         Vector3 startFoot;
+        Vector3 startCore;
         Vector3 targetFoot;
+        float indicatorDiameter;
+        GameObject indicator;
         Vector3 flatAim;
-        float lockAge;
+        readonly System.Collections.Generic.List<Renderer> hiddenRenderers =
+            new System.Collections.Generic.List<Renderer>();
+        readonly System.Collections.Generic.List<bool> hiddenRendererStates =
+            new System.Collections.Generic.List<bool>();
 
         public bool LocksMovement
         {
-            get { return started && !finished; }
+            get { return started && !placing && !finished; }
         }
 
         public override void OnEnter()
         {
             base.OnEnter();
             started = false;
+            placing = true;
             teleported = false;
             finished = false;
-            lockAge = 0f;
+            releaseAge = -1f;
             disassembleDuration = Mathf.Max(0.05f, TerminusTuning.AbyssalRiftDisassembleDuration);
             reassembleDuration = Mathf.Max(0.05f, TerminusTuning.AbyssalRiftReassembleDuration);
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Utility);
             InterruptOtherActions();
             TerminusModelAnimator.ResetCombo(characterBody);
             startFoot = characterBody ? characterBody.footPosition : transform.position;
-            if (!FindTargetFoot(startFoot, out targetFoot))
-                targetFoot = startFoot;
-            Vector3 aim = inputBank ? inputBank.aimDirection : transform.forward;
-            aim.y = 0f;
-            if (aim.sqrMagnitude < 0.0001f)
-                aim = transform.forward;
-            aim.y = 0f;
-            flatAim = aim.sqrMagnitude > 0.0001f ? aim.normalized : transform.forward;
-            if (characterDirection)
-            {
-                characterDirection.moveVector = flatAim;
-                characterDirection.forward = flatAim;
-            }
+            startCore = characterBody ? characterBody.corePosition : transform.position + Vector3.up;
+            targetFoot = startCore;
+            flatAim = inputBank ? inputBank.aimDirection : transform.forward;
+            flatAim.y = 0f;
+            if (flatAim.sqrMagnitude < 0.0001f)
+                flatAim = transform.forward;
+            flatAim.y = 0f;
+            flatAim.Normalize();
             started = true;
-            TerminusModelAnimator.PlayAt(characterBody, "FullBody, Override",
-                "UltExplodeReverse", 0.05f, 1f);
-            LockInPlace();
-            if (isAuthority && TerminusEffects.AbyssalRiftNodeFor(characterBody))
+            if (isAuthority)
             {
-                float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
-                float nodeDiameter = TerminusTuning.AbyssalRiftRadius * sizeScale * 2f;
-                TerminusEffects.Spawn(TerminusEffects.AbyssalRiftNodeFor(characterBody),
-                    targetFoot, Quaternion.identity, nodeDiameter);
+                UpdateTarget();
+                UpdateIndicator();
             }
-            Log.Debug("Abilities", $"Rift Step start from={startFoot} target={targetFoot} " +
-                $"disassemble={disassembleDuration:0.##} reassemble={reassembleDuration:0.##}");
+            Log.Debug("Abilities", $"Rift Step hold start aim={flatAim}");
         }
 
-        bool FindTargetFoot(Vector3 foot, out Vector3 target)
+        void UpdateTarget()
         {
-            target = foot;
             Ray aimRay = GetAimRay();
             float extraDistance;
             Ray ray = CameraRigController.ModifyAimRayIfApplicable(aimRay, gameObject, out extraDistance);
             float range = TerminusTuning.AbyssalRiftRange;
-            float best = float.MaxValue;
+            Vector3 origin = characterBody ? characterBody.corePosition : transform.position;
+            Vector3 point = ray.origin + ray.direction * range;
+            float bestDistance = float.MaxValue;
             bool found = false;
             RaycastHit[] hits = Physics.RaycastAll(ray, range,
                 LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < hits.Length; i++)
             {
-                if (hits[i].distance < best)
+                if (hits[i].distance < bestDistance)
                 {
-                    best = hits[i].distance;
-                    target = hits[i].point;
+                    bestDistance = hits[i].distance;
+                    point = hits[i].point;
                     found = true;
                 }
             }
-            Vector3 flat = ray.direction;
-            flat.y = 0f;
-            if (flat.sqrMagnitude < 0.0001f)
-                flat = transform.forward;
-            flat.y = 0f;
-            flat.Normalize();
             if (!found)
-            {
-                Vector3 guess = foot + flat * range;
-                RaycastHit down;
-                if (Physics.Raycast(guess + Vector3.up * 30f, Vector3.down, out down,
-                    80f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-                    target = down.point;
-                else
-                    target = new Vector3(guess.x, foot.y, guess.z);
-            }
-            // Clamp horizontal reach from the body.
-            Vector3 delta = target - foot;
-            delta.y = 0f;
+                point = origin + ray.direction.normalized * range;
+            Vector3 delta = point - origin;
             if (delta.magnitude > range)
-                target = foot + delta.normalized * range;
-            // Avoid landing inside a wall between the body and the target.
-            RaycastHit wall;
-            Vector3 wallFrom = foot + Vector3.up * 1f;
-            Vector3 wallTo = target + Vector3.up * 1f;
-            if (Physics.Linecast(wallFrom, wallTo, out wall,
-                LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
+                point = origin + delta.normalized * range;
+            if (delta.sqrMagnitude < 0.01f)
+                point = origin + ray.direction.normalized * 2f;
+            targetFoot = point;
+            flatAim = ray.direction;
+            flatAim.y = 0f;
+            if (flatAim.sqrMagnitude < 0.0001f)
+                flatAim = transform.forward;
+            flatAim.y = 0f;
+            flatAim.Normalize();
+        }
+
+        void UpdateIndicator()
+        {
+            if (!isAuthority || !characterBody)
+                return;
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+            indicatorDiameter = TerminusTuning.AbyssalRiftRadius * sizeScale * 2f;
+            GameObject prefab = TerminusEffects.AbyssalRiftIndicatorFor(characterBody);
+            if (!prefab)
+                return;
+            if (!indicator)
             {
-                Vector3 toWall = wall.point - wallFrom;
-                toWall.y = 0f;
-                if (toWall.sqrMagnitude > 0.01f)
-                    target = foot + toWall.normalized * Mathf.Max(0f, toWall.magnitude - 0.6f);
+                indicator = TerminusEffects.SpawnAt(prefab, targetFoot,
+                    Quaternion.identity, Vector3.one * indicatorDiameter);
             }
-            // Snap the node to the ground under the chosen point.
-            RaycastHit ground;
-            if (Physics.Raycast(target + Vector3.up * 8f, Vector3.down, out ground,
-                40f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore))
-                target = ground.point;
-            target.y += 0.1f;
-            return true;
+            else
+            {
+                indicator.transform.position = targetFoot;
+                indicator.transform.localScale = Vector3.one * indicatorDiameter;
+            }
+        }
+
+        void DestroyIndicator()
+        {
+            if (indicator)
+                Destroy(indicator);
+            indicator = null;
+        }
+
+        void BeginDisassemble()
+        {
+            if (!placing)
+                return;
+            placing = false;
+            releaseAge = fixedAge;
+            if (isAuthority && characterBody)
+            {
+                UpdateTarget();
+                if (TerminusEffects.AbyssalRiftNodeFor(characterBody))
+                {
+                    TerminusEffects.Spawn(TerminusEffects.AbyssalRiftNodeFor(characterBody),
+                        targetFoot, Quaternion.identity, indicatorDiameter);
+                }
+                Log.Debug("Abilities", $"Rift Step release node={targetFoot} diameter={indicatorDiameter:0.##}");
+            }
+            TerminusModelAnimator.PlayAt(characterBody, "FullBody, Override",
+                "UltExplodeReverse", 0.05f, 1f);
+            LockInPlace();
         }
 
         void LockInPlace()
@@ -140,11 +164,13 @@ namespace TerminusSurvivor.SkillStates
                 characterMotor.moveDirection = Vector3.zero;
                 characterMotor.velocity = Vector3.zero;
             }
+            if (characterBody)
+                characterBody.isSprinting = false;
         }
 
         public void RefreshAnimation()
         {
-            if (!started)
+            if (!started || placing)
                 return;
             if (!teleported)
                 TerminusModelAnimator.PlayAt(characterBody, "FullBody, Override",
@@ -159,16 +185,40 @@ namespace TerminusSurvivor.SkillStates
             base.FixedUpdate();
             if (!started)
                 return;
-            lockAge += Time.fixedDeltaTime;
+            if (placing)
+            {
+                if (!isAuthority)
+                {
+                    // Observers wait for the owner's state to finish; keep a
+                    // safety exit so a missed network transition cannot stick.
+                    if (fixedAge >= TerminusTuning.AbyssalRiftMaxPlaceDuration +
+                        TerminusTuning.AbyssalRiftDisassembleDuration +
+                        TerminusTuning.AbyssalRiftReassembleDuration + 2f)
+                    {
+                        finished = true;
+                        outer.SetNextStateToMain();
+                    }
+                    return;
+                }
+                UpdateTarget();
+                UpdateIndicator();
+                if (fixedAge >= TerminusTuning.AbyssalRiftMaxPlaceDuration ||
+                    !inputBank || !inputBank.skill3.down)
+                {
+                    BeginDisassemble();
+                }
+                return;
+            }
             if (isAuthority)
                 LockInPlace();
             if (!teleported)
             {
-                if (fixedAge >= disassembleDuration)
+                if (fixedAge >= releaseAge + disassembleDuration)
                 {
                     teleported = true;
                     if (isAuthority && characterBody)
                     {
+                        HideRenderers();
                         if (characterDirection)
                         {
                             characterDirection.moveVector = flatAim;
@@ -177,18 +227,61 @@ namespace TerminusSurvivor.SkillStates
                         TeleportHelper.TeleportBody(characterBody, targetFoot, false);
                         if (characterMotor)
                             characterMotor.velocity = Vector3.zero;
-                        TriggerArrivalDamage();
                     }
-                    TerminusModelAnimator.Play(characterBody, "FullBody, Override",
-                        "UltExplode", 0.05f);
+                    reassembleStartAge = fixedAge + TerminusTuning.AbyssalRiftReassembleDelay;
                 }
                 return;
             }
-            if (fixedAge >= disassembleDuration + reassembleDuration)
+            if (!reassembling)
+            {
+                if (fixedAge < reassembleStartAge)
+                    return;
+                reassembling = true;
+                DestroyIndicator();
+                RestoreRenderers();
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override",
+                    "UltExplode", 0.05f);
+                if (isAuthority && characterBody)
+                    TriggerArrivalDamage();
+                return;
+            }
+            if (fixedAge >= reassembleStartAge + reassembleDuration)
             {
                 finished = true;
                 outer.SetNextStateToMain();
             }
+        }
+
+        void HideRenderers()
+        {
+            RestoreRenderers();
+            if (!characterBody)
+                return;
+            Transform model = characterBody.modelLocator && characterBody.modelLocator.modelTransform
+                ? characterBody.modelLocator.modelTransform : null;
+            if (!model)
+                return;
+            Renderer[] renderers = model.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Renderer renderer = renderers[i];
+                if (!renderer)
+                    continue;
+                hiddenRenderers.Add(renderer);
+                hiddenRendererStates.Add(renderer.enabled);
+                renderer.enabled = false;
+            }
+        }
+
+        void RestoreRenderers()
+        {
+            for (int i = 0; i < hiddenRenderers.Count; i++)
+            {
+                if (hiddenRenderers[i])
+                    hiddenRenderers[i].enabled = hiddenRendererStates[i];
+            }
+            hiddenRenderers.Clear();
+            hiddenRendererStates.Clear();
         }
 
         void TriggerArrivalDamage()
@@ -202,6 +295,7 @@ namespace TerminusSurvivor.SkillStates
                 ? TerminusTuning.AbyssalRiftCrushDamageCoefficient
                 : TerminusTuning.AbyssalRiftDamageCoefficient;
             float damage = damageStat * coefficient;
+            Vector3 explosionPosition = characterBody.corePosition;
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
             BlastAttack.Result result = new BlastAttack
@@ -211,7 +305,7 @@ namespace TerminusSurvivor.SkillStates
                 baseDamage = damage,
                 baseForce = 0f,
                 radius = radius,
-                position = targetFoot,
+                position = explosionPosition,
                 procCoefficient = TerminusTuning.AbyssalRiftProcCoefficient,
                 teamIndex = team,
                 falloffModel = BlastAttack.FalloffModel.None,
@@ -220,22 +314,23 @@ namespace TerminusSurvivor.SkillStates
                 crit = RollCrit(),
                 attackerFiltering = AttackerFiltering.NeverHitSelf
             }.Fire();
+            SlowEnemies(explosionPosition, radius, team, TerminusTuning.AbyssalRiftSlowDuration);
             GameObject slamEffect = TerminusEffects.AbyssalSlamFor(characterBody);
             if (slamEffect)
-                TerminusEffects.Spawn(slamEffect, targetFoot, Quaternion.identity, radius);
+                TerminusEffects.Spawn(slamEffect, explosionPosition, Quaternion.identity, radius);
             if (crush)
             {
-                TerminusEffects.Spawn(TerminusEffects.CrushSlam, targetFoot,
+                TerminusEffects.Spawn(TerminusEffects.CrushSlam, explosionPosition,
                     Quaternion.identity, sizeScale);
-                TerminusEffects.SpawnShake(targetFoot, 1.2f, 0.25f, 60f);
-                TerminusSounds.PlayShatterfallImpact(characterBody, targetFoot, 100f);
+                TerminusEffects.SpawnShake(explosionPosition, 1.2f, 0.25f, 60f);
+                TerminusSounds.PlayShatterfallImpact(characterBody, explosionPosition, 100f);
                 Networking.NetServerActions.SendSlam(characterBody, targetFoot, radius,
                     TerminusTuning.CrushStun, result.hitCount, 0, true, false, damage);
             }
             else
             {
-                TerminusEffects.SpawnShake(targetFoot, 0.7f, 0.18f, 40f);
-                TerminusSounds.PlayShatterfallImpact(characterBody, targetFoot, 60f);
+                TerminusEffects.SpawnShake(explosionPosition, 0.7f, 0.18f, 40f);
+                TerminusSounds.PlayShatterfallImpact(characterBody, explosionPosition, 60f);
             }
             if (TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
@@ -249,7 +344,7 @@ namespace TerminusSurvivor.SkillStates
                     baseDamage = echoDamage,
                     baseForce = 0f,
                     radius = echoRadius,
-                    position = startFoot,
+                    position = startCore,
                     procCoefficient = TerminusTuning.AbyssalRiftProcCoefficient,
                     teamIndex = team,
                     falloffModel = BlastAttack.FalloffModel.None,
@@ -258,10 +353,35 @@ namespace TerminusSurvivor.SkillStates
                     crit = false
                 }.Fire();
                 if (slamEffect)
-                    TerminusEffects.Spawn(slamEffect, startFoot, Quaternion.identity, echoRadius);
+                    TerminusEffects.Spawn(slamEffect, startCore, Quaternion.identity, echoRadius);
             }
             Log.Debug("Abilities", $"Rift Step arrival crush={crush} radius={radius:0.##} " +
-                $"damage={damage:0.#} hits={result.hitCount} empowered={TerminusAbyssalEmpowering.IsEmpowered(characterBody)}");
+                $"damage={damage:0.#} hits={result.hitCount} center={explosionPosition} " +
+                $"empowered={TerminusAbyssalEmpowering.IsEmpowered(characterBody)}");
+        }
+
+        void SlowEnemies(Vector3 position, float radius, TeamIndex team, float duration)
+        {
+            if (duration <= 0f)
+                return;
+            Collider[] overlaps = Physics.OverlapSphere(position, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                HurtBox hurtBox = overlaps[i] ? overlaps[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == healthComponent ||
+                    seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                health.body.AddTimedBuff(RoR2Content.Buffs.Slow50, duration);
+            }
         }
 
         void InterruptOtherActions()
@@ -283,13 +403,21 @@ namespace TerminusSurvivor.SkillStates
 
         public override void OnExit()
         {
+            DestroyIndicator();
+            RestoreRenderers();
             if (started)
             {
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
+                if (!placing)
+                    TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
                 GetComponent<TerminusActionLock>()?.End(SkillSlot.Utility);
             }
             started = false;
             base.OnExit();
+        }
+
+        void OnDestroy()
+        {
+            RestoreRenderers();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

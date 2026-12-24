@@ -23,6 +23,8 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AbyssalDismissalExplosionAbominable;
         internal static GameObject AbyssalRiftNodeDefault;
         internal static GameObject AbyssalRiftNodeAbominable;
+        internal static GameObject AbyssalRiftIndicatorDefault;
+        internal static GameObject AbyssalRiftIndicatorAbominable;
         internal static GameObject AxeSwing;
         internal static GameObject AxeSwingDefault;
         internal static GameObject AxeSwingAbominable;
@@ -250,6 +252,10 @@ namespace TerminusSurvivor.Modules
                     "fxTerminusAbyssalRiftNodeDefault", abyssalPurple);
                 AbyssalRiftNodeAbominable = CreateRiftNode(riftNodeSource,
                     "fxTerminusAbyssalRiftNodeAbominable", whiteLightBlue);
+                AbyssalRiftIndicatorDefault = CreateRiftIndicator(riftNodeSource,
+                    "fxTerminusAbyssalRiftIndicatorDefault", abyssalPurple);
+                AbyssalRiftIndicatorAbominable = CreateRiftIndicator(riftNodeSource,
+                    "fxTerminusAbyssalRiftIndicatorAbominable", whiteLightBlue);
             }
             GameObject abyssalSlamSource = Load("RoR2/Base/Loader/LoaderGroundSlam.prefab");
             if (abyssalSlamSource)
@@ -404,6 +410,24 @@ namespace TerminusSurvivor.Modules
             return (abominable ? AbyssalRiftNodeAbominable : AbyssalRiftNodeDefault) ?? AbyssalRiftNodeDefault;
         }
 
+        internal static GameObject AbyssalRiftIndicatorFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalRiftIndicatorAbominable : AbyssalRiftIndicatorDefault) ??
+                AbyssalRiftIndicatorDefault;
+        }
+
+        static GameObject CreateRiftIndicator(GameObject source, string name, Color tint)
+        {
+            if (!source)
+                return null;
+            GameObject clone = PrefabAPI.InstantiateClone(source, name, false);
+            clone.transform.localScale = Vector3.one;
+            TintParticles(clone, tint, true);
+            AddRuntimeTint(clone, tint, true);
+            return clone;
+        }
+
         static GameObject CreateRiftNode(GameObject source, string name, Color tint)
         {
             if (!source)
@@ -417,7 +441,7 @@ namespace TerminusSurvivor.Modules
             DestroyOnTimer timer = clone.GetComponent<DestroyOnTimer>();
             if (!timer)
                 timer = clone.AddComponent<DestroyOnTimer>();
-            timer.duration = 1.2f;
+            timer.duration = 1.5f;
             TintParticles(clone, tint, true);
             AddRuntimeTint(clone, tint, true);
             Content.AddEffectDef(new EffectDef(clone));

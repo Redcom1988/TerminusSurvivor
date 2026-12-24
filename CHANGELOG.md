@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.2 - Rift Step hold-to-aim, longer channel, bigger AoE and slow
+
+- Version 0.16.2.
+- Rift Step now holds to place a visible indicator node at the 3D aim point (world surfaces and air/above points up to 60m), and releases to cast. Auto-casts after 5s hold.
+- Rift Step radius increased from 5m to **8m**. Disassemble 0.9s, hidden transition gap 0.2s, reassemble 1.1s (about 2.2s total).
+- Rift Step arrival explosion is now centered on Terminus's body core instead of the ground. Damage still triggers at reassembly after the teleport, not at node placement.
+- Rift Step arrival now slows enemies for 3s. Crush shockwaves also slow via `AxeSlamHit`.
+- Crush details moved from Rift Step's base description into the Crush talent description.
+- Fixed compile by adding `R2API` using for `AddModdedDamageType` in `TerminusShockwaveSequence`.
+
 ## 0.16.1 - Reanimate temporary Abyssal Empowering; dismissal explosion scales with empowered time
 
 - Version 0.16.1.
