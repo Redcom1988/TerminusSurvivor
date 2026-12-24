@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.11 - Abyssal Overcharge bar and automatic temporary empowerment
+
+- Version 0.16.11.
+- Added **Abyssal Overcharge**: a smaller purple curved bar left of the Abyssal Energy bar, cloned at runtime from the same arc sprite (0.7x size).
+- Overcharge charges only from active energy gains (ability hits/refunds) made while Abyssal Energy is already full and not empowered, at 25% of the overflow gain. Passive refill and drains do not charge it. Saved on the master.
+- At full overcharge, Terminus automatically gains temporary, non-persistent Abyssal Empowering for about 8.33s while the bar drains at 12%/s. When the bar (or Abyssal Energy) reaches 0, empowerment ends normally with no ritual explosion. Abyssal Ritual remains the direct way to enter Abyssal Empowering.
+- Updated the Abyssal Empowering keyword text to explain overcharge.
+
 ## 0.16.10 - Rift Step 400%, Calamity Blast energy fix, Reanimate normal revive
 
 - Version 0.16.10.

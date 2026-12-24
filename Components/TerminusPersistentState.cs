@@ -18,6 +18,7 @@ namespace TerminusSurvivor.Components
         public int reanimateTriggersThisStage;
         public float calamityProgress;
         public float abyssalEnergy = TerminusTuning.SiphonMaxPoints;
+        public float abyssalOvercharge;
         public int undyingPermanentStacks;
         public int undyingStageStacks;
         public bool abyssalEmpowering;

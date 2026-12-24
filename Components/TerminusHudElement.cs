@@ -28,6 +28,7 @@ namespace TerminusSurvivor.Components
         const float PipBaseOffsetY = 0f;
 
         Image siphonFill;
+        Image overchargeFill;
         Image[] blips;
         Image[] blipFills;
         RectTransform barRect;
@@ -36,6 +37,7 @@ namespace TerminusSurvivor.Components
         {
             barRect = transform as RectTransform;
             siphonFill = FindChildComponent<Image>("SiphonFill");
+            CreateOverchargeBar();
             blips = new Image[MaxBlips];
             blipFills = new Image[MaxBlips];
             for (int i = 0; i < blips.Length; i++)
@@ -44,6 +46,51 @@ namespace TerminusSurvivor.Components
                 Transform fill = blips[i] ? blips[i].transform.Find("Fill") : null;
                 blipFills[i] = fill ? fill.GetComponent<Image>() : null;
             }
+        }
+
+        /// <summary>
+        /// Smaller curved purple bar left of the Abyssal Energy bar, cloned at
+        /// runtime from the same arc sprite so the prefab stays unchanged.
+        /// </summary>
+        void CreateOverchargeBar()
+        {
+            Image sourceBack = FindChildComponent<Image>("SiphonBack");
+            Image sourceFill = FindChildComponent<Image>("SiphonFill");
+            if (!sourceBack || !sourceFill)
+                return;
+
+            overchargeFill = Instantiate(sourceFill, sourceFill.transform.parent);
+            overchargeFill.name = "OverchargeFill";
+            Image overchargeBack = Instantiate(sourceBack, sourceBack.transform.parent);
+            overchargeBack.name = "OverchargeBack";
+            // Keep the fill drawn above its back.
+            overchargeFill.transform.SetAsLastSibling();
+
+            Vector2 size = new Vector2(56f, 224f);
+            Vector2 position = new Vector2(-16f, 0f);
+            RectTransform backRect = overchargeBack.rectTransform;
+            backRect.anchorMin = new Vector2(0.5f, 0.5f);
+            backRect.anchorMax = new Vector2(0.5f, 0.5f);
+            backRect.pivot = new Vector2(0.5f, 0.5f);
+            backRect.sizeDelta = size;
+            backRect.anchoredPosition = position;
+            backRect.localScale = Vector3.one;
+            RectTransform fillRect = overchargeFill.rectTransform;
+            fillRect.anchorMin = new Vector2(0.5f, 0.5f);
+            fillRect.anchorMax = new Vector2(0.5f, 0.5f);
+            fillRect.pivot = new Vector2(0.5f, 0.5f);
+            fillRect.sizeDelta = size;
+            fillRect.anchoredPosition = position;
+            fillRect.localScale = Vector3.one;
+
+            overchargeBack.raycastTarget = false;
+            overchargeBack.color = new Color(0.07f, 0.03f, 0.11f, 0.85f);
+            overchargeFill.raycastTarget = false;
+            overchargeFill.type = Image.Type.Filled;
+            overchargeFill.fillMethod = Image.FillMethod.Vertical;
+            overchargeFill.fillOrigin = (int)Image.OriginVertical.Bottom;
+            overchargeFill.fillAmount = 0f;
+            overchargeFill.color = new Color(0.72f, 0.38f, 1f, 0.95f);
         }
 
         T FindChildComponent<T>(string childName) where T : Component
@@ -96,6 +143,8 @@ namespace TerminusSurvivor.Components
 
             if (siphonFill && meter)
                 siphonFill.fillAmount = Mathf.Clamp01(meter.meter / meter.MaxMeter);
+            if (overchargeFill && meter)
+                overchargeFill.fillAmount = Mathf.Clamp01(meter.Overcharge / meter.MaxOvercharge);
 
             int max = charges ? charges.MaxCharges : 4;
             int count = charges ? charges.Charges : 0;

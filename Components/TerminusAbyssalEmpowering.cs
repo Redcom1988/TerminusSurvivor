@@ -24,6 +24,7 @@ namespace TerminusSurvivor.Components
         float auraTimer;
         bool lastEmpowered;
         bool temporaryActive;
+        bool overchargeActive;
         float temporaryRemaining;
         float empoweredDuration;
 
@@ -97,19 +98,45 @@ namespace TerminusSurvivor.Components
                 (persist ? string.Empty : " (temporary)"));
         }
 
-        /// <summary>Reanimate grants a short, non-persistent Abyssal Empowering window.</summary>
-        public void StartTemporary(float duration)
+        /// <summary>True while the temporary Abyssal Overcharge window drives the bar and empowerment.</summary>
+        public bool OverchargeActive
+        {
+            get { return overchargeActive; }
+        }
+
+        /// <summary>Abyssal Overcharge grants a short, non-persistent Abyssal Empowering window.</summary>
+        public bool StartOvercharge(float duration)
         {
             if (!NetworkServer.active || !body || IsEmpowered(body))
-                return;
+                return false;
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state)
                 state.abyssalEmpowering = false;
+            overchargeActive = true;
             temporaryActive = true;
             temporaryRemaining = Mathf.Max(0.1f, duration);
             empoweredDuration = 0f;
             SetEmpowered(body, true, false);
-            Log.Debug("Abilities", $"Temporary Abyssal Empowering for {temporaryRemaining:0.##}s");
+            Log.Debug("Abilities", $"Abyssal Overcharge Empowering for {temporaryRemaining:0.##}s");
+            return true;
+        }
+
+        /// <summary>Ends the overcharge window without a ritual explosion and clears the bar.</summary>
+        public void EndOvercharge()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            bool wasActive = overchargeActive;
+            overchargeActive = false;
+            temporaryActive = false;
+            temporaryRemaining = 0f;
+            if (IsEmpowered(body))
+                SetEmpowered(body, false, false);
+            TerminusAbyssalEnergyMeter meter = GetComponent<TerminusAbyssalEnergyMeter>();
+            if (meter)
+                meter.ClearOvercharge();
+            if (wasActive)
+                Log.Debug("Abilities", $"Abyssal Overcharge ended after {empoweredDuration:0.##}s");
         }
 
         public static float ExplosionScaleFor(CharacterBody target)
@@ -130,6 +157,18 @@ namespace TerminusSurvivor.Components
                 return;
             if (!IsEmpowered(body))
             {
+                if (overchargeActive)
+                {
+                    // Empowered ended from outside (such as a ritual dismissal):
+                    // spend the remaining overcharge bar and stop the temporary window.
+                    overchargeActive = false;
+                    temporaryActive = false;
+                    temporaryRemaining = 0f;
+                    empoweredDuration = 0f;
+                    TerminusAbyssalEnergyMeter meter = GetComponent<TerminusAbyssalEnergyMeter>();
+                    if (meter)
+                        meter.ClearOvercharge();
+                }
                 temporaryActive = false;
                 temporaryRemaining = 0f;
                 empoweredDuration = 0f;
@@ -138,9 +177,17 @@ namespace TerminusSurvivor.Components
             empoweredDuration += Time.fixedDeltaTime;
             if (!temporaryActive)
                 return;
+            TerminusAbyssalEnergyMeter energy = GetComponent<TerminusAbyssalEnergyMeter>();
+            if (overchargeActive)
+            {
+                // The meter drains the overcharge bar and calls EndOvercharge at 0.
+                // End early if Abyssal Energy runs out first.
+                if (energy && energy.meter <= 0.01f)
+                    EndOvercharge();
+                return;
+            }
             temporaryRemaining -= Time.fixedDeltaTime;
-            TerminusAbyssalEnergyMeter meter = GetComponent<TerminusAbyssalEnergyMeter>();
-            if (temporaryRemaining <= 0f || (meter && meter.meter <= 0.01f))
+            if (temporaryRemaining <= 0f || (energy && energy.meter <= 0.01f))
             {
                 temporaryActive = false;
                 temporaryRemaining = 0f;

@@ -16,6 +16,7 @@ namespace TerminusSurvivor.Components
     {
         public float meter = TerminusTuning.SiphonMaxPoints;
         public bool active;
+        float overcharge;
         // Oathbound Counter drains the same meter without raising the funnel.
         bool oathDrain;
 
@@ -31,6 +32,7 @@ namespace TerminusSurvivor.Components
         float abyssalCurseTickTimer;
         float tauntTimer;
         int displayedStacks = -1;
+        int displayedOverchargeStacks = -1;
         int lastServerStacks = -1;
         float localChangeUntil;
         const float MirrorDelay = 0.75f;
@@ -55,8 +57,11 @@ namespace TerminusSurvivor.Components
             if (!state)
                 return;
             meter = Mathf.Clamp(state.abyssalEnergy, 0f, MaxMeter);
+            overcharge = Mathf.Clamp(state.abyssalOvercharge, 0f, MaxOvercharge);
             displayedStacks = -1;
+            displayedOverchargeStacks = -1;
             SyncBuff();
+            SyncOverchargeBuff();
         }
 
         void SaveMeter()
@@ -66,6 +71,26 @@ namespace TerminusSurvivor.Components
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state)
                 state.abyssalEnergy = meter;
+        }
+
+        void SaveOvercharge()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusPersistentState state = TerminusPersistentState.Ensure(body);
+            if (state)
+                state.abyssalOvercharge = overcharge;
+        }
+
+        /// <summary>Abyssal Overcharge in 0..MaxOvercharge, synced as a hidden buff.</summary>
+        public float Overcharge
+        {
+            get { return overcharge; }
+        }
+
+        public float MaxOvercharge
+        {
+            get { return Mathf.Max(1f, TerminusTuning.AbyssalOverchargeMax); }
         }
 
         public void ApplyClientSnapshot(float value)
@@ -170,13 +195,61 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
-            if (TerminusAbyssalEmpowering.IsEmpowered(body))
+            bool empowered = TerminusAbyssalEmpowering.IsEmpowered(body);
+            if (empowered)
                 amount *= TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier;
+            TerminusAbyssalEmpowering empowering = body
+                ? body.GetComponent<TerminusAbyssalEmpowering>() : null;
+            bool overchargeActive = empowering && empowering.OverchargeActive;
+            // Overflow gain only counts while energy was already full, and only
+            // from active gains (AddMeter), never from passive refill or drains.
+            if (NetworkServer.active && !empowered && !overchargeActive &&
+                meter >= MaxMeter - 0.01f && TerminusTuning.AbyssalOverchargeGainMultiplier > 0f)
+            {
+                AddOvercharge(amount * TerminusTuning.AbyssalOverchargeGainMultiplier);
+            }
             meter = Mathf.Min(MaxMeter, meter + amount);
             SaveMeter();
             if (!NetworkServer.active)
                 localChangeUntil = Time.time + MirrorDelay;
             SyncBuff();
+        }
+
+        void AddOvercharge(float amount)
+        {
+            if (!NetworkServer.active || amount <= 0f)
+                return;
+            overcharge = Mathf.Min(MaxOvercharge, overcharge + amount);
+            SaveOvercharge();
+            SyncOverchargeBuff();
+            if (overcharge >= MaxOvercharge - 0.001f)
+                BeginOvercharge();
+        }
+
+        void BeginOvercharge()
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            TerminusAbyssalEmpowering empowering = body.GetComponent<TerminusAbyssalEmpowering>();
+            if (!empowering || TerminusAbyssalEmpowering.IsEmpowered(body) || empowering.OverchargeActive)
+                return;
+            overcharge = MaxOvercharge;
+            float drain = Mathf.Max(0.1f, TerminusTuning.AbyssalOverchargeDrainPerSecond);
+            float duration = MaxOvercharge / drain;
+            if (empowering.StartOvercharge(duration))
+            {
+                SaveOvercharge();
+                SyncOverchargeBuff();
+                Log.Debug("Abilities", $"Abyssal Overcharge full: empowering for {duration:0.##}s");
+            }
+        }
+
+        /// <summary>Called by Abyssal Empowering when an overcharge window ends.</summary>
+        public void ClearOvercharge()
+        {
+            overcharge = 0f;
+            SaveOvercharge();
+            SyncOverchargeBuff();
         }
 
         /// <summary>Restores a fraction of max Abyssal Energy. Used by ability hits.</summary>
@@ -231,10 +304,19 @@ namespace TerminusSurvivor.Components
             }
         }
 
+        void MirrorServerOvercharge()
+        {
+            if (NetworkServer.active || !body || TerminusBuffs.Overcharge == null)
+                return;
+            int stacks = body.GetBuffCount(TerminusBuffs.Overcharge.buffIndex);
+            overcharge = Mathf.Clamp(stacks, 0f, MaxOvercharge);
+        }
+
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime;
             MirrorServerMeter();
+            MirrorServerOvercharge();
 
             bool draining = active || oathDrain;
             EntityStateMachine special = body ? EntityStateMachine.FindByCustomName(body.gameObject, "Special") : null;
@@ -267,6 +349,22 @@ namespace TerminusSurvivor.Components
             {
                 abyssalCurseTime = 0f;
                 abyssalCurseTickTimer = 0f;
+            }
+            if (NetworkServer.active)
+            {
+                TerminusAbyssalEmpowering empowering = body
+                    ? body.GetComponent<TerminusAbyssalEmpowering>() : null;
+                if (empowering && empowering.OverchargeActive)
+                {
+                    overcharge -= TerminusTuning.AbyssalOverchargeDrainPerSecond * dt;
+                    if (overcharge <= 0f)
+                    {
+                        overcharge = 0f;
+                        empowering.EndOvercharge();
+                    }
+                    SaveOvercharge();
+                    SyncOverchargeBuff();
+                }
             }
             if (!draining && !empowered)
             {
@@ -507,6 +605,19 @@ namespace TerminusSurvivor.Components
                 return;
             displayedStacks = stacks;
             body.SetBuffCount(TerminusBuffs.Siphon.buffIndex, stacks);
+        }
+
+        void SyncOverchargeBuff()
+        {
+            if (!NetworkServer.active || !body || TerminusBuffs.Overcharge == null)
+                return;
+            // One stack per percent so clients can draw the overcharge bar.
+            int stacks = Mathf.Clamp(Mathf.CeilToInt(overcharge), 0,
+                Mathf.CeilToInt(MaxOvercharge));
+            if (stacks == displayedOverchargeStacks)
+                return;
+            displayedOverchargeStacks = stacks;
+            body.SetBuffCount(TerminusBuffs.Overcharge.buffIndex, stacks);
         }
     }
 }

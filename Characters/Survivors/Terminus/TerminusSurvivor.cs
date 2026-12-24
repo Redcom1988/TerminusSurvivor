@@ -181,7 +181,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
-                "ramping damage eats health and shields until healing cannot keep up.</style>");
+                "ramping damage eats health and shields until healing cannot keep up. " +
+                "Restoring energy while already full of energy and not empowered fills the purple " +
+                "<style=cIsUtility>Abyssal Overcharge</style> bar. A full bar grants this state for " +
+                $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, " +
+                "drains the bar by " + $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, " +
+                "and ends normally without a ritual explosion.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +

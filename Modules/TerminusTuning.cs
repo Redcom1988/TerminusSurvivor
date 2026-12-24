@@ -301,6 +301,13 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalDismissalExplosionDurationMaxBonus = 0.5f;
         public static float AbyssalEmpoweringDrainPerSecond = 10f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
+        // Abyssal Overcharge: smaller purple bar left of Abyssal Energy. It
+        // fills only from energy restored while energy is already full and not
+        // empowered. At full, it grants a short temporary Abyssal Empowering
+        // that drains the bar and ends without a ritual explosion.
+        public static float AbyssalOverchargeMax = 100f;
+        public static float AbyssalOverchargeGainMultiplier = 0.25f;
+        public static float AbyssalOverchargeDrainPerSecond = 12f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
         public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;

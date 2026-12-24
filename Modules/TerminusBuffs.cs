@@ -11,6 +11,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef Calamity;
         public static BuffDef ChargeProgress;
         public static BuffDef Siphon;
+        public static BuffDef Overcharge;
         public static BuffDef Apoptosis;
         public static BuffDef ChargeArmor;
         public static BuffDef Undying;
@@ -29,6 +30,8 @@ namespace TerminusSurvivor.Modules
             ChargeProgress = Create("TerminusChargeProgress", new Color(0.65f, 0.80f, 1f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("WeaponAttack_Terminus_Icon.png"));
             Siphon = Create("TerminusSiphon", new Color(0.35f, 0.90f, 0.80f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
+            Overcharge = Create("TerminusOvercharge", new Color(0.72f, 0.38f, 1f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
             Apoptosis = Create("TerminusApoptosis", Color.white, true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
@@ -60,12 +63,14 @@ namespace TerminusSurvivor.Modules
             ChargeProgress.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Apoptosis.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
             Siphon.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
+            Overcharge.stackingDisplayMethod = BuffDef.StackingDisplayMethod.Percentage;
 
             // With the custom HUD on, hide the duplicate buff indicators.
             bool customHud = TerminusConfig.UseHudElement != null && TerminusConfig.UseHudElement.Value;
             Calamity.isHidden = customHud;
             ChargeProgress.isHidden = customHud;
             Siphon.isHidden = customHud;
+            Overcharge.isHidden = customHud;
         }
 
         static void ApplyVanillaBuffIcons()
