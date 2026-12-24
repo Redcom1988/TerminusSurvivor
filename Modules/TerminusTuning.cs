@@ -146,6 +146,7 @@ namespace TerminusSurvivor.Modules
         public static float SupernovaDecimationStagger = 0.04f;
         // Abyssal Energy refunded as a fraction of max energy on a blast hit.
         public static float BlastMeterRefundFraction = 0.08f;
+        public static float BlastSupernovaMeterRefundFraction = 0.03f;
         // Every other ability hit refunds a smaller fraction of max energy.
         public static float AbyssalEnergyHitRefundFraction = 0.02f;
 
@@ -274,11 +275,11 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRiftDisassembleDuration = 0.9f;
         public static float AbyssalRiftReassembleDuration = 1.1f;
         public static float AbyssalRiftReassembleDelay = 0.2f;
-        public static float AbyssalRiftDamageCoefficient = 2.5f;
-        public static float AbyssalRiftProcCoefficient = 0.5f;
+        public static float AbyssalRiftDamageCoefficient = 4f;
+        public static float AbyssalRiftProcCoefficient = 1f;
         public static float AbyssalRiftSlowDuration = 3f;
         public static float AbyssalRiftRadius = 8f;
-        public static float AbyssalRiftCrushDamageCoefficient = 4f;
+        public static float AbyssalRiftCrushDamageCoefficient = 5f;
         public static float AbyssalRiftEmpoweredEchoFraction = 0.6f;
         public static float AbyssalRiftEchoPullForce = 500f;
         public static float AbyssalRiftGroundClearance = 0.35f;
@@ -295,7 +296,6 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalDismissalExplosionRadius = 7f;
         public static float AbyssalDismissalExplosionEffectScale = 0.7f;
         // How long the automatic reviving burst of Abyssal Empowering lasts.
-        public static float AbyssalEmpoweringReanimateDuration = 8f;
         // Dismissal explosion grows with time spent empowered.
         public static float AbyssalDismissalExplosionDurationRampSeconds = 30f;
         public static float AbyssalDismissalExplosionDurationMaxBonus = 0.5f;

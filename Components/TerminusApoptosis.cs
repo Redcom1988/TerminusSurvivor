@@ -520,8 +520,6 @@ namespace TerminusSurvivor.Components
             }
             ignoreGainUntil = Time.time + TerminusTuning.PostEruptionGainIgnore;
             GetComponent<TerminusAbyssalEnergyMeter>()?.RefillFull();
-            GetComponent<TerminusAbyssalEmpowering>()?.StartTemporary(
-                TerminusTuning.AbyssalEmpoweringReanimateDuration);
             Log.Message("Reanimate: eruption.");
         }
 

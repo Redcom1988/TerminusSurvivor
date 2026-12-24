@@ -81,6 +81,7 @@ namespace TerminusSurvivor.SkillStates
             Vector3 point = ray.origin + ray.direction * range;
             float bestDistance = float.MaxValue;
             bool found = false;
+            Vector3 hitNormal = Vector3.up;
             RaycastHit[] hits = Physics.RaycastAll(ray, range,
                 LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < hits.Length; i++)
@@ -89,6 +90,7 @@ namespace TerminusSurvivor.SkillStates
                 {
                     bestDistance = hits[i].distance;
                     point = hits[i].point;
+                    hitNormal = hits[i].normal;
                     found = true;
                 }
             }
@@ -101,14 +103,35 @@ namespace TerminusSurvivor.SkillStates
                 point = origin + ray.direction.normalized * 2f;
             if (!TerminusConfig.RiftStepAirTeleport.Value)
             {
-                RaycastHit ground;
-                bool grounded = Physics.Raycast(point + Vector3.up * 2f, Vector3.down,
-                    out ground, 300f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore) &&
-                    ground.normal.y > 0.5f;
+                RaycastHit ground = default(RaycastHit);
+                bool grounded = false;
+                if (found && hitNormal.y > 0.5f)
+                {
+                    grounded = true; // Aimed at a walkable ground surface.
+                }
+                else if (found)
+                {
+                    // Aimed at a ceiling or wall: try the walkable ground
+                    // directly above it (platform top / ledge).
+                    if (Physics.Raycast(point + Vector3.up * 8f, Vector3.down,
+                        out ground, 10f, LayerIndex.world.mask,
+                        QueryTriggerInteraction.Ignore) &&
+                        ground.normal.y > 0.5f && ground.point.y > point.y + 0.25f)
+                    {
+                        point = ground.point;
+                        grounded = true;
+                    }
+                }
                 if (!grounded)
-                    grounded = Physics.Raycast(point + Vector3.up * 60f, Vector3.down,
-                        out ground, 300f, LayerIndex.world.mask, QueryTriggerInteraction.Ignore) &&
-                        ground.normal.y > 0.5f;
+                {
+                    grounded = Physics.Raycast(point + Vector3.up * 2f, Vector3.down,
+                        out ground, 300f, LayerIndex.world.mask,
+                        QueryTriggerInteraction.Ignore) && ground.normal.y > 0.5f;
+                    if (!grounded)
+                        grounded = Physics.Raycast(point + Vector3.up * 60f, Vector3.down,
+                            out ground, 300f, LayerIndex.world.mask,
+                            QueryTriggerInteraction.Ignore) && ground.normal.y > 0.5f;
+                }
                 if (!grounded)
                     return;
                 point = ground.point;

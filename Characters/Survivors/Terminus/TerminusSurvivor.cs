@@ -95,15 +95,12 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"At 100%, lethal damage makes you collapse, then erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
-                $"Reanimate also grants <style=cIsUtility>{Number(TerminusTuning.AbyssalEmpoweringReanimateDuration)}s</style> " +
-                "of temporary <style=cIsUtility>Abyssal Empowering</style>; it ends at the time limit or when Abyssal Energy reaches 0.");
+                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
                 $"Seething Rage doubles hit gain. Each level adds {Percent(TerminusTuning.ApoptosisLevelGainFalloff)} falloff to all gain. " +
-                $"At 100%, the next lethal hit triggers Reanimate and grants {Number(TerminusTuning.AbyssalEmpoweringReanimateDuration)}s " +
-                "of temporary Abyssal Empowering, ending early at 0 Abyssal Energy.</style>");
+                "At 100%, the next lethal hit triggers Reanimate.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, abilities sacrifice health " +
                 $"for extra damage for {Number(TerminusTuning.RageDuration)}s. The sacrifice cannot kill you.</style>");
@@ -153,7 +150,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style>. Spends all " +
                 "<style=cIsUtility>Calamity Charges</style>, adding " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamagePerCharge)} damage</style> and " +
-                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m</style> radius per charge.");
+                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m</style> radius per charge. " +
+                $"Enemy hits restore <style=cIsUtility>{Percent(TerminusTuning.BlastSupernovaMeterRefundFraction)} max Abyssal Energy</style> each.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
@@ -167,9 +165,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Mark a ground node where you aim within <style=cIsUtility>{Number(TerminusTuning.AbyssalRiftRange)}m</style>. " +
                 "Disassemble, teleport to the node, then reassemble, dealing " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient)} damage</style> in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area and slowing enemies for " +
-                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRiftSlowDuration)}s</style>. " +
-                $"{Number(TerminusTuning.AbyssalRiftCooldown)}s cooldown.");
+                $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area. " +
+                $"Enemies hit are <style=cIsHealth>slowed</style> for {Number(TerminusTuning.AbyssalRiftSlowDuration)}s.");
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
@@ -228,7 +225,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
                 "Leaves an abyssal rupture at the departure point for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient * TerminusTuning.AbyssalRiftEmpoweredEchoFraction)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsUtility>slows</style> enemies and pulls them toward its center.");
+                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsHealth>slows</style> enemies and pulls them toward its center.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
                 "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.10 - Rift Step 400%, Calamity Blast energy fix, Reanimate normal revive
+
+- Version 0.16.10.
+- Rift Step base arrival damage raised to **400%**, proc coefficient to **1.0**, and Crush arrival to **500%**, so it can trigger 400% damage-threshold items.
+- Rift Step descriptions now use standard colors (`cIsHealth` for slowed), no cooldown text, and ground targeting searches for valid ground above ceiling/wall hits for better verticality.
+- Calamity Blast now restores **3% max Abyssal Energy per enemy hit** (`BlastSupernovaMeterRefundFraction`) instead of the 8% Calamity Bullet burst refund; added to its description.
+- Reanimate no longer grants temporary Abyssal Empowering; it is a normal revive again. Removed related passive/keyword text.
+
 ## 0.16.9 - Crush, Reanimate and Apoptosis descriptions
 
 - Version 0.16.9.

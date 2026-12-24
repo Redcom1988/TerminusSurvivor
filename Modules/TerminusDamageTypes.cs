@@ -99,13 +99,14 @@ namespace TerminusSurvivor.Modules
 
             if (info.HasModdedDamageType(BlastHit))
             {
+                bool supernovaHit = info.HasModdedDamageType(SupernovaHit);
                 // One shot can hit several targets through Decimation splash;
                 // apply the self reward once per bullet hit burst.
                 if (Time.time - tracker.lastBlastEffectTime > 0.02f)
                 {
                     tracker.lastBlastEffectTime = Time.time;
                     TerminusApoptosis.AddFromHit(attacker, TerminusTuning.ApoptosisHitGain);
-                    if (!info.HasModdedDamageType(SupernovaHit))
+                    if (!supernovaHit)
                         TerminusAbyssalEmpowering.BurstSecondary(attacker,
                             report.damageInfo.position);
                     if (attacker.healthComponent)
@@ -116,9 +117,13 @@ namespace TerminusSurvivor.Modules
                             decimation ? TerminusTuning.DecimationBlastHealFraction
                                        : TerminusTuning.BlastHealFraction);
                     }
-                    TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker, 1,
-                        TerminusTuning.BlastMeterRefundFraction);
+                    if (!supernovaHit)
+                        TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker, 1,
+                            TerminusTuning.BlastMeterRefundFraction);
                 }
+                if (supernovaHit)
+                    TerminusAbyssalEnergyMeter.RefundHitEnergy(attacker, 1,
+                        TerminusTuning.BlastSupernovaMeterRefundFraction);
             }
 
             if (info.HasModdedDamageType(BoulderHit))
