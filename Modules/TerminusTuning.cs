@@ -285,6 +285,7 @@ namespace TerminusSurvivor.Modules
 
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
         public static float AbyssalRitualDuration = 2.5f;
+        public static float AbyssalRitualCooldown = 8f;
         public static float AbyssalRitualDamageReduction = 0.5f;
         public static float AbyssalRitualPulseInterval = 0.55f;
         // Ending Abyssal Empowering is risky: +50% damage taken during the channel,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.7 - Abyssal Ritual cooldown and no energy requirement
+
+- Version 0.16.7.
+- Abyssal Ritual no longer requires full Abyssal Energy to start.
+- Abyssal Ritual now has an **8s cooldown** starting after the channel ends. This makes 8s the minimum time in Abyssal Empowering before Dismissal is available, and leaves Abyssal Ritual on cooldown for 8s after revoking Abyssal Empowering.
+- Updated Abyssal Ritual and Abyssal Energy descriptions.
+
 ## 0.16.6 - Stronger Abyssal Rift Step departure rupture
 
 - Version 0.16.6.

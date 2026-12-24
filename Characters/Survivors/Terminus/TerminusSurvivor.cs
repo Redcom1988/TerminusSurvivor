@@ -136,7 +136,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Abyssal Ritual. " +
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and drained by Abyssal Empowering. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction)} of max energy. " +
                 "Special stock increases capacity and recharge.</style>");
 
@@ -172,12 +172,13 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
-                $"Requires full <style=cIsUtility>Abyssal Energy</style> to start. Kneel for " +
+                "No <style=cIsUtility>Abyssal Energy</style> requirement. Kneel for " +
                 $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, turn, attack, be stunned or knocked back, " +
                 $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
                 "A dark AOE pulse plays around you. " +
                 "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
-                "Press again while empowered to end it. No cooldown.");
+                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualCooldown)}s</style> cooldown starts after the channel, " +
+                "so you cannot dismiss Abyssal Empowering immediately. Press Special again after the cooldown to end it.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
@@ -1012,8 +1013,13 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
-                typeof(AbyssalRitual), 0f, specialIcon, false,
+                typeof(AbyssalRitual), TerminusTuning.AbyssalRitualCooldown, specialIcon, true,
                 "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON");
+            // Cooldown is the minimum empowered time and the lockout after ending it.
+            AbyssalRitualDef.baseRechargeInterval = TerminusTuning.AbyssalRitualCooldown;
+            AbyssalRitualDef.requiredStock = 1;
+            AbyssalRitualDef.stockToConsume = 1;
+            AbyssalRitualDef.beginSkillCooldownOnSkillEnd = true;
             // Movement must not cancel the ritual channel.
             AbyssalRitualDef.canceledFromSprinting = false;
 

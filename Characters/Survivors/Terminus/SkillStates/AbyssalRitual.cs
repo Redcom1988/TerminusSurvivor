@@ -42,14 +42,6 @@ namespace TerminusSurvivor.SkillStates
             endingBurstPlayed = false;
             meter = GetComponent<TerminusAbyssalEnergyMeter>();
             stopping = TerminusAbyssalEmpowering.IsEmpowered(characterBody);
-            if (!stopping && meter && meter.meter < meter.MaxMeter - 0.01f)
-            {
-                Log.Debug("Abilities", $"Abyssal Ritual rejected energy={(meter ? meter.meter : 0f):0.#}");
-                finished = true;
-                if (isAuthority || NetworkServer.active)
-                    outer.SetNextStateToMain();
-                return;
-            }
             started = true;
             GetComponent<TerminusActionLock>()?.Begin(SkillSlot.Special);
             InterruptOtherActions();
