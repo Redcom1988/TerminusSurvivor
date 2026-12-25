@@ -17,8 +17,10 @@ namespace TerminusSurvivor.Modules
         internal static GameObject AxeImpactAbominable;
         internal static GameObject AbyssalSlamDefault;
         internal static GameObject AbyssalSlamAbominable;
-        internal static GameObject AbyssalArmorDefault;
-        internal static GameObject AbyssalArmorAbominable;
+        internal static GameObject AbyssalRiftRocksDefault;
+        internal static GameObject AbyssalRiftRocksAbominable;
+        internal static Material AbyssalArmorOverlayDefault;
+        internal static Material AbyssalArmorOverlayAbominable;
         internal static GameObject AbyssalDismissalExplosionDefault;
         internal static GameObject AbyssalDismissalExplosionAbominable;
         internal static GameObject AbyssalRiftNodeDefault;
@@ -219,14 +221,24 @@ namespace TerminusSurvivor.Modules
                 AbyssalAuraAbominable = CreateAbyssalAura(voidRezSource,
                     "fxTerminusAbyssalAuraAbominable", whiteLightBlue);
             }
+            // Rift Step dismantle/rebuild rocks.
             GameObject armorSource = Load("RoR2/Base/Titan/TitanRechargeRocksEffect.prefab");
             if (armorSource)
             {
-                AbyssalArmorDefault = CreateAbyssalArmorEffect(armorSource,
-                    "fxTerminusAbyssalArmorDefault", abyssalPurple);
-                AbyssalArmorAbominable = CreateAbyssalArmorEffect(armorSource,
-                    "fxTerminusAbyssalArmorAbominable", whiteLightBlue);
+                AbyssalRiftRocksDefault = CreateAbyssalArmorEffect(armorSource,
+                    "fxTerminusAbyssalRiftRocksDefault", abyssalPurple);
+                AbyssalRiftRocksAbominable = CreateAbyssalArmorEffect(armorSource,
+                    "fxTerminusAbyssalRiftRocksAbominable", whiteLightBlue);
             }
+            // Abyssal Armor overlay: void shield is purple, PSG shield is blue.
+            AbyssalArmorOverlayDefault = LoadMaterial(
+                "RoR2/DLC1/MissileVoid/matEnergyShieldVoid.mat");
+            AbyssalArmorOverlayAbominable = LoadMaterial(
+                "RoR2/Base/Common/matEnergyShield.mat");
+            if (!AbyssalArmorOverlayDefault)
+                AbyssalArmorOverlayDefault = AbyssalArmorOverlayAbominable;
+            if (!AbyssalArmorOverlayAbominable)
+                AbyssalArmorOverlayAbominable = AbyssalArmorOverlayDefault;
             GameObject dismissalSource = Load("RoR2/Base/ImpBoss/ImpBossGroundSlam.prefab");
             if (dismissalSource)
             {
@@ -304,10 +316,34 @@ namespace TerminusSurvivor.Modules
             }
         }
 
-        internal static GameObject AbyssalArmorFor(CharacterBody body)
+        static Material LoadMaterial(string path)
+        {
+            try
+            {
+                Material material = Addressables.LoadAssetAsync<Material>(path).WaitForCompletion();
+                if (!material)
+                    Log.Warning("Shield material not found: " + path);
+                return material;
+            }
+            catch (System.Exception exception)
+            {
+                Log.Warning($"Could not load shield material {path}: {exception.Message}");
+                return null;
+            }
+        }
+
+        internal static GameObject AbyssalRiftRocksFor(CharacterBody body)
         {
             bool abominable = body && body.skinIndex >= 1;
-            return (abominable ? AbyssalArmorAbominable : AbyssalArmorDefault) ?? AbyssalArmorDefault;
+            return (abominable ? AbyssalRiftRocksAbominable : AbyssalRiftRocksDefault) ??
+                AbyssalRiftRocksDefault;
+        }
+
+        internal static Material AbyssalArmorOverlayFor(CharacterBody body)
+        {
+            bool abominable = body && body.skinIndex >= 1;
+            return (abominable ? AbyssalArmorOverlayAbominable : AbyssalArmorOverlayDefault) ??
+                AbyssalArmorOverlayDefault;
         }
 
         internal static GameObject AbyssalAuraFor(CharacterBody body)

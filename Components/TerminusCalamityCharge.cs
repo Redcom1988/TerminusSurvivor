@@ -21,7 +21,8 @@ namespace TerminusSurvivor.Components
         int displayedProgress = -1;
 
         int displayedArmorStacks = -1;
-        float armorFxTimer;
+        TemporaryOverlayInstance armorOverlay;
+        int armorOverlaySkin = -1;
         /// <summary>The blast sequence drains charges itself; the stock sync waits.</summary>
         public float stockSyncSuppressedUntil;
         /// <summary>While a local action is in flight, do not overwrite it from the buff stack.</summary>
@@ -195,31 +196,48 @@ namespace TerminusSurvivor.Components
             int charges = undying ? Charges : 0;
             if (charges <= 0)
             {
-                armorFxTimer = 0f;
+                ClearArmorOverlay();
                 return;
             }
-            armorFxTimer -= dt;
-            if (armorFxTimer > 0f)
+            int skin = body.skinIndex >= 1 ? 1 : 0;
+            if (armorOverlay != null && armorOverlaySkin == skin)
                 return;
-            armorFxTimer = Mathf.Max(0.2f, TerminusTuning.AbyssalArmorFxInterval);
-            GameObject effect = TerminusEffects.AbyssalArmorFor(body);
-            if (!effect)
+            ClearArmorOverlay();
+            CharacterModel model = null;
+            Transform modelTransform = body.modelLocator ? body.modelLocator.modelTransform : null;
+            if (modelTransform)
+                model = modelTransform.GetComponent<CharacterModel>();
+            if (!model)
+                model = body.GetComponentInChildren<CharacterModel>();
+            Material material = TerminusEffects.AbyssalArmorOverlayFor(body);
+            if (!model || !material)
                 return;
-            Transform parent = body.modelLocator && body.modelLocator.modelTransform
-                ? body.modelLocator.modelTransform : body.gameObject.transform;
-            if (!parent)
-                return;
-            int layers = Mathf.Clamp((charges + 1) / 2, 1, 4);
-            float size = (0.425f + 0.025f * charges) * Mathf.Max(1f, body.currentScale);
-            for (int i = 0; i < layers; i++)
+            // Same body overlay the shield items use (void purple for default,
+            // PSG blue for Abominable), kept on while Abyssal Armor is active.
+            TemporaryOverlayInstance overlay = new TemporaryOverlayInstance(body.gameObject);
+            overlay.originalMaterial = material;
+            overlay.inspectorCharacterModel = model;
+            overlay.animateShaderAlpha = false;
+            overlay.Start();
+            armorOverlay = overlay;
+            armorOverlaySkin = skin;
+            Log.Debug("Talents", $"Abyssal Armor shield overlay charges={charges} " +
+                $"material={(material ? material.name : "none")}");
+        }
+
+        void ClearArmorOverlay()
+        {
+            if (armorOverlay != null)
             {
-                Quaternion rotation = Quaternion.Euler(0f, i * (360f / layers), 0f);
-                GameObject layer = TerminusEffects.SpawnAttached(effect, parent,
-                    Vector3.zero, rotation, size + i * 0.04f);
-                if (layer)
-                    Destroy(layer, TerminusTuning.AbyssalArmorFxLife);
+                armorOverlay.CleanupEffect();
+                armorOverlay = null;
             }
-            Log.Debug("Talents", $"Abyssal Armor rocks charges={charges} layers={layers} size={size:0.##}");
+            armorOverlaySkin = -1;
+        }
+
+        void OnDestroy()
+        {
+            ClearArmorOverlay();
         }
 
         static readonly System.Reflection.PropertyInfo MaxStockProperty =

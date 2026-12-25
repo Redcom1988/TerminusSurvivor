@@ -397,7 +397,7 @@ namespace TerminusSurvivor.SkillStates
                 return;
             Transform parent = characterBody.modelLocator && characterBody.modelLocator.modelTransform
                 ? characterBody.modelLocator.modelTransform : characterBody.gameObject.transform;
-            GameObject rock = TerminusEffects.AbyssalArmorFor(characterBody);
+            GameObject rock = TerminusEffects.AbyssalRiftRocksFor(characterBody);
             if (!parent || !rock)
                 return;
             float scale = 0.5f * Mathf.Max(1f, characterBody.currentScale);

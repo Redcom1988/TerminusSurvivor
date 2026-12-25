@@ -2,6 +2,12 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.16 - Abyssal Armor uses shield body overlay; rocks reserved for Rift Step
+
+- Version 0.16.16.
+- Abyssal Armor no longer spawns orbiting rocks. It now applies the vanilla shield body overlay: purple void shield material (`RoR2/DLC1/MissileVoid/matEnergyShieldVoid.mat`) for default, blue Personal Shield Generator material (`RoR2/Base/Common/matEnergyShield.mat`) for Abominable. The overlay stays while held charges grant armor and clears at 0 charges.
+- Rift Step keeps the orbiting `TitanRechargeRocksEffect` rock layers for dismantle, hidden travel and reassembly, now named `AbyssalRiftRocksFor`.
+
 ## 0.16.15 - Restore Calamity aim; beam hit-point aim; smooth rift camera travel with rock vanish
 
 - Version 0.16.15.
