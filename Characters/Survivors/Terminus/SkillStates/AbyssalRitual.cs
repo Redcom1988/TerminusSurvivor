@@ -47,7 +47,7 @@ namespace TerminusSurvivor.SkillStates
             InterruptOtherActions();
             TerminusModelAnimator.ResetCombo(characterBody);
             TerminusModelAnimator.Play(characterBody, "FullBody, Override",
-                stopping ? "HookedPull" : "Kneel", 0.1f);
+                stopping ? "HookedPull" : "Kneel", 0.18f);
             TerminusSounds.PlaySiphonActivate(characterBody,
                 characterBody ? characterBody.corePosition : transform.position, true);
             siphonLoop = TerminusSounds.StartSiphonLoop(gameObject, true);
@@ -69,6 +69,8 @@ namespace TerminusSurvivor.SkillStates
                     velocity.y = 0f;
                 characterMotor.velocity = velocity;
             }
+            if (characterDirection)
+                characterDirection.moveVector = Vector3.zero;
             Log.Debug("Abilities", $"Abyssal Ritual start stopping={stopping} " +
                 $"energy={(meter ? meter.meter : 0f):0.#}");
         }
@@ -105,6 +107,7 @@ namespace TerminusSurvivor.SkillStates
                     velocity.y = 0f;
                 characterMotor.velocity = velocity;
             }
+            RotateTowardAim();
             if (siphonLoop && characterBody)
                 TerminusSounds.UpdateBodyRtpc(siphonLoop, characterBody);
             if (finished)
@@ -147,16 +150,45 @@ namespace TerminusSurvivor.SkillStates
                     Quaternion.identity, 2.2f * sizeScale);
         }
 
+        // The kneel holds position, but Terminus can still turn toward the
+        // crosshair slowly so the channel does not feel frozen.
+        void RotateTowardAim()
+        {
+            if (!characterDirection || !inputBank)
+                return;
+            Vector3 aim = inputBank.aimDirection;
+            aim.y = 0f;
+            if (aim.sqrMagnitude < 0.0001f)
+                return;
+            aim.Normalize();
+            Vector3 current = characterDirection.forward;
+            current.y = 0f;
+            if (current.sqrMagnitude < 0.0001f)
+                current = transform.forward;
+            current.y = 0f;
+            if (current.sqrMagnitude < 0.0001f)
+                current = aim;
+            current.Normalize();
+            float maxDegrees = Mathf.Max(0f, TerminusTuning.AbyssalRitualTurnSpeed) *
+                Time.fixedDeltaTime;
+            Vector3 next = Vector3.RotateTowards(current, aim,
+                maxDegrees * Mathf.Deg2Rad, 0f);
+            characterDirection.moveVector = Vector3.zero;
+            characterDirection.forward = next;
+        }
+
         void TriggerDismissalExplosion()
         {
             if (!characterBody)
                 return;
             Vector3 position = characterBody.corePosition;
             float durationScale = TerminusAbyssalEmpowering.ExplosionScaleFor(characterBody);
-            float radius = TerminusTuning.AbyssalDismissalExplosionRadius * durationScale;
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
+            float radius = TerminusTuning.AbyssalDismissalExplosionRadius *
+                durationScale * sizeScale;
             GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(characterBody);
             TerminusEffects.Spawn(effect, position, Quaternion.identity,
-                TerminusTuning.AbyssalDismissalExplosionEffectScale * durationScale);
+                TerminusTuning.AbyssalDismissalExplosionEffectScale * durationScale * sizeScale);
             TerminusEffects.SpawnShake(position, 0.9f, 0.3f, 55f);
             TerminusSounds.PlayUltimateExplosion(characterBody, position);
             TeamIndex team = characterBody.teamComponent
@@ -211,7 +243,7 @@ namespace TerminusSurvivor.SkillStates
                     Log.Debug("Abilities", $"Abyssal Ritual interrupted age={fixedAge:0.##} alive={(characterBody && characterBody.healthComponent ? characterBody.healthComponent.alive : false)}");
                 TerminusSounds.StopSiphonLoop(siphonLoop);
                 siphonLoop = null;
-                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.1f);
+                TerminusModelAnimator.Play(characterBody, "FullBody, Override", "Empty", 0.2f);
                 GetComponent<TerminusActionLock>()?.End(SkillSlot.Special);
                 TerminusSounds.PlaySiphonEnd(characterBody,
                     characterBody ? characterBody.corePosition : transform.position, true);

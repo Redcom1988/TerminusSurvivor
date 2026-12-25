@@ -289,6 +289,8 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRitualCooldown = 8f;
         public static float AbyssalRitualDamageReduction = 0.5f;
         public static float AbyssalRitualPulseInterval = 0.55f;
+        // Slow aim turning while kneeling so the channel is less rigid.
+        public static float AbyssalRitualTurnSpeed = 240f;
         // Ending Abyssal Empowering is risky: +50% damage taken during the channel,
         // then a smaller version of the Reanimate eruption.
         public static float AbyssalDismissalDamageTakenMultiplier = 0.5f;
@@ -299,8 +301,10 @@ namespace TerminusSurvivor.Modules
         // Dismissal explosion grows with time spent empowered.
         public static float AbyssalDismissalExplosionDurationRampSeconds = 30f;
         public static float AbyssalDismissalExplosionDurationMaxBonus = 0.5f;
-        public static float AbyssalEmpoweringDrainPerSecond = 10f;
+        public static float AbyssalEmpoweringDrainPerSecond = 7f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
+        // Movement speed bonus while Abyssal Empowering is active.
+        public static float AbyssalEmpoweringMoveSpeedBonus = 0.2f;
         // Abyssal Overcharge: smaller purple bar left of Abyssal Energy. It
         // fills only from energy restored while energy is already full and not
         // empowered. At full, it grants a short temporary Abyssal Empowering
@@ -316,6 +320,9 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalAxeBeamDamageCoefficient = 2.5f;
         public static float AbyssalSeismicCleaveBeamDamageCoefficient = 2.2f;
         public static float AbyssalAxeBeamSpeed = 160f;
+        // Abyssal beams start on the crosshair ray, at a point this far in
+        // front of Terminus (scaled by body size).
+        public static float AbyssalBeamForwardOffset = 0.8f;
         public static float AbyssalSecondSlamDamageFraction = 0.5f;
         public static float AbyssalFaultLineRepeatDamageFraction = 0.5f;
         public static float AbyssalAftershockRadiusMultiplier = 1.15f;

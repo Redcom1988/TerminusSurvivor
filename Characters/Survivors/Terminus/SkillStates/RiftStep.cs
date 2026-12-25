@@ -27,6 +27,9 @@ namespace TerminusSurvivor.SkillStates
         Vector3 startFoot;
         Vector3 startCore;
         Vector3 targetFoot;
+        Vector3 indicatorPoint;
+        Vector3 occluderNormal;
+        bool targetOccluded;
         float indicatorDiameter;
         GameObject indicator;
         Vector3 flatAim;
@@ -94,6 +97,9 @@ namespace TerminusSurvivor.SkillStates
                     found = true;
                 }
             }
+            Vector3 firstHitPoint = point;
+            Vector3 firstHitNormal = hitNormal;
+            targetOccluded = false;
             if (!found)
                 point = origin + ray.direction.normalized * range;
             Vector3 delta = point - origin;
@@ -120,6 +126,11 @@ namespace TerminusSurvivor.SkillStates
                     {
                         point = ground.point;
                         grounded = true;
+                        // The real target is behind the ceiling or wall, so the
+                        // preview indicator must sit on the visible first hit.
+                        targetOccluded = true;
+                        occluderNormal = firstHitNormal;
+                        indicatorPoint = firstHitPoint + occluderNormal * 0.06f;
                     }
                 }
                 if (!grounded)
@@ -138,6 +149,8 @@ namespace TerminusSurvivor.SkillStates
                     return;
             }
             targetFoot = point;
+            if (!targetOccluded)
+                indicatorPoint = targetFoot;
             flatAim = ray.direction;
             flatAim.y = 0f;
             if (flatAim.sqrMagnitude < 0.0001f)
@@ -155,16 +168,27 @@ namespace TerminusSurvivor.SkillStates
             GameObject prefab = TerminusEffects.AbyssalRiftIndicatorFor(characterBody);
             if (!prefab)
                 return;
+            Vector3 point = targetOccluded ? indicatorPoint : targetFoot;
             if (!indicator)
             {
-                indicator = TerminusEffects.SpawnAt(prefab, targetFoot,
+                indicator = TerminusEffects.SpawnAt(prefab, point,
                     Quaternion.identity, Vector3.one * indicatorDiameter);
             }
             else
             {
-                indicator.transform.position = targetFoot;
+                indicator.transform.position = point;
                 indicator.transform.localScale = Vector3.one * indicatorDiameter;
             }
+        }
+
+        void SpawnRiftPulse(Vector3 position, float scaleMultiplier)
+        {
+            if (!isAuthority || !characterBody)
+                return;
+            GameObject node = TerminusEffects.AbyssalRiftNodeFor(characterBody);
+            if (node)
+                TerminusEffects.Spawn(node, position, Quaternion.identity,
+                    Mathf.Max(0.6f, indicatorDiameter * scaleMultiplier));
         }
 
         void DestroyIndicator()
@@ -193,6 +217,8 @@ namespace TerminusSurvivor.SkillStates
             TerminusModelAnimator.PlayAt(characterBody, "FullBody, Override",
                 "UltExplodeReverse", 0.05f, 1f);
             LockInPlace();
+            if (isAuthority && characterBody)
+                TerminusSounds.PlayUltimateForming(characterBody, startCore);
         }
 
         void LockInPlace()
@@ -266,6 +292,8 @@ namespace TerminusSurvivor.SkillStates
                             characterDirection.moveVector = flatAim;
                             characterDirection.forward = flatAim;
                         }
+                        SpawnRiftPulse(startFoot, 1f);
+                        TerminusSounds.PlayUltimateActivation(characterBody, startCore);
                         TriggerDepartureEcho();
                         Vector3 teleportPoint = targetFoot +
                             Vector3.up * TerminusTuning.AbyssalRiftGroundClearance;
@@ -284,6 +312,7 @@ namespace TerminusSurvivor.SkillStates
                 reassembling = true;
                 DestroyIndicator();
                 RestoreRenderers();
+                SpawnRiftPulse(targetFoot, 1f);
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override",
                     "UltExplode", 0.05f);
                 if (isAuthority && characterBody)

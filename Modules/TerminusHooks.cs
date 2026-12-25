@@ -444,6 +444,10 @@ namespace TerminusSurvivor.Modules
                 // No movement at all during the reanimate sequence.
                 args.moveSpeedRootCount++;
             }
+            if (TerminusAbyssalEmpowering.IsEmpowered(self))
+            {
+                args.moveSpeedMultAdd += TerminusTuning.AbyssalEmpoweringMoveSpeedBonus;
+            }
             if (TerminusBuffs.Oath && !IsOathKneeling(self))
             {
                 int oathStacks = self.GetBuffCount(TerminusBuffs.Oath.buffIndex);

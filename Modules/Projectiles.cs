@@ -142,6 +142,44 @@ namespace TerminusSurvivor.Modules
             Log.Message("Created the Terminus Abyssal Beam and Supernova projectiles.");
         }
 
+        /// <summary>
+        /// Fires an empowered axe beam along the camera aim ray, like Calamity
+        /// Blast/Bullet. The projectile starts on that ray at a point just in
+        /// front of Terminus, not at a weapon bone.
+        /// </summary>
+        internal static void FireAbyssalBeamFromAim(CharacterBody body, Ray rawAimRay,
+            float damageCoefficient)
+        {
+            if (!body || !AbyssalBeamPrefab)
+                return;
+            Ray aimRay = CameraRigController.ModifyAimRayIfApplicable(rawAimRay, body.gameObject,
+                out _);
+            Vector3 direction = aimRay.direction.sqrMagnitude > 0.0001f
+                ? aimRay.direction.normalized : body.gameObject.transform.forward;
+            Vector3 flat = direction;
+            flat.y = 0f;
+            if (flat.sqrMagnitude < 0.0001f)
+                flat = body.gameObject.transform.forward;
+            flat.y = 0f;
+            if (flat.sqrMagnitude < 0.0001f)
+                flat = Vector3.forward;
+            flat.Normalize();
+            float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
+            Vector3 frontAnchor = body.corePosition +
+                flat * (TerminusTuning.AbyssalBeamForwardOffset * sizeScale);
+            float depth = Vector3.Dot(frontAnchor - aimRay.origin, direction);
+            if (depth < 0.25f)
+                depth = 0.25f;
+            Vector3 origin = aimRay.origin + direction * depth;
+            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={direction} " +
+                $"frontDepth={depth:0.##} damage={body.damage * damageCoefficient:0.#}");
+            ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
+                Quaternion.LookRotation(direction), body.gameObject,
+                body.damage * damageCoefficient, 0f,
+                body.RollCrit(), DamageColorIndex.Default, null,
+                TerminusTuning.AbyssalAxeBeamSpeed);
+        }
+
         internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction,
             float damageCoefficient)
         {

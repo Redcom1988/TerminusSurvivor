@@ -122,21 +122,19 @@ namespace TerminusSurvivor.SkillStates
 
         void FireOrb()
         {
-            Ray aimRay = GetAimRay();
-            // The blast comes out of his left hand.
+            Ray aimRay = CameraRigController.ModifyAimRayIfApplicable(GetAimRay(), gameObject, out _);
+            // The blast comes out of his left hand for VFX and sound, but the
+            // orb starts on the camera aim ray so it hits where the crosshair is.
             string originBone = "l_finger1";
             Transform leftHand = TerminusModelAnimator.FindChild(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindBone(characterBody, originBone);
             if (!leftHand)
                 leftHand = TerminusModelAnimator.FindChild(characterBody, "Muzzle");
-            Vector3 origin = leftHand ? leftHand.position : aimRay.origin;
-
-            Vector3 aimPoint = AimPoint(aimRay);
-            Vector3 toTarget = aimPoint - origin;
-            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
-                ? toTarget.normalized
-                : aimRay.direction;
+            Vector3 handOrigin = leftHand ? leftHand.position : aimRay.origin;
+            Vector3 origin = aimRay.origin;
+            Vector3 direction = aimRay.direction.sqrMagnitude > 0.0001f
+                ? aimRay.direction.normalized : transform.forward;
 
             float coefficient = TerminusTuning.SupernovaDamageCoefficient +
                 storedCharges * TerminusTuning.SupernovaDamagePerCharge;
@@ -144,13 +142,13 @@ namespace TerminusSurvivor.SkillStates
                 coefficient *= TerminusTuning.SupernovaDecimationProjectileScale;
             int consecutiveShot = TerminusModelAnimator.NextConsecutiveShot(characterBody);
 
-            TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
+            TerminusEffects.SpawnShake(handOrigin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
             if (leftHand && TerminusEffects.MuzzleFlash)
                 TerminusEffects.SpawnAttached(TerminusEffects.MuzzleFlash, leftHand,
                     Vector3.zero, Quaternion.identity);
             Networking.NetVfxSpawn.Send(characterBody, 1, consecutiveShot,
                 Vector3.zero, Quaternion.identity, Vector3.one);
-            TerminusSounds.PlayCalamityFire(characterBody, origin, consecutiveShot);
+            TerminusSounds.PlayCalamityFire(characterBody, handOrigin, consecutiveShot);
 
             GameObject prefab = Projectiles.SupernovaOrbFor(characterBody);
             if (!prefab)
@@ -170,27 +168,6 @@ namespace TerminusSurvivor.SkillStates
             Log.Debug("Abilities", $"Supernova orb charges={storedCharges} decimation={decimation} " +
                 $"coefficient={coefficient:0.##} origin={origin} dir={direction} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
-        }
-
-        /// <summary>First point the camera ray hits, ignoring Terminus himself.</summary>
-        Vector3 AimPoint(Ray aimRay)
-        {
-            RaycastHit[] hits = Physics.RaycastAll(aimRay, 200f,
-                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
-            float bestDistance = float.MaxValue;
-            Vector3 point = aimRay.origin + aimRay.direction * 200f;
-            for (int i = 0; i < hits.Length; i++)
-            {
-                if (hits[i].distance >= bestDistance)
-                    continue;
-                HurtBox hurtBox = hits[i].collider
-                    ? hits[i].collider.GetComponentInParent<HurtBox>() : null;
-                if (hurtBox && hurtBox.healthComponent == healthComponent)
-                    continue;
-                bestDistance = hits[i].distance;
-                point = hits[i].point;
-            }
-            return point;
         }
 
         public override void OnExit()

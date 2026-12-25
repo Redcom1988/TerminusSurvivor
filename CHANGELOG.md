@@ -2,6 +2,17 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.14 - Aim on the camera ray, empowered speed and drain, smoother ritual and teleport
+
+- Version 0.16.14.
+- Calamity Bullet, Decimation projectiles, Calamity Blast/Supernova orbs and Abyssal axe beams now use the Paladin-style aim: they travel straight along the camera aim ray instead of converging from the hand toward a raycast hit point. Muzzle flash and sound stay at the hand.
+- Abyssal beams spawn on the aim ray at a point in front of Terminus (`AbyssalBeamForwardOffset = 0.8` x size), not at a weapon bone.
+- Abyssal Empowering now grants **+20% move speed** (`AbyssalEmpoweringMoveSpeedBonus = 0.2`).
+- Abyssal Empowering energy drain lowered from **10/s to 7/s** (`AbyssalEmpoweringDrainPerSecond = 7`).
+- Abyssal Dismissal explosion radius and VFX now scale with body size/Seething Rage (damage unchanged).
+- Rift Step: added tinted `ShrineUseEffect` rift pulses and Ultimate Forming/Activation sounds at disassemble, teleport and reassembly. When the target ground is hidden above a ceiling or wall, the preview indicator now draws on the visible first hit.
+- Abyssal Ritual: can now turn slowly toward the aim direction (240 deg/s) while kneeling, with softer animation blends. Updated descriptions.
+
 ## 0.16.13 - Abyssal Ritual removes HereticSpawnEffect PP child
 
 - Version 0.16.13.
