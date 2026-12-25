@@ -2,6 +2,13 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.15 - Restore Calamity aim; beam hit-point aim; smooth rift camera travel with rock vanish
+
+- Version 0.16.15.
+- Restored Calamity Bullet, Decimation and Calamity Blast/Supernova to their previous hand-to-aim-point method. The 0.16.14 change to those skills is reverted.
+- Abyssal beams now use that same Calamity method: aim at the first camera-ray hit point and fire from a point 0.8m x size in front of Terminus, not from a weapon bone.
+- Rift Step no longer hard-teleports. Orbiting Abyssal Armor rock layers appear when `UltExplodeReverse` starts, so Terminus looks dismantled to rocks. At the end of the reverse animation renderers hide, the rocks travel with the invisible body to the node over 0.28s with ease-in/out via `Motor.SetPosition` (ignores terrain), and stay around him during reassembly. The camera follows the quick move instead of cutting. Rocks clear when reassembly ends.
+
 ## 0.16.14 - Aim on the camera ray, empowered speed and drain, smoother ritual and teleport
 
 - Version 0.16.14.

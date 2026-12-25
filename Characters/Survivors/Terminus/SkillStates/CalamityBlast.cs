@@ -167,16 +167,17 @@ namespace TerminusSurvivor.SkillStates
                 pendingSecondShot = fixedAge + Mathf.Min(TerminusTuning.DecimationStagger, shotInterval * 0.75f);
         }
 
-        // Normal Calamity Blast is hitscan. Like Paladin projectiles, the shot
-        // starts on the camera aim ray so small targets stay under the crosshair;
-        // the muzzle flash and sound still play at the hand.
-        void FireHitscan(Vector3 handOrigin, Ray aimRay, float coefficient, float proc,
+        // Normal Calamity Blast is hitscan. Decimation fires a real projectile.
+        void FireHitscan(Vector3 origin, Ray aimRay, float coefficient, float proc,
             float blastRadius)
         {
-            Ray cameraRay = CameraRigController.ModifyAimRayIfApplicable(aimRay, gameObject, out _);
-            Vector3 origin = cameraRay.origin;
-            Vector3 direction = cameraRay.direction.sqrMagnitude > 0.0001f
-                ? cameraRay.direction.normalized : aimRay.direction;
+            // Aim at what the camera ray hits, then fire from the hand toward it,
+            // so the hand offset does not cause parallax misses.
+            Vector3 aimPoint = AimPoint(aimRay);
+            Vector3 toTarget = aimPoint - origin;
+            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
+                ? toTarget.normalized
+                : aimRay.direction;
             bool crit = RollCrit();
             bool raging = GetComponent<TerminusSeethingRage>() is TerminusSeethingRage rage &&
                 rage.RageBonus > 0f;
@@ -248,12 +249,13 @@ namespace TerminusSurvivor.SkillStates
         // Decimation: fire a MageLightningbolt-style projectile. It explodes
         // on both enemy and terrain hits through ProjectileImpactExplosion and
         // carries BlastHit + DecimationHit on its ProjectileDamage.
-        void FireDecimationProjectile(Vector3 handOrigin, Ray aimRay, float coefficient, float proc)
+        void FireDecimationProjectile(Vector3 origin, Ray aimRay, float coefficient, float proc)
         {
-            Ray cameraRay = CameraRigController.ModifyAimRayIfApplicable(aimRay, gameObject, out _);
-            Vector3 origin = cameraRay.origin;
-            Vector3 direction = cameraRay.direction.sqrMagnitude > 0.0001f
-                ? cameraRay.direction.normalized : aimRay.direction;
+            Vector3 aimPoint = AimPoint(aimRay);
+            Vector3 toTarget = aimPoint - origin;
+            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
+                ? toTarget.normalized
+                : aimRay.direction;
             GameObject prefab = Projectiles.DecimationOrbFor(characterBody);
             if (!prefab)
                 return;
@@ -275,6 +277,27 @@ namespace TerminusSurvivor.SkillStates
             Log.Debug("Abilities", $"Decimation projectile origin={origin} dir={direction} " +
                 $"speed={TerminusTuning.DecimationProjectileSpeed} radius={TerminusTuning.DecimationBlastRadius:0.##} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
+        }
+
+        /// <summary>First point the camera ray hits, ignoring Terminus himself.</summary>
+        Vector3 AimPoint(Ray aimRay)
+        {
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, 200f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            Vector3 point = aimRay.origin + aimRay.direction * 200f;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].distance >= bestDistance)
+                    continue;
+                HurtBox hurtBox = hits[i].collider
+                    ? hits[i].collider.GetComponentInParent<HurtBox>() : null;
+                if (hurtBox && hurtBox.healthComponent == healthComponent)
+                    continue;
+                bestDistance = hits[i].distance;
+                point = hits[i].point;
+            }
+            return point;
         }
 
         public override void OnExit()

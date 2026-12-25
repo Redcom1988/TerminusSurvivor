@@ -143,9 +143,9 @@ namespace TerminusSurvivor.Modules
         }
 
         /// <summary>
-        /// Fires an empowered axe beam along the camera aim ray, like Calamity
-        /// Blast/Bullet. The projectile starts on that ray at a point just in
-        /// front of Terminus, not at a weapon bone.
+        /// Fires an empowered axe beam with the same aim method as Calamity
+        /// Blast/Bullet: aim at the first camera-ray hit, then fire from a
+        /// point just in front of Terminus toward that hit point.
         /// </summary>
         internal static void FireAbyssalBeamFromAim(CharacterBody body, Ray rawAimRay,
             float damageCoefficient)
@@ -154,9 +154,9 @@ namespace TerminusSurvivor.Modules
                 return;
             Ray aimRay = CameraRigController.ModifyAimRayIfApplicable(rawAimRay, body.gameObject,
                 out _);
-            Vector3 direction = aimRay.direction.sqrMagnitude > 0.0001f
+            Vector3 cameraDirection = aimRay.direction.sqrMagnitude > 0.0001f
                 ? aimRay.direction.normalized : body.gameObject.transform.forward;
-            Vector3 flat = direction;
+            Vector3 flat = cameraDirection;
             flat.y = 0f;
             if (flat.sqrMagnitude < 0.0001f)
                 flat = body.gameObject.transform.forward;
@@ -165,19 +165,42 @@ namespace TerminusSurvivor.Modules
                 flat = Vector3.forward;
             flat.Normalize();
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(body);
-            Vector3 frontAnchor = body.corePosition +
+            Vector3 origin = body.corePosition +
                 flat * (TerminusTuning.AbyssalBeamForwardOffset * sizeScale);
-            float depth = Vector3.Dot(frontAnchor - aimRay.origin, direction);
-            if (depth < 0.25f)
-                depth = 0.25f;
-            Vector3 origin = aimRay.origin + direction * depth;
-            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={direction} " +
-                $"frontDepth={depth:0.##} damage={body.damage * damageCoefficient:0.#}");
+            Vector3 aimPoint = BeamAimPoint(aimRay, body);
+            Vector3 toTarget = aimPoint - origin;
+            Vector3 direction = toTarget.sqrMagnitude > 0.01f &&
+                Vector3.Dot(toTarget.normalized, cameraDirection) > 0f
+                ? toTarget.normalized : cameraDirection;
+            Log.Debug("Abilities", $"Abyssal beam origin={origin} aimPoint={aimPoint} " +
+                $"dir={direction} damage={body.damage * damageCoefficient:0.#}");
             ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
                 Quaternion.LookRotation(direction), body.gameObject,
                 body.damage * damageCoefficient, 0f,
                 body.RollCrit(), DamageColorIndex.Default, null,
                 TerminusTuning.AbyssalAxeBeamSpeed);
+        }
+
+        /// <summary>First camera-ray hit, ignoring the owner's own hurtboxes.</summary>
+        static Vector3 BeamAimPoint(Ray aimRay, CharacterBody body)
+        {
+            RaycastHit[] hits = Physics.RaycastAll(aimRay, 200f,
+                LayerIndex.entityPrecise.mask | LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float bestDistance = float.MaxValue;
+            Vector3 point = aimRay.origin + aimRay.direction * 200f;
+            HealthComponent ownHealth = body ? body.healthComponent : null;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].distance >= bestDistance)
+                    continue;
+                HurtBox hurtBox = hits[i].collider
+                    ? hits[i].collider.GetComponentInParent<HurtBox>() : null;
+                if (hurtBox && hurtBox.healthComponent == ownHealth)
+                    continue;
+                bestDistance = hits[i].distance;
+                point = hits[i].point;
+            }
+            return point;
         }
 
         internal static void FireAbyssalBeam(CharacterBody body, Vector3 origin, Vector3 direction,

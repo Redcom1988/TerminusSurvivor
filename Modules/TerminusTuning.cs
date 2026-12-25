@@ -275,6 +275,9 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRiftDisassembleDuration = 0.9f;
         public static float AbyssalRiftReassembleDuration = 1.1f;
         public static float AbyssalRiftReassembleDelay = 0.2f;
+        // Hidden travel time: the body moves quickly to the node so the camera
+        // pans there instead of snapping in one frame.
+        public static float AbyssalRiftTravelDuration = 0.28f;
         public static float AbyssalRiftDamageCoefficient = 4f;
         public static float AbyssalRiftProcCoefficient = 1f;
         public static float AbyssalRiftSlowDuration = 3f;

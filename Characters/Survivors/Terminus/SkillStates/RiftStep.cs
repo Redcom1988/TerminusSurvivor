@@ -20,8 +20,13 @@ namespace TerminusSurvivor.SkillStates
         bool teleported;
         bool reassembling;
         bool finished;
+        bool travelDone;
         float releaseAge = -1f;
         float reassembleStartAge = -1f;
+        float travelStartAge = -1f;
+        float travelEndAge = -1f;
+        Vector3 travelStart;
+        Vector3 travelEnd;
         float disassembleDuration;
         float reassembleDuration;
         Vector3 startFoot;
@@ -37,6 +42,8 @@ namespace TerminusSurvivor.SkillStates
             new System.Collections.Generic.List<Renderer>();
         readonly System.Collections.Generic.List<bool> hiddenRendererStates =
             new System.Collections.Generic.List<bool>();
+        readonly System.Collections.Generic.List<GameObject> travelRocks =
+            new System.Collections.Generic.List<GameObject>();
 
         public bool LocksMovement
         {
@@ -49,7 +56,9 @@ namespace TerminusSurvivor.SkillStates
             started = false;
             placing = true;
             teleported = false;
+            reassembling = false;
             finished = false;
+            travelDone = false;
             releaseAge = -1f;
             disassembleDuration = Mathf.Max(0.05f, TerminusTuning.AbyssalRiftDisassembleDuration);
             reassembleDuration = Mathf.Max(0.05f, TerminusTuning.AbyssalRiftReassembleDuration);
@@ -216,6 +225,9 @@ namespace TerminusSurvivor.SkillStates
             }
             TerminusModelAnimator.PlayAt(characterBody, "FullBody, Override",
                 "UltExplodeReverse", 0.05f, 1f);
+            // Dismantle look: orbiting rock layers stay on the model through the
+            // reverse animation, the hidden travel and the reassembly.
+            SpawnTravelRocks();
             LockInPlace();
             if (isAuthority && characterBody)
                 TerminusSounds.PlayUltimateForming(characterBody, startCore);
@@ -284,9 +296,18 @@ namespace TerminusSurvivor.SkillStates
                 if (fixedAge >= releaseAge + disassembleDuration)
                 {
                     teleported = true;
+                    float travelDuration = Mathf.Max(0.05f,
+                        TerminusTuning.AbyssalRiftTravelDuration);
+                    if (characterBody)
+                    {
+                        // Rebuild the rock layers after hiding the body renderers
+                        // so they stay visible and travel with the invisible body.
+                        ClearTravelRocks();
+                        HideRenderers();
+                        SpawnTravelRocks();
+                    }
                     if (isAuthority && characterBody)
                     {
-                        HideRenderers();
                         if (characterDirection)
                         {
                             characterDirection.moveVector = flatAim;
@@ -295,18 +316,41 @@ namespace TerminusSurvivor.SkillStates
                         SpawnRiftPulse(startFoot, 1f);
                         TerminusSounds.PlayUltimateActivation(characterBody, startCore);
                         TriggerDepartureEcho();
-                        Vector3 teleportPoint = targetFoot +
+                        // Move the invisible body quickly to the node instead of
+                        // hard-teleporting, so the camera follows a fast swipe
+                        // instead of cutting to the destination in one frame.
+                        travelStart = characterBody.gameObject.transform.position;
+                        travelEnd = targetFoot +
                             Vector3.up * TerminusTuning.AbyssalRiftGroundClearance;
-                        TeleportHelper.TeleportBody(characterBody, teleportPoint, false);
+                        travelStartAge = fixedAge;
+                        travelEndAge = fixedAge + travelDuration;
+                        reassembleStartAge = travelEndAge;
                         if (characterMotor)
                             characterMotor.velocity = Vector3.zero;
                     }
-                    reassembleStartAge = fixedAge + TerminusTuning.AbyssalRiftReassembleDelay;
+                    else
+                    {
+                        reassembleStartAge = fixedAge + travelDuration;
+                    }
                 }
                 return;
             }
             if (!reassembling)
             {
+                if (!travelDone)
+                {
+                    UpdateTravel();
+                    if (fixedAge < travelEndAge)
+                        return;
+                    travelDone = true;
+                    if (isAuthority && characterBody)
+                    {
+                        // Snap exactly at the arrival point and clear physics state.
+                        TeleportHelper.TeleportBody(characterBody, travelEnd, false);
+                        if (characterMotor)
+                            characterMotor.velocity = Vector3.zero;
+                    }
+                }
                 if (fixedAge < reassembleStartAge)
                     return;
                 reassembling = true;
@@ -321,9 +365,60 @@ namespace TerminusSurvivor.SkillStates
             }
             if (fixedAge >= reassembleStartAge + reassembleDuration)
             {
+                ClearTravelRocks();
                 finished = true;
                 outer.SetNextStateToMain();
             }
+        }
+
+        void UpdateTravel()
+        {
+            if (!isAuthority || !characterBody || travelEndAge <= travelStartAge)
+                return;
+            float t = Mathf.Clamp01((fixedAge - travelStartAge) /
+                Mathf.Max(0.01f, travelEndAge - travelStartAge));
+            // Ease in and out so the camera starts and stops without a jolt.
+            float eased = t * t * (3f - 2f * t);
+            Vector3 position = Vector3.Lerp(travelStart, travelEnd, eased);
+            if (characterMotor)
+            {
+                characterMotor.velocity = Vector3.zero;
+                characterMotor.Motor.SetPosition(position, true);
+            }
+            else
+            {
+                characterBody.gameObject.transform.position = position;
+            }
+        }
+
+        void SpawnTravelRocks()
+        {
+            if (!characterBody)
+                return;
+            Transform parent = characterBody.modelLocator && characterBody.modelLocator.modelTransform
+                ? characterBody.modelLocator.modelTransform : characterBody.gameObject.transform;
+            GameObject rock = TerminusEffects.AbyssalArmorFor(characterBody);
+            if (!parent || !rock)
+                return;
+            float scale = 0.5f * Mathf.Max(1f, characterBody.currentScale);
+            for (int i = 0; i < 3; i++)
+            {
+                Quaternion rotation = Quaternion.Euler(0f, i * 120f, 0f);
+                GameObject layer = TerminusEffects.SpawnAttached(rock, parent,
+                    Vector3.zero, rotation, scale + i * 0.05f);
+                if (layer)
+                    travelRocks.Add(layer);
+            }
+        }
+
+        void ClearTravelRocks()
+        {
+            for (int i = 0; i < travelRocks.Count; i++)
+            {
+                if (travelRocks[i])
+                    UnityEngine.Object.Destroy(travelRocks[i]);
+            }
+            travelRocks.Clear();
         }
 
         void HideRenderers()
@@ -522,6 +617,7 @@ namespace TerminusSurvivor.SkillStates
         public override void OnExit()
         {
             DestroyIndicator();
+            ClearTravelRocks();
             RestoreRenderers();
             if (started)
             {
@@ -535,6 +631,7 @@ namespace TerminusSurvivor.SkillStates
 
         void OnDestroy()
         {
+            ClearTravelRocks();
             RestoreRenderers();
         }
 
