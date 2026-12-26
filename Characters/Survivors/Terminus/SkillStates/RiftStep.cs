@@ -537,6 +537,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusEffects.Spawn(effect, startCore, Quaternion.identity,
                     Mathf.Max(0.5f, radius / TerminusTuning.AbyssalDismissalExplosionRadius));
             TerminusEffects.SpawnShake(startCore, 0.8f, 0.22f, 50f);
+            TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(characterBody, result.hitCount);
             Log.Debug("Abilities", $"Rift Step departure echo radius={radius:0.##} " +
                 $"damage={damage:0.#} hits={result.hitCount}");
         }

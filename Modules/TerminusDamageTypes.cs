@@ -134,6 +134,9 @@ namespace TerminusSurvivor.Modules
 
             if (info.HasModdedDamageType(BeamHit))
             {
+                // Empowered beam: half of the normal hit refund and charge,
+                // stacking with the melee hit that fired it.
+                TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(attacker);
                 float sizeScale = TerminusSeethingRage.RangeScaleFactor(attacker);
                 TerminusFleeting.Apply(attacker, TerminusTuning.FleetingRadius * sizeScale,
                     sizeScale);

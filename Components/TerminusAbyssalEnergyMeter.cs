@@ -275,6 +275,31 @@ namespace TerminusSurvivor.Components
                 TerminusTuning.AbyssalEnergyHitRefundFraction * hits + extraFraction);
         }
 
+        /// <summary>
+        /// Abyssal Empowering bonus effects restore half of the normal hit
+        /// energy and Calamity Charge per enemy hit, stacking with the direct
+        /// hit. Charge gain is capped per effect burst.
+        /// </summary>
+        public static void RefundEmpoweredExtraHits(CharacterBody body, int hits = 1)
+        {
+            if (!body || hits <= 0)
+                return;
+            TerminusAbyssalEnergyMeter siphon = body.GetComponent<TerminusAbyssalEnergyMeter>();
+            if (siphon)
+            {
+                siphon.AddEnergyFraction(TerminusTuning.AbyssalEnergyHitRefundFraction *
+                    TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier * hits);
+            }
+            TerminusCalamityCharge charges = body.GetComponent<TerminusCalamityCharge>();
+            if (charges && TerminusTuning.AxeChargeFractionPerHit > 0f)
+            {
+                int chargeHits = Mathf.Min(hits,
+                    Mathf.Max(0, TerminusTuning.AbyssalEmpoweredExtraChargeHitCap));
+                charges.AddCharge(TerminusTuning.AxeChargeFractionPerHit *
+                    TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier * chargeHits);
+            }
+        }
+
         /// <summary>Refills the meter, used when Terminus revives.</summary>
         public void RefillFull()
         {

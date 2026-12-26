@@ -170,20 +170,20 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
-                "No <style=cIsUtility>Abyssal Energy</style> requirement. Kneel for " +
-                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>: cannot move, attack, be stunned or knocked back, " +
-                "can turn slowly to aim, " +
-                $"and takes {Percent(TerminusTuning.AbyssalRitualDamageReduction)} less damage. " +
-                "A dark AOE pulse plays around you. " +
-                "At the end, gain <style=cIsUtility>Abyssal Empowering</style>. " +
-                $"<style=cIsUtility>{Number(TerminusTuning.AbyssalRitualCooldown)}s</style> cooldown starts after the channel, " +
-                "so you cannot dismiss Abyssal Empowering immediately. " +
-                "Press Special again after the cooldown to channel <style=cIsUtility>Abyssal Dismissal</style> and end empowerment with a blast. " +
-                "This also works while empowered by <style=cIsUtility>Abyssal Overcharge</style>.");
+                $"Kneel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> pledging allegiance to the abyss. " +
+                "Unable to move, attack, be stunned, or knocked back, but take " +
+                $"<style=cIsHealth>{Percent(1f - TerminusTuning.AbyssalRitualDamageReduction)} less damage</style> during it. " +
+                "Upon rising, temporarily tap into the abyssal power, <style=cIsUtility>empowering</style> your other abilities in exchange for " +
+                $"<style=cIsUtility>Abyssal Energy</style> drain or health loss if energy is empty. " +
+                "Reactivating while empowered triggers an AOE explosion dealing " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
                 $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
+                $"Abyssal bonus effects restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} " +
+                $"max <style=cIsUtility>Abyssal Energy</style> and {Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} " +
+                "<style=cIsUtility>Calamity Charge</style> per enemy hit, stacking with direct hits. " +
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
                 "ramping damage eats health and shields until healing cannot keep up. " +
                 "Restoring energy while already full of energy and not empowered fills the purple " +

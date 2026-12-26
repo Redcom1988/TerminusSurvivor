@@ -2,6 +2,15 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.17 - Abyssal bonus effects refund energy and charge; shorter Abyssal Ritual description
+
+- Version 0.16.17.
+- Abyssal Empowering bonus effects now restore energy and Calamity Charge per enemy hit, stacking with direct hits: Abyssal beams, Calamity Bullet burst, Calamity Blast Abyssal Rupture, Seismic Cleave/Shatterfall/Crush delayed echoes, and Rift Step departure echo.
+- Energy refund is half of the normal hit refund (`AbyssalEmpoweredExtraRefundMultiplier = 0.5`, 1% per hit), so an empowered Massacre Axe hit (2%) plus beam (1%) restores 3% before the empowered +50% gain bonus.
+- Charge gain is half of the axe-hit charge gain (`AbyssalEmpoweredExtraChargeMultiplier = 0.5`, 0.1 per hit), capped at `AbyssalEmpoweredExtraChargeHitCap = 4` hits per bonus effect burst.
+- Abyssal Ritual description rewritten to be shorter: no cooldown or energy-requirement text. It now describes the kneel, protection, empowering drain/health cost, and reactivation explosion.
+- Abyssal Empowering keyword updated to mention the bonus effect refunds.
+
 ## 0.16.16 - Abyssal Armor uses shield body overlay; rocks reserved for Rift Step
 
 - Version 0.16.16.

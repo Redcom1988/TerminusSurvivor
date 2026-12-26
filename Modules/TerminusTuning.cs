@@ -308,6 +308,11 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
         // Movement speed bonus while Abyssal Empowering is active.
         public static float AbyssalEmpoweringMoveSpeedBonus = 0.2f;
+        // Abyssal bonus effects (beam, burst, rupture, echoes) also refund
+        // part of the normal hit energy and charge, per enemy hit.
+        public static float AbyssalEmpoweredExtraRefundMultiplier = 0.5f;
+        public static float AbyssalEmpoweredExtraChargeMultiplier = 0.5f;
+        public static int AbyssalEmpoweredExtraChargeHitCap = 4;
         // Abyssal Overcharge: smaller purple bar left of Abyssal Energy. It
         // fills only from energy restored while energy is already full and not
         // empowered. At full, it grants a short temporary Abyssal Empowering

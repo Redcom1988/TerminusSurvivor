@@ -100,6 +100,7 @@ namespace TerminusSurvivor.Components
                     TerminusEffects.Spawn(echoEffect, point, echoRotation, sizeScale);
                 }
                 TerminusEffects.SpawnShake(end, 0.5f, 0.2f, 40f);
+                TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(body, seen.Count);
                 Log.Debug("Abilities", $"Abyssal delayed line echo start={start} end={end} radius={radius:0.##} hits={seen.Count}");
                 Destroy(this);
                 return;
@@ -109,6 +110,7 @@ namespace TerminusSurvivor.Components
             TerminusEffects.Spawn(slamEchoEffect, start,
                 Quaternion.identity, radius * 1.2f);
             BlastAttack.Result result = Fire(start, radius, 1f);
+            TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(body, result.hitCount);
             if (crush && body.skillLocator && body.skillLocator.utility)
                 NetServerActions.SendSlam(body, start, radius, TerminusTuning.CrushStun,
                     0, 0, true, false, damage);

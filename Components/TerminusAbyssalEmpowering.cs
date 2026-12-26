@@ -253,6 +253,7 @@ namespace TerminusSurvivor.Components
             if (effect)
                 TerminusEffects.Spawn(effect, position, Quaternion.identity,
                     Mathf.Max(0.5f, radius / TerminusTuning.AbyssalDismissalExplosionRadius));
+            TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(owner, result.hitCount);
             TerminusEffects.SpawnShake(position, 0.9f, 0.25f, 55f);
             Log.Debug("Abilities", $"Abyssal Calamity Blast rupture radius={radius:0.##} " +
                 $"damage={damage:0.#} hits={result.hitCount}");
@@ -291,6 +292,7 @@ namespace TerminusSurvivor.Components
             TerminusEffects.Spawn(effect, position, Quaternion.identity,
                 Mathf.Max(1.2f, radius / (3f * TerminusSeethingRage.BaseSizeMultiplier)));
             TerminusEffects.SpawnShake(position, 0.4f, 0.15f, 30f);
+            TerminusAbyssalEnergyMeter.RefundEmpoweredExtraHits(owner, result.hitCount);
             Log.Debug("Abilities", $"Abyssal Secondary burst position={position} radius={radius:0.##} hits={result.hitCount}");
         }
     }
