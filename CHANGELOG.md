@@ -2,6 +2,15 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.19 - Abyssal Ritual exclusive trigger and Overcharge ritual bonus
+
+- Version 0.16.19.
+- With Abyssal Ritual equipped, a full purple bar no longer auto-triggers Abyssal Empowering. The bar stays full until used. With Power Siphon equipped, the automatic full-bar trigger still works.
+- Abyssal Ritual now spends 50%+ Abyssal Overcharge when it grants empowerment: 50%-99% gives +10% damage and +10% move speed while empowered; 100% gives +20% damage and +20% move speed. Below 50% the bar is kept with no bonus.
+- The ritual bonus tier is synced through a hidden buff (`TerminusRitualOvercharge`), saved on the master, and cleared when empowerment ends. Move speed stacks with the base +20% empowered move speed.
+- Dismissal explosion does not take the ritual damage bonus; it keeps its own time-based scaling.
+- Updated the Abyssal Empowering keyword to explain the Power Siphon vs Abyssal Ritual Overcharge behavior.
+
 ## 0.16.18 - Rift Step uses Power Siphon channel loop and land sound
 
 - Version 0.16.18.

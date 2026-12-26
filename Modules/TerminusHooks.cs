@@ -446,7 +446,8 @@ namespace TerminusSurvivor.Modules
             }
             if (TerminusAbyssalEmpowering.IsEmpowered(self))
             {
-                args.moveSpeedMultAdd += TerminusTuning.AbyssalEmpoweringMoveSpeedBonus;
+                args.moveSpeedMultAdd += TerminusTuning.AbyssalEmpoweringMoveSpeedBonus +
+                    TerminusAbyssalEmpowering.RitualMoveSpeedBonus(self);
             }
             if (TerminusBuffs.Oath && !IsOathKneeling(self))
             {

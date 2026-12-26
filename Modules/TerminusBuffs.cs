@@ -12,6 +12,7 @@ namespace TerminusSurvivor.Modules
         public static BuffDef ChargeProgress;
         public static BuffDef Siphon;
         public static BuffDef Overcharge;
+        public static BuffDef RitualOvercharge;
         public static BuffDef Apoptosis;
         public static BuffDef ChargeArmor;
         public static BuffDef Undying;
@@ -33,6 +34,10 @@ namespace TerminusSurvivor.Modules
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
             Overcharge = Create("TerminusOvercharge", new Color(0.72f, 0.38f, 1f), true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
+            // Internal sync only: 0 = none, 1 = 50%+ ritual bonus, 2 = 100% bonus.
+            RitualOvercharge = Create("TerminusRitualOvercharge", new Color(0.85f, 0.4f, 1f), true, false,
+                TerminusIcons.LoadEmbeddedSprite("Ability_Power_Siphon.png"));
+            RitualOvercharge.isHidden = true;
             Apoptosis = Create("TerminusApoptosis", Color.white, true, false,
                 TerminusIcons.LoadEmbeddedSprite("Ability_Reanimate.png"));
             // Visible armor-stack indicator. Reuse the vanilla white shield icon

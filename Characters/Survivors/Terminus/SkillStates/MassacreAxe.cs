@@ -262,7 +262,8 @@ namespace TerminusSurvivor.SkillStates
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
-                    baseDamage = damageStat * TerminusTuning.AxeDamageCoefficient,
+                    baseDamage = damageStat * TerminusTuning.AxeDamageCoefficient *
+                        TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                     radius = 0.1f,
                     position = health.body.corePosition,
                     procCoefficient = TerminusTuning.AxeProcCoefficient,

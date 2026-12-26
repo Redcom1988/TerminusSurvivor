@@ -196,7 +196,8 @@ namespace TerminusSurvivor.SkillStates
                 maxDistance = 200f,
                 radius = TerminusTuning.BlastHitRadius,
                 smartCollision = true,
-                damage = damageStat * coefficient,
+                damage = damageStat * coefficient *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                 damageType = new DamageTypeCombo(DamageType.Generic, DamageTypeExtended.Generic, DamageSource.Secondary),
                 damageColorIndex = DamageColorIndex.Default,
                 procCoefficient = proc,
@@ -268,7 +269,8 @@ namespace TerminusSurvivor.SkillStates
                 position = origin,
                 rotation = Quaternion.LookRotation(direction),
                 owner = gameObject,
-                damage = damageStat * coefficient,
+                damage = damageStat * coefficient *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                 force = 0f,
                 crit = RollCrit(),
                 damageColorIndex = DamageColorIndex.Default,

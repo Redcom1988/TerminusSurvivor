@@ -469,7 +469,8 @@ namespace TerminusSurvivor.SkillStates
             float coefficient = crush
                 ? TerminusTuning.AbyssalRiftCrushDamageCoefficient
                 : TerminusTuning.AbyssalRiftDamageCoefficient;
-            float damage = damageStat * coefficient;
+            float damage = damageStat * coefficient *
+                TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody);
             Vector3 explosionPosition = characterBody.corePosition;
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
@@ -519,7 +520,8 @@ namespace TerminusSurvivor.SkillStates
             float sizeScale = TerminusSeethingRage.RangeScaleFactor(characterBody);
             float radius = TerminusTuning.AbyssalRiftRadius * sizeScale;
             float damage = damageStat * TerminusTuning.AbyssalRiftDamageCoefficient *
-                TerminusTuning.AbyssalRiftEmpoweredEchoFraction;
+                TerminusTuning.AbyssalRiftEmpoweredEchoFraction *
+                TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody);
             TeamIndex team = characterBody.teamComponent
                 ? characterBody.teamComponent.teamIndex : TeamIndex.Player;
             BlastAttack.Result result = new BlastAttack

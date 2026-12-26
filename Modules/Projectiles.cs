@@ -172,11 +172,12 @@ namespace TerminusSurvivor.Modules
             Vector3 direction = toTarget.sqrMagnitude > 0.01f &&
                 Vector3.Dot(toTarget.normalized, cameraDirection) > 0f
                 ? toTarget.normalized : cameraDirection;
+            float ritualMultiplier = TerminusAbyssalEmpowering.RitualDamageMultiplier(body);
             Log.Debug("Abilities", $"Abyssal beam origin={origin} aimPoint={aimPoint} " +
-                $"dir={direction} damage={body.damage * damageCoefficient:0.#}");
+                $"dir={direction} damage={body.damage * damageCoefficient * ritualMultiplier:0.#}");
             ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
                 Quaternion.LookRotation(direction), body.gameObject,
-                body.damage * damageCoefficient, 0f,
+                body.damage * damageCoefficient * ritualMultiplier, 0f,
                 body.RollCrit(), DamageColorIndex.Default, null,
                 TerminusTuning.AbyssalAxeBeamSpeed);
         }
@@ -212,10 +213,11 @@ namespace TerminusSurvivor.Modules
                 ? direction.normalized : body.gameObject.transform.forward;
             if (normalized.sqrMagnitude < 0.0001f)
                 normalized = body.gameObject.transform.forward;
-            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={normalized} damage={body.damage * damageCoefficient:0.#}");
+            float ritualMultiplier = TerminusAbyssalEmpowering.RitualDamageMultiplier(body);
+            Log.Debug("Abilities", $"Abyssal beam origin={origin} dir={normalized} damage={body.damage * damageCoefficient * ritualMultiplier:0.#}");
             ProjectileManager.instance.FireProjectile(AbyssalBeamPrefab, origin,
                 Quaternion.LookRotation(normalized), body.gameObject,
-                body.damage * damageCoefficient, 0f,
+                body.damage * damageCoefficient * ritualMultiplier, 0f,
                 body.RollCrit(), DamageColorIndex.Default, null,
                 TerminusTuning.AbyssalAxeBeamSpeed);
         }

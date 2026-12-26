@@ -187,10 +187,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
                 "ramping damage eats health and shields until healing cannot keep up. " +
                 "Restoring energy while already full of energy and not empowered fills the purple " +
-                "<style=cIsUtility>Abyssal Overcharge</style> bar. A full bar grants this state for " +
+                "<style=cIsUtility>Abyssal Overcharge</style> bar. " +
+                $"With <style=cIsUtility>Power Siphon</style> equipped, a full bar grants this state for " +
                 $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, " +
-                "drains the bar by " + $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, " +
-                "and ends normally without a ritual explosion.</style>");
+                $"drains the bar by {Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, " +
+                "and ends normally without a ritual explosion. " +
+                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the bar does not auto-trigger. " +
+                $"Instead the ritual spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for that window: " +
+                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ gives +{Percent(TerminusTuning.AbyssalRitualOverchargeLowDamageBonus)} damage " +
+                $"and +{Percent(TerminusTuning.AbyssalRitualOverchargeLowMoveSpeedBonus)} move speed; 100% gives " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighDamageBonus)} damage and " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus)} move speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +

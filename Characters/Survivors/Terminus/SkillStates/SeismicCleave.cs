@@ -314,7 +314,8 @@ namespace TerminusSurvivor.SkillStates
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = damageStat * coefficient,
+                baseDamage = damageStat * coefficient *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                 baseForce = 0f,
                 radius = radius,
                 position = position,
@@ -344,7 +345,8 @@ namespace TerminusSurvivor.SkillStates
             if (isAuthority && TerminusAbyssalEmpowering.IsEmpowered(characterBody))
             {
                 Networking.NetServerActions.SendDelayedSphere(characterBody, position, radius * 1.15f,
-                    damageStat * coefficient * TerminusTuning.AbyssalSecondSlamDamageFraction,
+                    damageStat * coefficient * TerminusTuning.AbyssalSecondSlamDamageFraction *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                     0.35f, false);
             }
             TerminusEffects.Spawn(TerminusEffects.ShatterfallImpact, position,
@@ -505,7 +507,8 @@ namespace TerminusSurvivor.SkillStates
                 {
                     attacker = gameObject,
                     inflictor = gameObject,
-                    baseDamage = damageStat * TerminusTuning.AxeDamageCoefficient,
+                    baseDamage = damageStat * TerminusTuning.AxeDamageCoefficient *
+                        TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                     radius = 0.1f,
                     position = health.body.corePosition,
                     procCoefficient = TerminusTuning.AxeProcCoefficient,

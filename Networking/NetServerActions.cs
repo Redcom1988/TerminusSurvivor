@@ -69,8 +69,8 @@ namespace TerminusSurvivor.Networking
                 case 9: // OathCounter
                     w.Write(position);
                     break;
-                case 10: // AbyssalEmpowering
-                    w.Write(b1);
+                case 10: // AbyssalEmpowering (bool + ritual overcharge tier)
+                    w.Write(b1); w.Write(i1);
                     break;
                 default:
                     w.Write(targetNetId); w.Write(position); w.Write(forward);
@@ -113,7 +113,7 @@ namespace TerminusSurvivor.Networking
                     position = r.ReadVector3();
                     break;
                 case 10:
-                    b1 = r.ReadBoolean();
+                    b1 = r.ReadBoolean(); i1 = r.ReadInt32();
                     break;
                 default:
                     targetNetId = r.ReadNetworkId(); position = r.ReadVector3(); forward = r.ReadVector3();
@@ -207,11 +207,12 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendAbyssalEmpowering(CharacterBody body, bool value)
+        public static void SendAbyssalEmpowering(CharacterBody body, bool value, int ritualTier = 0)
         {
             NetServerActions msg = Make(10, body);
             if (msg == null) return;
             msg.b1 = value;
+            msg.i1 = Mathf.Clamp(ritualTier, 0, 2);
             msg.SendOrApply();
         }
 
@@ -492,7 +493,14 @@ namespace TerminusSurvivor.Networking
                 }
                 case 10:
                 {
+                    TerminusAbyssalEmpowering.SetRitualOverchargeTier(body, b1 ? i1 : 0);
                     TerminusAbyssalEmpowering.SetEmpowered(body, b1);
+                    if (b1 && i1 > 0)
+                    {
+                        TerminusAbyssalEnergyMeter meter = body.GetComponent<TerminusAbyssalEnergyMeter>();
+                        if (meter)
+                            meter.ClearOvercharge();
+                    }
                     break;
                 }
                 case 11:

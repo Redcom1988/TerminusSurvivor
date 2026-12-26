@@ -22,6 +22,7 @@ namespace TerminusSurvivor.Components
         public int undyingPermanentStacks;
         public int undyingStageStacks;
         public bool abyssalEmpowering;
+        public int abyssalRitualOverchargeTier;
         // Guards the stage-start roll so it runs once per stage even when
         // bodies spawn before or after Stage.onStageStartGlobal.
         string lastStageKey = string.Empty;

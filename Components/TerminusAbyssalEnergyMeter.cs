@@ -230,6 +230,9 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body)
                 return;
+            // With Abyssal Ritual equipped, only the ritual starts empowerment.
+            if (TerminusAbyssalEmpowering.IsAbyssalRitualEquipped(body))
+                return;
             TerminusAbyssalEmpowering empowering = body.GetComponent<TerminusAbyssalEmpowering>();
             if (!empowering || TerminusAbyssalEmpowering.IsEmpowered(body) || empowering.OverchargeActive)
                 return;

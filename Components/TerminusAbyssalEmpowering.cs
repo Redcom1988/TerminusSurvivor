@@ -73,7 +73,60 @@ namespace TerminusSurvivor.Components
                 return;
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state && state.abyssalEmpowering)
+            {
                 body.AddBuff(TerminusBuffs.AbyssalEmpowering);
+                SetRitualOverchargeTier(body, state.abyssalRitualOverchargeTier);
+            }
+        }
+
+        /// <summary>True when Abyssal Ritual is the chosen Special (base skill, even while transformed).</summary>
+        public static bool IsAbyssalRitualEquipped(CharacterBody target)
+        {
+            GenericSkill special = target && target.skillLocator ? target.skillLocator.special : null;
+            SkillDef def = special ? (special.baseSkill ? special.baseSkill : special.skillDef) : null;
+            return def && def.skillNameToken ==
+                Survivors.Terminus.TerminusSurvivor.TokenPrefix + "RITUAL_NAME";
+        }
+
+        /// <summary>0 = no ritual bonus, 1 = 50%+ Overcharge, 2 = full Overcharge.</summary>
+        public static int RitualOverchargeTier(CharacterBody target)
+        {
+            if (!target || !TerminusBuffs.RitualOvercharge)
+                return 0;
+            return Mathf.Clamp(target.GetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex), 0, 2);
+        }
+
+        public static void SetRitualOverchargeTier(CharacterBody target, int tier)
+        {
+            if (!target)
+                return;
+            tier = Mathf.Clamp(tier, 0, 2);
+            TerminusPersistentState state = TerminusPersistentState.Ensure(target);
+            if (state)
+                state.abyssalRitualOverchargeTier = tier;
+            if (NetworkServer.active && TerminusBuffs.RitualOvercharge)
+                target.SetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex, tier);
+            target.MarkAllStatsDirty();
+        }
+
+        public static float RitualDamageMultiplier(CharacterBody target)
+        {
+            int tier = RitualOverchargeTier(target);
+            if (tier >= 2)
+                return 1f + TerminusTuning.AbyssalRitualOverchargeHighDamageBonus;
+            if (tier >= 1)
+                return 1f + TerminusTuning.AbyssalRitualOverchargeLowDamageBonus;
+            return 1f;
+        }
+
+        public static float RitualMoveSpeedBonus(CharacterBody target)
+        {
+            int tier = RitualOverchargeTier(target);
+            if (tier >= 2)
+                return TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus;
+            if (tier >= 1)
+                return TerminusTuning.AbyssalRitualOverchargeLowMoveSpeedBonus;
+            return 0f;
         }
 
         public static bool IsEmpowered(CharacterBody target)
@@ -87,12 +140,21 @@ namespace TerminusSurvivor.Components
             if (!NetworkServer.active || !target || !TerminusBuffs.AbyssalEmpowering)
                 return;
             TerminusPersistentState state = TerminusPersistentState.Ensure(target);
-            if (state && persist)
-                state.abyssalEmpowering = value;
+            if (state)
+            {
+                if (persist)
+                    state.abyssalEmpowering = value;
+                if (!value)
+                    state.abyssalRitualOverchargeTier = 0;
+            }
             if (value)
                 target.AddBuff(TerminusBuffs.AbyssalEmpowering);
             else
+            {
                 target.RemoveBuff(TerminusBuffs.AbyssalEmpowering);
+                if (NetworkServer.active && TerminusBuffs.RitualOvercharge)
+                    target.SetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex, 0);
+            }
             target.MarkAllStatsDirty();
             Log.Debug("Abilities", $"Abyssal Empowering={(value ? "on" : "off")}" +
                 (persist ? string.Empty : " (temporary)"));
@@ -112,6 +174,7 @@ namespace TerminusSurvivor.Components
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state)
                 state.abyssalEmpowering = false;
+            SetRitualOverchargeTier(body, 0);
             overchargeActive = true;
             temporaryActive = true;
             temporaryRemaining = Mathf.Max(0.1f, duration);
@@ -271,7 +334,8 @@ namespace TerminusSurvivor.Components
             {
                 attacker = owner.gameObject,
                 inflictor = owner.gameObject,
-                baseDamage = owner.damage * TerminusTuning.AbyssalSecondaryBurstDamageCoefficient,
+                baseDamage = owner.damage * TerminusTuning.AbyssalSecondaryBurstDamageCoefficient *
+                    RitualDamageMultiplier(owner),
                 baseForce = 0f,
                 radius = radius,
                 position = position,

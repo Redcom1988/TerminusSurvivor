@@ -308,7 +308,8 @@ namespace TerminusSurvivor.SkillStates
             {
                 attacker = gameObject,
                 inflictor = gameObject,
-                baseDamage = damageStat * damageCoefficient,
+                baseDamage = damageStat * damageCoefficient *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                 baseForce = 0f,
                 radius = radius,
                 position = position,
@@ -409,7 +410,8 @@ namespace TerminusSurvivor.SkillStates
                     LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
                 System.Collections.Generic.HashSet<HealthComponent> lineDamaged =
                     new System.Collections.Generic.HashSet<HealthComponent>();
-                float lineDamage = damageStat * damageCoefficient * 0.5f;
+                float lineDamage = damageStat * damageCoefficient * 0.5f *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody);
                 bool lineCrit = RollCrit();
                 for (int i = 0; i < lineHits.Length; i++)
                 {
@@ -446,12 +448,15 @@ namespace TerminusSurvivor.SkillStates
             {
                 float echoRadius = radius * TerminusTuning.AbyssalAftershockRadiusMultiplier;
                 Networking.NetServerActions.SendDelayedSphere(characterBody, position, echoRadius,
-                    damageStat * damageCoefficient * TerminusTuning.AbyssalFaultLineRepeatDamageFraction,
+                    damageStat * damageCoefficient * TerminusTuning.AbyssalFaultLineRepeatDamageFraction *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                     0.45f, crush);
             }
 
             Networking.NetServerActions.SendSlam(characterBody, position, radius, stunDuration,
-                totalHits, crushKills, crush, false, damageStat * damageCoefficient);
+                totalHits, crushKills, crush, false,
+                damageStat * damageCoefficient *
+                TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody));
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

@@ -320,6 +320,13 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalOverchargeMax = 100f;
         public static float AbyssalOverchargeGainMultiplier = 0.25f;
         public static float AbyssalOverchargeDrainPerSecond = 12f;
+        // Abyssal Ritual spends the purple bar at 50%+ for a stronger window.
+        public static float AbyssalRitualOverchargeMinFraction = 0.5f;
+        public static float AbyssalRitualOverchargeHighFraction = 1f;
+        public static float AbyssalRitualOverchargeLowDamageBonus = 0.1f;
+        public static float AbyssalRitualOverchargeLowMoveSpeedBonus = 0.1f;
+        public static float AbyssalRitualOverchargeHighDamageBonus = 0.2f;
+        public static float AbyssalRitualOverchargeHighMoveSpeedBonus = 0.2f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
         public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;

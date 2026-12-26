@@ -161,7 +161,8 @@ namespace TerminusSurvivor.SkillStates
                 position = origin,
                 rotation = Quaternion.LookRotation(direction),
                 owner = gameObject,
-                damage = damageStat * coefficient,
+                damage = damageStat * coefficient *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(characterBody),
                 force = 0f,
                 crit = RollCrit(),
                 damageColorIndex = DamageColorIndex.Default,

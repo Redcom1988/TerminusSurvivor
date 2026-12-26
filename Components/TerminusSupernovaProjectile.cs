@@ -55,13 +55,17 @@ namespace TerminusSurvivor.Components
             ProjectileDamage supernovaDamage = GetComponent<ProjectileDamage>();
             if (ownerBody && supernovaDamage && ownerBody.damage > 0.01f)
             {
-                float coefficient = supernovaDamage.damage / ownerBody.damage;
+                float coefficient = supernovaDamage.damage / (ownerBody.damage *
+                    TerminusAbyssalEmpowering.RitualDamageMultiplier(ownerBody));
                 if (decimation)
                     coefficient /= Mathf.Max(0.01f, TerminusTuning.SupernovaDecimationProjectileScale);
                 int estimatedCharges = Mathf.Max(0, Mathf.RoundToInt(
                     (coefficient - TerminusTuning.SupernovaDamageCoefficient) /
                     Mathf.Max(0.01f, TerminusTuning.SupernovaDamagePerCharge)));
-                if (estimatedCharges > charges)
+                // The 5-bit combo count is exact up to 31 charges. Only trust
+                // the damage estimate for larger stacks.
+                if (estimatedCharges > Projectiles.ComboChargeMask &&
+                    estimatedCharges > charges)
                     charges = estimatedCharges;
             }
 
