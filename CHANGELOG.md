@@ -2,6 +2,13 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.18 - Rift Step uses Power Siphon channel loop and land sound
+
+- Version 0.16.18.
+- Rift Step no longer uses the Reanimate/ultimate sound events.
+- Channel audio is now the Power Siphon loop (`Play_lazarus_sp_powersiphon_loop_play`) from disassembly through the hidden travel, stopped at arrival.
+- Arrival plays `Play_lazarus_mvt_land_play` when reassembly starts.
+
 ## 0.16.17 - Abyssal bonus effects refund energy and charge; shorter Abyssal Ritual description
 
 - Version 0.16.17.

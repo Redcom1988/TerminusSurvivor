@@ -78,6 +78,7 @@ namespace TerminusSurvivor.Modules
         };
         internal static string[] JumpEvents = { "Play_lazarus_mvt_jump_play", "Play_lazarus_mvt_jump_play_02" };
         internal static string[] LandEvents = { "Play_lazarus_mvt_land_play", "Play_lazarus_mvt_land_play_02" };
+        internal static string[] RiftLandEvents = { "Play_lazarus_mvt_land_play" };
         internal static string[] ArmorHeavyEvents = { "Play_lazarus_mvt_armor_heavy_play" };
 
         internal static void Init()
@@ -281,6 +282,8 @@ namespace TerminusSurvivor.Modules
             Play(body, JumpEvents, position);
         internal static void PlayLand(CharacterBody body, Vector3 position, float verticalMomentum) =>
             Play(body, LandEvents, position, 1f, verticalMomentum);
+        internal static void PlayRiftLand(CharacterBody body, Vector3 position) =>
+            Play(body, RiftLandEvents, position, 1f, 100f);
         internal static void PlayArmorHeavy(CharacterBody body, Vector3 position, float volumeMultiplier = 1f) =>
             Play(body, ArmorHeavyEvents, position, volumeMultiplier);
 

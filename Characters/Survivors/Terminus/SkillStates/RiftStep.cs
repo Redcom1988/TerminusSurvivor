@@ -37,6 +37,7 @@ namespace TerminusSurvivor.SkillStates
         bool targetOccluded;
         float indicatorDiameter;
         GameObject indicator;
+        GameObject siphonLoop;
         Vector3 flatAim;
         readonly System.Collections.Generic.List<Renderer> hiddenRenderers =
             new System.Collections.Generic.List<Renderer>();
@@ -229,8 +230,9 @@ namespace TerminusSurvivor.SkillStates
             // reverse animation, the hidden travel and the reassembly.
             SpawnTravelRocks();
             LockInPlace();
-            if (isAuthority && characterBody)
-                TerminusSounds.PlayUltimateForming(characterBody, startCore);
+            // Channel audio: the Power Siphon loop instead of Reanimate sounds.
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = TerminusSounds.StartSiphonLoop(gameObject);
         }
 
         void LockInPlace()
@@ -265,6 +267,8 @@ namespace TerminusSurvivor.SkillStates
             base.FixedUpdate();
             if (!started)
                 return;
+            if (siphonLoop && characterBody)
+                TerminusSounds.UpdateBodyRtpc(siphonLoop, characterBody);
             if (placing)
             {
                 if (!isAuthority)
@@ -314,7 +318,6 @@ namespace TerminusSurvivor.SkillStates
                             characterDirection.forward = flatAim;
                         }
                         SpawnRiftPulse(startFoot, 1f);
-                        TerminusSounds.PlayUltimateActivation(characterBody, startCore);
                         TriggerDepartureEcho();
                         // Move the invisible body quickly to the node instead of
                         // hard-teleporting, so the camera follows a fast swipe
@@ -356,6 +359,9 @@ namespace TerminusSurvivor.SkillStates
                 reassembling = true;
                 DestroyIndicator();
                 RestoreRenderers();
+                TerminusSounds.StopSiphonLoop(siphonLoop);
+                siphonLoop = null;
+                TerminusSounds.PlayRiftLand(characterBody, targetFoot);
                 SpawnRiftPulse(targetFoot, 1f);
                 TerminusModelAnimator.Play(characterBody, "FullBody, Override",
                     "UltExplode", 0.05f);
@@ -620,6 +626,8 @@ namespace TerminusSurvivor.SkillStates
             DestroyIndicator();
             ClearTravelRocks();
             RestoreRenderers();
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = null;
             if (started)
             {
                 if (!placing)
@@ -634,6 +642,8 @@ namespace TerminusSurvivor.SkillStates
         {
             ClearTravelRocks();
             RestoreRenderers();
+            TerminusSounds.StopSiphonLoop(siphonLoop);
+            siphonLoop = null;
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
