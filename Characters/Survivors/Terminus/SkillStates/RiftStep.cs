@@ -493,6 +493,8 @@ namespace TerminusSurvivor.SkillStates
                 attackerFiltering = AttackerFiltering.NeverHitSelf
             }.Fire();
             SlowEnemies(explosionPosition, radius, team, TerminusTuning.AbyssalRiftSlowDuration);
+            TerminusFleeting.Apply(characterBody, radius, sizeScale,
+                TerminusTuning.AbyssalRiftSlowDuration);
             GameObject slamEffect = TerminusEffects.AbyssalSlamFor(characterBody);
             if (slamEffect)
                 TerminusEffects.Spawn(slamEffect, explosionPosition, Quaternion.identity, radius);
@@ -542,6 +544,8 @@ namespace TerminusSurvivor.SkillStates
                 crit = false
             }.Fire();
             PullAndSlowEnemies(startCore, radius, team, TerminusTuning.AbyssalRiftSlowDuration);
+            TerminusFleeting.Apply(characterBody, radius, sizeScale,
+                TerminusTuning.AbyssalRiftSlowDuration);
             GameObject effect = TerminusEffects.AbyssalDismissalExplosionFor(characterBody);
             if (effect)
                 TerminusEffects.Spawn(effect, startCore, Quaternion.identity,

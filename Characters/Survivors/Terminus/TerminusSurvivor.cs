@@ -97,7 +97,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
                 "This revive ignores healing reduction. Restoring Abyssal Energy while already full and not empowered fills the purple " +
-                "<style=cIsUtility>Abyssal Overcharge</style> bar.");
+                "<style=cIsUtility>Abyssal Overcharge</style> bar. A full bar triggers <style=cIsUtility>Abyssal Empowering</style>; " +
+                "<style=cIsUtility>Abyssal Ritual</style> instead spends the bar on <style=cIsUtility>Ritual Boons</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
@@ -136,7 +137,8 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and drained by Abyssal Empowering. " +
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and drained at " +
+                $"{Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)}/s while Abyssal Empowering is active. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction)} of max energy. " +
                 "Special stock increases capacity and recharge.</style>");
 
@@ -164,11 +166,11 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "RIFT_NAME", "Rift Step");
             Modules.Language.Add(TokenPrefix + "RIFT_DESCRIPTION",
-                $"Mark a ground node where you aim within <style=cIsUtility>{Number(TerminusTuning.AbyssalRiftRange)}m</style>. " +
-                "Disassemble, teleport to the node, then reassemble, dealing " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient)} damage</style> in a " +
+                $"Mark a ground node within <style=cIsUtility>{Number(TerminusTuning.AbyssalRiftRange)}m</style>. " +
+                "Disassemble into nature and reassemble at the marked area, dealing " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient)} damage</style> in an " +
                 $"<style=cIsDamage>{Number(TerminusTuning.AbyssalRiftRadius)}m</style> area. " +
-                $"Enemies hit are <style=cIsHealth>slowed</style> for {Number(TerminusTuning.AbyssalRiftSlowDuration)}s.");
+                $"Enemies hit are <style=cIsUtility>grounded</style> and <style=cIsHealth>slowed</style> for {Number(TerminusTuning.AbyssalRiftSlowDuration)}s.");
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
@@ -181,32 +183,37 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsUtility>Abyssal Energy</style> drain or health loss if energy is empty. " +
                 "Reactivating while empowered triggers an AOE explosion dealing " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style>.");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_OVERCHARGE",
+            string abyssalOverchargeKeyword =
                 "<style=cKeywordName>Abyssal Overcharge</style><style=cSub>Restoring <style=cIsUtility>Abyssal Energy</style> while already full and not empowered fills the purple bar. " +
-                $"With <style=cIsUtility>Power Siphon</style> equipped, a full bar grants <style=cIsUtility>Abyssal Empowering</style> for " +
+                $"A full bar grants <style=cIsUtility>Abyssal Empowering</style> for " +
                 $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, drains the bar by " +
                 $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, and ends normally without a ritual explosion. " +
-                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the bar does not auto-trigger. " +
-                $"Instead the ritual spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for Ritual Boons. " +
-                "Partial overcharge is saved on the master.</style>");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
+                $"<style=cIsUtility>Abyssal Ritual</style> does not auto-trigger from the bar; it spends " +
+                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for <style=cIsUtility>Ritual Boons</style>. " +
+                "Partial overcharge is saved on the master.</style>";
+            string abyssalEmpoweringKeyword =
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
                 $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
                 "ramping damage eats health and shields until healing cannot keep up. " +
                 "While active, <style=cIsUtility>Abyssal Overcharge</style> cannot fill. " +
-                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the purple bar does not auto-trigger.</style>");
+                "<style=cIsUtility>Abyssal Ritual</style> does not auto-trigger from the purple bar.</style>";
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_OVERCHARGE", abyssalOverchargeKeyword);
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING", abyssalEmpoweringKeyword);
+            // PassiveSkill has one keyword slot, so the Reanimate passive shows both blocks.
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_PASSIVE",
+                abyssalOverchargeKeyword + "\n" + abyssalEmpoweringKeyword);
             Modules.Language.Add(TokenPrefix + "KEYWORD_RITUAL_BOONS",
-                "<style=cKeywordName>Ritual Boons</style><style=cSub>With <style=cIsUtility>Abyssal Ritual</style> equipped, " +
-                $"finishing the ritual with {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ <style=cIsUtility>Abyssal Overcharge</style> " +
+                "<style=cKeywordName>Ritual Boons</style><style=cSub>Finishing <style=cIsUtility>Abyssal Ritual</style> with " +
+                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ <style=cIsUtility>Abyssal Overcharge</style> " +
                 "consumes the whole purple bar and grants bonuses for that empowered window. " +
                 $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)} gives " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinMoveSpeedBonus)} move speed and " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus)} damage, scaling linearly to " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus)} move speed and " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxDamageBonus)} damage at 100%. " +
-                "These stack with the base +20% empowered move speed. The Dismissal explosion does not get the damage bonus.</style>");
+                "The Dismissal explosion does not get the damage bonus.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
@@ -1050,7 +1057,8 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             RiftStepDef = CreateUtilitySkill("TerminusRiftStep",
                 TokenPrefix + "RIFT_NAME", TokenPrefix + "RIFT_DESCRIPTION",
-                typeof(RiftStep), TerminusTuning.AbyssalRiftCooldown, utilityIcon);
+                typeof(RiftStep), TerminusTuning.AbyssalRiftCooldown, utilityIcon,
+                "KEYWORD_GROUNDING");
             // Start Rift Step recharge after the teleport/reassembly finishes,
             // not while the player is still holding the placement.
             RiftStepDef.beginSkillCooldownOnSkillEnd = true;
@@ -1058,7 +1066,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
                 typeof(AbyssalRitual), TerminusTuning.AbyssalRitualCooldown, specialIcon, true,
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_OVERCHARGE", "KEYWORD_RITUAL_BOONS", "KEYWORD_SIPHON");
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_RITUAL_BOONS", "KEYWORD_SIPHON");
             // Cooldown is the minimum empowered time and the lockout after ending it.
             AbyssalRitualDef.baseRechargeInterval = TerminusTuning.AbyssalRitualCooldown;
             AbyssalRitualDef.requiredStock = 1;
@@ -1069,7 +1077,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             PowerSiphonDef = CreateSpecialSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
-                typeof(PowerSiphon), 1f, specialIcon, true, "KEYWORD_SIPHON", "KEYWORD_ABYSSAL_OVERCHARGE");
+                typeof(PowerSiphon), 1f, specialIcon, true, "KEYWORD_SIPHON");
 
             RegisterSkillTransforms();
 
@@ -1103,6 +1111,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 enabled = true,
                 skillNameToken = TokenPrefix + "PASSIVE_NAME",
                 skillDescriptionToken = TokenPrefix + "PASSIVE_DESCRIPTION",
+                keywordToken = TokenPrefix + "KEYWORD_ABYSSAL_PASSIVE",
                 icon = passiveIcon
             };
         }
@@ -1228,7 +1237,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SkillDef rift = TerminusSkillTransforms.Create(RiftStepDef,
                 "TerminusAbyssalRiftStep",
                 TokenPrefix + "RIFT_EMPOWERED_NAME", TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
-                Keywords());
+                Keywords("KEYWORD_GROUNDING"));
             TerminusSkillTransforms.Register(RiftStepDef, rift);
             SkillDef dismissal = TerminusSkillTransforms.Create(AbyssalRitualDef,
                 "TerminusAbyssalDismissal",

@@ -2,6 +2,16 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.23 - Passive Abyssal keywords, cleaner keyword text, Rift Step grounding and description
+
+- Version 0.16.23.
+- Reanimate passive now uses `PassiveSkill.keywordToken` with a combined **Abyssal Overcharge + Abyssal Empowering** keyword (`KEYWORD_ABYSSAL_PASSIVE`), so players see how the purple bar and empowered state work without using Abyssal Ritual. The passive description also states that a full bar triggers Abyssal Empowering and that Abyssal Ritual spends it for Ritual Boons.
+- Removed the Abyssal Overcharge keyword from Abyssal Ritual and Power Siphon skill keyword lists; it now lives on the Reanimate passive. Abyssal Ritual keeps Abyssal Empowering, Ritual Boons and Abyssal Energy.
+- Removed "With Power Siphon equipped" and "With Abyssal Ritual equipped" wording from the Abyssal keywords, and removed the stacking sentence from Ritual Boons.
+- Abyssal Energy keyword now says energy is drained at 7/s while Abyssal Empowering is active.
+- Rift Step description rewritten: "Mark a ground node within 60m. Disassemble into nature and reassemble at the marked area, dealing 400% damage in an 8m area. Enemies hit are grounded and slowed for 3s."
+- Rift Step arrival and empowered departure rupture now ground enemies for 3s (same 3s slow duration). Added the Grounding keyword to Rift Step and Abyssal Rift Step.
+
 ## 0.16.22 - Dismissal no extra damage, linear Ritual Boons from 25%, base empowered speed, Ritual Boons keyword
 
 - Version 0.16.22.
