@@ -131,6 +131,20 @@ namespace TerminusSurvivor.Modules
                         damageInfo.damage *= 1f - Mathf.Clamp01(
                             TerminusTuning.AbyssalRitualDamageReduction);
                 }
+                else if (self.body)
+                {
+                    // Post-kneel protection lingers for a short time and fades.
+                    TerminusAbyssalEmpowering linger =
+                        self.body.GetComponent<TerminusAbyssalEmpowering>();
+                    if (linger && linger.RitualLingerRemaining > 0f)
+                    {
+                        float duration = Mathf.Max(0.01f,
+                            TerminusTuning.AbyssalRitualLingerDuration);
+                        float lingeringReduction = TerminusTuning.AbyssalRitualDamageReduction *
+                            Mathf.Clamp01(linger.RitualLingerRemaining / duration);
+                        damageInfo.damage *= 1f - Mathf.Clamp01(lingeringReduction);
+                    }
+                }
                 if (oathKneeling)
                 {
                     damageInfo.force = Vector3.zero;

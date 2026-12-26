@@ -2,6 +2,17 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.21 - Abyssal Ritual protection, rise push, Crush Rift range, keyword and override text
+
+- Version 0.16.21.
+- Abyssal Ritual kneel damage reduction increased from 50% to **70%** (`AbyssalRitualDamageReduction = 0.7`).
+- Post-kneel protection now lingers for **2s** after the ritual completes and fades linearly to 0 (`AbyssalRitualLingerDuration = 2`).
+- Finishing Abyssal Ritual (starting empowerment) now pushes nearby enemies back: 8m radius scaled by size, 1400 outward force plus 400 upward force. Dismissal does not push.
+- **Crush** now increases Rift Step range to **90m** (`AbyssalRiftCrushRangeMultiplier = 1.5`); the Crush description states it.
+- Moved the Abyssal bonus effect energy/charge refund text out of the Abyssal Empowering keyword and into each empowered override skill description that has a bonus effect (beams, Burst, Rupture, aftershocks, Rift departure rupture).
+- Added a separate **Abyssal Overcharge** keyword with the full purple bar rules. It is shown on both Abyssal Ritual and Power Siphon; the Abyssal Empowering keyword now states that Overcharge cannot fill while empowered and that Abyssal Ritual uses the bar for extra bonuses instead of auto-triggering.
+- Reanimate passive description now mentions the Abyssal Overcharge bar.
+
 ## 0.16.20 - Reanimate ignores healing reduction; Undying Vitality base-health scaling to 9999 stacks
 
 - Version 0.16.20.

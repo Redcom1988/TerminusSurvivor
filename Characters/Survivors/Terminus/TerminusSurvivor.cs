@@ -96,7 +96,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
-                "This revive ignores healing reduction.");
+                "This revive ignores healing reduction. Restoring Abyssal Energy while already full and not empowered fills the purple " +
+                "<style=cIsUtility>Abyssal Overcharge</style> bar.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
@@ -174,31 +175,31 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Kneel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> pledging allegiance to the abyss. " +
                 "Unable to move, attack, be stunned, or knocked back, but take " +
                 $"<style=cIsHealth>{Percent(1f - TerminusTuning.AbyssalRitualDamageReduction)} less damage</style> during it. " +
-                "Upon rising, temporarily tap into the abyssal power, <style=cIsUtility>empowering</style> your other abilities in exchange for " +
+                $"Upon rising, the protection lingers for <style=cIsHealth>{Number(TerminusTuning.AbyssalRitualLingerDuration)}s</style>, " +
+                "nearby enemies are pushed back, and you temporarily tap into the abyssal power, " +
+                "<style=cIsUtility>empowering</style> your other abilities in exchange for " +
                 $"<style=cIsUtility>Abyssal Energy</style> drain or health loss if energy is empty. " +
                 "Reactivating while empowered triggers an AOE explosion dealing " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style>.");
-            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
-                "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
-                $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
-                $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
-                $"Abyssal bonus effects restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} " +
-                $"max <style=cIsUtility>Abyssal Energy</style> and {Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} " +
-                "<style=cIsUtility>Calamity Charge</style> per enemy hit, stacking with direct hits. " +
-                $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
-                "ramping damage eats health and shields until healing cannot keep up. " +
-                "Restoring energy while already full of energy and not empowered fills the purple " +
-                "<style=cIsUtility>Abyssal Overcharge</style> bar. " +
-                $"With <style=cIsUtility>Power Siphon</style> equipped, a full bar grants this state for " +
-                $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, " +
-                $"drains the bar by {Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, " +
-                "and ends normally without a ritual explosion. " +
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_OVERCHARGE",
+                "<style=cKeywordName>Abyssal Overcharge</style><style=cSub>Restoring <style=cIsUtility>Abyssal Energy</style> while already full and not empowered fills the purple bar. " +
+                $"With <style=cIsUtility>Power Siphon</style> equipped, a full bar grants <style=cIsUtility>Abyssal Empowering</style> for " +
+                $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, drains the bar by " +
+                $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, and ends normally without a ritual explosion. " +
                 "With <style=cIsUtility>Abyssal Ritual</style> equipped, the bar does not auto-trigger. " +
                 $"Instead the ritual spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for that window: " +
                 $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ gives +{Percent(TerminusTuning.AbyssalRitualOverchargeLowDamageBonus)} damage " +
                 $"and +{Percent(TerminusTuning.AbyssalRitualOverchargeLowMoveSpeedBonus)} move speed; 100% gives " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighDamageBonus)} damage and " +
-                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus)} move speed.</style>");
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus)} move speed. Partial overcharge is saved on the master.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
+                "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
+                $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
+                $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
+                $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
+                "ramping damage eats health and shields until healing cannot keep up. " +
+                "While active, <style=cIsUtility>Abyssal Overcharge</style> cannot fill. " +
+                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the purple bar does not auto-trigger; the ritual spends it for extra bonuses.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
@@ -209,17 +210,23 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_NAME", "Abyssal Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
                 $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
-                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits.");
+                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. " +
+                $"Beam hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_NAME", "Abyssal Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
                 $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalSeismicCleaveBeamDamageCoefficient)} damage</style> " +
                 "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. The slam echoes after a short delay for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondSlamDamageFraction)}</style> damage.");
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondSlamDamageFraction)}</style> damage. " +
+                $"Beam and echo hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_NAME", "Abyssal Calamity Bullet");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
                 "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area.");
+                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area. " +
+                $"Burst hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_RUPTURE",
                 "<style=cKeywordName>Abyssal Rupture</style><style=cSub>Empowered Calamity Blast explosions collapse again for " +
                 $"{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage in a " +
@@ -230,19 +237,25 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "Explosion also collapses into an <style=cIsDamage>Abyssal Rupture</style> for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage</style> " +
                 $"in a {Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling enemies in and slowing them for " +
-                $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s.");
+                $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s. " +
+                $"Rupture hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_NAME", "Abyssal Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
                 "The slam also sends an abyssal aftershock for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage " +
                 $"in a {Number(TerminusTuning.AbyssalAftershockRadiusMultiplier)}x radius after a short delay. " +
                 "<style=cIsUtility>Crush</style> slam also echoes for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage.");
+                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. " +
+                $"Aftershock hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_NAME", "Abyssal Rift Step");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
                 "Leaves an abyssal rupture at the departure point for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient * TerminusTuning.AbyssalRiftEmpoweredEchoFraction)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsHealth>slows</style> enemies and pulls them toward its center.");
+                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsHealth>slows</style> enemies and pulls them toward its center. " +
+                $"Rupture hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
                 "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +
@@ -280,7 +293,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
                 $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
                 "damaging aftershocks that also slow. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
-                $"Rift Step arrival becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> " +
+                $"Rift Step range increases to {Number(TerminusTuning.AbyssalRiftRange * TerminusTuning.AbyssalRiftCrushRangeMultiplier)}m, " +
+                $"and its arrival becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> " +
                 $"for <style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftCrushDamageCoefficient)} damage</style> that pulls, " +
                 "stuns, launches, and sends two slowing shockwaves. Its abyssal departure rupture is unchanged.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
@@ -1038,7 +1052,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
                 typeof(AbyssalRitual), TerminusTuning.AbyssalRitualCooldown, specialIcon, true,
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_SIPHON");
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_OVERCHARGE", "KEYWORD_SIPHON");
             // Cooldown is the minimum empowered time and the lockout after ending it.
             AbyssalRitualDef.baseRechargeInterval = TerminusTuning.AbyssalRitualCooldown;
             AbyssalRitualDef.requiredStock = 1;
@@ -1049,7 +1063,7 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             PowerSiphonDef = CreateSpecialSkill("TerminusPowerSiphon",
                 TokenPrefix + "SPECIAL_NAME", TokenPrefix + "SPECIAL_DESCRIPTION",
-                typeof(PowerSiphon), 1f, specialIcon, true, "KEYWORD_SIPHON");
+                typeof(PowerSiphon), 1f, specialIcon, true, "KEYWORD_SIPHON", "KEYWORD_ABYSSAL_OVERCHARGE");
 
             RegisterSkillTransforms();
 

@@ -90,6 +90,8 @@ namespace TerminusSurvivor.SkillStates
             float extraDistance;
             Ray ray = CameraRigController.ModifyAimRayIfApplicable(aimRay, gameObject, out extraDistance);
             float range = TerminusTuning.AbyssalRiftRange;
+            if (characterBody && TerminusTalent.Has(characterBody, TerminusTalent.Talent.Crush))
+                range *= TerminusTuning.AbyssalRiftCrushRangeMultiplier;
             Vector3 origin = characterBody ? characterBody.corePosition : transform.position;
             Vector3 point = ray.origin + ray.direction * range;
             float bestDistance = float.MaxValue;

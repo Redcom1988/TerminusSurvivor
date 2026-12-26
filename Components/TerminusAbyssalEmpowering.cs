@@ -25,8 +25,65 @@ namespace TerminusSurvivor.Components
         bool lastEmpowered;
         bool temporaryActive;
         bool overchargeActive;
+        float ritualLingerRemaining;
         float temporaryRemaining;
         float empoweredDuration;
+
+        /// <summary>Fading post-kneel protection left after Abyssal Ritual completes.</summary>
+        public float RitualLingerRemaining
+        {
+            get { return ritualLingerRemaining; }
+        }
+
+        public void StartRitualLinger(float duration)
+        {
+            if (!NetworkServer.active)
+                return;
+            ritualLingerRemaining = Mathf.Max(ritualLingerRemaining, Mathf.Max(0f, duration));
+        }
+
+        /// <summary>Pushes enemies around Terminus away when Abyssal Ritual finishes.</summary>
+        public static void RitualRisePush(CharacterBody body)
+        {
+            if (!NetworkServer.active || !body)
+                return;
+            float radius = TerminusTuning.AbyssalRitualRisePushRadius *
+                TerminusSeethingRage.RangeScaleFactor(body);
+            Vector3 origin = body.corePosition;
+            TeamIndex team = body.teamComponent ? body.teamComponent.teamIndex : TeamIndex.Player;
+            Collider[] hits = Physics.OverlapSphere(origin, radius,
+                LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            System.Collections.Generic.HashSet<HealthComponent> seen =
+                new System.Collections.Generic.HashSet<HealthComponent>();
+            int pushed = 0;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                HurtBox hurtBox = hits[i] ? hits[i].GetComponent<HurtBox>() : null;
+                HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
+                if (!health || !health.body || !health.alive || health == body.healthComponent ||
+                    seen.Contains(health))
+                    continue;
+                if (health.body.teamComponent && health.body.teamComponent.teamIndex == team)
+                    continue;
+                if (!FriendlyFireManager.ShouldSplashHitProceed(health, team))
+                    continue;
+                seen.Add(health);
+                CharacterMotor motor = health.body.characterMotor;
+                if (!motor)
+                    continue;
+                Vector3 push = health.body.corePosition - origin;
+                push.y = 0f;
+                if (push.sqrMagnitude < 0.01f)
+                    push = body.gameObject.transform.forward;
+                push.y = 0f;
+                push = push.sqrMagnitude > 0.0001f ? push.normalized : Vector3.forward;
+                Vector3 force = push * TerminusTuning.AbyssalRitualRisePushForce +
+                    Vector3.up * TerminusTuning.AbyssalRitualRisePushUpForce;
+                motor.ApplyForce(force, true, false);
+                pushed++;
+            }
+            Log.Debug("Abilities", $"Abyssal Ritual rise push radius={radius:0.##} pushed={pushed}");
+        }
 
         void Awake()
         {
@@ -218,6 +275,9 @@ namespace TerminusSurvivor.Components
         {
             if (!NetworkServer.active || !body)
                 return;
+            if (ritualLingerRemaining > 0f)
+                ritualLingerRemaining = Mathf.Max(0f,
+                    ritualLingerRemaining - Time.fixedDeltaTime);
             if (!IsEmpowered(body))
             {
                 if (overchargeActive)

@@ -501,6 +501,13 @@ namespace TerminusSurvivor.Networking
                         if (meter)
                             meter.ClearOvercharge();
                     }
+                    if (b1)
+                    {
+                        TerminusAbyssalEmpowering emp = body.GetComponent<TerminusAbyssalEmpowering>();
+                        if (emp)
+                            emp.StartRitualLinger(TerminusTuning.AbyssalRitualLingerDuration);
+                        TerminusAbyssalEmpowering.RitualRisePush(body);
+                    }
                     break;
                 }
                 case 11:

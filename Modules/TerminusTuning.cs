@@ -274,6 +274,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRiftCooldown = 8f;
         public static float AbyssalRiftMaxPlaceDuration = 5f;
         public static float AbyssalRiftRange = 60f;
+        public static float AbyssalRiftCrushRangeMultiplier = 1.5f;
         public static float AbyssalRiftDisassembleDuration = 0.9f;
         public static float AbyssalRiftReassembleDuration = 1.1f;
         public static float AbyssalRiftReassembleDelay = 0.2f;
@@ -292,8 +293,14 @@ namespace TerminusSurvivor.Modules
         // Abyssal Ritual and Abyssal Empowering (alternate Special).
         public static float AbyssalRitualDuration = 2.5f;
         public static float AbyssalRitualCooldown = 8f;
-        public static float AbyssalRitualDamageReduction = 0.5f;
+        public static float AbyssalRitualDamageReduction = 0.7f;
         public static float AbyssalRitualPulseInterval = 0.55f;
+        // After the kneel ends, the kneel protection lingers and fades over this time.
+        public static float AbyssalRitualLingerDuration = 2f;
+        // Finishing the ritual pushes nearby enemies back so the rise is safe.
+        public static float AbyssalRitualRisePushRadius = 8f;
+        public static float AbyssalRitualRisePushForce = 1400f;
+        public static float AbyssalRitualRisePushUpForce = 400f;
         // Slow aim turning while kneeling so the channel is less rigid.
         public static float AbyssalRitualTurnSpeed = 240f;
         // Ending Abyssal Empowering is risky: +50% damage taken during the channel,
