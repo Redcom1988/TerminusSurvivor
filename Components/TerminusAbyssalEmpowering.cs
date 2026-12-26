@@ -200,6 +200,16 @@ namespace TerminusSurvivor.Components
                 TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus, t);
         }
 
+        /// <summary>Multiplier for Abyssal Energy drain while empowered. 1 = normal.</summary>
+        public static float RitualEnergyDrainMultiplier(CharacterBody target)
+        {
+            float t = RitualOverchargeScale(target);
+            if (t < 0f)
+                return 1f;
+            float reduction = Mathf.Clamp01(TerminusTuning.AbyssalRitualOverchargeMaxDrainReduction) * t;
+            return 1f - reduction;
+        }
+
         public static bool IsEmpowered(CharacterBody target)
         {
             return target && TerminusBuffs.AbyssalEmpowering &&

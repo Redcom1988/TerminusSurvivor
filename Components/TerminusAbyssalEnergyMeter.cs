@@ -369,7 +369,8 @@ namespace TerminusSurvivor.Components
             }
             if (empowered)
             {
-                meter -= TerminusTuning.AbyssalEmpoweringDrainPerSecond * dt;
+                meter -= TerminusTuning.AbyssalEmpoweringDrainPerSecond *
+                    TerminusAbyssalEmpowering.RitualEnergyDrainMultiplier(body) * dt;
                 if (NetworkServer.active)
                     UpdateAbyssalCurse(dt);
             }

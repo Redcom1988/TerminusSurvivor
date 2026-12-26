@@ -2,6 +2,13 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.25 - Ritual Boons lower empowered Abyssal Energy drain
+
+- Version 0.16.25.
+- Ritual Boons now also reduce Abyssal Energy drain while empowered: 0% at the 25% threshold, scaling linearly to 30% lower drain at 100% (`AbyssalRitualOverchargeMaxDrainReduction = 0.3`). At full bar, drain is 7/s -> 4.9/s.
+- Dismissal remains time-empowered scaling only (no Overcharge burst bonus).
+- Updated the Ritual Boons keyword and README.
+
 ## 0.16.24 - Abyssal Energy keyword shortened
 
 - Version 0.16.24.

@@ -335,6 +335,9 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRitualOverchargeMaxDamageBonus = 0.32f;
         public static float AbyssalRitualOverchargeMinMoveSpeedBonus = 0.10f;
         public static float AbyssalRitualOverchargeMaxMoveSpeedBonus = 0.40f;
+        // At full Overcharge, Ritual Boons also lower Abyssal Energy drain by
+        // this fraction. Scales linearly from 0 at the 25% threshold.
+        public static float AbyssalRitualOverchargeMaxDrainReduction = 0.3f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
         public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;

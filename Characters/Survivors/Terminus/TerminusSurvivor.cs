@@ -210,6 +210,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus)} damage, scaling linearly to " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus)} move speed and " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxDamageBonus)} damage at 100%. " +
+                $"Drain reduction rises from 0% to {Percent(TerminusTuning.AbyssalRitualOverchargeMaxDrainReduction)} at 100%. " +
                 "The Dismissal explosion does not get the damage bonus.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
