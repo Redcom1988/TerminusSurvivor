@@ -2,6 +2,15 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.20 - Reanimate ignores healing reduction; Undying Vitality base-health scaling to 9999 stacks
+
+- Version 0.16.20.
+- Reanimate revival now restores exactly 50% health while ignoring healing multipliers and reductions (Eclipse 5, LowerHealing, Lunar ruin, SojournHealing, etc.) and the HealingDisabled debuff. Abyssal Empowering's ability-healing seal still blocks it.
+- Undying Vitality now adds **flat base health** via `baseHealthAdd` instead of a health% bonus: `+0.025%` of base health per stack (`UndyingHealthFractionPerKillStack = 0.00025`), so health multipliers scale it.
+- Stack cap raised from 500 to **9,999** (about +250% base health at cap).
+- Stage conversion keep fraction lowered from 75% to **50%** (`UndyingStageStackKeepFraction = 0.5`).
+- Updated Reanimate, Undying and Undying Vitality descriptions.
+
 ## 0.16.19 - Abyssal Ritual exclusive trigger and Overcharge ritual bonus
 
 - Version 0.16.19.

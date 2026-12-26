@@ -134,8 +134,9 @@ namespace TerminusSurvivor.Modules
             { "SiphonRefillPerSecond", new[] { 6.25f } },
             { "SiphonVfxScaleMultiplier", new[] { 1f, 1.5f } },
             { "SwingVfxRoll", new[] { 90f } },
-            { "UndyingHealthStackCap", new[] { 200f } },
-            { "UndyingStageStackKeepFraction", new[] { 0.5f } },
+            { "UndyingHealthStackCap", new[] { 200f, 500f } },
+            { "UndyingHealthFractionPerKillStack", new[] { 0.0025f } },
+            { "UndyingStageStackKeepFraction", new[] { 0.5f, 0.75f } },
         };
 
         // 0.6.1 and older could write metadata without fixing old default

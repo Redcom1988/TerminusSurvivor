@@ -6,8 +6,8 @@ using UnityEngine.Networking;
 namespace TerminusSurvivor.Components
 {
     /// <summary>
-    /// Undying kill stacks. Kills during a stage give temporary max health
-    /// stacks. At the start of the next stage, 75% of the stage stacks become
+    /// Undying kill stacks. Kills during a stage give temporary base-health
+    /// stacks. At the start of the next stage, half of the stage stacks become
     /// permanent run stacks. State is stored on the CharacterMaster so it
     /// survives the body respawn on every stage change.
     /// </summary>

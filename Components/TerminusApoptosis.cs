@@ -497,7 +497,7 @@ namespace TerminusSurvivor.Components
             }.Fire();
 
             if (healthComponent)
-                TerminusHealth.HealToFraction(healthComponent, TerminusTuning.EruptionHealFraction);
+                TerminusHealth.HealToFraction(healthComponent, TerminusTuning.EruptionHealFraction, true);
             TerminusAbyssalEnergyMeter.RefundHitEnergy(body, eruptionResult.hitCount);
 
             invulnerabilityTimer = TerminusTuning.EruptionInvulnerability;

@@ -95,7 +95,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"At 100%, lethal damage makes you collapse, then erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
                 $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>.");
+                $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
+                "This revive ignores healing reduction.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
                 "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
@@ -263,14 +264,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "<style=cIsUtility>Abyssal Energy</style> skills. " +
                 $"Charges past {TerminusTuning.MaxCharges} give less armor.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_UNDYING_VITALITY",
-                "<style=cKeywordName>Undying Vitality</style><style=cSub>Each stack grants " +
-                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base max health</style>. " +
+                "<style=cKeywordName>Undying Vitality</style><style=cSub>Each stack adds " +
+                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base health</style> " +
+                "(flat base health, so health multipliers scale it), up to " +
+                $"{TerminusTuning.UndyingHealthStackCap} stacks " +
+                $"(~+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack * TerminusTuning.UndyingHealthStackCap)} base health). " +
                 $"Kills grant stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent at the next stage.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
                 "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and empower " +
                 "<style=cIsUtility>Abyssal Energy</style> skills. Kills grant <style=cIsUtility>Undying Vitality</style> " +
-                "stacks that become permanent after changing stages.");
+                $"stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent after changing stages.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
                 $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +

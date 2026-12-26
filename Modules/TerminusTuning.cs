@@ -19,16 +19,18 @@ namespace TerminusSurvivor.Modules
         // Calamity Charges.
         public static int MaxCharges = 4;
         public static float UndyingArmorPerCharge = 8f;
-        // Abyssal Armor rock VFX (TitanRechargeRocksEffect layers).
+        // Abyssal Armor shield overlay refresh settings (legacy; overlay is continuous).
         public static float AbyssalArmorFxInterval = 3.2f;
         public static float AbyssalArmorFxLife = 4.2f;
         // Kill stacks: normal kill = 1 stack; elites and bosses give more.
-        public static float UndyingHealthFractionPerKillStack = 0.0025f;
+        // Each stack adds this fraction of base health as flat base health,
+        // so it scales with health multipliers. 9999 stacks ~= +250% base health.
+        public static float UndyingHealthFractionPerKillStack = 0.00025f;
         public static int UndyingEliteKillStacks = 4;
         public static int UndyingBossKillStacks = 12;
-        public static int UndyingHealthStackCap = 500;
+        public static int UndyingHealthStackCap = 9999;
         // At stage start, keep this share of stacks gained during the stage.
-        public static float UndyingStageStackKeepFraction = 0.75f;
+        public static float UndyingStageStackKeepFraction = 0.5f;
         // Abyssal Energy synergy for Undying (Power Siphon and Oathbound Counter).
         public static float UndyingAbyssalChargeGainMultiplier = 1.5f;
         public static float UndyingAbyssalDrainMultiplier = 0.8f;

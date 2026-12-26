@@ -434,8 +434,12 @@ namespace TerminusSurvivor.Modules
                 args.armorAdd += charges.ArmorBonus;
                 TerminusUndying undying = self.GetComponent<TerminusUndying>();
                 if (undying)
-                    args.healthMultAdd += undying.TotalStacks *
+                {
+                    // Base health increase, not a health% bonus. Multiplicative
+                    // health items and health% stat sources scale this value.
+                    args.baseHealthAdd += self.baseMaxHealth * undying.TotalStacks *
                         TerminusTuning.UndyingHealthFractionPerKillStack;
+                }
             }
 
             TerminusApoptosis apoptosis = self.GetComponent<TerminusApoptosis>();
