@@ -2,6 +2,13 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.26 - Shorter, clearer ability descriptions and keywords
+
+- Version 0.16.26.
+- Rewrote in-game descriptions and keywords to be shorter and easier to scan. Removed repeated or overly detailed mechanics from ability text where keywords already cover them.
+- Passive, Massacre Axe, Seismic Cleave, Calamity Blast, Shatterfall, Abyssal Ritual, Abyssal Overcharge, Abyssal Empowering, Ritual Boons, Abyssal Rupture, all Abyssal override descriptions, Crush, Undying and Seething Rage text shortened.
+- Kept damage, radius, duration and threshold numbers and color conventions.
+
 ## 0.16.25 - Ritual Boons lower empowered Abyssal Energy drain
 
 - Version 0.16.25.

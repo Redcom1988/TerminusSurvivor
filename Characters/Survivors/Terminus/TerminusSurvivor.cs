@@ -86,23 +86,17 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "PASSIVE_NAME", "Reanimate");
             Modules.Language.Add(TokenPrefix + "PASSIVE_DESCRIPTION",
-                $"Hits, kills, and assists build <style=cIsUtility>Apoptosis</style>. " +
-                $"Each hit adds <style=cIsUtility>{Number(TerminusTuning.ApoptosisHitGain)}</style> raw " +
-                $"(<style=cIsUtility>Seething Rage</style> doubles this). Kills give " +
-                $"<style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain)}</style> for normal enemies, " +
-                $"<style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain * TerminusTuning.ApoptosisEliteKillMultiplier)}</style> for elites, " +
-                $"and <style=cIsUtility>{Number(TerminusTuning.ApoptosisKillGain * TerminusTuning.ApoptosisBossKillMultiplier)}</style> for bosses. " +
-                $"At 100%, lethal damage makes you collapse, then erupt for " +
+                "Hits, kills, and assists build <style=cIsUtility>Apoptosis</style>. " +
+                $"At 100%, lethal damage triggers Reanimate: collapse, erupt for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.EruptionDamageCoefficient)} damage</style> in " +
-                $"{Number(TerminusTuning.EruptionRadius)}m and revive at " +
+                $"{Number(TerminusTuning.EruptionRadius)}m, and revive at " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.EruptionHealFraction)} health</style>. " +
-                "This revive ignores healing reduction. Restoring Abyssal Energy while already full and not empowered fills the purple " +
-                "<style=cIsUtility>Abyssal Overcharge</style> bar. A full bar triggers <style=cIsUtility>Abyssal Empowering</style>; " +
-                "<style=cIsUtility>Abyssal Ritual</style> instead spends the bar on <style=cIsUtility>Ritual Boons</style>.");
+                "The revive ignores healing reduction. Restoring Abyssal Energy while full and not empowered fills " +
+                "<style=cIsUtility>Abyssal Overcharge</style>; a full bar triggers <style=cIsUtility>Abyssal Empowering</style>.");
 
             Modules.Language.Add(TokenPrefix + "KEYWORD_APOPTOSIS",
-                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists for every talent. " +
-                $"Seething Rage doubles hit gain. Each level adds {Percent(TerminusTuning.ApoptosisLevelGainFalloff)} falloff to all gain. " +
+                "<style=cKeywordName>Apoptosis</style><style=cSub>Fills from hits, kills, and assists. " +
+                $"Each level adds {Percent(TerminusTuning.ApoptosisLevelGainFalloff)} falloff to all gain. " +
                 "At 100%, the next lethal hit triggers Reanimate.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_RAGE",
                 "<style=cKeywordName>Rage</style><style=cSub>At 100% Apoptosis, abilities sacrifice health " +
@@ -112,21 +106,19 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>Fleeting</style>. Swing your axe for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style> in a " +
                 $"{Number(TerminusTuning.AxeRadius)}m arc, <style=cIsUtility>grounding</style> nearby enemies. " +
-                $"Each enemy hit builds <style=cIsUtility>Calamity Charges</style> and heals " +
+                "Hits build <style=cIsUtility>Calamity Charges</style> and heal " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.AxeHealFractionPerHit)} max health</style>. " +
-                "The finisher swing is faster and heals more.");
+                "The finisher is faster and heals more.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_NAME", "Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_DESCRIPTION",
-                $"<style=cIsDamage>Fleeting</style>. Swing your axe sideways for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style>, then a " +
-                $"<style=cIsUtility>Heavy</style> leap slam for " +
+                $"<style=cIsDamage>Fleeting</style>. Swing for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.AxeDamageCoefficient)} damage</style>, then leap slam for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AxeSlamDamageCoefficient)} damage</style> in a " +
-                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style> area, " +
-                "<style=cIsUtility>grounding</style> nearby enemies. Each hit builds " +
-                "<style=cIsUtility>Calamity Charges</style>. Each swing heals " +
+                $"<style=cIsDamage>{Number(TerminusTuning.AxeSlamRadius)}m</style> <style=cIsUtility>Heavy</style> area, " +
+                "<style=cIsUtility>grounding</style> enemies. " +
+                "Hits build <style=cIsUtility>Calamity Charges</style>. Swings heal " +
                 $"<style=cIsHealing>{Percent(TerminusTuning.SeismicCleaveSwingHealFractionPerHit)} max health</style>; " +
-                "the slam heals " +
-                $"<style=cIsHealing>{Percent(TerminusTuning.AxeSlamHealFractionPerHit)} max health</style>.");
+                $"the slam heals <style=cIsHealing>{Percent(TerminusTuning.AxeSlamHealFractionPerHit)} max health</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_FLEETING",
                 $"<style=cKeywordName>Fleeting</style><style=cSub><style=cIsDamage>Attack speed</style> increases " +
                 $"<style=cIsDamage>skill damage</style> instead, at " +
@@ -151,15 +143,15 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamageCoefficient)} damage</style>. Spends all " +
                 "<style=cIsUtility>Calamity Charges</style>, adding " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.SupernovaDamagePerCharge)} damage</style> and " +
-                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m</style> radius per charge. " +
-                $"Enemy hits restore <style=cIsUtility>{Percent(TerminusTuning.BlastSupernovaMeterRefundFraction)} max Abyssal Energy</style> each.");
+                $"<style=cIsDamage>{Number(TerminusTuning.SupernovaRadiusPerCharge)}m</style> radius each. " +
+                $"Hits restore <style=cIsUtility>{Percent(TerminusTuning.BlastSupernovaMeterRefundFraction)} max Abyssal Energy</style>.");
 
             Modules.Language.Add(TokenPrefix + "UTILITY_NAME", "Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_DESCRIPTION",
-                $"<style=cIsUtility>Heavy</style>. Leap and slam, creating a faultline that " +
-                "<style=cIsUtility>grounds</style> nearby enemies and deals " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>. " +
-                "Enemies hit are <style=cIsHealth>slowed</style>.");
+                $"<style=cIsUtility>Heavy</style>. Leap and slam for " +
+                $"<style=cIsDamage>{Percent(TerminusTuning.ShatterfallDamageCoefficient)} damage</style>, " +
+                "creating a faultline that <style=cIsUtility>grounds</style> enemies. Enemies hit are " +
+                "<style=cIsHealth>slowed</style>.");
 
             Modules.Language.Add(TokenPrefix + "RIFT_NAME", "Rift Step");
             Modules.Language.Add(TokenPrefix + "RIFT_DESCRIPTION",
@@ -171,47 +163,42 @@ namespace TerminusSurvivor.Survivors.Terminus
 
             Modules.Language.Add(TokenPrefix + "RITUAL_NAME", "Abyssal Ritual");
             Modules.Language.Add(TokenPrefix + "RITUAL_DESCRIPTION",
-                $"Kneel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style> pledging allegiance to the abyss. " +
-                "Unable to move, attack, be stunned, or knocked back, but take " +
-                $"<style=cIsHealth>{Percent(1f - TerminusTuning.AbyssalRitualDamageReduction)} less damage</style> during it. " +
-                $"Upon rising, the protection lingers for <style=cIsHealth>{Number(TerminusTuning.AbyssalRitualLingerDuration)}s</style>, " +
-                "nearby enemies are pushed back, and you temporarily tap into the abyssal power, " +
-                "<style=cIsUtility>empowering</style> your other abilities in exchange for " +
-                $"<style=cIsUtility>Abyssal Energy</style> drain or health loss if energy is empty. " +
-                "Reactivating while empowered triggers an AOE explosion dealing " +
+                $"Kneel for <style=cIsUtility>{Number(TerminusTuning.AbyssalRitualDuration)}s</style>. " +
+                "Cannot move, attack, be stunned, or knocked back, but takes " +
+                $"<style=cIsHealth>{Percent(1f - TerminusTuning.AbyssalRitualDamageReduction)} less damage</style>. " +
+                $"Protection lingers for <style=cIsHealth>{Number(TerminusTuning.AbyssalRitualLingerDuration)}s</style> after rising. " +
+                "Upon rising, pushes nearby enemies back and grants <style=cIsUtility>Abyssal Empowering</style>. " +
+                "Reactivating while empowered triggers an AOE explosion for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style>.");
             string abyssalOverchargeKeyword =
-                "<style=cKeywordName>Abyssal Overcharge</style><style=cSub>Restoring <style=cIsUtility>Abyssal Energy</style> while already full and not empowered fills the purple bar. " +
+                "<style=cKeywordName>Abyssal Overcharge</style><style=cSub>Restoring <style=cIsUtility>Abyssal Energy</style> while full and not empowered fills the purple bar. " +
                 $"A full bar grants <style=cIsUtility>Abyssal Empowering</style> for " +
-                $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, drains the bar by " +
-                $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, and ends normally without a ritual explosion. " +
-                $"<style=cIsUtility>Abyssal Ritual</style> does not auto-trigger from the bar; it spends " +
-                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for <style=cIsUtility>Ritual Boons</style>. " +
-                "Partial overcharge is saved on the master.</style>";
+                $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s and drains the bar by " +
+                $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s. " +
+                $"<style=cIsUtility>Abyssal Ritual</style> instead spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar on <style=cIsUtility>Ritual Boons</style>. " +
+                "Partial overcharge is saved.</style>";
             string abyssalEmpoweringKeyword =
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
                 $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
                 $"Ability hits restore {Percent(TerminusTuning.AbyssalEmpoweringEnergyGainMultiplier - 1f)} more <style=cIsUtility>Abyssal Energy</style>. " +
-                $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
-                "ramping damage eats health and shields until healing cannot keep up. " +
-                "While active, <style=cIsUtility>Abyssal Overcharge</style> cannot fill. " +
-                "<style=cIsUtility>Abyssal Ritual</style> does not auto-trigger from the purple bar.</style>";
+                $"Drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, ramping damage eats health and shields. " +
+                "While active, <style=cIsUtility>Abyssal Overcharge</style> cannot fill.</style>";
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_OVERCHARGE", abyssalOverchargeKeyword);
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING", abyssalEmpoweringKeyword);
             // PassiveSkill has one keyword slot, so the Reanimate passive shows both blocks.
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_PASSIVE",
                 abyssalOverchargeKeyword + "\n" + abyssalEmpoweringKeyword);
             Modules.Language.Add(TokenPrefix + "KEYWORD_RITUAL_BOONS",
-                "<style=cKeywordName>Ritual Boons</style><style=cSub>Finishing <style=cIsUtility>Abyssal Ritual</style> with " +
+                "<style=cKeywordName>Ritual Boons</style><style=cSub><style=cIsUtility>Abyssal Ritual</style> with " +
                 $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ <style=cIsUtility>Abyssal Overcharge</style> " +
-                "consumes the whole purple bar and grants bonuses for that empowered window. " +
+                "consumes the bar for that empowered window. " +
                 $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)} gives " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinMoveSpeedBonus)} move speed and " +
-                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus)} damage, scaling linearly to " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus)} damage, scaling to " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus)} move speed and " +
                 $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxDamageBonus)} damage at 100%. " +
-                $"Drain reduction rises from 0% to {Percent(TerminusTuning.AbyssalRitualOverchargeMaxDrainReduction)} at 100%. " +
-                "The Dismissal explosion does not get the damage bonus.</style>");
+                $"Drain reduction scales from 0% to {Percent(TerminusTuning.AbyssalRitualOverchargeMaxDrainReduction)}. " +
+                "Dismissal does not get the damage bonus.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
@@ -222,56 +209,49 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_NAME", "Abyssal Massacre Axe");
             Modules.Language.Add(TokenPrefix + "PRIMARY_EMPOWERED_DESCRIPTION",
                 $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalAxeBeamDamageCoefficient)} damage</style> " +
-                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. " +
-                $"Beam hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                "abyssal beam that <style=cIsUtility>grounds</style> enemies. " +
+                $"Beam hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_NAME", "Abyssal Seismic Cleave");
             Modules.Language.Add(TokenPrefix + "CLEAVE_EMPOWERED_DESCRIPTION",
                 $"Each swing also fires a <style=cIsDamage>{Percent(TerminusTuning.AbyssalSeismicCleaveBeamDamageCoefficient)} damage</style> " +
-                "abyssal beam that <style=cIsUtility>grounds</style> enemies it hits. The slam echoes after a short delay for " +
+                "abyssal beam that <style=cIsUtility>grounds</style> enemies. The slam echoes after a short delay for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondSlamDamageFraction)}</style> damage. " +
-                $"Beam and echo hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"Beam and echo hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_NAME", "Abyssal Calamity Bullet");
             Modules.Language.Add(TokenPrefix + "SECONDARY_EMPOWERED_DESCRIPTION",
-                "Each hit also bursts in an <style=cIsDamage>Abyssal Burst</style> for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSecondaryBurstRadius)}m area. " +
-                $"Burst hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                "Hits also burst in an <style=cIsDamage>Abyssal Burst</style>. " +
+                $"Burst hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_RUPTURE",
-                "<style=cKeywordName>Abyssal Rupture</style><style=cSub>Empowered Calamity Blast explosions collapse again for " +
+                "<style=cKeywordName>Abyssal Rupture</style><style=cSub><style=cIsDamage>Abyssal Calamity Blast</style> explosions collapse again for " +
                 $"{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage in a " +
-                $"{Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling enemies in and slowing them for " +
+                $"{Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling and slowing enemies for " +
                 $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s.</style>");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_NAME", "Abyssal Calamity Blast");
             Modules.Language.Add(TokenPrefix + "SUPERNOVA_EMPOWERED_DESCRIPTION",
-                "Explosion also collapses into an <style=cIsDamage>Abyssal Rupture</style> for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSupernovaRuptureDamageFraction)} of the blast damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalSupernovaRuptureRadiusMultiplier)}x radius, pulling enemies in and slowing them for " +
-                $"{Number(TerminusTuning.AbyssalSupernovaRuptureSlowDuration)}s. " +
-                $"Rupture hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                "Explosions also collapse into an <style=cIsDamage>Abyssal Rupture</style>. " +
+                $"Rupture hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_NAME", "Abyssal Shatterfall");
             Modules.Language.Add(TokenPrefix + "UTILITY_EMPOWERED_DESCRIPTION",
-                "The slam also sends an abyssal aftershock for " +
+                "The slam also creates an abyssal aftershock for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage " +
-                $"in a {Number(TerminusTuning.AbyssalAftershockRadiusMultiplier)}x radius after a short delay. " +
-                "<style=cIsUtility>Crush</style> slam also echoes for " +
-                $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalFaultLineRepeatDamageFraction)}</style> damage. " +
-                $"Aftershock hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"in a {Number(TerminusTuning.AbyssalAftershockRadiusMultiplier)}x radius after a short delay; " +
+                "<style=cIsUtility>Crush</style> slam also echoes. " +
+                $"Aftershock hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_NAME", "Abyssal Rift Step");
             Modules.Language.Add(TokenPrefix + "RIFT_EMPOWERED_DESCRIPTION",
                 "Leaves an abyssal rupture at the departure point for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftDamageCoefficient * TerminusTuning.AbyssalRiftEmpoweredEchoFraction)} damage</style> " +
-                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area. It <style=cIsHealth>slows</style> enemies and pulls them toward its center. " +
-                $"Rupture hits also restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
+                $"in a {Number(TerminusTuning.AbyssalRiftRadius)}m area, pulling and <style=cIsHealth>slowing</style> enemies. " +
+                $"Rupture hits restore <style=cIsUtility>{Percent(TerminusTuning.AbyssalEnergyHitRefundFraction * TerminusTuning.AbyssalEmpoweredExtraRefundMultiplier)} max Abyssal Energy</style> " +
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. " +
-                "At the end, an abyssal explosion deals " +
+                "Ends <style=cIsUtility>Abyssal Empowering</style>. After a short channel, an explosion deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style> " +
                 $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area, growing with time spent empowered.");
 
@@ -289,25 +269,21 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Charges past {TerminusTuning.MaxCharges} give less armor.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_UNDYING_VITALITY",
                 "<style=cKeywordName>Undying Vitality</style><style=cSub>Each stack adds " +
-                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base health</style> " +
-                "(flat base health, so health multipliers scale it), up to " +
+                $"<style=cIsHealing>+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack)} base health</style>, up to " +
                 $"{TerminusTuning.UndyingHealthStackCap} stacks " +
                 $"(~+{Percent(TerminusTuning.UndyingHealthFractionPerKillStack * TerminusTuning.UndyingHealthStackCap)} base health). " +
                 $"Kills grant stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent at the next stage.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_NAME", "Undying");
             Modules.Language.Add(TokenPrefix + "TALENT_UNDYING_DESCRIPTION",
-                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and empower " +
-                "<style=cIsUtility>Abyssal Energy</style> skills. Kills grant <style=cIsUtility>Undying Vitality</style> " +
-                $"stacks; {Percent(TerminusTuning.UndyingStageStackKeepFraction)} of a stage's stacks become permanent after changing stages.");
+                "Held <style=cIsUtility>Calamity Charges</style> grant <style=cIsUtility>Abyssal Armor</style> and strengthen " +
+                "<style=cIsUtility>Abyssal Energy</style> skills. Kills grant <style=cIsUtility>Undying Vitality</style>.");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_NAME", "Crush");
             Modules.Language.Add(TokenPrefix + "TALENT_CRUSH_DESCRIPTION",
-                $"Shatterfall slam becomes a <style=cIsDamage>Stunning</style> " +
-                $"<style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in and sends two " +
-                "damaging aftershocks that also slow. Enemies immune to stun are <style=cIsDamage>Weakened</style> instead. " +
-                $"Rift Step range increases to {Number(TerminusTuning.AbyssalRiftRange * TerminusTuning.AbyssalRiftCrushRangeMultiplier)}m, " +
-                $"and its arrival becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m Crush slam</style> " +
-                $"for <style=cIsDamage>{Percent(TerminusTuning.AbyssalRiftCrushDamageCoefficient)} damage</style> that pulls, " +
-                "stuns, launches, and sends two slowing shockwaves. Its abyssal departure rupture is unchanged.");
+                $"Shatterfall becomes a <style=cIsDamage>Stunning {Number(TerminusTuning.CrushRadius)}m</style> blast that pulls enemies in " +
+                "and sends two slowing aftershocks. Stun-immune enemies are <style=cIsDamage>Weakened</style>. " +
+                $"Rift Step range becomes {Number(TerminusTuning.AbyssalRiftRange * TerminusTuning.AbyssalRiftCrushRangeMultiplier)}m, and its arrival " +
+                $"becomes a <style=cIsDamage>{Number(TerminusTuning.CrushRadius)}m, {Percent(TerminusTuning.AbyssalRiftCrushDamageCoefficient)} damage Crush slam</style> " +
+                "that pulls, stuns, launches, and sends two slowing shockwaves.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
                 $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
@@ -318,9 +294,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "and size, but reduces move and attack speed.</style>");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_NAME", "Seething Rage");
             Modules.Language.Add(TokenPrefix + "TALENT_SEETHINGRAGE_DESCRIPTION",
-                "<style=cIsUtility>Seething</style>. You grow larger and stronger as " +
+                "<style=cIsUtility>Seething</style>. Grow larger and stronger as " +
                 "<style=cIsUtility>Apoptosis</style> rises. At max, <style=cIsHealth>Rage</style> sacrifices health " +
-                "for extra damage on actions.");
+                "for extra damage.");
         }
 
         static string Percent(float value)
