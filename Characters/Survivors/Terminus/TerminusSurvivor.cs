@@ -137,10 +137,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             Modules.Language.Add(TokenPrefix + "KEYWORD_HEAVY",
                 "<style=cKeywordName>Heavy</style><style=cSub>The skill deals more damage and has a bigger radius based on vertical speed.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SIPHON",
-                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and drained at " +
-                $"{Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)}/s while Abyssal Empowering is active. " +
-                $"Ability hits restore {Percent(TerminusTuning.AbyssalEnergyHitRefundFraction)} of max energy. " +
-                "Special stock increases capacity and recharge.</style>");
+                "<style=cKeywordName>Abyssal Energy</style><style=cSub>Resource used for Power Siphon and Abyssal Ritual Empowered State.</style>");
 
             Modules.Language.Add(TokenPrefix + "SECONDARY_NAME", "Calamity Bullet");
             Modules.Language.Add(TokenPrefix + "SECONDARY_DESCRIPTION",

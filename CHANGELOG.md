@@ -2,6 +2,11 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.24 - Abyssal Energy keyword shortened
+
+- Version 0.16.24.
+- Abyssal Energy keyword now only says: "Resource used for Power Siphon and Abyssal Ritual Empowered State." Removed the drain rate and refund details from the keyword.
+
 ## 0.16.23 - Passive Abyssal keywords, cleaner keyword text, Rift Step grounding and description
 
 - Version 0.16.23.
