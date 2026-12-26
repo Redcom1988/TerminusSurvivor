@@ -214,20 +214,18 @@ namespace TerminusSurvivor.SkillStates
 
         void FinishRitual()
         {
-            // With 50%+ Abyssal Overcharge, spend the bar to strengthen this
-            // empowered window. 100% gives the high tier.
-            int tier = 0;
+            // With 25%+ Abyssal Overcharge, spend the whole bar to strengthen this
+            // empowered window. Bonus scales linearly up to 100%.
+            int percent = 0;
             if (!stopping && characterBody && meter && meter.MaxOvercharge > 0f)
             {
                 float fraction = meter.Overcharge / meter.MaxOvercharge;
-                if (fraction >= TerminusTuning.AbyssalRitualOverchargeHighFraction - 0.0001f)
-                    tier = 2;
-                else if (fraction >= TerminusTuning.AbyssalRitualOverchargeMinFraction - 0.0001f)
-                    tier = 1;
+                if (fraction >= TerminusTuning.AbyssalRitualOverchargeMinFraction - 0.0001f)
+                    percent = Mathf.Clamp(Mathf.RoundToInt(fraction * 100f), 1, 100);
             }
             // Server-authoritative buff and overcharge spend, persisted on the master.
-            Networking.NetServerActions.SendAbyssalEmpowering(characterBody, !stopping, tier);
-            Log.Debug("Abilities", $"Abyssal Ritual finish stopping={stopping} overchargeTier={tier}");
+            Networking.NetServerActions.SendAbyssalEmpowering(characterBody, !stopping, percent);
+            Log.Debug("Abilities", $"Abyssal Ritual finish stopping={stopping} overchargePercent={percent}");
         }
 
         void InterruptOtherActions()

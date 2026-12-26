@@ -94,6 +94,11 @@ namespace TerminusSurvivor.Modules
                 ProjectileProximityBeamController beam = AbyssalBeamPrefab.GetComponent<ProjectileProximityBeamController>();
                 if (beam)
                     UnityEngine.Object.Destroy(beam);
+                // FMJ is already a piercing overlap beam with no destroy-on-hit.
+                // Keep at least 2 targets so the beam always pierces 1 enemy.
+                ProjectileOverlapAttack beamOverlap = AbyssalBeamPrefab.GetComponent<ProjectileOverlapAttack>();
+                if (beamOverlap)
+                    beamOverlap.maximumOverlapTargets = Mathf.Max(beamOverlap.maximumOverlapTargets, 2);
                 DestroyOnTimer timer = AbyssalBeamPrefab.AddComponent<DestroyOnTimer>();
                 timer.duration = 0.3f;
                 ProjectileDamage beamDamage = AbyssalBeamPrefab.GetComponent<ProjectileDamage>();

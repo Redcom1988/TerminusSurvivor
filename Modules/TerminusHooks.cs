@@ -124,10 +124,9 @@ namespace TerminusSurvivor.Modules
                 if (ritualing)
                 {
                     damageInfo.force = Vector3.zero;
-                    if (ritual.IsDismissal)
-                        damageInfo.damage *= 1f + Mathf.Max(0f,
-                            TerminusTuning.AbyssalDismissalDamageTakenMultiplier);
-                    else
+                    // Dismissal has no extra damage taken. Only the normal kneel
+                    // gets the 70% damage reduction.
+                    if (!ritual.IsDismissal)
                         damageInfo.damage *= 1f - Mathf.Clamp01(
                             TerminusTuning.AbyssalRitualDamageReduction);
                 }
@@ -462,6 +461,9 @@ namespace TerminusSurvivor.Modules
                 // No movement at all during the reanimate sequence.
                 args.moveSpeedRootCount++;
             }
+            // Base +20% move speed applies while Abyssal Empowering is active,
+            // whether from the purple bar or from Abyssal Ritual. Spending the
+            // bar on the ritual adds its own scaling move speed bonus on top.
             if (TerminusAbyssalEmpowering.IsEmpowered(self))
             {
                 args.moveSpeedMultAdd += TerminusTuning.AbyssalEmpoweringMoveSpeedBonus +

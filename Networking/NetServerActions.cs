@@ -207,12 +207,12 @@ namespace TerminusSurvivor.Networking
             msg.SendOrApply();
         }
 
-        public static void SendAbyssalEmpowering(CharacterBody body, bool value, int ritualTier = 0)
+        public static void SendAbyssalEmpowering(CharacterBody body, bool value, int ritualPercent = 0)
         {
             NetServerActions msg = Make(10, body);
             if (msg == null) return;
             msg.b1 = value;
-            msg.i1 = Mathf.Clamp(ritualTier, 0, 2);
+            msg.i1 = Mathf.Clamp(ritualPercent, 0, 100);
             msg.SendOrApply();
         }
 
@@ -493,7 +493,8 @@ namespace TerminusSurvivor.Networking
                 }
                 case 10:
                 {
-                    TerminusAbyssalEmpowering.SetRitualOverchargeTier(body, b1 ? i1 : 0);
+                    TerminusAbyssalEmpowering.SetRitualOverchargePercent(body,
+                        b1 ? Mathf.Clamp(i1, 0, 100) : 0);
                     TerminusAbyssalEmpowering.SetEmpowered(body, b1);
                     if (b1 && i1 > 0)
                     {

@@ -29,6 +29,8 @@ namespace TerminusSurvivor.Components
 
         Image siphonFill;
         Image overchargeFill;
+        Image energyThresholdMarker;
+        Image overchargeThresholdMarker;
         Image[] blips;
         Image[] blipFills;
         RectTransform barRect;
@@ -46,6 +48,29 @@ namespace TerminusSurvivor.Components
                 Transform fill = blips[i] ? blips[i].transform.Find("Fill") : null;
                 blipFills[i] = fill ? fill.GetComponent<Image>() : null;
             }
+            Image pipSource = blips.Length > 0 ? blips[0] : null;
+            energyThresholdMarker = CreateThresholdMarker("EnergyThresholdMarker", pipSource, 11f);
+            overchargeThresholdMarker = CreateThresholdMarker("OverchargeThresholdMarker", pipSource, 9f);
+        }
+
+        Image CreateThresholdMarker(string markerName, Image source, float size)
+        {
+            if (!barRect)
+                return null;
+            GameObject go = new GameObject(markerName, typeof(RectTransform), typeof(Image));
+            RectTransform rect = go.GetComponent<RectTransform>();
+            rect.SetParent(barRect, false);
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(size, size);
+            Image image = go.GetComponent<Image>();
+            if (source)
+                image.sprite = source.sprite;
+            image.color = new Color(1f, 0.86f, 0.3f, 0.95f);
+            image.raycastTarget = false;
+            image.type = Image.Type.Simple;
+            return image;
         }
 
         /// <summary>
@@ -158,6 +183,35 @@ namespace TerminusSurvivor.Components
             float barWidth = barRect ? barRect.rect.width : 80f;
             float barHeight = barRect ? barRect.rect.height : 320f;
             float columnStep = 20f * pipScale + 6f;
+
+            // Threshold markers: the 20-energy mark for Power Siphon and the
+            // 25% Overcharge mark for Abyssal Ritual Boons.
+            bool ritualEquipped = TerminusAbyssalEmpowering.IsAbyssalRitualEquipped(body);
+            if (energyThresholdMarker && meter)
+            {
+                energyThresholdMarker.gameObject.SetActive(!ritualEquipped);
+                if (!ritualEquipped)
+                {
+                    float threshold = Mathf.Clamp01(TerminusTuning.SiphonMinToRaisePoints /
+                        Mathf.Max(1f, meter.MaxMeter));
+                    Vector2 point = ArcPoint(threshold);
+                    energyThresholdMarker.rectTransform.anchoredPosition =
+                        new Vector2(point.x * barWidth, point.y * barHeight);
+                }
+            }
+            if (overchargeThresholdMarker && meter)
+            {
+                overchargeThresholdMarker.gameObject.SetActive(ritualEquipped);
+                if (ritualEquipped)
+                {
+                    float threshold = Mathf.Clamp01(
+                        TerminusTuning.AbyssalRitualOverchargeMinFraction);
+                    Vector2 point = ArcPoint(threshold);
+                    // Overcharge bar is 56x224 at x = -16 relative to bar center.
+                    overchargeThresholdMarker.rectTransform.anchoredPosition =
+                        new Vector2(-16f + point.x * 56f, point.y * 224f);
+                }
+            }
 
             for (int i = 0; i < blips.Length; i++)
             {

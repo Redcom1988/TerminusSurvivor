@@ -187,11 +187,8 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"{Number(TerminusTuning.AbyssalOverchargeMax / TerminusTuning.AbyssalOverchargeDrainPerSecond)}s, drains the bar by " +
                 $"{Number(TerminusTuning.AbyssalOverchargeDrainPerSecond)}%/s, and ends normally without a ritual explosion. " +
                 "With <style=cIsUtility>Abyssal Ritual</style> equipped, the bar does not auto-trigger. " +
-                $"Instead the ritual spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for that window: " +
-                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ gives +{Percent(TerminusTuning.AbyssalRitualOverchargeLowDamageBonus)} damage " +
-                $"and +{Percent(TerminusTuning.AbyssalRitualOverchargeLowMoveSpeedBonus)} move speed; 100% gives " +
-                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighDamageBonus)} damage and " +
-                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus)} move speed. Partial overcharge is saved on the master.</style>");
+                $"Instead the ritual spends {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ of the bar for Ritual Boons. " +
+                "Partial overcharge is saved on the master.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_EMPOWERING",
                 "<style=cKeywordName>Abyssal Empowering</style><style=cSub>Move speed +" +
                 $"{Percent(TerminusTuning.AbyssalEmpoweringMoveSpeedBonus)}. Ability healing is sealed. " +
@@ -199,7 +196,17 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"Constantly drains {Number(TerminusTuning.AbyssalEmpoweringDrainPerSecond)} energy/s; at 0, " +
                 "ramping damage eats health and shields until healing cannot keep up. " +
                 "While active, <style=cIsUtility>Abyssal Overcharge</style> cannot fill. " +
-                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the purple bar does not auto-trigger; the ritual spends it for extra bonuses.</style>");
+                "With <style=cIsUtility>Abyssal Ritual</style> equipped, the purple bar does not auto-trigger.</style>");
+            Modules.Language.Add(TokenPrefix + "KEYWORD_RITUAL_BOONS",
+                "<style=cKeywordName>Ritual Boons</style><style=cSub>With <style=cIsUtility>Abyssal Ritual</style> equipped, " +
+                $"finishing the ritual with {Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)}+ <style=cIsUtility>Abyssal Overcharge</style> " +
+                "consumes the whole purple bar and grants bonuses for that empowered window. " +
+                $"{Percent(TerminusTuning.AbyssalRitualOverchargeMinFraction)} gives " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinMoveSpeedBonus)} move speed and " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus)} damage, scaling linearly to " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus)} move speed and " +
+                $"+{Percent(TerminusTuning.AbyssalRitualOverchargeMaxDamageBonus)} damage at 100%. " +
+                "These stack with the base +20% empowered move speed. The Dismissal explosion does not get the damage bonus.</style>");
             Modules.Language.Add(TokenPrefix + "KEYWORD_ABYSSAL_BURST",
                 "<style=cKeywordName>Abyssal Burst</style><style=cSub>Secondary hits explode for " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalSecondaryBurstDamageCoefficient)} damage</style> " +
@@ -258,8 +265,7 @@ namespace TerminusSurvivor.Survivors.Terminus
                 $"and <style=cIsUtility>{Percent(TerminusTuning.AxeChargeFractionPerHit * TerminusTuning.AbyssalEmpoweredExtraChargeMultiplier)} Calamity Charge</style>.");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_NAME", "Abyssal Dismissal");
             Modules.Language.Add(TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. During the channel, takes " +
-                $"<style=cIsHealth>{Percent(1f + TerminusTuning.AbyssalDismissalDamageTakenMultiplier)} damage</style>. " +
+                "Ends <style=cIsUtility>Abyssal Empowering</style> instead of starting it. " +
                 "At the end, an abyssal explosion deals " +
                 $"<style=cIsDamage>{Percent(TerminusTuning.AbyssalDismissalExplosionDamageCoefficient)} damage</style> " +
                 $"in a {Number(TerminusTuning.AbyssalDismissalExplosionRadius)}m area, growing with time spent empowered.");
@@ -1052,7 +1058,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             AbyssalRitualDef = CreateSpecialSkill("TerminusAbyssalRitual",
                 TokenPrefix + "RITUAL_NAME", TokenPrefix + "RITUAL_DESCRIPTION",
                 typeof(AbyssalRitual), TerminusTuning.AbyssalRitualCooldown, specialIcon, true,
-                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_OVERCHARGE", "KEYWORD_SIPHON");
+                "KEYWORD_ABYSSAL_EMPOWERING", "KEYWORD_ABYSSAL_OVERCHARGE", "KEYWORD_RITUAL_BOONS", "KEYWORD_SIPHON");
             // Cooldown is the minimum empowered time and the lockout after ending it.
             AbyssalRitualDef.baseRechargeInterval = TerminusTuning.AbyssalRitualCooldown;
             AbyssalRitualDef.requiredStock = 1;
@@ -1227,7 +1233,7 @@ namespace TerminusSurvivor.Survivors.Terminus
             SkillDef dismissal = TerminusSkillTransforms.Create(AbyssalRitualDef,
                 "TerminusAbyssalDismissal",
                 TokenPrefix + "RITUAL_EMPOWERED_NAME", TokenPrefix + "RITUAL_EMPOWERED_DESCRIPTION",
-                Keywords("KEYWORD_SIPHON"));
+                Keywords("KEYWORD_SIPHON", "KEYWORD_RITUAL_BOONS"));
             TerminusSkillTransforms.Register(AbyssalRitualDef, dismissal);
 
             TerminusAbyssalEmpowering catalog =

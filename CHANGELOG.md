@@ -2,6 +2,17 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.22 - Dismissal no extra damage, linear Ritual Boons from 25%, base empowered speed, Ritual Boons keyword
+
+- Version 0.16.22.
+- Dismissal channel no longer increases damage taken; removed `AbyssalDismissalDamageTakenMultiplier` and updated its description.
+- Base +20% move speed restored to **Abyssal Empowering** itself, so it applies when empowered by the purple bar or by Abyssal Ritual.
+- Abyssal Ritual Overcharge bonus threshold lowered to **25%** and changed to linear scaling: 25% gives **+10% move speed and +8% damage**; 100% gives **+40% move speed and +32% damage**. The whole bar is consumed at 25%+. These bonuses stack with the base +20% empowered move speed. Dismissal explosion does not get the damage bonus.
+- Added a new **Ritual Boons** keyword for the Abyssal Overcharge ritual bonus. It is shown on Abyssal Ritual and Abyssal Dismissal. Abyssal Overcharge and Abyssal Empowering keywords no longer hold the bonus numbers.
+- Empowered Abyssal beam now explicitly guarantees at least 2 overlap targets (pierces at least 1 enemy); FMJ already pierces all enemies along its path.
+- Stored ritual bonus as a 0-100 percent buff count instead of 0-2 tiers.
+- HUD: added gold threshold markers. The Abyssal Energy bar shows the Power Siphon 20-energy minimum when Power Siphon is equipped. The purple Overcharge bar shows the 25% Ritual Boons mark when Abyssal Ritual is equipped.
+
 ## 0.16.21 - Abyssal Ritual protection, rise push, Crush Rift range, keyword and override text
 
 - Version 0.16.21.

@@ -303,9 +303,8 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalRitualRisePushUpForce = 400f;
         // Slow aim turning while kneeling so the channel is less rigid.
         public static float AbyssalRitualTurnSpeed = 240f;
-        // Ending Abyssal Empowering is risky: +50% damage taken during the channel,
-        // then a smaller version of the Reanimate eruption.
-        public static float AbyssalDismissalDamageTakenMultiplier = 0.5f;
+        // Ending Abyssal Empowering is a risky channel, then a smaller version
+        // of the Reanimate eruption.
         public static float AbyssalDismissalExplosionDamageCoefficient = 5f;
         public static float AbyssalDismissalExplosionRadius = 7f;
         public static float AbyssalDismissalExplosionEffectScale = 0.7f;
@@ -315,7 +314,7 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalDismissalExplosionDurationMaxBonus = 0.5f;
         public static float AbyssalEmpoweringDrainPerSecond = 7f;
         public static float AbyssalEmpoweringEnergyGainMultiplier = 1.5f;
-        // Movement speed bonus while Abyssal Empowering is active.
+        // Base move speed bonus while Abyssal Empowering is active, from any source.
         public static float AbyssalEmpoweringMoveSpeedBonus = 0.2f;
         // Abyssal bonus effects (beam, burst, rupture, echoes) also refund
         // part of the normal hit energy and charge, per enemy hit.
@@ -329,13 +328,13 @@ namespace TerminusSurvivor.Modules
         public static float AbyssalOverchargeMax = 100f;
         public static float AbyssalOverchargeGainMultiplier = 0.25f;
         public static float AbyssalOverchargeDrainPerSecond = 12f;
-        // Abyssal Ritual spends the purple bar at 50%+ for a stronger window.
-        public static float AbyssalRitualOverchargeMinFraction = 0.5f;
-        public static float AbyssalRitualOverchargeHighFraction = 1f;
-        public static float AbyssalRitualOverchargeLowDamageBonus = 0.1f;
-        public static float AbyssalRitualOverchargeLowMoveSpeedBonus = 0.1f;
-        public static float AbyssalRitualOverchargeHighDamageBonus = 0.2f;
-        public static float AbyssalRitualOverchargeHighMoveSpeedBonus = 0.2f;
+        // Abyssal Ritual spends the purple bar at 25%+ for extra bonuses.
+        // Bonuses scale linearly from the 25% value to the 100% value.
+        public static float AbyssalRitualOverchargeMinFraction = 0.25f;
+        public static float AbyssalRitualOverchargeMinDamageBonus = 0.08f;
+        public static float AbyssalRitualOverchargeMaxDamageBonus = 0.32f;
+        public static float AbyssalRitualOverchargeMinMoveSpeedBonus = 0.10f;
+        public static float AbyssalRitualOverchargeMaxMoveSpeedBonus = 0.40f;
         // Once energy is empty, true damage ramps until healing cannot keep up.
         public static float AbyssalEmpoweringCurseBaseFractionPerSecond = 0.02f;
         public static float AbyssalEmpoweringCurseRampPerSecond = 0.015f;

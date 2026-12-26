@@ -132,7 +132,7 @@ namespace TerminusSurvivor.Components
             if (state && state.abyssalEmpowering)
             {
                 body.AddBuff(TerminusBuffs.AbyssalEmpowering);
-                SetRitualOverchargeTier(body, state.abyssalRitualOverchargeTier);
+                SetRitualOverchargePercent(body, state.abyssalRitualOverchargePercent);
             }
         }
 
@@ -145,45 +145,59 @@ namespace TerminusSurvivor.Components
                 Survivors.Terminus.TerminusSurvivor.TokenPrefix + "RITUAL_NAME";
         }
 
-        /// <summary>0 = no ritual bonus, 1 = 50%+ Overcharge, 2 = full Overcharge.</summary>
-        public static int RitualOverchargeTier(CharacterBody target)
+        /// <summary>Percent of Abyssal Overcharge spent by the ritual (0 or 25-100).</summary>
+        public static int RitualOverchargePercent(CharacterBody target)
         {
             if (!target || !TerminusBuffs.RitualOvercharge)
                 return 0;
-            return Mathf.Clamp(target.GetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex), 0, 2);
+            return Mathf.Clamp(target.GetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex), 0, 100);
         }
 
-        public static void SetRitualOverchargeTier(CharacterBody target, int tier)
+        public static void SetRitualOverchargePercent(CharacterBody target, int percent)
         {
             if (!target)
                 return;
-            tier = Mathf.Clamp(tier, 0, 2);
+            percent = Mathf.Clamp(percent, 0, 100);
             TerminusPersistentState state = TerminusPersistentState.Ensure(target);
             if (state)
-                state.abyssalRitualOverchargeTier = tier;
+                state.abyssalRitualOverchargePercent = percent;
             if (NetworkServer.active && TerminusBuffs.RitualOvercharge)
-                target.SetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex, tier);
+                target.SetBuffCount(TerminusBuffs.RitualOvercharge.buffIndex, percent);
             target.MarkAllStatsDirty();
+        }
+
+        /// <summary>-1 below the 25% threshold, then linear 0..1 up to 100%.</summary>
+        static float RitualOverchargeScale(CharacterBody target)
+        {
+            int percent = RitualOverchargePercent(target);
+            float minPercent = Mathf.Round(TerminusTuning.AbyssalRitualOverchargeMinFraction * 100f);
+            if (percent <= 0 || percent < minPercent)
+                return -1f;
+            return Mathf.Clamp01((percent - minPercent) /
+                Mathf.Max(1f, 100f - minPercent));
+        }
+
+        public static float RitualDamageBonus(CharacterBody target)
+        {
+            float t = RitualOverchargeScale(target);
+            if (t < 0f)
+                return 0f;
+            return Mathf.Lerp(TerminusTuning.AbyssalRitualOverchargeMinDamageBonus,
+                TerminusTuning.AbyssalRitualOverchargeMaxDamageBonus, t);
         }
 
         public static float RitualDamageMultiplier(CharacterBody target)
         {
-            int tier = RitualOverchargeTier(target);
-            if (tier >= 2)
-                return 1f + TerminusTuning.AbyssalRitualOverchargeHighDamageBonus;
-            if (tier >= 1)
-                return 1f + TerminusTuning.AbyssalRitualOverchargeLowDamageBonus;
-            return 1f;
+            return 1f + RitualDamageBonus(target);
         }
 
         public static float RitualMoveSpeedBonus(CharacterBody target)
         {
-            int tier = RitualOverchargeTier(target);
-            if (tier >= 2)
-                return TerminusTuning.AbyssalRitualOverchargeHighMoveSpeedBonus;
-            if (tier >= 1)
-                return TerminusTuning.AbyssalRitualOverchargeLowMoveSpeedBonus;
-            return 0f;
+            float t = RitualOverchargeScale(target);
+            if (t < 0f)
+                return 0f;
+            return Mathf.Lerp(TerminusTuning.AbyssalRitualOverchargeMinMoveSpeedBonus,
+                TerminusTuning.AbyssalRitualOverchargeMaxMoveSpeedBonus, t);
         }
 
         public static bool IsEmpowered(CharacterBody target)
@@ -202,7 +216,7 @@ namespace TerminusSurvivor.Components
                 if (persist)
                     state.abyssalEmpowering = value;
                 if (!value)
-                    state.abyssalRitualOverchargeTier = 0;
+                    state.abyssalRitualOverchargePercent = 0;
             }
             if (value)
                 target.AddBuff(TerminusBuffs.AbyssalEmpowering);
@@ -231,7 +245,7 @@ namespace TerminusSurvivor.Components
             TerminusPersistentState state = TerminusPersistentState.Ensure(body);
             if (state)
                 state.abyssalEmpowering = false;
-            SetRitualOverchargeTier(body, 0);
+            SetRitualOverchargePercent(body, 0);
             overchargeActive = true;
             temporaryActive = true;
             temporaryRemaining = Mathf.Max(0.1f, duration);
