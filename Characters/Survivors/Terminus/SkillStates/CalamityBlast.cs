@@ -74,15 +74,9 @@ namespace TerminusSurvivor.SkillStates
                 Log.Debug("Abilities", $"Blast sequence shots={shotsRemaining} available={available} decimation={decimation}");
             }
 
-            if (pendingSecondShot >= 0f && fixedAge >= pendingSecondShot)
-            {
-                pendingSecondShot = -1f;
-                FireOne(staggered: true);
-            }
-
             if (shotsRemaining > 0 && fixedAge >= nextShotTime)
             {
-                FireOne(staggered: false);
+                FireOne();
                 shotsRemaining--;
                 shotsFired++;
                 // One charge per shot, so the pips drain with the volley.
@@ -105,7 +99,6 @@ namespace TerminusSurvivor.SkillStates
             }
         }
 
-        float pendingSecondShot = -1f;
         string muzzleName = string.Empty;
         int currentConsecutiveShot = 1;
 
@@ -119,7 +112,7 @@ namespace TerminusSurvivor.SkillStates
                 TerminusModelAnimator.PlayAt(characterBody, "Gesture, Override", "BlastEnter", 0.05f, 1f);
         }
 
-        void FireOne(bool staggered)
+        void FireOne()
         {
             Ray aimRay = GetAimRay();
             // The blast comes out of his left hand.
@@ -137,15 +130,9 @@ namespace TerminusSurvivor.SkillStates
                 $"tracer={(TerminusEffects.BlastTracer ? TerminusEffects.BlastTracer.name : "none")} muzzle={muzzleName}");
 
             bool decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-            float coefficient = decimation
-                ? TerminusTuning.DecimationBlastDamageCoefficient
-                : TerminusTuning.BlastDamageCoefficient;
-            float proc = decimation
-                ? TerminusTuning.DecimationTracerProcCoefficient
-                : TerminusTuning.BlastProcCoefficient;
-            float blastRadius = decimation
-                ? TerminusTuning.DecimationBlastRadius
-                : TerminusTuning.BlastRadius;
+            float coefficient = TerminusTuning.BlastDamageCoefficient;
+            float proc = TerminusTuning.BlastProcCoefficient;
+            float blastRadius = TerminusTuning.BlastRadius;
 
             currentConsecutiveShot = TerminusModelAnimator.NextConsecutiveShot(characterBody);
             TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
@@ -160,11 +147,6 @@ namespace TerminusSurvivor.SkillStates
                 FireDecimationProjectile(origin, aimRay, coefficient, proc);
             else
                 FireHitscan(origin, aimRay, coefficient, proc, blastRadius);
-
-            // Decimation's second hit follows a short stagger. Never let the
-            // stagger outlast the next shot, or the next shot would overwrite it.
-            if (!staggered && decimation)
-                pendingSecondShot = fixedAge + Mathf.Min(TerminusTuning.DecimationStagger, shotInterval * 0.75f);
         }
 
         // Normal Calamity Blast is hitscan. Decimation fires a real projectile.
@@ -250,13 +232,29 @@ namespace TerminusSurvivor.SkillStates
         // Decimation: fire a MageLightningbolt-style projectile. It explodes
         // on both enemy and terrain hits through ProjectileImpactExplosion and
         // carries BlastHit + DecimationHit on its ProjectileDamage.
-        void FireDecimationProjectile(Vector3 origin, Ray aimRay, float coefficient, float proc)
+        void FireDecimationProjectile(Vector3 handOrigin, Ray aimRay, float coefficient, float proc)
         {
-            Vector3 aimPoint = AimPoint(aimRay);
-            Vector3 toTarget = aimPoint - origin;
-            Vector3 direction = toTarget.sqrMagnitude > 0.01f && Vector3.Dot(toTarget, aimRay.direction) > 0f
-                ? toTarget.normalized
-                : aimRay.direction;
+            // Spawn on the camera aim ray near Terminus's front so the projectile
+            // travels exactly through the crosshair and close targets do not
+            // produce a steep, wild launch angle.
+            Ray cameraRay = CameraRigController.ModifyAimRayIfApplicable(aimRay, gameObject, out _);
+            Vector3 direction = cameraRay.direction.sqrMagnitude > 0.0001f
+                ? cameraRay.direction.normalized : aimRay.direction;
+            Vector3 flat = direction;
+            flat.y = 0f;
+            if (flat.sqrMagnitude < 0.0001f)
+                flat = transform.forward;
+            flat.y = 0f;
+            if (flat.sqrMagnitude < 0.0001f)
+                flat = Vector3.forward;
+            flat.Normalize();
+            float sizeScale = characterBody
+                ? TerminusSeethingRage.RangeScaleFactor(characterBody) : 1f;
+            Vector3 frontAnchor = (characterBody ? characterBody.corePosition
+                : transform.position + Vector3.up) +
+                flat * (TerminusTuning.DecimationProjectileForwardOffset * sizeScale);
+            float depth = Mathf.Max(0.5f, Vector3.Dot(frontAnchor - cameraRay.origin, direction));
+            Vector3 origin = cameraRay.origin + direction * depth;
             GameObject prefab = Projectiles.DecimationOrbFor(characterBody);
             if (!prefab)
                 return;
@@ -277,7 +275,7 @@ namespace TerminusSurvivor.SkillStates
                 comboNumber = projectileFlags
             });
             Log.Debug("Abilities", $"Decimation projectile origin={origin} dir={direction} " +
-                $"speed={TerminusTuning.DecimationProjectileSpeed} radius={TerminusTuning.DecimationBlastRadius:0.##} " +
+                $"hand={handOrigin} speed={TerminusTuning.DecimationProjectileSpeed} radius={TerminusTuning.DecimationBlastRadius:0.##} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
         }
 

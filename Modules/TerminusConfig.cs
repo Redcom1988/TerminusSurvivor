@@ -106,7 +106,7 @@ namespace TerminusSurvivor.Modules
             { "CrushCooldownPerKill", new[] { 1f } },
             { "CrushRadius", new[] { 14f } },
             { "DecimationBlastDamageCoefficient", new[] { 1.3f, 1.5f } },
-            { "DecimationBlastHealFraction", new[] { 0.006f, 0.0075f, 0.01f, 0.02f } },
+            { "DecimationBlastHealFraction", new[] { 0.006f, 0.0075f, 0.008f, 0.01f, 0.02f } },
             { "DecimationChargeGainMultiplier", new[] { 1.5f, 1.1f } },
             { "DecimationStagger", new[] { 0.075f } },
             { "DecimationTracerProcCoefficient", new[] { 0.5f } },

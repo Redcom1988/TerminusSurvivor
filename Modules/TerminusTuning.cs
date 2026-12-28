@@ -108,7 +108,7 @@ namespace TerminusSurvivor.Modules
         public static float BlastDamageCoefficient = 2.0f;
         public static float BlastProcCoefficient = 0.7f;
         public static float DecimationTracerProcCoefficient = 0.4f;
-        public static float DecimationBlastHealFraction = 0.008f;
+        public static float DecimationBlastHealFraction = 0.012f;
         public static float BlastHealFraction = 0.012f;
         public static float BlastCooldown = 2.5f;
         public static float BlastSpeed = 400f;
@@ -121,9 +121,13 @@ namespace TerminusSurvivor.Modules
         public static float BlastMinAttackSpeed = 0.75f;
         public static float DecimationStagger = 0.04f;
         public static int BlastBaseTracers = 1;
-        // Decimation: two orbs per shot, each at normal Blast damage.
+        // Decimation: one orb per shot, but charge capacity and gain are doubled
+        // and the Secondary gets a second base stock.
         public static int DecimationTracersPerShot = 2;
         public static float DecimationBlastDamageCoefficient = 1f;
+        public static int DecimationBaseStockCount = 2;
+        public static float DecimationChargeCapacityMultiplier = 2f;
+        public static float DecimationProjectileForwardOffset = 0.8f;
         // Sphere-cast radius for the hitscan projectile (forgiving hitbox).
         public static float BlastHitRadius = 0.9f;
         public static float BlastRadius = 2f;
@@ -415,8 +419,8 @@ namespace TerminusSurvivor.Modules
         public static float ApoptosisLevelGainFalloff = 0.1f;
         // Global gain scaler. 0.5 makes reaching 100% twice as hard.
         public static float ApoptosisGainMultiplier = 0.5f;
-        // Decimation: max charge gain multiplier at 0 charges; fades to 1x at full charges.
-        public static float DecimationChargeGainMultiplier = 1.5f;
+        // Decimation: flat Calamity Charge gain multiplier.
+        public static float DecimationChargeGainMultiplier = 2f;
         public static float EruptionDamageCoefficient = 15f;
         public static float EruptionRadius = 15f;
         // Apoptosis points per enemy hit by the eruption, with Seething Rage.

@@ -9,8 +9,7 @@ namespace TerminusSurvivor.SkillStates
 {
     /// <summary>
     /// Alternate M2: fire one big plasma orb. Spends every stored Calamity
-    /// Charge; each spent charge adds damage and blast radius. With the
-    /// Decimation talent, it fires two weaker orbs in a short stagger.
+    /// Charge; each spent charge adds damage and blast radius.
     /// </summary>
     public class CalamitySupernova : BaseSkillState
     {
@@ -22,7 +21,6 @@ namespace TerminusSurvivor.SkillStates
         float nextOrbTime;
         int pendingOrbs;
         int storedCharges;
-        bool decimation;
         bool raging;
         bool volleyStarted;
         bool loopStarted;
@@ -74,9 +72,7 @@ namespace TerminusSurvivor.SkillStates
             {
                 FireOrb();
                 pendingOrbs--;
-                nextOrbTime = fixedAge + TerminusTuning.SupernovaDecimationStagger;
-                if (pendingOrbs <= 0)
-                    recoverTime = fixedAge + RecoverDuration;
+                recoverTime = fixedAge + RecoverDuration;
             }
             if (volleyStarted && pendingOrbs <= 0 && fixedAge >= recoverTime)
             {
@@ -98,9 +94,7 @@ namespace TerminusSurvivor.SkillStates
 
         void StartVolley()
         {
-            decimation = TerminusTalent.Has(characterBody, TerminusTalent.Talent.Decimation);
-            pendingOrbs = decimation
-                ? Mathf.Max(1, TerminusTuning.SupernovaDecimationProjectiles) : 1;
+            pendingOrbs = 1;
             TerminusSeethingRage rage = GetComponent<TerminusSeethingRage>();
             raging = rage != null && rage.RageBonus > 0f;
 
@@ -116,8 +110,8 @@ namespace TerminusSurvivor.SkillStates
             if (characterBody && characterBody.skillLocator && characterBody.skillLocator.secondary)
                 characterBody.skillLocator.secondary.stock = 0;
             nextOrbTime = fixedAge;
-            Log.Debug("Abilities", $"Supernova volley orbs={pendingOrbs} charges={storedCharges} " +
-                $"decimation={decimation} server={UnityEngine.Networking.NetworkServer.active}");
+            Log.Debug("Abilities", $"Supernova volley charges={storedCharges} " +
+                $"server={UnityEngine.Networking.NetworkServer.active}");
         }
 
         void FireOrb()
@@ -140,8 +134,6 @@ namespace TerminusSurvivor.SkillStates
 
             float coefficient = TerminusTuning.SupernovaDamageCoefficient +
                 storedCharges * TerminusTuning.SupernovaDamagePerCharge;
-            if (decimation)
-                coefficient *= TerminusTuning.SupernovaDecimationProjectileScale;
             int consecutiveShot = TerminusModelAnimator.NextConsecutiveShot(characterBody);
 
             TerminusEffects.SpawnShake(origin, TerminusTuning.BlastShakeAmplitude, 0.1f, 25f);
@@ -168,7 +160,7 @@ namespace TerminusSurvivor.SkillStates
                 damageColorIndex = DamageColorIndex.Default,
                 comboNumber = Projectiles.PackCombo(characterBody, raging, storedCharges, false)
             });
-            Log.Debug("Abilities", $"Supernova orb charges={storedCharges} decimation={decimation} " +
+            Log.Debug("Abilities", $"Supernova orb charges={storedCharges} " +
                 $"coefficient={coefficient:0.##} origin={origin} dir={direction} " +
                 $"server={UnityEngine.Networking.NetworkServer.active} authority={isAuthority}");
         }

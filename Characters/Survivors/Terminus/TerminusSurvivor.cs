@@ -286,9 +286,9 @@ namespace TerminusSurvivor.Survivors.Terminus
                 "that pulls, stuns, launches, and sends two slowing shockwaves.");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_NAME", "Decimation");
             Modules.Language.Add(TokenPrefix + "TALENT_DECIMATION_DESCRIPTION",
-                $"Calamity Bullet and Calamity Blast fire {TerminusTuning.DecimationTracersPerShot} per cast instead of one. " +
-                "Calamity Bullet becomes a homing AOE. Gain " +
-                $"<style=cIsUtility>{Percent(TerminusTuning.DecimationChargeGainMultiplier - 1f)} more Calamity Charge</style> at low charges.");
+                "Calamity Bullet becomes a homing AOE projectile. " +
+                $"Calamity Charge cap and gain are multiplied by {Number(TerminusTuning.DecimationChargeCapacityMultiplier)}, and Secondary has " +
+                $"{TerminusTuning.DecimationBaseStockCount} base stocks.");
             Modules.Language.Add(TokenPrefix + "KEYWORD_SEETHING",
                 "<style=cKeywordName>Seething</style><style=cSub>Each Apoptosis percent grants armor, damage, " +
                 "and size, but reduces move and attack speed.</style>");

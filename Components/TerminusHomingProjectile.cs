@@ -48,25 +48,35 @@ namespace TerminusSurvivor.Components
 
         Transform FindTarget()
         {
+            Vector3 velocity = body.velocity;
+            if (velocity.sqrMagnitude < 0.0001f)
+                return null;
+            Vector3 forward = velocity.normalized;
             int count = Physics.OverlapSphereNonAlloc(transform.position, searchRadius,
                 buffer, LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
 
             Transform best = null;
-            float bestDistance = float.MaxValue;
+            float bestScore = float.MaxValue;
             for (int i = 0; i < count; i++)
             {
                 HurtBox hurtBox = buffer[i] ? buffer[i].GetComponentInParent<HurtBox>() : null;
                 HealthComponent health = hurtBox ? hurtBox.healthComponent : null;
-                if (!health || !health.body)
+                if (!health || !health.body || !health.alive)
                     continue;
                 if (teamFilter && health.body.teamComponent &&
                     health.body.teamComponent.teamIndex == teamFilter.teamIndex)
                     continue;
-
-                float distance = (health.body.corePosition - transform.position).sqrMagnitude;
-                if (distance < bestDistance)
+                Vector3 toTarget = health.body.corePosition - transform.position;
+                float distance = toTarget.sqrMagnitude;
+                if (distance < 0.01f)
+                    continue;
+                // Only home on enemies in front, so shots never curve backward
+                // or upward toward off-axis targets.
+                if (Vector3.Dot(toTarget.normalized, forward) < 0.25f)
+                    continue;
+                if (distance < bestScore)
                 {
-                    bestDistance = distance;
+                    bestScore = distance;
                     best = health.body.coreTransform;
                 }
             }

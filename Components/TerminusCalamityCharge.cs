@@ -91,7 +91,24 @@ namespace TerminusSurvivor.Components
 
         public int MaxCharges
         {
-            get { return BaseMaxCharges + itemStockBonus; }
+            get
+            {
+                int cap = BaseMaxCharges + itemStockBonus;
+                if (body && TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
+                    cap = Mathf.RoundToInt(cap *
+                        Mathf.Max(1f, TerminusTuning.DecimationChargeCapacityMultiplier));
+                return Mathf.Max(1, cap);
+            }
+        }
+
+        /// <summary>Base Secondary stocks: 1 normally, 2 with Decimation.</summary>
+        public int BaseStockCount
+        {
+            get
+            {
+                return body && TerminusTalent.Has(body, TerminusTalent.Talent.Decimation)
+                    ? Mathf.Max(1, TerminusTuning.DecimationBaseStockCount) : 1;
+            }
         }
 
         public int Charges
@@ -130,13 +147,9 @@ namespace TerminusSurvivor.Components
         {
             if (amount <= 0f)
                 return;
-            // Decimation: +50% charge gain at 0 charges, fading to normal at full.
+            // Decimation: flat double Calamity Charge gain.
             if (TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
-            {
-                float filled = Mathf.Clamp01(progress / Mathf.Max(1, MaxCharges));
-                float maxMultiplier = Mathf.Max(1f, TerminusTuning.DecimationChargeGainMultiplier);
-                amount *= Mathf.Lerp(maxMultiplier, 1f, filled);
-            }
+                amount *= Mathf.Max(0f, TerminusTuning.DecimationChargeGainMultiplier);
             progress = Mathf.Min(MaxCharges, progress + amount);
             SaveState();
             Log.Debug("Buffs", $"Charges {Charges}/{MaxCharges} progress={progress:0.##}");
@@ -270,8 +283,8 @@ namespace TerminusSurvivor.Components
             if (progress > MaxCharges)
                 progress = MaxCharges;
             SaveState();
-            // Only the base charge may recharge.
-            SetMaxStock(secondary, 1 + Charges);
+            // Only the base stocks may recharge.
+            SetMaxStock(secondary, BaseStockCount + Charges);
         }
 
         public int SpendAll()
@@ -329,9 +342,9 @@ namespace TerminusSurvivor.Components
             GenericSkill secondary = body && body.skillLocator ? body.skillLocator.secondary : null;
             if (!secondary)
                 return;
-            // One base charge plus one per held charge. Item stock only raises
+            // Base stocks plus one per held charge. Item stock only raises
             // the charge cap (itemStockBonus); it never recharges.
-            int target = 1 + Charges;
+            int target = BaseStockCount + Charges;
             SetMaxStock(secondary, target);
             if (afterSpend)
                 secondary.stock = 0;

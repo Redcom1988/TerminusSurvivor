@@ -2,6 +2,14 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.27 - Decimation reworked to doubled charges/stocks; better Decimation orb aim
+
+- Version 0.16.27.
+- Decimation no longer fires double projectiles/orbs. Calamity Bullet and Calamity Blast fire one projectile per shot/cast again.
+- Decimation now doubles Calamity Charge cap (`DecimationChargeCapacityMultiplier = 2`, 4 -> 8 base) and doubles charge gain (`DecimationChargeGainMultiplier = 2`, flat), and gives the Secondary 2 base stocks (`DecimationBaseStockCount = 2`). Item stock bonuses are doubled with the cap as well.
+- Decimation Calamity Bullet uses normal 200% damage / 0.7 proc / 1.2% heal per projectile, with the existing 4m homing AoE orb behavior.
+- Decimation orb aim: spawns on the camera aim ray at 0.8m x size in front of Terminus and flies along the crosshair ray. Homing only targets enemies in front of the orb. This removes the need to aim low and prevents close shots from flying steeply upward.
+
 ## 0.16.26 - Shorter, clearer ability descriptions and keywords
 
 - Version 0.16.26.
