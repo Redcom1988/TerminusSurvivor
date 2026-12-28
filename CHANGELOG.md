@@ -2,6 +2,11 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.30 - Fault-line VFX lifetime 1s
+
+- Version 0.16.30.
+- Shatterfall fault-line VFX `DestroyOnTimer` lowered from 1.5s to **1s** (`FaultLineVfxLifetime = 1`).
+
 ## 0.16.29 - Decimation item stock increase multiplier explicit
 
 - Version 0.16.29.
