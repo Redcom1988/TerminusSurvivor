@@ -2,6 +2,11 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.28 - Shorter Shatterfall fault-line VFX
+
+- Version 0.16.28.
+- Shatterfall fault-line VFX (`TitanFistEffect` clone) now has a `DestroyOnTimer` of `FaultLineVfxLifetime = 1.5s`, so it no longer lingers.
+
 ## 0.16.27 - Decimation reworked to doubled charges/stocks; better Decimation orb aim
 
 - Version 0.16.27.

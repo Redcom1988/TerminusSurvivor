@@ -189,6 +189,8 @@ namespace TerminusSurvivor.Modules
         public static float ShatterfallMomentumCarry = 0.25f;
         public static float ShatterfallMaxHorizontalSpeed = 40f;
         public static float ShatterfallCooldown = 10f;
+        // Fault-line VFX is cut short so TitanFistEffect does not linger.
+        public static float FaultLineVfxLifetime = 1.5f;
         public static float ShatterfallLeapDuration = 0.45f;
         public static float CrushStun = 1.5f;
 

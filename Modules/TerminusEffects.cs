@@ -193,6 +193,10 @@ namespace TerminusSurvivor.Modules
                 FaultLine = CreateScaledEffect(FaultLine, "fxTerminusFaultLine",
                     new Vector3(0.6f, 0.6f, 0.6f), true);
                 RemoveComponents<ShakeEmitter>(FaultLine);
+                DestroyOnTimer faultLineTimer = FaultLine.GetComponent<DestroyOnTimer>();
+                if (!faultLineTimer)
+                    faultLineTimer = FaultLine.AddComponent<DestroyOnTimer>();
+                faultLineTimer.duration = Mathf.Max(0.1f, TerminusTuning.FaultLineVfxLifetime);
             }
             CrushSlam = Load("RoR2/Base/Brother/BrotherSlamImpact.prefab");
             if (CrushSlam)
