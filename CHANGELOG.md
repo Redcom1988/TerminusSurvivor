@@ -2,6 +2,11 @@
 
 > Older releases (0.1.0 to 0.13.33) are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARCHIVE.md).
 
+## 0.16.29 - Decimation item stock increase multiplier explicit
+
+- Version 0.16.29.
+- Decimation now uses a separate `DecimationStockIncreaseMultiplier = 2` for item-granted Secondary stock: each Backup Magazine or other +1 Secondary stock adds +2 to the doubled Calamity Charge cap (4*2 + 2*N). Base cap remains 8.
+
 ## 0.16.28 - Shorter Shatterfall fault-line VFX
 
 - Version 0.16.28.

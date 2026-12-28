@@ -127,6 +127,8 @@ namespace TerminusSurvivor.Modules
         public static float DecimationBlastDamageCoefficient = 1f;
         public static int DecimationBaseStockCount = 2;
         public static float DecimationChargeCapacityMultiplier = 2f;
+        // Bonus Secondary stock from items (Backup Magazine etc.) is also doubled.
+        public static float DecimationStockIncreaseMultiplier = 2f;
         public static float DecimationProjectileForwardOffset = 0.8f;
         // Sphere-cast radius for the hitscan projectile (forgiving hitbox).
         public static float BlastHitRadius = 0.9f;

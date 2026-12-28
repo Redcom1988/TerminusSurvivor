@@ -93,10 +93,14 @@ namespace TerminusSurvivor.Components
         {
             get
             {
+                int baseCap = Mathf.RoundToInt(BaseMaxCharges *
+                    Mathf.Max(1f, TerminusTuning.DecimationChargeCapacityMultiplier));
                 int cap = BaseMaxCharges + itemStockBonus;
                 if (body && TerminusTalent.Has(body, TerminusTalent.Talent.Decimation))
-                    cap = Mathf.RoundToInt(cap *
-                        Mathf.Max(1f, TerminusTuning.DecimationChargeCapacityMultiplier));
+                {
+                    cap = baseCap + Mathf.RoundToInt(itemStockBonus *
+                        Mathf.Max(0f, TerminusTuning.DecimationStockIncreaseMultiplier));
+                }
                 return Mathf.Max(1, cap);
             }
         }
